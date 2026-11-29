@@ -131,7 +131,10 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
       <div><p style="margin:0 0 6px;font-weight:600">Nombre de questions</p><div class="chips" id="nbq" role="group" aria-label="Nombre de questions"></div></div>
       <div><p style="margin:0 0 6px;font-weight:600">Temps par question</p><div class="chips" id="chrono" role="group" aria-label="Temps par question"></div></div>
     </div>
-    <p class="hint">Écris ta réponse puis appuie sur <b>Entrée</b>. Pour les nombres décimaux, utilise la virgule (ou le point).</p>
+    <p style="margin:14px 0 6px;font-weight:600">Mode</p>
+    <div class="chips" id="mode" role="group" aria-label="Mode"></div>
+    <p class="hint" id="hintProf" hidden>Mode prof : les questions s'affichent en grand, une par une, sans réponse attendue. Toutes les réponses sont données à la fin.</p>
+    <p class="hint" id="hintEleve">Écris ta réponse puis appuie sur <b>Entrée</b>. Pour les nombres décimaux, utilise la virgule (ou le point).</p>
     <p class="warn" id="warn" role="alert"></p>
     <div class="btns"><button type="button" class="go" id="start">C'est parti !</button></div>
   </div>
@@ -160,6 +163,26 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
 </section>
 
 <!-- ===== Résultats ===== -->
+<section id="prof" hidden>
+  <div class="card" id="profCard" style="text-align:center">
+    <div class="bar"><span id="pCompteur"></span><span><button type="button" class="stop" id="pPlein">⛶ Plein écran</button> <button type="button" class="stop" id="pStop">Terminer</button></span></div>
+    <div class="prog"><i id="pProg"></i></div>
+    <div class="timer" id="pTimerBox" hidden><i id="pTimer"></i></div>
+    <p class="qtype" id="pType"></p>
+    <p class="q" id="pQ" style="font-size:clamp(2.4rem,9vw,6rem);margin:.4em 0;line-height:1.2"></p>
+    <div class="btns" style="justify-content:center"><button type="button" class="go alt" id="pPrec">← Précédente</button><button type="button" class="go" id="pSuiv">Suivante →</button></div>
+    <p class="hint">Flèches ← → ou espace pour changer de question.</p>
+  </div>
+</section>
+
+<section id="correction" hidden>
+  <div class="card">
+    <h2>Correction</h2>
+    <div id="corrListe" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 18px;font-size:1.25rem"></div>
+  </div>
+  <div class="btns"><button type="button" class="go" id="pRejouer">Nouvelle série</button><button type="button" class="go alt" id="pChanger">Changer les réglages</button></div>
+</section>
+
 <section id="resultats" hidden>
   <div class="card">
     <div class="score"><div class="big" id="score"></div><div><p class="msg" id="msg"></p><p class="stats" id="stats"></p></div></div>
@@ -401,7 +424,7 @@ function demarrer(liste) {
 $("start").onclick = () => {
   if (!R.types.length) { $("warn").textContent = "Choisis au moins un type de calcul."; return; }
   if (R.types.some(id => TYPES.find(t => t.id === id).tables) && !R.tables.length) { $("warn").textContent = "Choisis au moins une table."; return; }
-  rejeu = false; demarrer(fabriquer());
+  rejeu = false; if (R.prof) demarrerProf(fabriquer()); else demarrer(fabriquer());
 };
 function poser() {
   const q = serie[i]; etat = "q";
@@ -483,7 +506,49 @@ $("refaireErreurs").onclick = () => { const e = serie.filter(q => !q.juste); for
 $("rejouer").onclick = () => { rejeu = false; demarrer(fabriquer()); };
 $("changer").onclick = () => { $("resultats").hidden = true; $("reglages").hidden = false; window.scrollTo(0, 0); };
 
-dessiner();
+/* ---------- Mode prof (affichage en classe) ---------- */
+let pi = 0, pDeb = 0, pTick = null;
+function demarrerProf(L) {
+  serie = L; pi = 0;
+  $("reglages").hidden = true; $("correction").hidden = true; $("prof").hidden = false;
+  $("pTimerBox").hidden = !R.chrono; pPoser();
+}
+function pPoser() {
+  const q = serie[pi];
+  $("pCompteur").textContent = `Question ${pi + 1} / ${serie.length}`;
+  $("pProg").style.width = (100 * (pi + 1) / serie.length) + "%";
+  $("pType").textContent = q.type + (q.expo ? " · donne l'exposant" : "");
+  $("pQ").innerHTML = q.h + (q.blanc ? "" : " = ?");
+  $("pPrec").disabled = pi === 0; $("pSuiv").textContent = pi === serie.length - 1 ? "Voir la correction" : "Suivante →";
+  clearInterval(pTick); pDeb = Date.now();
+  if (R.chrono) { pTick = setInterval(() => { const r = R.chrono * 1000 - (Date.now() - pDeb); $("pTimer").style.width = Math.max(0, 100 * r / (R.chrono * 1000)) + "%"; if (r <= 0) { clearInterval(pTick); } }, 100); }
+}
+function pSuiv() { if (pi < serie.length - 1) { pi++; pPoser(); } else pFin(); }
+function pFin() {
+  clearInterval(pTick); $("prof").hidden = true; $("correction").hidden = false;
+  if (document.fullscreenElement) document.exitFullscreen();
+  $("corrListe").innerHTML = serie.map((q, k) => `<div><b>${k + 1}.</b> ${q.h}${q.blanc ? "" : " ="} <span style="font-weight:700;color:var(--ok)">${fmt(q.a)}</span></div>`).join("");
+  window.scrollTo(0, 0);
+}
+$("pSuiv").onclick = pSuiv;
+$("pPrec").onclick = () => { if (pi > 0) { pi--; pPoser(); } };
+$("pStop").onclick = pFin;
+$("pPlein").onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if ($("profCard").requestFullscreen) $("profCard").requestFullscreen(); };
+$("pRejouer").onclick = () => demarrerProf(fabriquer());
+$("pChanger").onclick = () => { $("correction").hidden = true; $("reglages").hidden = false; };
+document.addEventListener("keydown", e => {
+  if ($("prof").hidden) return;
+  if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") { e.preventDefault(); pSuiv(); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); $("pPrec").click(); }
+});
+function dessinerMode() {
+  const m = $("mode"); m.innerHTML = "";
+  m.appendChild(chip("Élève", !R.prof, () => { R.prof = false; dessinerMode(); sauver(); }));
+  m.appendChild(chip("Prof (affichage en classe)", !!R.prof, () => { R.prof = true; dessinerMode(); sauver(); }));
+  $("hintProf").hidden = !R.prof; $("hintEleve").hidden = !!R.prof;
+}
+if (/[?&]prof=1/.test(location.search)) R.prof = true;
+dessiner(); dessinerMode();
 </script>
 </body>
 </html>
