@@ -100,6 +100,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
 [hidden]{display:none!important}
 @media (max-width:560px){.card{padding:14px 12px}.types{grid-template-columns:1fr}}
 @media print{.go,.btns,header .bolt{display:none}}
+#profCard:fullscreen{background:var(--bg,#fff);display:flex;flex-direction:column;justify-content:center;padding:3vw;overflow:auto}
 </style>
 </head>
 <body>
@@ -512,6 +513,7 @@ function demarrerProf(L) {
   serie = L; pi = 0;
   $("reglages").hidden = true; $("correction").hidden = true; $("prof").hidden = false;
   $("pTimerBox").hidden = !R.chrono; pPoser();
+  if (!document.fullscreenElement && $("profCard").requestFullscreen) $("profCard").requestFullscreen().catch(() => {});
 }
 function pPoser() {
   const q = serie[pi];
@@ -521,7 +523,8 @@ function pPoser() {
   $("pQ").innerHTML = q.h + (q.blanc ? "" : " = ?");
   $("pPrec").disabled = pi === 0; $("pSuiv").textContent = pi === serie.length - 1 ? "Voir la correction" : "Suivante →";
   clearInterval(pTick); pDeb = Date.now();
-  if (R.chrono) { pTick = setInterval(() => { const r = R.chrono * 1000 - (Date.now() - pDeb); $("pTimer").style.width = Math.max(0, 100 * r / (R.chrono * 1000)) + "%"; if (r <= 0) { clearInterval(pTick); } }, 100); }
+  if (R.chrono) { pTick = setInterval(() => { const r = R.chrono * 1000 - (Date.now() - pDeb); $("pTimer").style.width = Math.max(0, 100 * r / (R.chrono * 1000)) + "%"; if (r <= 0) { clearInterval(pTick); pSuiv(); } }, 100); }
+  $("pSuiv").hidden = !!R.chrono; $("pPrec").hidden = !!R.chrono;
 }
 function pSuiv() { if (pi < serie.length - 1) { pi++; pPoser(); } else pFin(); }
 function pFin() {
