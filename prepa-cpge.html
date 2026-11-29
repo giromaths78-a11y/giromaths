@@ -23,6 +23,8 @@
 </header>
 <main>
 <style>
+.vl-tab{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002}.vl-tab th,.vl-tab td{padding:12px 14px;text-align:left;border-bottom:1px solid #e2e8f0;vertical-align:middle}.vl-tab th{background:#991b1b;color:#fff}.vl-logo{display:flex;gap:14px;align-items:center}.vl-logo img{border-radius:8px;flex:none;width:150px;height:100px;object-fit:contain}.vl-logo>div{min-width:0}.vl-tab small{opacity:.75}.vl-tab .vl-btn{background:#991b1b;color:#fff;display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;white-space:nowrap}.vl-tab .vl-btn2{background:#991b1b}@media(max-width:640px){.vl-tab thead{display:none}.vl-tab,.vl-tab tbody{display:block}.vl-tab tr{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid #e2e8f0}.vl-tab td{padding:0;border:0;flex:1 1 40%}.vl-tab td.vl-logo{flex:1 1 100%;flex-direction:column;align-items:flex-start;gap:10px}.vl-logo img{width:auto;max-width:100%;height:80px}.vl-tab td .vl-btn{display:block;text-align:center}}
+.vl-btn{font:inherit;font-weight:700;border:0;cursor:pointer}.vl-tab .vl-btn{box-shadow:0 3px 0 rgba(0,0,0,.25)}
 .pc-page{max-width:900px}
 .pc-tab{width:100%;border-collapse:collapse;margin:8px 0 26px}
 .pc-tab th{text-align:left;font-size:.85rem;color:#62677f;padding:6px 10px;border-bottom:2px solid #e7e5df}
@@ -47,23 +49,23 @@
 .pc-chip{font:600 .9rem inherit;padding:5px 12px;border-radius:999px;border:2px solid #991b1b;background:#fff;color:#991b1b;cursor:pointer}
 .pc-chip.on{background:#991b1b;color:#fff}.pc-cnt{font-weight:700;color:#62677f}
 .pc-meta{margin:0 0 6px;color:#62677f;font-size:.88rem}.pc-bd{font-style:normal;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;background:#e7e5df;color:#23263d}.pc-bd.conc{background:#991b1b;color:#fff}
-.pc-ex[hidden]{display:none}
+.pc-ex[hidden]{display:none}.pc-bd.an{background:#fde8e8;color:#991b1b}
 @media print{.site-header,.site-footer,.level-hero,.pc-noprint{display:none!important}}
-</style><section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / CPGE</p><h1>CPGE</h1><p class="lead">Réviser les grands thèmes et les principales méthodes de la MPSI / PCSI : calcul mental, quiz d'automatismes et khôlles.</p></div><span class="hero-sym" aria-hidden="true">∫</span></section><div class="wrap seq-page pc-page">
+</style><section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / CPGE</p><h1>CPGE</h1><p class="lead">Réviser les grands thèmes et les principales méthodes des deux années de CPGE (MPSI / PCSI, MP / PC) : calcul mental, quiz d'automatismes et khôlles.</p></div><span class="hero-sym" aria-hidden="true">∫</span></section><div class="wrap seq-page pc-page">
 <a class="cm-band" href="ressources/calcul-mental/index.html?niveau=prepa" target="_blank" rel="noopener" aria-label="Calcul mental : lancer mon entraînement CPGE">
 <span class="cm-eq" aria-hidden="true">C(6, 2) = <span class="cm-q">?</span></span>
 <span class="cm-txt"><b><span aria-hidden="true">⚡</span> Calcul mental</b><span>Dénombrement, sommes, dérivées, limites, DL, intégrales, trigonométrie, complexes, suites, probabilités, matrices. Réponses exactes (entier, décimal ou fraction). Correction et bilan immédiats.</span></span>
 <span class="cm-go"><span class="cm-go-t">C'est parti </span>→</span></a>
 <h2>Activités</h2>
-<table class="pc-tab"><thead><tr><th>Titre</th><th>Accès</th></tr></thead><tbody>
-<tr><td><b>📝 Quiz d'automatismes</b><small>92 questions en 11 thèmes (numériques et QCM), solution détaillée après chaque réponse, bilan par thème.</small></td><td><a class="pc-btn" href="ressources/calcul-mental/index.html?niveau=prepa&amp;quiz=1" target="_blank" rel="noopener">Lancer</a></td></tr>
-<tr><td><b>🎓 Khôlles</b><small>112 exercices avec indication et solution, filtrables par chapitre : colles classiques et niveau concours (Centrale, Mines, X).</small></td><td><a class="pc-btn" href="prepa-kholles.html">Ouvrir</a></td></tr>
+<table class="vl-tab"><thead><tr><th>Titre</th><th>Activité</th></tr></thead><tbody>
+<tr><td class="vl-logo"><img src="ressources/cpge/logo-quiz.svg" alt="Quiz d'automatismes" height="100"><div><b>📝 Quiz d'automatismes</b><br><small>92 questions en 11 thèmes (numériques et QCM), solution détaillée après chaque réponse, bilan par thème.</small></div></td><td><a class="vl-btn" href="ressources/calcul-mental/index.html?niveau=prepa&amp;quiz=1" target="_blank" rel="noopener">Lancer</a></td></tr>
+<tr><td class="vl-logo"><img src="ressources/cpge/logo-kholles.svg" alt="Khôlles" height="100"><div><b>🎓 Khôlles</b><br><small>253 exercices avec indication et solution, filtrables par année (MPSI / PCSI, MP / PC), chapitre et niveau (colles classiques, Centrale, Mines, X).</small></div></td><td><a class="vl-btn" href="prepa-kholles.html">Ouvrir</a></td></tr>
 </tbody></table>
 <h2>Corrigé</h2>
-<table class="pc-tab"><thead><tr><th>Titre</th><th>Accès</th></tr></thead><tbody>
-<tr><td><b>Corrigé complet du quiz</b><small>Toutes les questions avec réponse, méthode et calcul. Imprimable.</small></td><td><a class="pc-btn alt" href="prepa-quiz-corrige.html">Ouvrir</a></td></tr>
+<table class="vl-tab"><thead><tr><th>Titre</th><th>Accès</th></tr></thead><tbody>
+<tr><td class="vl-logo"><img src="ressources/cpge/logo-corrige.svg" alt="Corrigé du quiz" height="100"><div><b>Corrigé complet du quiz</b><br><small>Toutes les questions avec réponse, méthode et calcul. Imprimable.</small></div></td><td><a class="vl-btn" href="prepa-quiz-corrige.html">Ouvrir</a></td></tr>
 </tbody></table>
-<div class="pc-card"><b>Programme visé.</b> Premier semestre de MPSI / PCSI : calculs algébriques, trigonométrie, nombres complexes, fonctions usuelles, dérivation, intégration, développements limités, suites, dénombrement, probabilités, matrices et espaces vectoriels. Tous les calculs de cette rubrique sont recalculés par ordinateur avant publication.</div>
+<div class="pc-card"><b>Programme visé.</b> Les deux années de CPGE (MPSI / PCSI, puis MP / PC) : calculs algébriques, trigonométrie, nombres complexes, fonctions usuelles, dérivation, intégration, développements limités, suites, dénombrement, probabilités, matrices et espaces vectoriels, puis réduction, espaces euclidiens, séries, intégrales à paramètre et probabilités discrètes. Tous les calculs de cette rubrique sont recalculés par ordinateur avant publication.</div>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap footer-inner"><span class="logo small"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
