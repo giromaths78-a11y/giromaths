@@ -189,8 +189,9 @@ const NIVEAUX = {
   "5eme": {nom: "5ème", c: "#0d9488", l: "#e0f5f2"},
   "4eme": {nom: "4ème", c: "#ea580c", l: "#ffeddf"},
   "3eme": {nom: "3ème", c: "#c026d3", l: "#fbe6fd"},
+  "lycee": {nom: "Lycée", c: "#334155", l: "#e2e8f0", page: "vers-lycee.html"},
 };
-const NUM = {"6eme": 6, "5eme": 5, "4eme": 4, "3eme": 3};
+const NUM = {"6eme": 6, "5eme": 5, "4eme": 4, "3eme": 3, "lycee": 2};
 
 /* ---------- Outils ---------- */
 const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -231,7 +232,7 @@ const TYPES = [
  {id: "divisions", nom: "Divisions", ex: "56 ÷ 7", niv: [6,5,4,3], tables: true,
   g(n, tb) { const a = pick(tb), b = ri(2, 10);
     return {h: `${fmt(a * b)} ÷ ${a}`, a: b, k: "d" + a + "-" + b, tab: a}; }},
- {id: "addsous", nom: "Additions et soustractions", ex: "47 + 38 ; 125 − 48", niv: [6,5,4,3],
+ {id: "addsous", nom: "Additions et soustractions", ex: "47 + 38 ; 125 − 48", niv: [6,5,4,3,2],
   g(n) { let a, b;
     if (Math.random() < .5) {                     // addition
       if (n === 6) { a = ri(12, 89); b = ri(12, 89); } else { a = ri(101, 899); b = ri(12, 99); }
@@ -251,14 +252,14 @@ const TYPES = [
       let A; do A = ri(11, 99); while (A % 10 === 0); return {h: `Le double de ${fmt(dec(A,1))}`, a: dec(2 * A, 1), k: "dbd" + A, blanc: true}; }
     const A = Math.random() < .7 ? 2 * ri(10, 99) : 2 * ri(5, 49) + 1;
     return {h: `La moitié de ${A}`, a: A / 2, k: "mo" + A, blanc: true}; }},
- {id: "p10", nom: "× et ÷ par 10, 100, 1 000", ex: "4,7 × 100 ; 35 ÷ 1 000", niv: [6,5,4,3],
+ {id: "p10", nom: "× et ÷ par 10, 100, 1 000", ex: "4,7 × 100 ; 35 ÷ 1 000", niv: [6,5,4,3,2],
   g(n) { let N, k, m, div;
     do { k = ri(0, 2); N = k ? ri(11, 999) : ri(1, 999); m = ri(1, 3); div = Math.random() < .5; }
     while ((k && N % 10 === 0) || (div && m + k > 4));
     const x = dec(N, k), p = Math.pow(10, m);
     return div ? {h: `${fmt(x)} ÷ ${fmt(p)}`, a: dec(N, k + m), k: "p" + N + "/" + k + "d" + m}
                : {h: `${fmt(x)} × ${fmt(p)}`, a: dec(N, k - m), k: "p" + N + "/" + k + "x" + m}; }},
- {id: "decimaux", nom: "Calculs avec des décimaux", ex: "2,7 + 1,5 ; 0,6 × 4", niv: [6,5,4,3],
+ {id: "decimaux", nom: "Calculs avec des décimaux", ex: "2,7 + 1,5 ; 0,6 × 4", niv: [6,5,4,3,2],
   g(n) { const f = ri(1, 3), k = (n < 6 && Math.random() < .4) ? 2 : 1;
     const nd = () => { let A; do A = ri(k === 1 ? 11 : 101, k === 1 ? 99 : 999); while (A % 10 === 0); return A; };
     if (f === 1) { const A = nd(), B = nd(); return {h: `${fmt(dec(A,k))} + ${fmt(dec(B,k))}`, a: dec(A + B, k), k: "e" + A + "+" + B + "/" + k}; }
@@ -271,12 +272,12 @@ const TYPES = [
   g(n) { let a, b; do { b = ri(2, 10); a = ri(1, b - 1); } while (pgcd(a, b) !== 1);
     const q = b * ri(2, 10);
     return {h: `${frac(a, b)} de ${q}`, a: a * q / b, k: "f" + a + "/" + b + "-" + q}; }},
- {id: "pourcent", nom: "Pourcentages", ex: "25 % de 80", niv: [6,5,4,3],
+ {id: "pourcent", nom: "Pourcentages", ex: "25 % de 80", niv: [6,5,4,3,2],
   g(n) { const P = n === 6 ? [10, 25, 50, 75] : [1, 5, 10, 20, 25, 50, 75, 200];
     const MAX = {1: 900, 5: 200, 10: 500, 20: 300, 25: 200, 50: 300, 75: 120, 200: 150};  // reste faisable de tête
     const p = pick(P), pas = 100 / pgcd(p, 100), q = pas * ri(1, Math.floor(MAX[p] / pas));
     return {h: `${p} ${"%"} de ${fmt(q)}`, a: p * q / 100, k: "%" + p + "-" + q}; }},
- {id: "priorites", nom: "Priorités opératoires", ex: "3 + 4 × 5", niv: [5,4,3],
+ {id: "priorites", nom: "Priorités opératoires", ex: "3 + 4 × 5", niv: [5,4,3,2],
   g(n) { const f = ri(1, 5), b = ri(2, 9), c = ri(2, 9); let a, h, r;
     if (f === 1) { a = ri(1, 20); h = `${a} + ${b} × ${c}`; r = a + b * c; }
     else if (f === 2) { a = ri(2, 9); const d = ri(1, 20); h = `${a} × ${b} + ${d}`; r = a * b + d; a = a * 100 + d; }
@@ -284,27 +285,57 @@ const TYPES = [
     else if (f === 4) { a = ri(1, 9); h = `(${a} + ${b}) × ${c}`; r = (a + b) * c; }
     else { a = ri(1, 20); const p = b * c; h = `${a} + ${p} ÷ ${b}`; r = a + c; }
     return {h, a: r, k: "o" + f + "-" + a + "-" + b + "-" + c}; }},
- {id: "relatifsAdd", nom: "Nombres relatifs : + et −", ex: "(−7) + 4 ; 3 − (−5)", niv: [5,4,3],
+ {id: "relatifsAdd", nom: "Nombres relatifs : + et −", ex: "(−7) + 4 ; 3 − (−5)", niv: [5,4,3,2],
   g(n) { const M = n === 5 ? 15 : 25; const nz = () => { let v; do v = ri(-M, M); while (v === 0); return v; };
     let a, b; do { a = nz(); b = nz(); } while (a > 0 && b > 0);
     return Math.random() < .5 ? {h: `${rel(a)} + ${rel(b)}`, a: a + b, k: "r" + a + "+" + b}
                               : {h: `${rel(a)} ${MOINS} ${rel(b)}`, a: a - b, k: "r" + a + "-" + b}; }},
- {id: "relatifsMul", nom: "Nombres relatifs : × et ÷", ex: "(−6) × 7 ; (−42) ÷ (−6)", niv: [4,3],
+ {id: "relatifsMul", nom: "Nombres relatifs : × et ÷", ex: "(−6) × 7 ; (−42) ÷ (−6)", niv: [4,3,2],
   g(n) { const nz = () => ri(2, 10) * (Math.random() < .5 ? -1 : 1);
     let a, b; do { a = nz(); b = nz(); } while (a > 0 && b > 0);
     return Math.random() < .5 ? {h: `${rel(a)} × ${rel(b)}`, a: a * b, k: "m" + a + "x" + b}
                               : {h: `${rel(a * b)} ÷ ${rel(b)}`, a: a, k: "m" + a * b + "/" + b}; }},
- {id: "carres", nom: "Carrés et racines carrées", ex: "9² ; √64", niv: [4,3],
-  g(n) { const v = ri(1, n === 3 ? 15 : 12), f = ri(1, 5);
+ {id: "carres", nom: "Carrés et racines carrées", ex: "9² ; √64", niv: [4,3,2],
+  g(n) { const v = ri(1, n === 4 ? 12 : n === 3 ? 15 : 20), f = ri(1, 5);
     if (f <= 2) return {h: `${v}${sup(2)}`, a: v * v, k: "s" + v};
     if (f === 3) return {h: `(${MOINS}${v})${sup(2)}`, a: v * v, k: "sn" + v};
     return {h: `√<span style="text-decoration:overline">${v * v}</span>`, a: v, k: "rc" + v}; }},
- {id: "puiss10", nom: "Puissances de 10", ex: "10³ × 10⁴ = 10^… ; 10⁻²", niv: [4,3],
-  g(n) { const f = ri(1, n === 3 ? 4 : 3);
+ {id: "puiss10", nom: "Puissances de 10", ex: "10³ × 10⁴ = 10^… ; 10⁻²", niv: [4,3,2],
+  g(n) { const f = ri(1, n === 4 ? 3 : 4);
     if (f === 1) { const a = ri(-5, 6), b = ri(-5, 6); return {h: `10${sup(a)} × 10${sup(b)} = 10<sup>…</sup>`, a: a + b, k: "q" + a + "x" + b, blanc: true, expo: true}; }
     if (f === 2) { const a = ri(-4, 7), b = ri(-4, 6); return {h: `${frac("10" + sup(a), "10" + sup(b))} = 10<sup>…</sup>`, a: a - b, k: "q" + a + "/" + b, blanc: true, expo: true}; }
     if (f === 3) { const e = pick([-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]); return {h: `10${sup(e)}`, a: e >= 0 ? Math.pow(10, e) : 1 / Math.pow(10, -e), k: "q=" + e}; }
     const a = pick([-3, -2, -1, 2, 3, 4]), b = ri(2, 3); return {h: `(10${sup(a)})${sup(b)} = 10<sup>…</sup>`, a: a * b, k: "q" + a + "^" + b, blanc: true, expo: true}; }},
+ {id: "evalfonc", nom: "Image par une fonction", ex: "f(x) = 2x − 3 ; f(4)", niv: [2],
+  g(n) { const f = ri(1, 3), x = ri(-5, 6);
+    if (f === 1) { const a = ri(2, 6) * (Math.random() < .3 ? -1 : 1), b = ri(1, 9) * (Math.random() < .5 ? -1 : 1);
+      return {h: `f(x) = ${a}x ${b < 0 ? MOINS : "+"} ${Math.abs(b)} ; f(${fmt(x)})`.replace(/= -/, "= " + MOINS), a: a * x + b, k: "ef1" + a + "," + b + "," + x}; }
+    if (f === 2) { const b = ri(1, 9) * (Math.random() < .5 ? -1 : 1);
+      return {h: `f(x) = x${sup(2)} ${b < 0 ? MOINS : "+"} ${Math.abs(b)} ; f(${fmt(x)})`, a: x * x + b, k: "ef2" + b + "," + x}; }
+    const a = ri(2, 5); return {h: `f(x) = ${a}x${sup(2)} ; f(${fmt(x)})`, a: a * x * x, k: "ef3" + a + "," + x}; }},
+ {id: "equation", nom: "Équations du 1er degré", ex: "3x + 5 = 20", niv: [2],
+  g(n) { const f = ri(1, 3), x = ri(-9, 12);
+    if (f === 1) { const a = ri(2, 9), b = ri(1, 15); return {h: `${a}x + ${b} = ${fmt(a * x + b)} ; x = …`, a: x, k: "q1" + a + "," + b + "," + x, blanc: true}; }
+    if (f === 2) { const a = ri(2, 9), b = ri(1, 9); return {h: `${a}x ${MOINS} ${b} = ${fmt(a * x - b)} ; x = …`, a: x, k: "q2" + a + "," + b + "," + x, blanc: true}; }
+    const a = ri(3, 9), c = ri(1, a - 1), b = ri(1, 12), d = ri(1, 12); return {h: `${a}x + ${b} = ${c}x + ${fmt(a * x + b - c * x)} ; x = …`, a: x, k: "q3" + a + "," + b + "," + c + "," + x, blanc: true}; }},
+ {id: "identites", nom: "Astuces et identités", ex: "99² ; 21 × 19", niv: [2],
+  g(n) { const f = ri(1, 3);
+    if (f === 1) { const a = pick([9, 11, 19, 21, 29, 31, 39, 41, 49, 51]); return {h: `${a}${sup(2)}`, a: a * a, k: "i1" + a}; }
+    if (f === 2) { const a = ri(3, 12) * 5; const d = ri(1, 4); return {h: `${a - d} × ${a + d}`, a: a * a - d * d, k: "i2" + a + "," + d}; }
+    if (f === 3) { const a = pick([99, 101, 98, 102, 199, 201]); return {h: `${a}${sup(2)}`, a: a * a, k: "i3" + a}; }
+    const a = ri(2, 9), b = ri(2, 9); return {h: `${a * 10 + b} × ${a * 10 + b}`, a: Math.pow(a * 10 + b, 2), k: "i4" + a + "," + b}; }},
+ {id: "puissances", nom: "Puissances", ex: "2⁵ ; 3⁻² ; (−2)³", niv: [2],
+  g(n) { const f = ri(1, 4);
+    if (f === 1) { const a = pick([2, 3, 4, 5]), e = a === 2 ? ri(2, 10) : a === 3 ? ri(2, 5) : ri(2, 3); return {h: `${a}${sup(e)}`, a: Math.pow(a, e), k: "w1" + a + "," + e}; }
+    if (f === 2) { const a = pick([2, 3, 4, 5, 10]), e = ri(1, 3) * -1; return {h: `${a}${sup(e)}`, a: Math.pow(a, e), k: "w2" + a + "," + e}; }
+    if (f === 3) { const a = pick([2, 3, 4, 5]), e = ri(2, 4); return {h: `(${MOINS}${a})${sup(e)}`, a: Math.pow(-a, e), k: "w3" + a + "," + e}; }
+    const a = pick([2, 3, 5]), p = ri(1, 4), q = ri(1, 4); return {h: `${a}${sup(p)} × ${a}${sup(q)}`, a: Math.pow(a, p + q), k: "w4" + a + "," + p + "," + q}; }},
+ {id: "evolution", nom: "Évolutions en pourcentage", ex: "150 augmenté de 20 %", niv: [2],
+  g(n) { const p = pick([5, 10, 20, 25, 50]), up = Math.random() < .5, pas = 100 / pgcd(p, 100), q = pas * ri(1, Math.floor(300 / pas)), v = up ? 1 : -1;
+    return {h: `${fmt(q)} ${up ? "augmenté" : "diminué"} de ${p} %`, a: q + v * p * q / 100, k: "v" + p + up + q}; }},
+ {id: "moyenne", nom: "Moyennes", ex: "moyenne de 8 ; 12 ; 10", niv: [2],
+  g(n) { const m = ri(5, 18), c = ri(3, 4); const L = []; let s = 0; for (let j = 0; j < c - 1; j++) { const d = ri(-4, 4); L.push(m + d); s += d; } L.push(m - s);
+    return {h: `moyenne de ${L.join(" ; ")}`, a: m, k: "m" + L.join(",")}; }},
 ];
 
 /* ---------- Réglages ---------- */
@@ -326,7 +357,7 @@ function typesDuNiveau() { return TYPES.filter(t => t.niv.includes(NUM[R.niv]));
 
 function dessiner() {
   const N = NIVEAUX[R.niv]; document.documentElement.style.setProperty("--c", N.c); document.documentElement.style.setProperty("--cl", N.l);
-  $("lienNiv").textContent = N.nom; $("lienNiv").href = "../../" + R.niv + ".html";
+  $("lienNiv").textContent = N.nom; $("lienNiv").href = "../../" + (N.page || R.niv + ".html");
   const nv = $("niveaux"); nv.innerHTML = "";
   if (verrou) nv.innerHTML = `<span class="chip niv" aria-pressed="true" style="--nc:${N.c};cursor:default">${N.nom}</span>`;
   else for (const k in NIVEAUX) { const b = chip(NIVEAUX[k].nom, k === R.niv, () => { R.niv = k; R.types = R.types.filter(id => typesDuNiveau().some(t => t.id === id)); if (!R.types.length) R.types = ["tables"]; dessiner(); }, "niv"); b.style.setProperty("--nc", NIVEAUX[k].c); nv.appendChild(b); }
