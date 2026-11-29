@@ -115,24 +115,37 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
 .clb{animation:clb 1s ease-in-out infinite}@keyframes clb{50%{transform:translateY(-6px)}}.flg{animation:flg 1s ease-in-out infinite;transform-origin:60px 29px}@keyframes flg{50%{transform:scaleX(.8)}}
 .fw{animation:fwb 1.8s ease-out infinite;opacity:0}@keyframes fwb{0%{transform:scale(.1);opacity:1}70%{opacity:1}100%{transform:scale(1.15);opacity:0}}
 #quiz,#profCard{position:relative}
+/* Prépa CPGE */
+.q.mid{font-size:clamp(1.5rem,5vw,2.5rem)}
+.q.quiz{font-family:var(--f);font-weight:500;font-size:clamp(1.2rem,3.8vw,1.75rem);text-align:center}
+.q.quiz sup,.q.mid sup{font-size:.65em}.q sub{font-size:.65em}
+.mat{display:inline-grid;gap:2px 14px;padding:2px 10px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:8px;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.25;font-size:.9em}.mat i{font-style:normal}
+.opts{display:grid;gap:8px;max-width:640px;margin:14px auto 0;text-align:left}
+.opt{display:flex;align-items:center;gap:12px;font:500 1.05rem var(--f);padding:10px 14px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.opt b{flex:none;width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--ft)}
+.opt span{font-family:var(--m)}.opt:hover:not(:disabled){background:var(--cl)}
+.opt.ok{border-color:var(--ok);background:var(--ok-l)}.opt.ko{border-color:var(--ko);background:var(--ko-l)}.opt:disabled{cursor:default}
+.sol{text-align:left;font-weight:400;font-size:1rem;color:var(--text);background:var(--cl);border-left:4px solid var(--c);border-radius:8px;padding:8px 12px;margin:10px auto 0;max-width:680px;line-height:1.5}
+.pOpts{display:grid;gap:.3em;max-width:900px;margin:.6em auto 0;text-align:left;font-size:.8em}.pOpts b{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;padding:0 .4em;margin-right:.4em;font-size:.8em}
+@media (max-width:560px){.opt{font-size:.95rem}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <p class="crumbs"><a href="../../index.html">GiroMaths</a> / <a id="lienNiv" href="../../6eme.html">6ème</a> / Calcul mental</p>
-  <h1>Calcul mental</h1>
-  <p class="sub">Choisis ton niveau, ton type de calcul et le nombre de questions. Réponds de tête !</p>
-</div><span class="bolt" aria-hidden="true">7×8</span></header>
+  <p class="crumbs"><a href="../../index.html">GiroMaths</a> / <a id="lienNiv" href="../../6eme.html">6ème</a> / <span id="crumbEnd">Calcul mental</span></p>
+  <h1 id="titreCm">Calcul mental</h1>
+  <p class="sub" id="subCm">Choisis ton niveau, ton type de calcul et le nombre de questions. Réponds de tête !</p>
+</div><span class="bolt" id="bolt" aria-hidden="true">7×8</span></header>
 
 <main class="wrap">
 <!-- ===== Réglages ===== -->
 <section id="reglages">
-  <div class="card">
+  <div class="card" id="cardNiv">
     <h2><span class="n">1</span> Mon niveau</h2>
     <div class="chips" id="niveaux" role="group" aria-label="Niveau"></div>
   </div>
   <div class="card">
-    <h2><span class="n">2</span> Le type de calcul <small style="font:500 .85rem var(--f);color:var(--muted)">(un ou plusieurs)</small></h2>
+    <h2 id="cardTypesTitre"><span class="n">2</span> Le type de calcul <small style="font:500 .85rem var(--f);color:var(--muted)">(un ou plusieurs)</small></h2>
     <div class="types" id="types" role="group" aria-label="Types de calcul"></div>
     <div class="tables" id="blocTables">
       <p>Quelles tables ?</p>
@@ -149,7 +162,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
     <p style="margin:14px 0 6px;font-weight:600">Mode</p>
     <div class="chips" id="mode" role="group" aria-label="Mode"></div>
     <p class="hint" id="hintProf" hidden>Mode prof : les questions s'affichent en grand, une par une, sans réponse attendue. Toutes les réponses sont données à la fin.</p>
-    <p class="hint" id="hintEleve">Écris ta réponse puis appuie sur <b>Entrée</b>. Pour les nombres décimaux, utilise la virgule (ou le point).</p>
+    <p class="hint" id="hintEleve">Écris ta réponse puis appuie sur <b>Entrée</b>. Pour les nombres décimaux, utilise la virgule (ou le point).<span id="hintFrac" hidden> Tu peux aussi écrire une fraction : 3/5 ou −7/9.</span></p>
     <p class="warn" id="warn" role="alert"></p>
     <div class="btns"><button type="button" class="go" id="start">C'est parti !</button></div>
   </div>
@@ -164,14 +177,15 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
     <div class="qbox">
       <p class="qtype" id="qtype"></p>
       <p class="q" id="q" aria-live="polite"></p>
-      <div class="ansrow"><input id="rep" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal" aria-label="Ta réponse"></div>
+      <div class="opts" id="opts" hidden></div>
+      <div class="ansrow" id="ansrow"><input id="rep" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal" aria-label="Ta réponse"></div>
       <p class="fb" id="fb" aria-live="polite"></p>
     </div>
     <div class="pad" id="pad">
       <button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" data-k="del" aria-label="Effacer">⌫</button>
       <button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button" data-k="ok" class="ok">OK</button>
       <button type="button">1</button><button type="button">2</button><button type="button">3</button>
-      <button type="button" data-k="-">−</button><button type="button">0</button><button type="button" data-k=",">,</button>
+      <button type="button" data-k="-">−</button><button type="button">0</button><button type="button" data-k=",">,</button><button type="button" data-k="/" id="padSlash" hidden>/</button>
     </div>
     <button type="button" class="padtoggle" id="padtoggle">Afficher le pavé numérique</button>
   </div>
@@ -233,12 +247,14 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
   <div class="btns">
     <button type="button" class="go" id="refaireErreurs">Retravailler mes erreurs</button>
     <button type="button" class="go" id="rejouer">Nouvelle série</button>
+    <a class="go alt" id="lienCorrige" href="../../prepa-quiz-corrige.html" hidden style="text-decoration:none">Corrigé complet du quiz</a>
     <button type="button" class="go alt" id="changer">Changer les réglages</button>
   </div>
 </section>
 </main>
 <footer>GiroMaths · Calcul mental · Rien n'est enregistré ni envoyé : l'entraînement reste sur ton appareil.</footer>
 
+<script src="prepa-banque.js"></script>
 <script>
 "use strict";
 /* ---------- Niveaux ---------- */
@@ -248,8 +264,9 @@ const NIVEAUX = {
   "4eme": {nom: "4ème", c: "#ea580c", l: "#ffeddf"},
   "3eme": {nom: "3ème", c: "#c026d3", l: "#fbe6fd"},
   "lycee": {nom: "Lycée", c: "#334155", l: "#e2e8f0", page: "vers-lycee.html"},
+  "prepa": {nom: "Prépa CPGE", c: "#991b1b", l: "#fde8e8", page: "prepa-cpge.html"},
 };
-const NUM = {"6eme": 6, "5eme": 5, "4eme": 4, "3eme": 3, "lycee": 2};
+const NUM = {"6eme": 6, "5eme": 5, "4eme": 4, "3eme": 3, "lycee": 2, "prepa": 1};
 
 /* ---------- Outils ---------- */
 const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -272,6 +289,8 @@ const frac = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></spa
 const dec = (N, k) => k > 0 ? N / Math.pow(10, k) : N * Math.pow(10, -k);
 function lire(s) {
   s = s.trim().replace(/[\s  ]/g, "").replace(/,/g, ".").replace(/[−–—]/g, "-");
+  const fr_ = s.match(/^([+-]?\d+)\/(\d+)$/);   // fraction a/b (niveau Prépa)
+  if (fr_) return +fr_[2] ? +fr_[1] / +fr_[2] : null;
   if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
   return parseFloat(s);
 }
@@ -353,7 +372,7 @@ const TYPES = [
     let a, b; do { a = nz(); b = nz(); } while (a > 0 && b > 0);
     return Math.random() < .5 ? {h: `${rel(a)} × ${rel(b)}`, a: a * b, k: "m" + a + "x" + b}
                               : {h: `${rel(a * b)} ÷ ${rel(b)}`, a: a, k: "m" + a * b + "/" + b}; }},
- {id: "carres", nom: "Carrés et racines carrées", ex: "9² ; √64", niv: [4,3,2],
+ {id: "carres", nom: "Carrés et racines carrées", ex: "9² ; √64", niv: [4,3,2,1],
   g(n) { const v = ri(1, n === 4 ? 12 : n === 3 ? 15 : 20), f = ri(1, 5);
     if (f <= 2) return {h: `${v}${sup(2)}`, a: v * v, k: "s" + v};
     if (f === 3) return {h: `(${MOINS}${v})${sup(2)}`, a: v * v, k: "sn" + v};
@@ -376,13 +395,13 @@ const TYPES = [
     if (f === 1) { const a = ri(2, 9), b = ri(1, 15); return {h: `${a}x + ${b} = ${fmt(a * x + b)} ; x = …`, a: x, k: "q1" + a + "," + b + "," + x, blanc: true}; }
     if (f === 2) { const a = ri(2, 9), b = ri(1, 9); return {h: `${a}x ${MOINS} ${b} = ${fmt(a * x - b)} ; x = …`, a: x, k: "q2" + a + "," + b + "," + x, blanc: true}; }
     const a = ri(3, 9), c = ri(1, a - 1), b = ri(1, 12), d = ri(1, 12); return {h: `${a}x + ${b} = ${c}x + ${fmt(a * x + b - c * x)} ; x = …`, a: x, k: "q3" + a + "," + b + "," + c + "," + x, blanc: true}; }},
- {id: "identites", nom: "Astuces et identités", ex: "99² ; 21 × 19", niv: [2],
+ {id: "identites", nom: "Astuces et identités", ex: "99² ; 21 × 19", niv: [2,1],
   g(n) { const f = ri(1, 3);
     if (f === 1) { const a = pick([9, 11, 19, 21, 29, 31, 39, 41, 49, 51]); return {h: `${a}${sup(2)}`, a: a * a, k: "i1" + a}; }
     if (f === 2) { const a = ri(3, 12) * 5; const d = ri(1, 4); return {h: `${a - d} × ${a + d}`, a: a * a - d * d, k: "i2" + a + "," + d}; }
     if (f === 3) { const a = pick([99, 101, 98, 102, 199, 201]); return {h: `${a}${sup(2)}`, a: a * a, k: "i3" + a}; }
     const a = ri(2, 9), b = ri(2, 9); return {h: `${a * 10 + b} × ${a * 10 + b}`, a: Math.pow(a * 10 + b, 2), k: "i4" + a + "," + b}; }},
- {id: "puissances", nom: "Puissances", ex: "2⁵ ; 3⁻² ; (−2)³", niv: [2],
+ {id: "puissances", nom: "Puissances", ex: "2⁵ ; 3⁻² ; (−2)³", niv: [2,1],
   g(n) { const f = ri(1, 4);
     if (f === 1) { const a = pick([2, 3, 4, 5]), e = a === 2 ? ri(2, 10) : a === 3 ? ri(2, 5) : ri(2, 3); return {h: `${a}${sup(e)}`, a: Math.pow(a, e), k: "w1" + a + "," + e}; }
     if (f === 2) { const a = pick([2, 3, 4, 5, 10]), e = ri(1, 3) * -1; return {h: `${a}${sup(e)}`, a: Math.pow(a, e), k: "w2" + a + "," + e}; }
@@ -395,38 +414,250 @@ const TYPES = [
   g(n) { const m = ri(5, 18), c = ri(3, 4); const L = []; let s = 0; for (let j = 0; j < c - 1; j++) { const d = ri(-4, 4); L.push(m + d); s += d; } L.push(m - s);
     return {h: `moyenne de ${L.join(" ; ")}`, a: m, k: "m" + L.join(",")}; }},
 ];
+/* ---------- Prépa CPGE (MPSI / PCSI) : calcul mental à réponses exactes (entiers, décimaux, fractions a/b) ---------- */
+const fact = m => m <= 1 ? 1 : m * fact(m - 1);
+const Cb = (m, p) => fact(m) / (fact(p) * fact(m - p));
+/* Fraction irréductible : a = valeur, ah = affichage, fr = [num, den] */
+function RF(p, q) { if (q < 0) { p = -p; q = -q; } const g = pgcd(p, q) || 1; p /= g; q /= g;
+  return {a: p / q, ah: q === 1 ? fmt(p) : (p < 0 ? MOINS : "") + frac(Math.abs(p), q), fr: [p, q]}; }
+/* polynôme : liste [coefficient, monôme HTML] */
+function poly(ts) { let s = ""; for (const [c, m] of ts) { if (!c) continue; const a = Math.abs(c), co = (a === 1 && m) ? "" : String(a);
+  s += s ? " " + (c < 0 ? MOINS : "+") + " " + co + m : (c < 0 ? MOINS : "") + co + m; } return s || "0"; }
+const X2 = "x<sup>2</sup>", X3 = "x<sup>3</sup>", N2 = "n<sup>2</sup>";
+const sumH = (a, b, f) => `∑<sub>${a}</sub><sup>${b}</sup> ${f}`;
+const lmH = (t, f) => `lim<sub>${t}</sub> ${f}`;
+const mat = rows => `<span class="mat" style="grid-template-columns:repeat(${rows[0].length},auto)">${rows.map(r => r.map(c => `<i>${fmt(c)}</i>`).join("")).join("")}</span>`;
+const zs = (a, b) => `${a ? fmt(a) + " " + (b < 0 ? MOINS : "+") + " " : (b < 0 ? MOINS : "")}${Math.abs(b) === 1 ? "" : Math.abs(b)}i`;
+const nzr = (a, b) => { let v; do v = ri(a, b); while (v === 0); return v; };
+const mix = (...L) => pick(L);
+const TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [7, 24, 25], [20, 21, 29], [9, 12, 15]];
+const TRIG = [["cos(π/3)", "cos(pi/3)", 1, 2], ["sin(π/6)", "sin(pi/6)", 1, 2], ["cos(2π/3)", "cos(2*pi/3)", -1, 2], ["sin(5π/6)", "sin(5*pi/6)", 1, 2], ["cos π", "cos(pi)", -1, 1],
+  ["sin(3π/2)", "sin(3*pi/2)", -1, 1], ["cos(7π/3)", "cos(7*pi/3)", 1, 2], ["sin(−π/6)", "sin(-pi/6)", -1, 2], ["cos(−π/3)", "cos(-pi/3)", 1, 2], ["sin(11π/6)", "sin(11*pi/6)", -1, 2],
+  ["cos(4π/3)", "cos(4*pi/3)", -1, 2], ["sin(7π/6)", "sin(7*pi/6)", -1, 2], ["cos(5π/3)", "cos(5*pi/3)", 1, 2], ["sin(100π)", "sin(100*pi)", 0, 1], ["cos(101π)", "cos(101*pi)", -1, 1],
+  ["tan(π/4)", "tan(pi/4)", 1, 1], ["tan(3π/4)", "tan(3*pi/4)", -1, 1], ["tan<sup>2</sup>(π/3)", "tan(pi/3)**2", 3, 1], ["sin<sup>2</sup>(π/3)", "sin(pi/3)**2", 3, 4], ["cos<sup>2</sup>(π/6)", "cos(pi/6)**2", 3, 4],
+  ["4 sin<sup>2</sup>(π/4)", "4*sin(pi/4)**2", 2, 1], ["sin(π/4) cos(π/4)", "sin(pi/4)*cos(pi/4)", 1, 2], ["cos(π/4)<sup>2</sup> + cos(π/3)", "cos(pi/4)**2+cos(pi/3)", 1, 1]];
+const ARGS = [["1 + i", "1+I", 1, 4], ["−1 + i", "-1+I", 3, 4], ["−1 − i", "-1-I", -3, 4], ["1 − i", "1-I", -1, 4], ["i", "I", 1, 2], ["−i", "-I", -1, 2], ["−1", "-1", 1, 1],
+  ["1 + i√3", "1+I*sqrt(3)", 1, 3], ["−1 + i√3", "-1+I*sqrt(3)", 2, 3], ["√3 − i", "sqrt(3)-I", -1, 6], ["−√3 + i", "-sqrt(3)+I", 5, 6], ["√3 + i", "sqrt(3)+I", 1, 6], ["3i", "3*I", 1, 2], ["−2", "-2", 1, 1]];
+const MOTS = ["MAMAN", "PAPA", "BANANE", "TOTO", "ALPHA", "LOLA", "TARTE", "ANANAS", "RADAR"];
+const RACINES = [[8, 3, 2], [16, 4, 3], [27, 3, -1], [4, 2, 3], [9, 2, -1], [32, 5, 3], [81, 4, 3], [125, 3, 2], [64, 3, 2], [16, 2, -1]];
+const MODS = [[7, 10], [3, 10], [2, 10], [3, 7], [2, 7], [4, 9], [2, 9], [8, 10]];
+
+TYPES.push(
+ {id: "cdenomb", nom: "Dénombrement", ex: "C(8, 3) ; 6! ; anagrammes", niv: [1],
+  g() { const f = ri(1, 5);
+    if (f === 1) { const m = ri(4, 8); return {h: `${m}!`, a: fact(m), k: "fa" + m, v: `factorial(${m})`}; }
+    if (f === 2) { const m = ri(5, 12), p = ri(2, m - 2); return {h: `C(${m}, ${p})`, a: Cb(m, p), k: "cb" + m + "," + p, v: `binomial(${m},${p})`}; }
+    if (f === 3) { const m = ri(8, 14); return {h: `Tiercés dans l'ordre avec ${m} partants`, a: m * (m - 1) * (m - 2), k: "ti" + m, blanc: true, v: `${m}*${m - 1}*${m - 2}`}; }
+    if (f === 4) { const w = pick(MOTS), c = {}; for (const ch of w) c[ch] = (c[ch] || 0) + 1; let d = 1; for (const ch in c) d *= fact(c[ch]);
+      return {h: `Anagrammes de ${w}`, a: fact(w.length) / d, k: "an" + w, blanc: true, v: `len(set(permutations("${w}")))`}; }
+    if (Math.random() < .5) { const m = ri(5, 10); return {h: `Nombre de parties d'un ensemble à ${m} éléments`, a: Math.pow(2, m), k: "pa" + m, blanc: true, v: `2**${m}`}; }
+    const m = ri(10, 30); return {h: `C(${m}, 2)`, a: m * (m - 1) / 2, k: "c2" + m, v: `binomial(${m},2)`}; }},
+ {id: "csommes", nom: "Sommes et produits", ex: "∑ k, ∑ 2<sup>k</sup>, ∑ C(n,k)", niv: [1],
+  g() { const f = ri(1, 8);
+    if (f === 1) { const m = ri(10, 60); return {h: sumH("k=1", m, "k"), a: m * (m + 1) / 2, k: "s1" + m, v: `sum(range(1,${m + 1}))`}; }
+    if (f === 2) { const m = ri(3, 10); return {h: sumH("k=1", m, "k<sup>2</sup>"), a: m * (m + 1) * (2 * m + 1) / 6, k: "s2" + m, v: `sum(k*k for k in range(1,${m + 1}))`}; }
+    if (f === 3) { const m = ri(3, 9); return {h: sumH("k=0", m, "2<sup>k</sup>"), a: Math.pow(2, m + 1) - 1, k: "s3" + m, v: `sum(2**k for k in range(${m + 1}))`}; }
+    if (f === 4) { const m = ri(2, 5); return {h: sumH("k=0", m, "3<sup>k</sup>"), a: (Math.pow(3, m + 1) - 1) / 2, k: "s4" + m, v: `sum(3**k for k in range(${m + 1}))`}; }
+    if (f === 5) { const m = ri(5, 30); return {h: sumH("k=1", m, "(2k − 1)"), a: m * m, k: "s5" + m, v: `sum(2*k-1 for k in range(1,${m + 1}))`}; }
+    if (f === 6) { const m = ri(2, 12), r = RF(m, m + 1); r.h = sumH("k=1", m, frac(1, "k(k + 1)")); r.k = "s6" + m; r.v = `sum(R(1,k*(k+1)) for k in range(1,${m + 1}))`; return r; }
+    if (f === 7) { const m = ri(4, 10); return Math.random() < .5 ? {h: sumH("k=0", m, "C(" + m + ", k)"), a: Math.pow(2, m), k: "s7" + m, v: `sum(binomial(${m},k) for k in range(${m + 1}))`}
+      : {h: sumH("k=0", m, "(−1)<sup>k</sup> C(" + m + ", k)"), a: 0, k: "s7b" + m, v: `sum((-1)**k*binomial(${m},k) for k in range(${m + 1}))`}; }
+    const m = ri(4, 20); return Math.random() < .5 ? {h: `∏<sub>k=1</sub><sup>${m}</sup> (1 + 1/k)`, a: m + 1, k: "s8" + m, v: `prod(1+R(1,k) for k in range(1,${m + 1}))`}
+      : (() => { const t = ri(3, 8); return {h: sumH("k=1", t, "k<sup>3</sup>"), a: Math.pow(t * (t + 1) / 2, 2), k: "s8c" + t, v: `sum(k**3 for k in range(1,${t + 1}))`}; })(); }},
+ {id: "cderiv", nom: "Dérivées en un point", ex: "f(x) = ln(2x + 1) ; f′(3)", niv: [1],
+  g() { const f = ri(1, 9);
+    if (f === 1) { const a = ri(1, 3), b = nzr(-4, 4), c = ri(-5, 5), p = ri(-2, 3);
+      return {h: `f(x) = ${poly([[a, X3], [b, X2], [c, "x"]])} ; f′(${fmt(p)})`, a: 3 * a * p * p + 2 * b * p + c, k: "d1" + [a, b, c, p], v: `diff(${a}*x**3+${b}*x**2+${c}*x,x).subs(x,${p})`}; }
+    if (f === 2) { const a = ri(2, 3), b = ri(1, 3), n = ri(3, 5);
+      return {h: `f(x) = (${a}x + ${b})<sup>${n}</sup> ; f′(0)`, a: n * a * Math.pow(b, n - 1), k: "d2" + [a, b, n], v: `diff((${a}*x+${b})**${n},x).subs(x,0)`}; }
+    if (f === 3) { const a = ri(2, 4), b = ri(1, 3), c = ri(0, 3), r = RF(a, a * c + b); r.h = `f(x) = ln(${a}x + ${b}) ; f′(${c})`; r.k = "d3" + [a, b, c]; r.v = `diff(log(${a}*x+${b}),x).subs(x,${c})`; return r; }
+    if (f === 4) { const b = ri(1, 3), a = ri(0, 3), r = RF(-1, (a + b) * (a + b)); r.h = `f(x) = ${frac(1, "x + " + b)} ; f′(${a})`; r.k = "d4" + [a, b]; r.v = `diff(1/(x+${b}),x).subs(x,${a})`; return r; }
+    if (f === 5) { const a = ri(2, 7), r = RF(1, 2 * a); r.h = `f(x) = √x ; f′(${a * a})`; r.k = "d5" + a; r.v = `diff(sqrt(x),x).subs(x,${a * a})`; return r; }
+    if (f === 6) { const a = ri(1, 4), b = ri(1, 3), r = RF(a * a + 2 * a * b, (a + b) * (a + b)); r.h = `f(x) = ${frac(X2, "x + " + b)} ; f′(${a})`; r.k = "d6" + [a, b]; r.v = `diff(x**2/(x+${b}),x).subs(x,${a})`; return r; }
+    if (f === 7) { const a = ri(2, 6); return Math.random() < .5 ? {h: `f(x) = sin(${a}x) ; f′(π/${a})`, a: -a, k: "d7" + a, v: `diff(sin(${a}*x),x).subs(x,pi/${a})`}
+      : {h: `f(x) = cos(${a}x) ; f′(π/${2 * a})`, a: -a, k: "d7c" + a, v: `diff(cos(${a}*x),x).subs(x,pi/${2 * a})`}; }
+    if (f === 8) { const m = ri(0, 3); return {h: `f(x) = x ln x ; f′(${m ? "e" + sup(m) : "1"})`, a: m + 1, k: "d8" + m, v: `diff(x*log(x),x).subs(x,E**${m})`}; }
+    const a = ri(1, 4); return Math.random() < .5 ? (() => { const r = RF(1, 1 + a * a); r.h = `f(x) = arctan x ; f′(${a})`; r.k = "d9" + a; r.v = `diff(atan(x),x).subs(x,${a})`; return r; })()
+      : {h: `f(x) = arctan(${a}x) ; f′(0)`, a: a, k: "d9b" + a, v: `diff(atan(${a}*x),x).subs(x,0)`}; }},
+ {id: "clim", nom: "Limites", ex: "sin(3x)/2x ; (3n²+n)/(5n²−2)", niv: [1],
+  g() { const f = ri(1, 10);
+    if (f === 1) { const a = ri(1, 6), d = ri(1, 6), b = ri(-5, 5), c = ri(-5, 5), e = ri(-5, 5), g = ri(-5, 5), r = RF(a, d);
+      r.h = lmH("n→+∞", frac(poly([[a, N2], [b, "n"], [c, ""]]), poly([[d, N2], [e, "n"], [g, ""]]))); r.k = "l1" + [a, b, c, d, e, g]; r.v = `limit((${a}*n**2+${b}*n+${c})/(${d}*n**2+${e}*n+${g}),n,oo)`; return r; }
+    if (f === 2) { const a = ri(2, 7), b = ri(2, 7), r = RF(a, b); r.h = lmH("x→0", frac(`sin(${a}x)`, b === 1 ? "x" : b + "x")); r.k = "l2" + [a, b]; r.v = `limit(sin(${a}*x)/(${b}*x),x,0)`; return r; }
+    if (f === 3) { const a = ri(2, 6), b = ri(2, 6), r = RF(a, b); r.h = lmH("x→0", frac(`e<sup>${a}x</sup> − 1`, b + "x")); r.k = "l3" + [a, b]; r.v = `limit((exp(${a}*x)-1)/(${b}*x),x,0)`; return r; }
+    if (f === 4) { const a = ri(1, 5), b = ri(2, 5), r = RF(a, b); r.h = lmH("x→0", frac(`ln(1 + ${a === 1 ? "" : a}x)`, b + "x")); r.k = "l4" + [a, b]; r.v = `limit(log(1+${a}*x)/(${b}*x),x,0)`; return r; }
+    if (f === 5) { const a = ri(2, 4), r = RF(a * a, 2); r.h = lmH("x→0", frac(`1 − cos(${a}x)`, X2)); r.k = "l5" + a; r.v = `limit((1-cos(${a}*x))/x**2,x,0)`; return r; }
+    if (f === 6) { const a = ri(2, 6); return Math.random() < .5 ? {h: lmH("x→" + a, frac(`x<sup>2</sup> − ${a * a}`, "x − " + a)), a: 2 * a, k: "l6" + a, v: `limit((x**2-${a * a})/(x-${a}),x,${a})`}
+      : {h: lmH("x→" + a, frac(`x<sup>3</sup> − ${a ** 3}`, "x − " + a)), a: 3 * a * a, k: "l6b" + a, v: `limit((x**3-${a ** 3})/(x-${a}),x,${a})`}; }
+    if (f === 7) { const a = ri(2, 5), r = RF(1, 2 * a); r.h = lmH("x→0", frac(`√(${a * a} + x) − ${a}`, "x")); r.k = "l7" + a; r.v = `limit((sqrt(${a * a}+x)-${a})/x,x,0)`; return r; }
+    if (f === 8) { const a = ri(2, 6), b = ri(2, 6), r = RF(a, b); r.h = lmH("x→0", frac(`tan(${a}x)`, `sin(${b}x)`)); r.k = "l8" + [a, b]; r.v = `limit(tan(${a}*x)/sin(${b}*x),x,0)`; return r; }
+    if (f === 9) { const a = ri(1, 4), b = ri(1, 3), c = ri(1, 3), r = RF(1, b);
+      r.h = lmH("n→+∞", frac(`3<sup>n</sup> + ${a === 1 ? "" : a + " × "}2<sup>n</sup>`, `${b === 1 ? "" : b + " × "}3<sup>n</sup> + ${c === 1 ? "" : c + " × "}2<sup>n</sup>`)); r.k = "l9" + [a, b, c]; r.v = `limit((3**n+${a}*2**n)/(${b}*3**n+${c}*2**n),n,oo)`; return r; }
+    const L = [[lmH("x→+∞", "x<sup>2</sup> e<sup>−x</sup>"), "x**2*exp(-x)", "oo"], [lmH("x→+∞", frac("ln x", "x")), "log(x)/x", "oo"], [lmH("x→0<sup>+</sup>", "x ln x"), "x*log(x)", "0, dir='+'"], [lmH("x→−∞", "x e<sup>x</sup>"), "x*exp(x)", "-oo"], [lmH("x→+∞", frac("x<sup>5</sup>", "e<sup>x</sup>")), "x**5*exp(-x)", "oo"]];
+    const t = pick(L); return {h: t[0], a: 0, k: "l0" + t[1], v: `limit(${t[1]},x,${t[2]})`}; }},
+ {id: "cdl", nom: "Développements limités", ex: "coefficient de x³ dans le DL de e<sup>2x</sup>", niv: [1],
+  g() { const f = ri(1, 6); let r, nom, p, py;
+    if (f === 1) { const a = pick([1, 2, 3, -1, -2]), kk = ri(2, 4); r = RF(Math.pow(a, kk), fact(kk)); nom = `e<sup>${a === 1 ? "" : fmt(a)}x</sup>`; p = kk; py = `exp(${a}*x)`; }
+    else if (f === 2) { const a = pick([1, 2, 3]), kk = pick([3, 5]); r = RF((((kk - 1) / 2) % 2 ? -1 : 1) * Math.pow(a, kk), fact(kk)); nom = `sin(${a === 1 ? "" : a}x)`; p = kk; py = `sin(${a}*x)`; }
+    else if (f === 3) { const a = pick([1, 2, 3]), kk = pick([2, 4]); r = RF((kk / 2 % 2 ? -1 : 1) * Math.pow(a, kk), fact(kk)); nom = `cos(${a === 1 ? "" : a}x)`; p = kk; py = `cos(${a}*x)`; }
+    else if (f === 4) { const a = pick([1, 2, -1]), kk = ri(2, 5); r = RF((kk % 2 ? 1 : -1) * Math.pow(a, kk), kk); nom = `ln(1 ${a < 0 ? MOINS : "+"} ${Math.abs(a) === 1 ? "" : Math.abs(a)}x)`; p = kk; py = `log(1+${a}*x)`; }
+    else if (f === 5) { const [pp, qq] = pick([[1, 2], [-1, 2], [1, 3], [-1, 3], [3, 2], [-1, 1]]), kk = ri(2, 3); let num = 1, den = 1; for (let j = 0; j < kk; j++) { num *= (pp - j * qq); den *= qq * (j + 1); }
+      r = RF(num, den); nom = `(1 + x)<sup>${qq === 1 ? fmt(pp) : fmt(pp) + "/" + qq}</sup>`; p = kk; py = `(1+x)**R(${pp},${qq})`; }
+    else { const w = pick(["arctan x", "sh x", "ch x"]), kk = w === "ch x" ? pick([2, 4]) : pick([3, 5]);
+      r = w === "arctan x" ? RF(((kk - 1) / 2 % 2 ? -1 : 1), kk) : RF(1, fact(kk)); nom = w; p = kk; py = {"arctan x": "atan(x)", "sh x": "sinh(x)", "ch x": "cosh(x)"}[w]; }
+    r.h = `Coefficient de x<sup>${p}</sup> dans le DL en 0 de ${nom}`; r.blanc = true; r.k = "x" + nom + p; r.v = `series(${py},x,0,${p + 2}).removeO().coeff(x,${p})`; return r; }},
+ {id: "cintegr", nom: "Intégrales", ex: "∫<sub>0</sub><sup>π</sup> sin x dx", niv: [1],
+  g() { const f = ri(1, 8);
+    if (f === 1) { const a = ri(1, 6), b = ri(1, 6), c = ri(1, 3), r = RF(2 * a * c * c * c + 3 * b * c * c, 6); r.h = `∫<sub>0</sub><sup>${c}</sup> (${poly([[a, X2], [b, "x"]])}) dx`; r.k = "i1" + [a, b, c]; r.v = `integrate(${a}*x**2+${b}*x,(x,0,${c}))`; return r; }
+    if (f === 2) { const a = ri(2, 7), r = RF(a - 1, a); r.h = `∫<sub>1</sub><sup>${a}</sup> ${frac(1, X2)} dx`; r.k = "i2" + a; r.v = `integrate(1/x**2,(x,1,${a}))`; return r; }
+    if (f === 3) { const m = ri(2, 6); return Math.random() < .5 ? {h: `∫<sub>1</sub><sup>e<sup>${m}</sup></sup> ${frac(1, "x")} dx`, a: m, k: "i3" + m, v: `integrate(1/x,(x,1,E**${m}))`}
+      : (() => { const r = RF(m * m, 2); r.h = `∫<sub>1</sub><sup>e<sup>${m}</sup></sup> ${frac("ln x", "x")} dx`; r.k = "i3b" + m; r.v = `integrate(log(x)/x,(x,1,E**${m}))`; return r; })(); }
+    if (f === 4) { const a = ri(2, 6); return Math.random() < .5 ? Object.assign(RF(2, a), {h: `∫<sub>0</sub><sup>π/${a}</sup> sin(${a}x) dx`, k: "i4" + a, v: `integrate(sin(${a}*x),(x,0,pi/${a}))`})
+        : Object.assign(RF(1, a), {h: `∫<sub>0</sub><sup>π/${2 * a}</sup> cos(${a}x) dx`, k: "i4c" + a, v: `integrate(cos(${a}*x),(x,0,pi/${2 * a}))`}); }
+    if (f === 5) { const n = ri(2, 4), r = RF(Math.pow(3, n + 1) - 1, 2 * (n + 1)); r.h = `∫<sub>0</sub><sup>1</sup> (2x + 1)<sup>${n}</sup> dx`; r.k = "i5" + n; r.v = `integrate((2*x+1)**${n},(x,0,1))`; return r; }
+    if (f === 6) { const c = ri(2, 6), b = ri(1, 3), r = RF(2 * c * b * b * b, 3); r.h = `∫<sub>−${b}</sub><sup>${b}</sup> (x<sup>3</sup> + ${c}x<sup>2</sup>) dx`; r.k = "i6" + [b, c]; r.v = `integrate(x**3+${c}*x**2,(x,-${b},${b}))`; return r; }
+    if (f === 7) { const a = ri(1, 5), r = RF(a, a + 1); r.h = `∫<sub>0</sub><sup>${a}</sup> ${frac(1, "(1 + x)<sup>2</sup>")} dx`; r.k = "i7" + a; r.v = `integrate(1/(1+x)**2,(x,0,${a}))`; return r; }
+    const a = ri(2, 5), r = RF(a * a, 2); r.h = `∫<sub>0</sub><sup>${a}</sup> x dx`; r.k = "i8" + a; r.v = `integrate(x,(x,0,${a}))`; return r; }},
+ {id: "ctrig", nom: "Trigonométrie", ex: "cos(2π/3) ; cos 2x si cos x = 1/3", niv: [1],
+  g() { const f = ri(1, 4);
+    if (f <= 2) { const t = pick(TRIG), r = RF(t[2], t[3]); r.h = t[0]; r.k = "t" + t[0]; r.v = t[1]; return r; }
+    if (f === 3) { const [p, q] = pick([[1, 3], [1, 2], [2, 3], [3, 4], [1, 4], [3, 5], [2, 5], [4, 5]]), r = RF(2 * p * p - q * q, q * q);
+      r.h = `cos x = ${p}/${q}. Calculer cos(2x).`; r.blanc = true; r.k = "t3" + p + "/" + q; r.v = `2*R(${p},${q})**2-1`; return r; }
+    const [a, b, c] = pick(TRIPLES.filter(t => t[2] !== 10 && t[2] !== 15)), w = ri(1, 3), cible = w === 1 ? RF(2 * a * b, c * c) : w === 2 ? RF(b, c) : RF(a, b);
+    cible.h = `sin x = ${a}/${c}, x ∈ [0, π/2]. Calculer ${w === 1 ? "sin(2x)" : w === 2 ? "cos x" : "tan x"}.`; cible.blanc = true; cible.k = "t4" + [a, c, w];
+    cible.v = w === 1 ? `2*R(${a},${c})*sqrt(1-R(${a},${c})**2)` : w === 2 ? `sqrt(1-R(${a},${c})**2)` : `R(${a},${c})/sqrt(1-R(${a},${c})**2)`; return cible; }},
+ {id: "ccplx", nom: "Nombres complexes", ex: "|3 − 4i| ; Re((1 + i)<sup>4</sup>) ; arg(−1 + i)/π", niv: [1],
+  g() { const f = ri(1, 8);
+    if (f === 1) { const [a, b, c] = pick(TRIPLES), s = () => Math.random() < .5 ? -1 : 1; return {h: `|${zs(s() * a, s() * b)}|`, a: c, k: "z1" + [a, b] + Math.random(), v: `${c}`}; }
+    if (f === 2) { const a = nzr(-3, 3), b = nzr(-3, 3), re = Math.random() < .5; return {h: `${re ? "Re" : "Im"}((${zs(a, b)})<sup>2</sup>)`, a: re ? a * a - b * b : 2 * a * b, k: "z2" + [a, b, re], v: `${re ? "re" : "im"}(expand((${a}+${b}*I)**2))`}; }
+    if (f === 3) { const m = ri(2, 8); let zr = 1, zi = 0; for (let j = 0; j < m; j++) { const t = zr - zi; zi = zr + zi; zr = t; }
+      const demandeRe = zr !== 0 && (zi === 0 || Math.random() < .5); return {h: `${demandeRe ? "Re" : "Im"}((1 + i)<sup>${m}</sup>)`, a: demandeRe ? zr : zi, k: "z3" + m + demandeRe, v: `${demandeRe ? "re" : "im"}(expand((1+I)**${m}))`}; }
+    if (f === 4) { const N = ri(2000, 2999), r = N % 4, ask = N % 2 ? "Im" : "Re"; return {h: `${ask}(i<sup>${N}</sup>)`, a: ask === "Re" ? (r === 0 ? 1 : -1) : (r === 1 ? 1 : -1), k: "z4" + N, v: `${ask.toLowerCase()}(I**${N})`}; }
+    if (f === 5) { const w = ri(1, 3);
+      if (w === 1) { const m = 2 * ri(2, 6); return {h: `|(1 + i)<sup>${m}</sup>|`, a: Math.pow(2, m / 2), k: "z5" + m, v: `Abs((1+I)**${m})`}; }
+      const [a, b, c] = pick(TRIPLES.slice(0, 5)), [d, e, g] = pick(TRIPLES.slice(0, 5));
+      if (w === 2) return {h: `|(${zs(a, b)})(${zs(d, -e)})|`, a: c * g, k: "z5b" + [a, d], v: `Abs((${a}+${b}*I)*(${d}-${e}*I))`};
+      const r = RF(c, g); r.h = `|${frac(zs(a, b), zs(d, e))}|`; r.k = "z5c" + [a, d]; r.v = `Abs((${a}+${b}*I)/(${d}+${e}*I))`; return r; }
+    if (f === 6) { const t = pick(ARGS), r = RF(t[2], t[3]); r.h = `arg(${t[0]}) / π`; r.k = "z6" + t[0]; r.v = `arg(${t[1]})/pi`; return r; }
+    if (f === 7) { const a = ri(1, 3), b = nzr(-3, 3), re = Math.random() < .5, r = RF(re ? a : -b, a * a + b * b); r.h = `${re ? "Re" : "Im"}(${frac(1, zs(a, b))})`; r.k = "z7" + [a, b, re]; r.v = `${re ? "re" : "im"}(simplify(1/(${a}+${b}*I)))`; return r; }
+    const m = ri(3, 9); return Math.random() < .5 ? {h: sumH("k=0", `${m} − 1`, `e<sup>2ikπ/${m}</sup>`), a: 0, k: "z8" + m, v: `sum(exp(2*I*k*pi/${m}) for k in range(${m}))`}
+      : {h: `Produit des solutions complexes de z<sup>${m}</sup> = 1`, a: m % 2 ? 1 : -1, k: "z8b" + m, blanc: true, v: `prod(exp(2*I*k*pi/${m}) for k in range(${m}))`}; }},
+ {id: "csuites", nom: "Suites", ex: "u<sub>n+1</sub> = ½u<sub>n</sub> + 3 ; limite", niv: [1],
+  g() { const f = ri(1, 7);
+    if (f === 1) { const u0 = ri(-5, 10), r = ri(2, 7), n = ri(10, 30); return {h: `(u<sub>n</sub>) arithmétique, u<sub>0</sub> = ${fmt(u0)}, raison ${r}. Calculer u<sub>${n}</sub>.`, a: u0 + r * n, k: "u1" + [u0, r, n], blanc: true, v: `${u0}+${r}*${n}`}; }
+    if (f === 2) { const u0 = ri(1, 4), q = ri(2, 3), n = ri(3, 6); return {h: `(u<sub>n</sub>) géométrique, u<sub>0</sub> = ${u0}, raison ${q}. Calculer u<sub>${n}</sub>.`, a: u0 * Math.pow(q, n), k: "u2" + [u0, q, n], blanc: true, v: `${u0}*${q}**${n}`}; }
+    if (f === 3) { const u0 = ri(1, 5), r = ri(1, 4), n = ri(5, 12); return {h: `Calculer u<sub>0</sub> + … + u<sub>${n}</sub> pour (u<sub>n</sub>) arithmétique de premier terme ${u0} et de raison ${r}.`, a: (n + 1) * (2 * u0 + n * r) / 2, k: "u3" + [u0, r, n], blanc: true, v: `sum(${u0}+${r}*k for k in range(${n + 1}))`}; }
+    if (f === 4) { const [p, q] = pick([[1, 2], [1, 3], [1, 4], [2, 3], [3, 4], [-1, 2]]), l = q * ri(1, 4), b = l * (q - p) / q;
+      return {h: `u<sub>n+1</sub> = ${frac(fmt(p), q)} u<sub>n</sub> + ${fmt(b)} converge. Quelle est sa limite ?`, a: l, k: "u4" + [p, q, l], blanc: true, v: `solve(l-R(${p},${q})*l-${b},l)[0]`}; }
+    if (f === 5) { const u0 = ri(0, 3), a = ri(2, 3), b = ri(-3, 3), N = ri(3, 5); return {h: `u<sub>0</sub> = ${u0} et u<sub>n+1</sub> = ${a}u<sub>n</sub> ${b < 0 ? MOINS : "+"} ${Math.abs(b)}. Calculer u<sub>${N}</sub>.`, a: (() => { let u = u0; for (let j = 0; j < N; j++) u = a * u + b; return u; })(), k: "u5" + [u0, a, b, N], blanc: true, v: `rec(${u0},${a},${b},${N})`}; }
+    if (f === 6) { const n = ri(8, 14); return {h: `F<sub>1</sub> = F<sub>2</sub> = 1 et F<sub>n+2</sub> = F<sub>n+1</sub> + F<sub>n</sub>. Calculer F<sub>${n}</sub>.`, a: (() => { let x = 1, y = 1; for (let j = 2; j < n; j++) [x, y] = [y, x + y]; return y; })(), k: "u6" + n, blanc: true, v: `fibonacci(${n})`}; }
+    const a = ri(2, 5), r = RF(a, a - 1); r.h = `Limite quand n → +∞ de ${sumH("k=0", "n", `(1/${a})<sup>k</sup>`)}`; r.blanc = true; r.k = "u7" + a; r.v = `Sum(R(1,${a})**k,(k,0,oo)).doit()`; return r; }},
+ {id: "cproba", nom: "Probabilités", ex: "V(X) si X ~ B(10 ; 0,3) ; Bayes", niv: [1],
+  g() { const f = ri(1, 8);
+    if (f === 1) { const n = ri(5, 40), P = 10 * ri(1, 9), E = Math.random() < .5; return E ? {h: `X ~ B(${n} ; ${fmt(P / 100)}). Calculer E(X).`, a: dec(n * P, 2), k: "p1e" + [n, P], blanc: true, v: `${n}*R(${P},100)`}
+      : {h: `X ~ B(${n} ; ${fmt(P / 100)}). Calculer V(X).`, a: dec(n * P * (100 - P), 4), k: "p1v" + [n, P], blanc: true, v: `${n}*R(${P},100)*(1-R(${P},100))`}; }
+    if (f === 2) { const n = ri(3, 6), j = ri(0, n), r = RF(Cb(n, j), Math.pow(2, n)); r.h = `X ~ B(${n} ; 1/2). Calculer P(X = ${j}).`; r.blanc = true; r.k = "p2" + [n, j]; r.v = `binomial(${n},${j})*R(1,2)**${n}`; return r; }
+    if (f === 3) { let a, b, c; do { a = ri(2, 7); b = ri(2, 7); c = ri(Math.max(0, a + b - 10), Math.min(a, b)); } while (a + b - c > 10 || c === 0);
+      return {h: `P(A) = ${fmt(a / 10)} ; P(B) = ${fmt(b / 10)} ; P(A ∩ B) = ${fmt(c / 10)}. Calculer P(A ∪ B).`, a: dec(a + b - c, 1), k: "p3" + [a, b, c], blanc: true, v: `R(${a},10)+R(${b},10)-R(${c},10)`}; }
+    if (f === 4) { const b = ri(3, 9), c = ri(1, b - 1), r = RF(c, b); r.h = `P(B) = ${fmt(b / 10)} et P(A ∩ B) = ${fmt(c / 10)}. Calculer P(A | B).`; r.blanc = true; r.k = "p4" + [b, c]; r.v = `R(${c},${b})`; return r; }
+    if (f === 5) { const a = ri(2, 9), b = ri(2, 9); return {h: `A et B indépendants, P(A) = ${fmt(a / 10)}, P(B) = ${fmt(b / 10)}. Calculer P(A ∩ B).`, a: dec(a * b, 2), k: "p5" + [a, b], blanc: true, v: `R(${a},10)*R(${b},10)`}; }
+    if (f === 6) { const b = ri(2, 8), c = ri(1, 9), d = ri(1, 9); return {h: `P(B) = ${fmt(b / 10)}, P(A | B) = ${fmt(c / 10)}, P(A | B̄) = ${fmt(d / 10)}. Calculer P(A).`, a: dec(b * c + (10 - b) * d, 2), k: "p6" + [b, c, d], blanc: true, v: `R(${b},10)*R(${c},10)+R(${10 - b},10)*R(${d},10)`}; }
+    if (f === 7) { const n = ri(3, 12); return Math.random() < .5 ? Object.assign(RF(n + 1, 2), {h: `X uniforme sur {1, …, ${n}}. Calculer E(X).`, blanc: true, k: "p7e" + n, v: `R(${n + 1},2)`})
+      : Object.assign(RF(n * n - 1, 12), {h: `X uniforme sur {1, …, ${n}}. Calculer V(X).`, blanc: true, k: "p7v" + n, v: `R(${n * n - 1},12)`}); }
+    const w = ri(1, 3); if (w === 1) { const n = ri(2, 6), r = RF(Math.pow(2, n) - 1, Math.pow(2, n)); r.h = `On lance ${n} fois une pièce équilibrée. P(au moins un pile) ?`; r.blanc = true; r.k = "p8" + n; r.v = `1-R(1,2)**${n}`; return r; }
+    if (w === 2) { const n = ri(2, 3), r = RF(Math.pow(6, n) - Math.pow(5, n), Math.pow(6, n)); r.h = `On lance ${n} fois un dé équilibré. P(au moins un 6) ?`; r.blanc = true; r.k = "p8d" + n; r.v = `1-R(5,6)**${n}`; return r; }
+    const m = ri(2, 6), s = ri(1, 4), a = ri(2, 4), b = nzr(-3, 5); return {h: `E(X) = ${m}, V(X) = ${s}. Calculer ${Math.random() < 2 ? "E" : ""}(${a}X ${b < 0 ? MOINS : "+"} ${Math.abs(b)}).`, a: a * m + b, k: "p8e" + [m, a, b], blanc: true, v: `${a}*${m}+(${b})`}; }},
+ {id: "clin", nom: "Matrices et espaces vectoriels", ex: "det, rang, dimension", niv: [1],
+  g() { const f = ri(1, 8);
+    if (f === 1) { const [a, b, c, d] = [0, 0, 0, 0].map(() => ri(-5, 9)); return {h: `det ${mat([[a, b], [c, d]])}`, a: a * d - b * c, k: "m1" + [a, b, c, d], v: `Matrix([[${a},${b}],[${c},${d}]]).det()`}; }
+    if (f === 2) { const [a, b, c, d] = [0, 0, 0, 0].map(() => ri(-3, 4)); return {h: `Trace de A<sup>2</sup>, où A = ${mat([[a, b], [c, d]])}`, a: a * a + 2 * b * c + d * d, k: "m2" + [a, b, c, d], blanc: true, v: `(Matrix([[${a},${b}],[${c},${d}]])**2).trace()`}; }
+    if (f === 3) { const d = [nzr(-3, 4), nzr(-3, 4), nzr(-3, 4)], u = ri(-3, 3), v = ri(-3, 3), w = ri(-3, 3), M = [[d[0], u, v], [0, d[1], w], [0, 0, d[2]]], det = Math.random() < .5;
+      return {h: `${det ? "det" : "Somme des valeurs propres de"} ${mat(M)}`, a: det ? d[0] * d[1] * d[2] : d[0] + d[1] + d[2], k: "m3" + M.flat() + det, blanc: !det, v: det ? `Matrix(${JSON.stringify(M)}).det()` : `sum(k*v for k,v in Matrix(${JSON.stringify(M)}).eigenvals().items())`}; }
+    if (f === 4) { const n = ri(2, 3), d = nzr(-3, 4), w = ri(1, 3);
+      if (w === 1) { const k2 = ri(2, 3); return {h: `A ∈ M<sub>${n}</sub>(ℝ), det A = ${fmt(d)}. Calculer det(${k2}A).`, a: Math.pow(k2, n) * d, k: "m4" + [n, d, k2], blanc: true, v: `${k2}**${n}*(${d})`}; }
+      if (w === 2) { const r = RF(1, d); r.h = `A ∈ M<sub>${n}</sub>(ℝ) inversible, det A = ${fmt(d)}. Calculer det(A<sup>−1</sup>).`; r.blanc = true; r.k = "m4i" + [n, d]; r.v = `R(1,${d})`; return r; }
+      return {h: `A ∈ M<sub>${n}</sub>(ℝ), det A = ${fmt(d)}. Calculer det(A<sup>2</sup>).`, a: d * d, k: "m4c" + [n, d], blanc: true, v: `(${d})**2`}; }
+    if (f === 5) { const w = ri(1, 4);
+      if (w === 1) { const m = ri(3, 8); return {h: `dim ℝ<sub>${m}</sub>[X]`, a: m + 1, k: "m5a" + m, v: `${m}+1`}; }
+      if (w === 2) { const p = ri(2, 5), q = ri(2, 5); return {h: `dim M<sub>${p},${q}</sub>(ℝ)`, a: p * q, k: "m5b" + [p, q], v: `${p}*${q}`}; }
+      if (w === 3) { const n = ri(3, 6), m = ri(1, n - 1); return {h: `Dimension d'un sous-espace de ℝ<sup>${n}</sup> défini par ${m} équation${m > 1 ? "s" : ""} linéaire${m > 1 ? "s" : ""} indépendante${m > 1 ? "s" : ""}`, a: n - m, k: "m5c" + [n, m], blanc: true, v: `${n}-${m}`}; }
+      const n = ri(4, 7), p = ri(2, 5), r = ri(1, Math.min(n, p)); return {h: `f : ℝ<sup>${n}</sup> → ℝ<sup>${p}</sup> linéaire de rang ${r}. Calculer dim ker f.`, a: n - r, k: "m5d" + [n, p, r], blanc: true, v: `${n}-${r}`}; }
+    if (f === 6) { let L1, L2, ok; do { L1 = [ri(-3, 4), ri(-3, 4), ri(-3, 4)]; L2 = [ri(-3, 4), ri(-3, 4), ri(-3, 4)];
+        ok = [L1[0] * L2[1] - L1[1] * L2[0], L1[0] * L2[2] - L1[2] * L2[0], L1[1] * L2[2] - L1[2] * L2[1]].some(t => t !== 0); } while (!ok);
+      const L3 = L1.map((t, i) => t + L2[i]), M = [L1, L2, L3]; return {h: `Rang de ${mat(M)}`, a: 2, k: "m6" + M.flat(), blanc: true, v: `Matrix(${JSON.stringify(M)}).rank()`}; }
+    if (f === 7) { let a, b, c, d, det; do { [a, b, c, d] = [0, 0, 0, 0].map(() => ri(-4, 5)); det = a * d - b * c; } while (det === 0);
+      const r = RF(d, det); r.h = `Coefficient (1, 1) de l'inverse de ${mat([[a, b], [c, d]])}`; r.blanc = true; r.k = "m7" + [a, b, c, d]; r.v = `Matrix([[${a},${b}],[${c},${d}]]).inv()[0,0]`; return r; }
+    const n = ri(5, 12); return {h: `Coefficient (1, 2) de A<sup>${n}</sup>, où A = ${mat([[1, 1], [0, 1]])}`, a: n, k: "m8" + n, blanc: true, v: `(Matrix([[1,1],[0,1]])**${n})[0,1]`}; }},
+ {id: "calgebre", nom: "Algèbre et calculs", ex: "racines d'un trinôme, binôme, exp / ln", niv: [1],
+  g() { const f = ri(1, 8);
+    if (f === 1) { const a = ri(1, 3), b = nzr(-9, 9), c = nzr(-9, 9), som = Math.random() < .5, r = som ? RF(-b, a) : RF(c, a);
+      r.h = `${som ? "Somme" : "Produit"} des racines (complexes) de ${poly([[a, X2], [b, "x"], [c, ""]])}`; r.blanc = true; r.k = "a1" + [a, b, c, som]; r.v = `${som ? "sum" : "prod"}(roots(Poly(${a}*x**2+${b}*x+${c},x),multiple=True))`; return r; }
+    if (f === 2) { const a = nzr(-3, 4), b = ri(-7, 7), c = nzr(-5, 5); return {h: `Discriminant de ${poly([[a, X2], [b, "x"], [c, ""]])}`, a: b * b - 4 * a * c, k: "a2" + [a, b, c], blanc: true, v: `discriminant(${a}*x**2+${b}*x+${c},x)`}; }
+    if (f === 3) { const n = ri(3, 6), a = ri(2, 3), j = ri(1, n - 1); return {h: `Coefficient de x<sup>${j}</sup> dans (x + ${a})<sup>${n}</sup>`, a: Cb(n, j) * Math.pow(a, n - j), k: "a3" + [n, a, j], blanc: true, v: `Poly((x+${a})**${n},x).coeff_monomial(x**${j})`}; }
+    if (f === 4) { const [a, m] = pick(MODS), N = ri(100, 2999); let r = 1; for (let j = 0; j < N; j++) r = r * a % m; return {h: `Reste de la division euclidienne de ${a}<sup>${N}</sup> par ${m}`, a: r, k: "a4" + [a, m, N], blanc: true, v: `pow(${a},${N},${m})`}; }
+    if (f === 5) { const [b, d, p] = pick(RACINES); let rt = Math.round(Math.pow(b, 1 / d)); const r = p > 0 ? RF(Math.pow(rt, p), 1) : RF(1, Math.pow(rt, -p));
+      r.h = `${b}<sup>${p < 0 ? MOINS + (-p) : p}/${d}</sup>`; r.k = "a5" + [b, d, p]; r.v = `R(${b})**R(${p},${d})`; return r; }
+    if (f === 6) { const c = ri(-4, 6), r = ri(2, 8); return Math.random() < .5 ? {h: `Nombre d'entiers x tels que |x ${c < 0 ? "+" : MOINS} ${Math.abs(c)}| ≤ ${r}`, a: 2 * r + 1, k: "a6" + [c, r], blanc: true, v: `len([t for t in range(-100,100) if abs(t-(${c}))<=${r}])`}
+      : {h: `Nombre d'entiers x tels que |x ${c < 0 ? "+" : MOINS} ${Math.abs(c)}| &lt; ${r}`, a: 2 * r - 1, k: "a6b" + [c, r], blanc: true, v: `len([t for t in range(-100,100) if abs(t-(${c}))<${r}])`}; }
+    if (f === 7) { const g = ri(2, 9); let p, q; do { p = ri(2, 12); q = ri(2, 12); } while (p === q || pgcd(p, q) !== 1); return Math.random() < .5 ? {h: `pgcd(${g * p}, ${g * q})`, a: g, k: "a7" + [g, p, q], v: `igcd(${g * p},${g * q})`}
+      : {h: `ppcm(${g * p}, ${g * q})`, a: g * p * q, k: "a7b" + [g, p, q], v: `ilcm(${g * p},${g * q})`}; }
+    const a = pick([2, 3, 5]), kk = ri(2, 5), w = ri(1, 3);
+    if (w === 1) return {h: `${frac(`ln(${Math.pow(a, kk)})`, `ln ${a}`)}`, a: kk, k: "a8" + [a, kk], v: `log(${Math.pow(a, kk)})/log(${a})`};
+    if (w === 2) { const b = pick([2, 3, 4]), c = b * ri(2, 5); const r = RF(c, b); r.h = `e<sup>ln ${c} − ln ${b}</sup>`; r.k = "a8b" + [b, c]; r.v = `exp(log(${c})-log(${b}))`; return r; }
+    return {h: `e<sup>${kk} ln ${a}</sup>`, a: Math.pow(a, kk), k: "a8c" + [a, kk], v: `exp(${kk}*log(${a}))`}; }},
+);
+
+/* Quiz d'automatismes Prépa CPGE : banque fixe (prepa-banque.js) avec solution détaillée ; un « type » par thème */
+const BQ = window.BANQUE_CPGE || {themes: [], questions: []};
+for (const th of BQ.themes) {
+  const qs = BQ.questions.filter(q => q.t === th[0]);
+  TYPES.push({id: "qz_" + th[0], nom: th[1], ex: th[2], niv: [1], quiz: true, themeNum: BQ.themes.indexOf(th) + 1, banque: qs});
+}
+function questionQuiz(q, th) {
+  const o = {h: q.h, m: q.m, blanc: true, k: "qz" + q.id, tab: th.themeNum, tabNom: th.nom};
+  if (q.o) { const ordre = q.o.map((_, i) => i); for (let j = ordre.length - 1; j > 0; j--) { const t = Math.floor(Math.random() * (j + 1)); [ordre[j], ordre[t]] = [ordre[t], ordre[j]]; }
+    o.opts = ordre.map(i => q.o[i]); o.a = ordre.indexOf(0); }
+  else { const r = RF(q.a[0], q.a[1]); o.a = r.a; o.ah = r.ah; }
+  return o;
+}
 
 /* ---------- Réglages ---------- */
 const TABLES = [2, 3, 4, 5, 6, 7, 8, 9, 10];
 const NBQ = [10, 20, 30, 50];
+const qpar = new URLSearchParams(location.search);
+const QUIZ = qpar.get("niveau") === "prepa" && qpar.get("quiz") === "1";   // quiz d'automatismes Prépa CPGE (questions à solution)
 const CHRONO = [[0, "Sans limite"], [20, "20 s"], [10, "10 s"], [6, "6 s"]];
-let R = {niv: "6eme", types: ["tables"], tables: TABLES.slice(0, 8), nbq: 10, chrono: 0};
-try { const s = JSON.parse(localStorage.getItem("giromaths-calcul-mental") || "null"); if (s) Object.assign(R, s); } catch (e) {}
+const CLE = QUIZ ? "giromaths-quiz-cpge" : "giromaths-calcul-mental";
+let R = {niv: "6eme", types: ["tables"], tables: TABLES.slice(0, 8), nbq: QUIZ ? 20 : 10, chrono: 0};
+try { const s = JSON.parse(localStorage.getItem(CLE) || "null"); if (s) Object.assign(R, s); } catch (e) {}
 const qp = new URLSearchParams(location.search).get("niveau");
 const verrou = !!(qp && NIVEAUX[qp]);   // ouvert depuis une page de niveau : niveau imposé (demande de sg, 2026-11-14)
 if (verrou) R.niv = qp;
 if (!NIVEAUX[R.niv]) R.niv = "6eme";
-R.types = R.types.filter(id => TYPES.some(t => t.id === id && t.niv.includes(NUM[R.niv]))); if (!R.types.length) R.types = ["tables"];
-function sauver() { try { localStorage.setItem("giromaths-calcul-mental", JSON.stringify(R)); } catch (e) {} }
+function defTypes() { const L = typesDuNiveau().map(t => t.id); return QUIZ ? L : L.includes("tables") ? ["tables"] : L.slice(0, 3); }
+R.types = R.types.filter(id => typesDuNiveau().some(t => t.id === id)); if (!R.types.length) R.types = defTypes();
+function sauver() { try { localStorage.setItem(CLE, JSON.stringify(R)); } catch (e) {} }
 
 const $ = id => document.getElementById(id);
 function chip(txt, on, fn, cls) { const b = document.createElement("button"); b.type = "button"; b.className = "chip" + (cls ? " " + cls : ""); b.innerHTML = txt; b.setAttribute("aria-pressed", on); b.onclick = fn; return b; }
-function typesDuNiveau() { return TYPES.filter(t => t.niv.includes(NUM[R.niv])); }
+function typesDuNiveau() { return TYPES.filter(t => t.niv.includes(NUM[R.niv]) && !!t.quiz === QUIZ); }
 
 function dessiner() {
   const N = NIVEAUX[R.niv]; document.documentElement.style.setProperty("--c", N.c); document.documentElement.style.setProperty("--cl", N.l);
   $("lienNiv").textContent = N.nom; $("lienNiv").href = "../../" + (N.page || R.niv + ".html");
+  if (R.niv === "prepa") $("bolt").textContent = "∫ ∑"; if (QUIZ) { $("titreCm").textContent = "Quiz d'automatismes"; $("subCm").textContent = "Prépa CPGE : 11 thèmes, réponses courtes, solution détaillée après chaque question."; $("crumbEnd").textContent = "Quiz"; document.title = "Quiz d'automatismes · Prépa CPGE · GiroMaths"; $("start").textContent = "C'est parti !"; $("cardTypesTitre").firstChild.nodeValue = "Les thèmes "; }
   const nv = $("niveaux"); nv.innerHTML = "";
   if (verrou) nv.innerHTML = `<span class="chip niv" aria-pressed="true" style="--nc:${N.c};cursor:default">${N.nom}</span>`;
-  else for (const k in NIVEAUX) { const b = chip(NIVEAUX[k].nom, k === R.niv, () => { R.niv = k; R.types = R.types.filter(id => typesDuNiveau().some(t => t.id === id)); if (!R.types.length) R.types = ["tables"]; dessiner(); }, "niv"); b.style.setProperty("--nc", NIVEAUX[k].c); nv.appendChild(b); }
+  else for (const k in NIVEAUX) { const b = chip(NIVEAUX[k].nom, k === R.niv, () => { R.niv = k; R.types = R.types.filter(id => typesDuNiveau().some(t => t.id === id)); if (!R.types.length) R.types = defTypes(); dessiner(); }, "niv"); b.style.setProperty("--nc", NIVEAUX[k].c); nv.appendChild(b); }
   const ty = $("types"); ty.innerHTML = "";
   for (const t of typesDuNiveau()) { const b = document.createElement("button"); b.type = "button"; b.className = "type";
     b.setAttribute("aria-pressed", R.types.includes(t.id)); b.innerHTML = `<b>${t.nom}</b><span>${t.ex}</span>`;
     b.onclick = () => { R.types = R.types.includes(t.id) ? R.types.filter(x => x !== t.id) : R.types.concat(t.id); dessiner(); }; ty.appendChild(b); }
   $("blocTables").hidden = !R.types.some(id => TYPES.find(t => t.id === id).tables);
+  $("cardNiv").hidden = QUIZ;
   const tb = $("tables"); tb.innerHTML = "";
   for (const n of TABLES) tb.appendChild(chip(String(n), R.tables.includes(n), () => { R.tables = R.tables.includes(n) ? R.tables.filter(x => x !== n) : R.tables.concat(n).sort((a, b) => a - b); dessiner(); }));
-  const nq = $("nbq"); nq.innerHTML = ""; for (const n of NBQ) nq.appendChild(chip(String(n), R.nbq === n, () => { R.nbq = n; dessiner(); }));
+  const nq = $("nbq"); nq.innerHTML = ""; for (const n of (QUIZ ? [10, 20, 30, 999] : NBQ)) nq.appendChild(chip(n === 999 ? "Toutes" : String(n), R.nbq === n, () => { R.nbq = n; dessiner(); }));
   const ch = $("chrono"); ch.innerHTML = ""; for (const [s, l] of CHRONO) ch.appendChild(chip(l, R.chrono === s, () => { R.chrono = s; dessiner(); }));
   $("warn").textContent = ""; sauver();
 }
@@ -438,11 +669,18 @@ let serie = [], i = 0, debut = 0, tick = null, qDebut = 0, etat = "", rejeu = fa
 function fabriquer() {
   const types = R.types.map(id => TYPES.find(t => t.id === id)), vus = new Set(), L = [];
   const n = NUM[R.niv];
+  if (QUIZ) {   // quiz : questions tirées sans remise dans la banque des thèmes choisis
+    for (const t of types) for (const q of t.banque) L.push(questionQuiz(q, t));
+    for (let j = L.length - 1; j > 0; j--) { const k = Math.floor(Math.random() * (j + 1)); [L[j], L[k]] = [L[k], L[j]]; }
+    L.forEach(q => { q.type = q.tabNom; });
+    return L.slice(0, Math.min(R.nbq, L.length));
+  }
   for (let j = 0; j < R.nbq; j++) {
     let q, essai = 0;
     const t = types[j % types.length];          // types mélangés à parts égales
     do { q = t.g(n, R.tables); q.type = t.nom; }
     while (vus.has(q.k) && ++essai < 60);
+    if (R.niv === "prepa") { q.tab = TYPES.filter(u => u.niv.includes(1) && !u.quiz).indexOf(t) + 1; q.tabNom = t.nom; }
     vus.add(q.k); L.push(q);
   }
   for (let j = L.length - 1; j > 0; j--) { const k = Math.floor(Math.random() * (j + 1)); [L[j], L[k]] = [L[k], L[j]]; }
@@ -476,8 +714,12 @@ function poser() {
   $("progbar").style.width = (100 * i / serie.length) + "%";
   $("qtype").textContent = q.type + (q.expo ? " · donne l'exposant" : "");
   $("q").innerHTML = q.h + (q.blanc ? "" : " = ?");
+  $("q").className = "q" + (QUIZ ? " quiz" : R.niv === "prepa" ? " mid" : "");
   const r = $("rep"); r.value = ""; r.className = ""; r.readOnly = false; $("fb").textContent = ""; $("fb").className = "fb";
-  if (!padActif) r.focus({preventScroll: true});
+  const qc = !!q.opts; $("opts").hidden = !qc; $("ansrow").hidden = qc; $("pad").hidden = qc; $("padtoggle").hidden = qc;
+  $("opts").innerHTML = "";
+  if (qc) $("opts").innerHTML = q.opts.map((o, j) => `<button type="button" class="opt" data-i="${j}"><b>${"ABCD"[j]}</b><span>${o}</span></button>`).join("");
+  if (!padActif && !qc) r.focus({preventScroll: true});
   qDebut = Date.now();
 }
 function majTemps() {
@@ -489,28 +731,47 @@ function majTemps() {
     if (reste <= 0) valider(true);
   }
 }
+function repAff(q) { return q.opts ? `${"ABCD"[q.a]}. ${q.opts[q.a]}` : (q.ah || fmt(q.a)); }
+/* Retour après réponse : avec solution (q.m) on attend le clic « Continuer » ; sinon, passage automatique si juste. */
+function retour(q, tempsEcoule) {
+  const sol = q.m ? `<div class="sol"><b>Méthode et calcul</b><br>${q.m}</div><div style="margin-top:10px"><button type="button" class="go" id="fbNext">Continuer</button></div>` : "";
+  if (q.juste && !q.m) { $("fb").className = "fb ok"; $("fb").textContent = "Bravo !"; etat = "attente"; setTimeout(suivante, 550); return; }
+  etat = "fb"; $("fb").className = "fb " + (q.juste ? "ok" : "ko");
+  const bonne = q.juste ? "" : (tempsEcoule && !q.rep ? "Temps écoulé ! " : "Pas tout à fait… ") + `La réponse est <span class="good">${repAff(q)}</span>`;
+  $("fb").innerHTML = (q.juste ? "Bravo !" : bonne) + (q.m ? sol : `<br><small style="color:var(--muted);font-weight:500">Appuie sur Entrée (ou OK) pour continuer.</small>`);
+  if (q.m) $("fbNext").onclick = suivante;
+}
+function repondreQcm(j) {
+  if (etat !== "q") return;
+  const q = serie[i], bt = $("opts").querySelectorAll(".opt");
+  q.rep = j === null ? "" : `${"ABCD"[j]}. ${q.opts[j]}`; q.duree = Date.now() - qDebut; q.juste = j === q.a;
+  bt.forEach((b, t) => { b.disabled = true; if (t === q.a) b.classList.add("ok"); else if (t === j) b.classList.add("ko"); });
+  retour(q, j === null);
+}
 function valider(tempsEcoule) {
   if (etat !== "q") { if (etat === "fb") suivante(); return; }
-  const q = serie[i], r = $("rep"), v = lire(r.value);
+  const q = serie[i], r = $("rep");
+  if (q.opts) { if (tempsEcoule) repondreQcm(null); return; }
+  const v = lire(r.value);
   if (!tempsEcoule) {
     if (r.value.trim() === "") return;
-    if (v === null) { $("fb").className = "fb ko"; $("fb").textContent = "Écris seulement un nombre (exemple : 12 ou 3,5)."; return; }
+    if (v === null) { $("fb").className = "fb ko"; $("fb").textContent = R.niv === "prepa" ? "Écris un nombre ou une fraction (exemple : 12, 3,5 ou −7/9)." : "Écris seulement un nombre (exemple : 12 ou 3,5)."; return; }
   }
   q.rep = r.value.trim(); q.duree = Date.now() - qDebut;
   q.juste = v !== null && egal(v, q.a);
   r.readOnly = true; r.className = q.juste ? "ok" : "ko";
-  if (q.juste) { $("fb").className = "fb ok"; $("fb").textContent = "Bravo !"; etat = "attente"; setTimeout(suivante, 550); }
-  else { etat = "fb"; $("fb").className = "fb ko";
-    $("fb").innerHTML = (tempsEcoule && !q.rep ? "Temps écoulé ! " : "Pas tout à fait… ") + `La réponse est <span class="good">${fmt(q.a)}</span><br><small style="color:var(--muted);font-weight:500">Appuie sur Entrée (ou OK) pour continuer.</small>`; }
+  retour(q, tempsEcoule);
 }
 function suivante() { i++; if (i < serie.length) poser(); else finir(); }
 $("rep").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); valider(false); } });
-document.addEventListener("keydown", e => { if (e.key === "Enter" && etat === "fb" && document.activeElement !== $("rep")) { e.preventDefault(); suivante(); } });
+$("opts").addEventListener("click", e => { const b = e.target.closest(".opt"); if (b) repondreQcm(+b.dataset.i); });
+document.addEventListener("keydown", e => { if (etat === "q" && serie[i] && serie[i].opts && /^[1-4a-dA-D]$/.test(e.key)) { const j = /\d/.test(e.key) ? +e.key - 1 : e.key.toUpperCase().charCodeAt(0) - 65; if (j < serie[i].opts.length) { e.preventDefault(); repondreQcm(j); } return; }
+  if (e.key === "Enter" && etat === "fb" && document.activeElement !== $("rep")) { e.preventDefault(); suivante(); } });
 $("stop").onclick = () => { clearInterval(tick); etat = ""; serie = serie.slice(0, i); if (serie.length) finir(); else { $("quiz").hidden = true; $("reglages").hidden = false; } };
 
 /* Pavé numérique (tablettes et téléphones) */
 let padActif = window.matchMedia && matchMedia("(pointer: coarse)").matches;
-function majPad() { $("pad").classList.toggle("on", padActif); $("rep").inputMode = padActif ? "none" : "decimal"; $("padtoggle").textContent = padActif ? "Masquer le pavé numérique" : "Afficher le pavé numérique"; }
+function majPad() { $("padSlash").hidden = R.niv !== "prepa"; $("pad").classList.toggle("on", padActif); $("rep").inputMode = padActif ? "none" : R.niv === "prepa" ? "text" : "decimal"; $("padtoggle").textContent = padActif ? "Masquer le pavé numérique" : "Afficher le pavé numérique"; }
 $("padtoggle").onclick = () => { padActif = !padActif; majPad(); if (!padActif) $("rep").focus(); };
 $("pad").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const r = $("rep"), k = b.dataset.k;
   if (k === "ok") return valider(false);
@@ -542,16 +803,18 @@ function finir() {
   const duree = s < 60 ? s + " s" : Math.floor(s / 60) + " min " + String(s % 60).padStart(2, "0") + " s";
   $("stats").textContent = `Temps total : ${duree} · environ ${(s / n).toFixed(1).replace(".", ",")} s par question${rejeu ? " · série de rattrapage" : ""}`;
   // Bilan par table
-  const parTable = {};
-  for (const q of serie) if (q.tab) { const t = parTable[q.tab] || (parTable[q.tab] = [0, 0]); t[1]++; if (q.juste) t[0]++; }
+  const parTable = {}, nomTab = {};
+  for (const q of serie) if (q.tab) { const t = parTable[q.tab] || (parTable[q.tab] = [0, 0]); t[1]++; if (q.juste) t[0]++; nomTab[q.tab] = q.tabNom || "Table de " + q.tab; }
+  $("carteTables").querySelector("h2").textContent = QUIZ ? "Bilan par thème" : R.niv === "prepa" ? "Bilan par type de calcul" : "Mes tables";
+  $("lienCorrige").hidden = !QUIZ;
   const ks = Object.keys(parTable).map(Number).sort((a, b) => a - b);
   $("carteTables").hidden = !ks.length;
-  $("tstat").innerHTML = ks.map(k => `<span class="${parTable[k][0] < parTable[k][1] ? "ko" : ""}">Table de ${k} : ${parTable[k][0]}/${parTable[k][1]}</span>`).join("");
+  $("tstat").innerHTML = ks.map(k => `<span class="${parTable[k][0] < parTable[k][1] ? "ko" : ""}">${nomTab[k]} : ${parTable[k][0]}/${parTable[k][1]}</span>`).join("");
   // Erreurs
   const err = serie.filter(q => !q.juste);
   $("titreErreurs").textContent = err.length ? `Mes erreurs (${err.length})` : "Aucune erreur";
   $("erreurs").innerHTML = err.length
-    ? `<table><thead><tr><th>Calcul</th><th>Ma réponse</th><th>Bonne réponse</th></tr></thead><tbody>${err.map(q => `<tr><td class="m">${q.h}${q.blanc ? "" : " = ?"}</td><td class="m bad">${q.rep ? esc(q.rep) : "—"}</td><td class="m good">${fmt(q.a)}</td></tr>`).join("")}</tbody></table>`
+    ? `<table><thead><tr><th>Calcul</th><th>Ma réponse</th><th>Bonne réponse</th></tr></thead><tbody>${err.map(q => `<tr><td class="m">${q.h}${q.blanc ? "" : " = ?"}${q.m ? `<div class="sol">${q.m}</div>` : ""}</td><td class="m bad">${q.rep ? (q.opts ? q.rep : esc(q.rep)) : "—"}</td><td class="m good">${repAff(q)}</td></tr>`).join("")}</tbody></table>`
     : `<p class="perfect">Toutes tes réponses sont justes. 🎉</p>`;
   $("refaireErreurs").hidden = !err.length;
 }
@@ -574,7 +837,8 @@ function pPoser() {
   $("pCompteur").textContent = `Question ${pi + 1} / ${serie.length}`;
   $("pProg").style.width = (100 * (pi + 1) / serie.length) + "%";
   $("pType").textContent = q.type + (q.expo ? " · donne l'exposant" : "");
-  $("pQ").innerHTML = q.h + (q.blanc ? "" : " = ?");
+  $("pQ").innerHTML = q.h + (q.blanc ? "" : " = ?") + (q.opts ? `<div class="pOpts">${q.opts.map((o, j) => `<div><b>${"ABCD"[j]}</b> ${o}</div>`).join("")}</div>` : "");
+  $("pQ").style.fontSize = QUIZ ? "clamp(1.4rem,4vw,2.8rem)" : R.niv === "prepa" ? "clamp(1.8rem,6vw,4rem)" : "clamp(2.4rem,9vw,6rem)";
   $("pPrec").disabled = pi === 0; $("pSuiv").textContent = pi === serie.length - 1 ? "Voir la correction" : "Suivante →";
   clearInterval(pTick); pDeb = Date.now();
   if (R.chrono) { pTick = setInterval(() => { const r = R.chrono * 1000 - (Date.now() - pDeb); $("pTimer").style.width = Math.max(0, 100 * r / (R.chrono * 1000)) + "%"; if (r <= 0) { clearInterval(pTick); pSuiv(); } }, 100); }
@@ -587,7 +851,8 @@ function pFin() {
 $("pCorr").onclick = () => {
   $("prof").hidden = true; $("correction").hidden = false;
   if (document.fullscreenElement) document.exitFullscreen();
-  $("corrListe").innerHTML = serie.map((q, k) => `<div><b>${k + 1}.</b> ${q.h}${q.blanc ? "" : " ="} <span style="font-weight:700;color:var(--ok)">${fmt(q.a)}</span></div>`).join("");
+  $("corrListe").innerHTML = serie.map((q, k) => `<div><b>${k + 1}.</b> ${q.h}${q.blanc ? "" : " ="} <span style="font-weight:700;color:var(--ok)">${repAff(q)}</span>${q.m ? `<div class="sol">${q.m}</div>` : ""}</div>`).join("");
+  $("corrListe").style.gridTemplateColumns = QUIZ ? "1fr" : "repeat(auto-fill,minmax(230px,1fr))"; $("corrListe").style.fontSize = QUIZ ? "1.05rem" : "1.25rem";
   window.scrollTo(0, 0);
 }
 $("pSuiv").onclick = pSuiv;
@@ -605,7 +870,7 @@ function dessinerMode() {
   const m = $("mode"); m.innerHTML = "";
   m.appendChild(chip("Élève", !R.prof, () => { R.prof = false; dessinerMode(); sauver(); }));
   m.appendChild(chip("Prof (affichage en classe)", !!R.prof, () => { R.prof = true; dessinerMode(); sauver(); }));
-  $("hintProf").hidden = !R.prof; $("hintEleve").hidden = !!R.prof;
+  $("hintProf").hidden = !R.prof; $("hintEleve").hidden = !!R.prof; $("hintFrac").hidden = R.niv !== "prepa";
 }
 if (/[?&]prof=1/.test(location.search)) R.prof = true;
 dessiner(); dessinerMode();
