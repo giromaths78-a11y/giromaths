@@ -115,7 +115,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
 .clb{animation:clb 1s ease-in-out infinite}@keyframes clb{50%{transform:translateY(-6px)}}.flg{animation:flg 1s ease-in-out infinite;transform-origin:60px 29px}@keyframes flg{50%{transform:scaleX(.8)}}
 .fw{animation:fwb 1.8s ease-out infinite;opacity:0}@keyframes fwb{0%{transform:scale(.1);opacity:1}70%{opacity:1}100%{transform:scale(1.15);opacity:0}}
 #quiz,#profCard{position:relative}
-/* Prépa CPGE */
+/* CPGE */
 .q.mid{font-size:clamp(1.5rem,5vw,2.5rem)}
 .q.quiz{font-family:var(--f);font-weight:500;font-size:clamp(1.2rem,3.8vw,1.75rem);text-align:center}
 .q.quiz sup,.q.mid sup{font-size:.65em}.q sub{font-size:.65em}
@@ -264,7 +264,7 @@ const NIVEAUX = {
   "4eme": {nom: "4ème", c: "#ea580c", l: "#ffeddf"},
   "3eme": {nom: "3ème", c: "#c026d3", l: "#fbe6fd"},
   "lycee": {nom: "Lycée", c: "#334155", l: "#e2e8f0", page: "vers-lycee.html"},
-  "prepa": {nom: "Prépa CPGE", c: "#991b1b", l: "#fde8e8", page: "prepa-cpge.html"},
+  "prepa": {nom: "CPGE", c: "#991b1b", l: "#fde8e8", page: "prepa-cpge.html"},
 };
 const NUM = {"6eme": 6, "5eme": 5, "4eme": 4, "3eme": 3, "lycee": 2, "prepa": 1};
 
@@ -414,7 +414,7 @@ const TYPES = [
   g(n) { const m = ri(5, 18), c = ri(3, 4); const L = []; let s = 0; for (let j = 0; j < c - 1; j++) { const d = ri(-4, 4); L.push(m + d); s += d; } L.push(m - s);
     return {h: `moyenne de ${L.join(" ; ")}`, a: m, k: "m" + L.join(",")}; }},
 ];
-/* ---------- Prépa CPGE (MPSI / PCSI) : calcul mental à réponses exactes (entiers, décimaux, fractions a/b) ---------- */
+/* ---------- CPGE (MPSI / PCSI) : calcul mental à réponses exactes (entiers, décimaux, fractions a/b) ---------- */
 const fact = m => m <= 1 ? 1 : m * fact(m - 1);
 const Cb = (m, p) => fact(m) / (fact(p) * fact(m - p));
 /* Fraction irréductible : a = valeur, ah = affichage, fr = [num, den] */
@@ -607,7 +607,7 @@ TYPES.push(
     return {h: `e<sup>${kk} ln ${a}</sup>`, a: Math.pow(a, kk), k: "a8c" + [a, kk], v: `exp(${kk}*log(${a}))`}; }},
 );
 
-/* Quiz d'automatismes Prépa CPGE : banque fixe (prepa-banque.js) avec solution détaillée ; un « type » par thème */
+/* Quiz d'automatismes CPGE : banque fixe (prepa-banque.js) avec solution détaillée ; un « type » par thème */
 const BQ = window.BANQUE_CPGE || {themes: [], questions: []};
 for (const th of BQ.themes) {
   const qs = BQ.questions.filter(q => q.t === th[0]);
@@ -625,7 +625,7 @@ function questionQuiz(q, th) {
 const TABLES = [2, 3, 4, 5, 6, 7, 8, 9, 10];
 const NBQ = [10, 20, 30, 50];
 const qpar = new URLSearchParams(location.search);
-const QUIZ = qpar.get("niveau") === "prepa" && qpar.get("quiz") === "1";   // quiz d'automatismes Prépa CPGE (questions à solution)
+const QUIZ = qpar.get("niveau") === "prepa" && qpar.get("quiz") === "1";   // quiz d'automatismes CPGE (questions à solution)
 const CHRONO = [[0, "Sans limite"], [20, "20 s"], [10, "10 s"], [6, "6 s"]];
 const CLE = QUIZ ? "giromaths-quiz-cpge" : "giromaths-calcul-mental";
 let R = {niv: "6eme", types: ["tables"], tables: TABLES.slice(0, 8), nbq: QUIZ ? 20 : 10, chrono: 0};
@@ -645,7 +645,7 @@ function typesDuNiveau() { return TYPES.filter(t => t.niv.includes(NUM[R.niv]) &
 function dessiner() {
   const N = NIVEAUX[R.niv]; document.documentElement.style.setProperty("--c", N.c); document.documentElement.style.setProperty("--cl", N.l);
   $("lienNiv").textContent = N.nom; $("lienNiv").href = "../../" + (N.page || R.niv + ".html");
-  if (R.niv === "prepa") $("bolt").textContent = "∫ ∑"; if (QUIZ) { $("titreCm").textContent = "Quiz d'automatismes"; $("subCm").textContent = "Prépa CPGE : 11 thèmes, réponses courtes, solution détaillée après chaque question."; $("crumbEnd").textContent = "Quiz"; document.title = "Quiz d'automatismes · Prépa CPGE · GiroMaths"; $("start").textContent = "C'est parti !"; $("cardTypesTitre").firstChild.nodeValue = "Les thèmes "; }
+  if (R.niv === "prepa") $("bolt").textContent = "∫ ∑"; if (QUIZ) { $("titreCm").textContent = "Quiz d'automatismes"; $("subCm").textContent = "CPGE : 11 thèmes, réponses courtes, solution détaillée après chaque question."; $("crumbEnd").textContent = "Quiz"; document.title = "Quiz d'automatismes · CPGE · GiroMaths"; $("start").textContent = "C'est parti !"; $("cardTypesTitre").firstChild.nodeValue = "Les thèmes "; }
   const nv = $("niveaux"); nv.innerHTML = "";
   if (verrou) nv.innerHTML = `<span class="chip niv" aria-pressed="true" style="--nc:${N.c};cursor:default">${N.nom}</span>`;
   else for (const k in NIVEAUX) { const b = chip(NIVEAUX[k].nom, k === R.niv, () => { R.niv = k; R.types = R.types.filter(id => typesDuNiveau().some(t => t.id === id)); if (!R.types.length) R.types = defTypes(); dessiner(); }, "niv"); b.style.setProperty("--nc", NIVEAUX[k].c); nv.appendChild(b); }
