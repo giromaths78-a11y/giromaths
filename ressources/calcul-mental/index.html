@@ -101,6 +101,16 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
 @media (max-width:560px){.card{padding:14px 12px}.types{grid-template-columns:1fr}}
 @media print{.go,.btns,header .bolt{display:none}}
 #profCard:fullscreen{background:var(--bg,#fff);display:flex;flex-direction:column;justify-content:center;padding:3vw;overflow:auto}
+.cdv{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:var(--bg,#fff);font:800 clamp(5rem,22vw,14rem)/1 var(--f);color:var(--c)}
+.cdv span{animation:cdp .9s ease-out}
+@keyframes cdp{from{transform:scale(1.8);opacity:0}to{transform:scale(1);opacity:1}}
+#resultats.susp1>*{display:none}#resultats.susp1>#suspense{display:block}
+#resultats.susp2>*:not(:first-child){display:none}
+#suspense{text-align:center;font:700 1.6rem var(--f);padding:60px 0;color:var(--c)}
+#suspense i{font-style:normal;animation:sb 1s infinite}#suspense i:nth-child(2){animation-delay:.2s}#suspense i:nth-child(3){animation-delay:.4s}
+@keyframes sb{50%{opacity:.15}}
+.pbond{animation:pb 1.2s ease-in-out infinite;transform-origin:180px 230px}@keyframes pb{50%{transform:translateY(-14px) rotate(3deg)}}.pspk{animation:sb 1.4s infinite}
+#quiz,#profCard{position:relative}
 </style>
 </head>
 <body>
@@ -166,6 +176,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
 <!-- ===== Résultats ===== -->
 <section id="prof" hidden>
   <div class="card" id="profCard" style="text-align:center">
+    <div id="pJeu">
     <div class="bar"><span id="pCompteur"></span><span><button type="button" class="stop" id="pPlein">⛶ Plein écran</button> <button type="button" class="stop" id="pStop">Terminer</button></span></div>
     <div class="prog"><i id="pProg"></i></div>
     <div class="timer" id="pTimerBox" hidden><i id="pTimer"></i></div>
@@ -173,6 +184,25 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
     <p class="q" id="pQ" style="font-size:clamp(2.4rem,9vw,6rem);margin:.4em 0;line-height:1.2"></p>
     <div class="btns" style="justify-content:center"><button type="button" class="go alt" id="pPrec">← Précédente</button><button type="button" class="go" id="pSuiv">Suivante →</button></div>
     <p class="hint">Flèches ← → ou espace pour changer de question.</p>
+    </div>
+    <div id="pStylo" hidden>
+      <svg viewBox="0 0 360 260" width="min(70vw,460px)" role="img" aria-label="Un stylo rouge souriant prêt à corriger" style="overflow:visible">
+<g class="pbond"><g transform="rotate(-8 180 140)">
+<rect x="140" y="30" width="80" height="150" rx="14" fill="#dc2626"/><rect x="140" y="30" width="80" height="34" rx="14" fill="#991b1b"/><rect x="206" y="64" width="8" height="116" fill="#fff" opacity=".3"/>
+<polygon points="140,180 220,180 180,228" fill="#f3e2c7"/><polygon points="166,212 194,212 180,228" fill="#dc2626"/>
+<rect x="124" y="40" width="10" height="40" rx="5" fill="#fff" stroke="#991b1b" stroke-width="3"/>
+<circle cx="163" cy="104" r="13" fill="#fff"/><circle cx="197" cy="104" r="13" fill="#fff"/><circle cx="166" cy="106" r="6" fill="#111"/><circle cx="200" cy="106" r="6" fill="#111"/><circle cx="168" cy="103" r="2" fill="#fff"/><circle cx="202" cy="103" r="2" fill="#fff"/>
+<path d="M160 138 q20 24 40 0" stroke="#111" stroke-width="5" fill="#7f1d1d" stroke-linecap="round"/><circle cx="148" cy="130" r="7" fill="#fca5a5" opacity=".8"/><circle cx="212" cy="130" r="7" fill="#fca5a5" opacity=".8"/>
+<path d="M140 120 q-38 -10 -44 -44" stroke="#dc2626" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="96" cy="72" r="11" fill="#fff" stroke="#991b1b" stroke-width="3"/>
+<path d="M220 120 q38 10 50 36" stroke="#dc2626" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="272" cy="160" r="11" fill="#fff" stroke="#991b1b" stroke-width="3"/>
+</g></g>
+<g transform="translate(262 30) rotate(10)"><rect width="84" height="64" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="3"/><path d="M14 22h56M14 36h40" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/><path d="M50 50l8 8 16-20" stroke="#dc2626" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="40" y="60" font-size="34" class="pspk">✨</text><text x="300" y="150" font-size="28" class="pspk" style="animation-delay:.5s">✨</text><text x="20" y="190" font-size="26" class="pspk" style="animation-delay:1s">⭐</text>
+</svg>
+      <p style="font:800 clamp(2rem,6vw,4rem)/1.2 var(--f);margin:.3em 0;color:#dc2626">Stylos rouges en main !</p>
+      <p style="font:600 clamp(1.2rem,3vw,2rem) var(--f);margin:0 0 1em">Prenez votre stylo rouge : on corrige ensemble.</p>
+      <button type="button" class="go" id="pCorr">Afficher la correction</button>
+    </div>
   </div>
 </section>
 
@@ -414,13 +444,18 @@ function fabriquer() {
   for (let j = L.length - 1; j > 0; j--) { const k = Math.floor(Math.random() * (j + 1)); [L[j], L[k]] = [L[k], L[j]]; }
   return L;
 }
+function compte(hote, fin) {
+  const d = document.createElement("div"); d.className = "cdv"; hote.appendChild(d);
+  const seq = ["3", "2", "1", "Parti !"]; let k = 0;
+  (function pas() { if (k === seq.length) { d.remove(); fin(); return; } d.innerHTML = `<span>${seq[k++]}</span>`; setTimeout(pas, k === seq.length ? 700 : 900); })();
+}
 function demarrer(liste) {
   serie = liste.map(q => Object.assign({}, q, {rep: null, juste: false, duree: 0}));
-  i = 0; debut = Date.now();
+  i = 0; etat = "";
   $("reglages").hidden = true; $("resultats").hidden = true; $("quiz").hidden = false;
-  $("timerBox").hidden = !R.chrono;
-  clearInterval(tick); tick = setInterval(majTemps, 200);
-  poser(); window.scrollTo(0, 0);
+  $("timerBox").hidden = !R.chrono; clearInterval(tick); window.scrollTo(0, 0);
+  $("q").innerHTML = ""; $("compteur").textContent = "";
+  compte($("quiz"), () => { debut = Date.now(); tick = setInterval(majTemps, 200); poser(); });
 }
 $("start").onclick = () => {
   if (!R.types.length) { $("warn").textContent = "Choisis au moins un type de calcul."; return; }
@@ -483,6 +518,10 @@ function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": 
 function finir() {
   clearInterval(tick); etat = "";
   $("quiz").hidden = true; $("resultats").hidden = false; window.scrollTo(0, 0);
+  const R_ = $("resultats"); R_.classList.add("susp1");
+  if (!$("suspense")) { const x = document.createElement("div"); x.id = "suspense"; x.innerHTML = "Calcul de ton score<i>.</i><i>.</i><i>.</i>"; R_.appendChild(x); }
+  setTimeout(() => { R_.classList.replace("susp1", "susp2"); }, 2500);
+  setTimeout(() => { R_.classList.remove("susp2"); }, 4500);
   const n = serie.length, ok = serie.filter(q => q.juste).length, s = Math.round((Date.now() - debut) / 1000);
   $("score").innerHTML = `${ok}<small> / ${n}</small>`;
   const p = ok / n;
@@ -508,12 +547,14 @@ $("rejouer").onclick = () => { rejeu = false; demarrer(fabriquer()); };
 $("changer").onclick = () => { $("resultats").hidden = true; $("reglages").hidden = false; window.scrollTo(0, 0); };
 
 /* ---------- Mode prof (affichage en classe) ---------- */
-let pi = 0, pDeb = 0, pTick = null;
+let pi = 0, pDeb = 0, pTick = null, pOn = false;
 function demarrerProf(L) {
   serie = L; pi = 0;
   $("reglages").hidden = true; $("correction").hidden = true; $("prof").hidden = false;
-  $("pTimerBox").hidden = !R.chrono; pPoser();
+  $("pTimerBox").hidden = !R.chrono; $("pStylo").hidden = true; $("pJeu").hidden = false; pOn = false;
+  $("pQ").innerHTML = ""; $("pCompteur").textContent = "";
   if (!document.fullscreenElement && $("profCard").requestFullscreen) $("profCard").requestFullscreen().catch(() => {});
+  compte($("profCard"), () => { pOn = true; pPoser(); });
 }
 function pPoser() {
   const q = serie[pi];
@@ -528,7 +569,10 @@ function pPoser() {
 }
 function pSuiv() { if (pi < serie.length - 1) { pi++; pPoser(); } else pFin(); }
 function pFin() {
-  clearInterval(pTick); $("prof").hidden = true; $("correction").hidden = false;
+  clearInterval(pTick); pOn = false; $("pJeu").hidden = true; $("pStylo").hidden = false;
+}
+$("pCorr").onclick = () => {
+  $("prof").hidden = true; $("correction").hidden = false;
   if (document.fullscreenElement) document.exitFullscreen();
   $("corrListe").innerHTML = serie.map((q, k) => `<div><b>${k + 1}.</b> ${q.h}${q.blanc ? "" : " ="} <span style="font-weight:700;color:var(--ok)">${fmt(q.a)}</span></div>`).join("");
   window.scrollTo(0, 0);
@@ -540,7 +584,7 @@ $("pPlein").onclick = () => { if (document.fullscreenElement) document.exitFulls
 $("pRejouer").onclick = () => demarrerProf(fabriquer());
 $("pChanger").onclick = () => { $("correction").hidden = true; $("reglages").hidden = false; };
 document.addEventListener("keydown", e => {
-  if ($("prof").hidden) return;
+  if ($("prof").hidden || !pOn) return;
   if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") { e.preventDefault(); pSuiv(); }
   else if (e.key === "ArrowLeft") { e.preventDefault(); $("pPrec").click(); }
 });
