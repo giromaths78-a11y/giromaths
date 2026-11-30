@@ -21,11 +21,11 @@ Page du site : [index.html](index.html)
 
 - [Cours élève à compléter – Statistiques](cours-eleve/cours-statistiques-eleve.pdf) (PDF)
 - [Livret du cours élève (4 pages) : 1 feuille A3 à imprimer en recto-verso (retourner sur le bord court), puis plier en A4](cours-eleve/livret-statistiques-3eme-A3.pdf) (PDF)
-- [Livret de la fiche d'exercices élève (4 pages) : 1 feuille A3 à imprimer en recto-verso (retourner sur le bord court), puis plier en A4](cours-eleve/livret-exercices-statistiques-3eme-A3.pdf) (PDF)
 
 ## Fiches d'exercices
 
 - [Fiche d'exercices (25 exercices, difficulté ★ à ★★★★) : fréquence, moyenne, étendue, médiane, diagrammes en bâtons, circulaires, histogramme, niveau expert](exercices/fiche-exercices-statistiques.pdf) (PDF) · [corrigé](exercices/fiche-exercices-statistiques-corrige.pdf)
+- [Livret de la fiche d'exercices élève (4 pages) : 1 feuille A3 à imprimer en recto-verso (retourner sur le bord court), puis plier en A4](exercices/livret-exercices-statistiques-3eme-A3.pdf) (PDF)
 
 ## Vidéos
 
