@@ -859,3 +859,6 @@ body.qz-is-full{overflow:hidden}
 .tip{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font:600 .78rem var(--font-title);padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.15s;z-index:30}
 .main-nav a.ic:hover .tip,.main-nav a.ic:focus-visible .tip{opacity:1}
 @media(max-width:760px){.main-nav{justify-content:flex-start;gap:3px;width:100%}.main-nav a{padding:3px 7px;font-size:.86rem}.main-nav a.ic{width:29px;height:29px;padding:0}.main-nav a.ic em{font-size:1rem}.sep{display:none}}
+.main-nav sup{font-size:.62em;line-height:0;position:relative;top:-.1em;vertical-align:super}
+.sep.adm{margin-left:10px}
+@media(max-width:760px){.sep.adm{display:block;width:0;margin:0;margin-left:auto}}
