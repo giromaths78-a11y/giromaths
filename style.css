@@ -861,4 +861,5 @@ body.qz-is-full{overflow:hidden}
 .mega a:hover{background:#faf8f2}.mega b{font:700 1rem var(--font-title);display:block;color:var(--c)}.mega span{font-size:.8rem;color:var(--muted);line-height:1.2;display:block}.mega em{font-style:normal;font-size:1.5rem}
 @media(max-width:760px){.main-nav a,.more-btn{padding:4px 11px;font-size:.92rem}.header-inner{gap:6px}
  .mega{grid-template-columns:1fr 1fr;left:8px;right:8px}.mega span{display:none}.mega a{padding:8px}.mega em{font-size:1.2rem}
- .main-nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none;gap:5px}.main-nav>*{flex:none}.more-btn{position:sticky;right:0;box-shadow:-10px 0 8px -4px #fbfaf7}}
+ .main-nav{flex-wrap:wrap;justify-content:flex-start;width:100%;gap:5px}}  /* tous les niveaux visibles : 2 lignes si besoin */
+.more-btn{font-size:1.15rem;line-height:1.2;padding:4px 14px;font-weight:700}
