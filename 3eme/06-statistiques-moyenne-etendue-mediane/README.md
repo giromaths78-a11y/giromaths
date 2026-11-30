@@ -20,7 +20,7 @@ Page du site : [index.html](index.html)
 ## Cours élève
 
 - [Cours élève à compléter – Statistiques](cours-eleve/cours-statistiques-eleve.pdf) (PDF)
-- [Livret de l'élève (8 pages : cours à compléter + fiche d'exercices) à imprimer sur A3 recto-verso (retourner sur le bord court), plier en A4 et agrafer au centre](cours-eleve/livret-statistiques-3eme-A3.pdf) (PDF)
+- [Livret du cours élève (4 pages) : 1 feuille A3 à imprimer en recto-verso (retourner sur le bord court), puis plier en A4](cours-eleve/livret-statistiques-3eme-A3.pdf) (PDF)
 
 ## Fiches d'exercices
 
@@ -34,9 +34,5 @@ _Bientôt disponible._
 
 - [Animation pas à pas pour trouver la médiane : à partir d'une liste (la ranger dans l'ordre croissant), d'un tableau des effectifs (ajouter les effectifs cumulés croissants) ou d'un diagramme en bâtons](outils-interactifs/mediane-tableau-anime.html) (Interactif)
 - [Statistiques : QCM et vrai/faux de vocabulaire + exercices sur de petites séries (11 onglets dont étude complète d’une série et diagrammes en bâtons, correction rédigée comme dans le cours)](outils-interactifs/statistiques-exercices.html) (Interactif)
-
-## Autres fichiers
-
-- [livret-statistiques-3eme.pdf](autres/livret-statistiques-3eme.pdf)
 
 [← Toutes les séquences de 3ème](../README.md)
