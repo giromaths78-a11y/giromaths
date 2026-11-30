@@ -862,3 +862,9 @@ body.qz-is-full{overflow:hidden}
 .main-nav sup{font-size:.62em;line-height:0;position:relative;top:-.1em;vertical-align:super}
 .sep.adm{margin-left:10px}
 @media(max-width:760px){.sep.adm{display:block;width:0;margin:0;margin-left:auto}}
+/* Roue Admin : coin supérieur droit de la page, hors de la barre de pastilles (sg 2026-11-30) */
+.sep.adm{display:none!important}
+.site-header .header-inner{padding-right:58px}
+.main-nav a.ic[href$="admin.html"]{position:absolute;top:10px;right:12px}
+.main-nav a.ic[href$="admin.html"] .tip{left:auto;right:0;transform:none}
+@media(max-width:760px){.site-header .header-inner{padding-right:50px}.main-nav a.ic[href$="admin.html"]{top:8px;right:10px}}
