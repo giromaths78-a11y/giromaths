@@ -848,3 +848,17 @@ body.at-ouvert{overflow:hidden}
 .qz.qz-full .go,.qz.qz-full .chip{font-size:1.05rem}
 .qz:fullscreen{overflow:auto;background:var(--bg,#fdfbf6);padding:24px max(24px,calc((100vw - 980px)/2));font-size:1.15rem}
 body.qz-is-full{overflow:hidden}
+
+/* === Menu du haut : niveaux + panneau « ☰ Rubriques » (proposition C, sg 2026-11-30) === */
+.header-inner{position:relative}
+[hidden]{display:none!important}
+.main-nav{flex-wrap:wrap;justify-content:flex-end}
+.main-nav a{white-space:nowrap}
+.more-btn{font:600 1rem var(--font-title);padding:6px 14px;border-radius:999px;border:2px dashed var(--muted);background:#fff;color:var(--muted);cursor:pointer}
+.more-btn:hover,.more-btn[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink);border-style:solid}
+.mega{position:absolute;left:16px;right:16px;top:100%;margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgba(21,24,49,.18);padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;z-index:20}
+.mega a{display:flex;gap:10px;align-items:center;text-decoration:none;padding:10px 12px;border-radius:12px;border:2px solid var(--line);border-left:6px solid var(--c);color:var(--ink)}
+.mega a:hover{background:#faf8f2}.mega b{font:700 1rem var(--font-title);display:block;color:var(--c)}.mega span{font-size:.8rem;color:var(--muted);line-height:1.2;display:block}.mega em{font-style:normal;font-size:1.5rem}
+@media(max-width:760px){.main-nav a,.more-btn{padding:4px 11px;font-size:.92rem}.header-inner{gap:6px}
+ .mega{grid-template-columns:1fr 1fr;left:8px;right:8px}.mega span{display:none}.mega a{padding:8px}.mega em{font-size:1.2rem}
+ .main-nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none;gap:5px}.main-nav>*{flex:none}.more-btn{position:sticky;right:0;box-shadow:-10px 0 8px -4px #fbfaf7}}
