@@ -646,7 +646,7 @@ function typesDuNiveau() { return TYPES.filter(t => t.niv.includes(NUM[R.niv]) &
 function dessiner() {
   const N = NIVEAUX[R.niv]; document.documentElement.style.setProperty("--c", N.c); document.documentElement.style.setProperty("--cl", N.l);
   $("lienNiv").textContent = N.nom; $("lienNiv").href = "../../" + (N.page || R.niv + ".html");
-  if (R.niv === "prepa") $("bolt").textContent = "∫ ∑"; if (QUIZ) { $("titreCm").textContent = "Quiz d'automatismes"; $("subCm").textContent = "CPGE : 11 thèmes, sans calculatrice, solution détaillée et rappel de cours en cas d'erreur."; $("crumbEnd").textContent = "Quiz"; document.title = "Quiz d'automatismes · CPGE · GiroMaths"; $("start").textContent = "C'est parti !"; $("cardTypesTitre").firstChild.nodeValue = "Les thèmes "; }
+  if (R.niv === "prepa") $("bolt").textContent = "∫ ∑"; if (QUIZ) { $("titreCm").textContent = "Quiz d'automatismes"; $("subCm").textContent = "CPGE : 18 thèmes (dont 7 de 2e année), sans calculatrice, solution détaillée et rappel de cours en cas d'erreur."; $("crumbEnd").textContent = "Quiz"; document.title = "Quiz d'automatismes · CPGE · GiroMaths"; $("start").textContent = "C'est parti !"; $("cardTypesTitre").firstChild.nodeValue = "Les thèmes "; }
   const nv = $("niveaux"); nv.innerHTML = "";
   if (verrou) nv.innerHTML = `<span class="chip niv" aria-pressed="true" style="--nc:${N.c};cursor:default">${N.nom}</span>`;
   else for (const k in NIVEAUX) { const b = chip(NIVEAUX[k].nom, k === R.niv, () => { R.niv = k; R.types = R.types.filter(id => typesDuNiveau().some(t => t.id === id)); if (!R.types.length) R.types = defTypes(); dessiner(); }, "niv"); b.style.setProperty("--nc", NIVEAUX[k].c); nv.appendChild(b); }
