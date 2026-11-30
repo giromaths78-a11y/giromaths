@@ -868,3 +868,6 @@ body.qz-is-full{overflow:hidden}
 .main-nav a.ic[href$="admin.html"]{position:absolute;top:10px;right:12px}
 .main-nav a.ic[href$="admin.html"] .tip{left:auto;right:0;transform:none}
 @media(max-width:760px){.site-header .header-inner{padding-right:50px}.main-nav a.ic[href$="admin.html"]{top:8px;right:10px}}
+.hero h1 .hi{display:block;font-size:.42em;font-weight:500;letter-spacing:0;margin-bottom:2px}
+.hero h1 .grad{font-size:1.3em}
+.lead.tagline{font-size:.95rem;font-style:italic}
