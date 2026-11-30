@@ -158,6 +158,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
     <h2><span class="n">3</span> Ma série</h2>
     <div class="row">
       <div><p style="margin:0 0 6px;font-weight:600">Nombre de questions</p><div class="chips" id="nbq" role="group" aria-label="Nombre de questions"></div></div>
+      <div id="blocEt" hidden><p style="margin:0 0 6px;font-weight:600">Niveau (★ facile, ★★★ difficile)</p><div class="chips" id="etoiles" role="group" aria-label="Niveau de difficulté"></div></div>
       <div><p style="margin:0 0 6px;font-weight:600">Temps par question</p><div class="chips" id="chrono" role="group" aria-label="Temps par question"></div></div>
     </div>
     <p style="margin:14px 0 6px;font-weight:600">Mode</p>
@@ -615,7 +616,7 @@ for (const th of BQ.themes) {
   TYPES.push({id: "qz_" + th[0], nom: th[1], ex: th[2], niv: [1], quiz: true, themeNum: BQ.themes.indexOf(th) + 1, banque: qs});
 }
 function questionQuiz(q, th) {
-  const o = {h: q.h, m: q.m, blanc: true, k: "qz" + q.id, tab: th.themeNum, tabNom: th.nom, cours: (BQ.cours || {})[q.t]};
+  const o = {h: q.h, m: q.m, blanc: true, k: "qz" + q.id, tab: th.themeNum, tabNom: th.nom, n: q.n || 2, cours: (BQ.cours || {})[q.t]};
   if (q.o) { const ordre = q.o.map((_, i) => i); for (let j = ordre.length - 1; j > 0; j--) { const t = Math.floor(Math.random() * (j + 1)); [ordre[j], ordre[t]] = [ordre[t], ordre[j]]; }
     o.opts = ordre.map(i => q.o[i]); o.a = ordre.indexOf(0); }
   else { const r = RF(q.a[0], q.a[1]); o.a = r.a; o.ah = r.ah; }
@@ -659,6 +660,8 @@ function dessiner() {
   const tb = $("tables"); tb.innerHTML = "";
   for (const n of TABLES) tb.appendChild(chip(String(n), R.tables.includes(n), () => { R.tables = R.tables.includes(n) ? R.tables.filter(x => x !== n) : R.tables.concat(n).sort((a, b) => a - b); dessiner(); }));
   const nq = $("nbq"); nq.innerHTML = ""; for (const n of (QUIZ ? [10, 20, 30, 999] : NBQ)) nq.appendChild(chip(n === 999 ? "Toutes" : String(n), R.nbq === n, () => { R.nbq = n; dessiner(); }));
+  $("blocEt").hidden = !QUIZ; const et = $("etoiles"); et.innerHTML = "";
+  if (QUIZ) { if (!R.etoiles) R.etoiles = [1, 2, 3]; for (const n of [1, 2, 3]) et.appendChild(chip("★".repeat(n), R.etoiles.includes(n), () => { R.etoiles = R.etoiles.includes(n) ? R.etoiles.filter(x => x !== n) : R.etoiles.concat(n); dessiner(); })); }
   const ch = $("chrono"); ch.innerHTML = ""; for (const [s, l] of CHRONO) ch.appendChild(chip(l, R.chrono === s, () => { R.chrono = s; dessiner(); }));
   $("warn").textContent = ""; sauver();
 }
@@ -671,7 +674,7 @@ function fabriquer() {
   const types = R.types.map(id => TYPES.find(t => t.id === id)), vus = new Set(), L = [];
   const n = NUM[R.niv];
   if (QUIZ) {   // quiz : questions tirées sans remise dans la banque des thèmes choisis
-    for (const t of types) for (const q of t.banque) L.push(questionQuiz(q, t));
+    for (const t of types) for (const q of t.banque) if ((R.etoiles || [1, 2, 3]).includes(q.n || 2)) L.push(questionQuiz(q, t));
     for (let j = L.length - 1; j > 0; j--) { const k = Math.floor(Math.random() * (j + 1)); [L[j], L[k]] = [L[k], L[j]]; }
     L.forEach(q => { q.type = q.tabNom; });
     return L.slice(0, Math.min(R.nbq, L.length));
@@ -705,6 +708,7 @@ function demarrer(liste) {
   compte($("quiz"), () => { debut = Date.now(); tick = setInterval(majTemps, 200); poser(); });
 }
 $("start").onclick = () => {
+  if (QUIZ && !(R.etoiles || [1, 2, 3]).length) { $("warn").textContent = "Choisis au moins un niveau."; return; }
   if (!R.types.length) { $("warn").textContent = "Choisis au moins un type de calcul."; return; }
   if (R.types.some(id => TYPES.find(t => t.id === id).tables) && !R.tables.length) { $("warn").textContent = "Choisis au moins une table."; return; }
   rejeu = false; if (R.prof) demarrerProf(fabriquer()); else demarrer(fabriquer());
@@ -713,7 +717,7 @@ function poser() {
   const q = serie[i]; etat = "q";
   $("compteur").textContent = `Question ${i + 1} / ${serie.length}`;
   $("progbar").style.width = (100 * i / serie.length) + "%";
-  $("qtype").textContent = q.type + (q.expo ? " · donne l'exposant" : "");
+  $("qtype").textContent = q.type + (q.expo ? " · donne l'exposant" : "") + (q.n ? "  " + "★".repeat(q.n) : "");
   $("q").innerHTML = q.h + (q.blanc ? "" : " = ?");
   $("q").className = "q" + (QUIZ ? " quiz" : R.niv === "prepa" ? " mid" : "");
   const r = $("rep"); r.value = ""; r.className = ""; r.readOnly = false; $("fb").textContent = ""; $("fb").className = "fb";
