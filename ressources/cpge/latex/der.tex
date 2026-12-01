@@ -1,0 +1,417 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Dérivation}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Nombre dérivé, opérations, Leibniz, Rolle, accroissements finis, monotonie, convexité, Darboux. Preuves, méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} \(f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}\) ; dérivable \(\Rightarrow\) continue ; Rolle : \(f(a)=f(b)\Rightarrow\exists c,\ f'(c)=0\) ; TAF : \(\frac{f(b)-f(a)}{b-a}=f'(c)\) ; \(f'\ge0\iff f\) croissante ; \(f''\ge0\iff f\) convexe \(\Rightarrow\) \(f\) au-dessus de ses tangentes.\\
+\textbf{Niveau.} ★ programme ; ★★★ concours. Les preuves sont exigibles.
+
+\end{boxintro}
+
+\hypertarget{d1}{%
+\section{1. Dérivabilité et calculs}\label{d1}}
+
+\begin{boxdf}
+
+\textbf{Définition 1.} \(f\) est dérivable en \(a\) si le taux d\textquotesingle accroissement \(\tau(x)=\frac{f(x)-f(a)}{x-a}\) a une limite finie en \(a\), notée \(f'(a)\). La droite d\textquotesingle équation \(y=f(a)+f'(a)(x-a)\) est la \textbf{tangente}. De façon équivalente : \(f(a+h)=f(a)+f'(a)h+h\varepsilon(h)\) avec \(\varepsilon(h)\to0\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 2.} (i) \(f\) dérivable en \(a\) \(\Rightarrow\) \(f\) continue en \(a\). (ii) \((f+g)'=f'+g'\) ; \((fg)'=f'g+fg'\) ; \(\big(\frac fg\big)'=\frac{f'g-fg'}{g^2}\) ; \((g\circ f)'=f'\cdot g'\circ f\). (iii) Si \(f\) est bijective, dérivable, et \(f'(a)\ne0\), alors \(f^{-1}\) est dérivable en \(b=f(a)\) avec \((f^{-1})'(b)=\frac1{f'(a)}\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) \(f(x)-f(a)=\tau(x)(x-a)\to f'(a)\cdot0=0\). (ii) Produit : \(\frac{f(x)g(x)-f(a)g(a)}{x-a}=\frac{f(x)-f(a)}{x-a}g(x)+f(a)\frac{g(x)-g(a)}{x-a}\to f'(a)g(a)+f(a)g'(a)\) car \(g\) est continue en \(a\). Composée : avec \(f(a+h)=f(a)+f'(a)h+h\varepsilon(h)\) et le même développement pour \(g\) en \(f(a)\), on obtient \(g(f(a+h))=g(f(a))+g'(f(a))f'(a)h+h\,o(1)\). (iii) On dérive \(f^{-1}\circ f=\mathrm{id}\) (si \(f^{-1}\) est dérivable) : \((f^{-1})'(f(a))f'(a)=1\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 3 (formule de Leibniz).} Si \(f,g\) sont \(n\) fois dérivables, \((fg)^{(n)}=\sum_{k=0}^n\binom nkf^{(k)}g^{(n-k)}\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Récurrence, exactement comme le binôme : on dérive la somme, on change d\textquotesingle indice et on applique Pascal \(\binom nk+\binom n{k-1}=\binom{n+1}k\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} \((x^2e^x)^{(3)}=\sum_{k=0}^2\binom3k(x^2)^{(k)}e^x=e^x(x^2+6x+6)\) (seuls \(k=0,1,2\) contribuent). \emph{Contrôle :} \(\frac{d}{dx}\) de \(e^x(x^2+4x+2)\) {[}la dérivée seconde{]} donne \(e^x(x^2+6x+6)\) ✓.
+
+\end{boxexm}
+
+\hypertarget{d2}{%
+\section{2. Rolle, accroissements finis, monotonie}\label{d2}}
+
+\begin{boxth}
+
+\textbf{Proposition 4 (extremum local).} Si \(f\) est dérivable en \(a\) intérieur à \(I\) et admet un extremum local en \(a\), alors \(f'(a)=0\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Si \(a\) est un maximum local, \(\tau(x)\ge0\) pour \(x\lt a\) proche et \(\tau(x)\le0\) pour \(x>a\) ; les limites à gauche et à droite sont égales à \(f'(a)\), donc \(f'(a)\ge0\) et \(f'(a)\le0\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 5 (Rolle).} Si \(f\) est continue sur \([a,b]\), dérivable sur \(]a,b[\) et \(f(a)=f(b)\), il existe \(c\in]a,b[\) tel que \(f'(c)=0\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} \(f\) atteint son maximum \(M\) et son minimum \(m\) sur \([a,b]\) (Théorème des bornes). Si \(M=m\), \(f\) est constante. Sinon l\textquotesingle un des deux est différent de \(f(a)=f(b)\) et est atteint en un point intérieur \(c\), où \(f'(c)=0\) (Proposition 4). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 6 (accroissements finis, TAF).} Si \(f\) est continue sur \([a,b]\), dérivable sur \(]a,b[\), il existe \(c\in]a,b[\) avec \(f(b)-f(a)=f'(c)(b-a)\).\\
+\textbf{Corollaire 7 (IAF).} Si \(|f'|\le M\) sur \(]a,b[\) alors \(|f(b)-f(a)|\le M|b-a|\). \textbf{Corollaire 8 (monotonie).} Sur un intervalle, \(f'\ge0\iff f\) croissante ; \(f'>0\Rightarrow\) strictement croissante ; \(f'=0\iff f\) constante.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Poser \(g(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a)\) : \(g(a)=g(b)=0\), Rolle donne \(c\) avec \(g'(c)=0\). IAF : conséquence immédiate. Monotonie : « ⇒ » le taux d\textquotesingle accroissement est positif ; « ⇐ » par le TAF, \(f(y)-f(x)=f'(c)(y-x)\ge0\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 9 (limite de la dérivée).} Si \(f\) est continue sur \(I\), dérivable sur \(I\setminus\{a\}\) et \(f'(x)\to\ell\) en \(a\), alors \(f\) est dérivable en \(a\) et \(f'(a)=\ell\) (\(\ell\) fini).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Le TAF donne \(\frac{f(x)-f(a)}{x-a}=f'(c_x)\) avec \(c_x\) entre \(a\) et \(x\), donc \(c_x\to a\) et \(f'(c_x)\to\ell\). ∎
+
+\end{boxpf}
+
+\hypertarget{d3}{%
+\section{3. Convexité}\label{d3}}
+
+\begin{boxdf}
+
+\textbf{Définition 10.} \(f\) est convexe sur \(I\) si pour \(x,y\in I\) et \(\lambda\in[0,1]\) : \(f(\lambda x+(1-\lambda)y)\le\lambda f(x)+(1-\lambda)f(y)\) (la corde est au-dessus de la courbe) ; concave si l\textquotesingle inégalité est renversée.
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Théorème 11.} Si \(f\) est dérivable, \(f\) est convexe \(\iff f'\) est croissante \(\iff\) la courbe est au-dessus de chaque tangente : \(f(x)\ge f(a)+f'(a)(x-a)\). Si \(f\) est deux fois dérivable : convexe \(\iff f''\ge0\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve de « \(f'\) croissante \(\Rightarrow\) au-dessus des tangentes ».} Pour \(x>a\), le TAF donne \(f(x)-f(a)=f'(c)(x-a)\) avec \(c\in]a,x[\) et \(f'(c)\ge f'(a)\) ; donc \(f(x)\ge f(a)+f'(a)(x-a)\). Pour \(x\lt a\) : \(f(a)-f(x)=f'(c)(a-x)\) avec \(c\lt a\), \(f'(c)\le f'(a)\), d\textquotesingle où \(f(x)\ge f(a)+f'(a)(x-a)\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 2.} \(e^x\ge1+x\) (tangente en \(0\) de la fonction convexe \(\exp\)) ; \(\ln(1+x)\le x\) (tangente en \(0\) de \(\ln(1+x)\), concave) ; \(\sin x\ge\frac{2x}\pi\) sur \([0,\frac\pi2]\) (\(\sin\) est concave sur \([0,\pi]\), la corde de \(0\) à \(\frac\pi2\) est \(\frac{2x}\pi\)).
+
+\end{boxexm}
+
+\hypertarget{d9}{%
+\section{Méthodes}\label{d9}}
+
+\begin{boxmeth}
+
+\textbf{Méthode 1 --- Étudier une fonction.}
+
+\begin{enumerate}
+\item
+  \begin{enumerate}
+  \tightlist
+  \item
+    Vérifier que \(f>0\) (ou travailler avec \(|f|\), qui a la même dérivée logarithmique : \((\ln|f|)'=\frac{f'}f\)).
+  \item
+    Calculer \(\ln|f|\) : les produits deviennent des sommes, les puissances des coefficients.
+  \item
+    Dériver : \(\frac{f'}f=\sum\frac{u_i'}{u_i}\times(\text{exposant})\) ; puis \(f'=f\times\frac{f'}f\).
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \tightlist
+  \item
+    Vérifier que \(f\) est continue sur \([a,b]\) et dérivable sur \(]a,b[\).
+  \item
+    Majorer \(|f'|\) sur l\textquotesingle intervalle : \(|f'|\le M\).
+  \item
+    Conclure \(|f(b)-f(a)|\le M|b-a|\) ; avec \(m\le f'\le M\) : \(m(b-a)\le f(b)-f(a)\le M(b-a)\).
+  \item
+    Pour une suite \(u_{n+1}=f(u_n)\) avec \(|f'|\le k\lt 1\) : \(|u_n-\ell|\le k^n|u_0-\ell|\).
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \tightlist
+  \item
+    Montrer \(f''\ge0\) sur l\textquotesingle intervalle (convexe) ou \(\le0\) (concave).
+  \item
+    Pour \(f\) convexe : \(f\big(\sum\lambda_ix_i\big)\le\sum\lambda_if(x_i)\) pour \(\lambda_i\ge0\), \(\sum\lambda_i=1\).
+  \item
+    Exploiter la convexité de \(\exp\), \(-\ln\), \(x\ln x\), \(x^p\) (\(p\ge1\)) pour en déduire une inégalité usuelle.
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \tightlist
+  \item
+    Équation de la tangente en \(a\) : \(y=f(a)+f'(a)(x-a)\).
+  \item
+    Poser \(h(x)=f(x)-f(a)-f'(a)(x-a)\) ; \(h(a)=h'(a)=0\).
+  \item
+    Signe de \(h\) : étudier \(h'\), ou \(h''=f''\) (convexité : la courbe est au-dessus de ses tangentes).
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \tightlist
+  \item
+    Prolonger par continuité en \(a\) : \(f(a)=\lim f\).
+  \item
+    Calculer \(f'\) hors de \(a\) et sa limite en \(a\).
+  \item
+    Théorème de la limite de la dérivée : si \(f\) est continue en \(a\) et \(f'(x)\to L\), alors \(f\) est dérivable en \(a\) avec \(f'(a)=L\) (et \(f'\) continue en \(a\)).
+  \end{enumerate}
+\item
+  Domaine, parité/périodicité (réduction).
+\item
+  Dérivée : la factoriser pour en lire le signe.
+\item
+  Tableau de variations avec les limites aux bornes.
+\item
+  Asymptotes, branches infinies ; points particuliers (extrema, inflexions via \(f''\)).
+\end{enumerate}
+
+\emph{Exemple.} \(f(x)=xe^{-x}\) : \(f'(x)=(1-x)e^{-x}\), maximum \(f(1)=\frac1e\), \(f\to0\) en \(+\infty\) et \(-\infty\) en \(-\infty\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 2 --- Démontrer une inégalité par étude de fonction.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Poser \(g=\) différence (ou \(f(x)-\text{minorant}\)) et se ramener à \(g\ge0\).
+\item
+  Dériver, étudier les variations, repérer le minimum.
+\item
+  Si \(g'\) est compliquée, dériver encore ou utiliser la convexité (tangente).
+\end{enumerate}
+
+\emph{Exemple.} \(x-\frac{x^2}2\le\ln(1+x)\le x\) pour \(x\ge0\) : \(g(x)=\ln(1+x)-x+\frac{x^2}2\) a pour dérivée \(\frac{x^2}{1+x}\ge0\) et \(g(0)=0\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 3 --- Utiliser Rolle ou le TAF.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Chercher une fonction auxiliaire \(g\) construite pour que \(g(a)=g(b)\).
+\item
+  Vérifier continuité sur le segment et dérivabilité à l\textquotesingle intérieur.
+\item
+  Pour borner une différence : IAF avec \(M=\sup|f'|\).
+\end{enumerate}
+
+\emph{Exemple.} \(|\sin a-\sin b|\le|a-b|\) car \(|\cos|\le1\) ; encadrement \(\frac x{1+x}\le\ln(1+x)\le x\) par TAF sur \([1,1+x]\) pour \(\ln\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 4 --- Dériver \(n\) fois.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Produit : formule de Leibniz (si l\textquotesingle un des facteurs est polynôme, seuls peu de termes survivent).
+\item
+  Sinon calculer \(f',f'',f'''\), conjecturer, démontrer par \textbf{récurrence}.
+\end{enumerate}
+
+\emph{Exemple.} \(\big(\sin x\big)^{(n)}=\sin\big(x+\frac{n\pi}2\big)\) (récurrence : dériver \(\sin(x+\frac{n\pi}2)\) donne \(\cos(\ldots)=\sin(x+\frac{(n+1)\pi}2)\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 5 --- Dérivabilité en un point.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire le taux d\textquotesingle accroissement et chercher sa limite.
+\item
+  Pour une fonction définie par morceaux : limites à gauche et à droite du taux.
+\item
+  Théorème de la limite de la dérivée si \(f\) est continue et \(f'\) a une limite.
+\end{enumerate}
+
+\emph{Exemple.} \(f(x)=x^2\sin\frac1x\), \(f(0)=0\) : \(\frac{f(x)}x=x\sin\frac1x\to0\) donc \(f'(0)=0\) ; mais \(f'(x)=2x\sin\frac1x-\cos\frac1x\) n\textquotesingle a pas de limite en \(0\) : \(f'\) n\textquotesingle est pas continue.
+
+\end{boxmeth}
+
+\hypertarget{d4}{%
+\section{4. Exercices types corrigés}\label{d4}}
+
+\begin{boxex}
+
+\hypertarget{unicituxe9-dune-racine}{%
+\subsection{1Unicité d\textquotesingle une racine}\label{unicituxe9-dune-racine}}
+
+Montrer que \(x^3+x-1=0\) a une seule racine réelle.
+
+Solution
+
+\(f'(x)=3x^2+1>0\) : \(f\) est strictement croissante et continue, de limites \(\mp\infty\) : une seule racine (TVI + monotonie). Contrôle : \(f(0)=-1\), \(f(1)=1\), racine \(\approx0{,}682\) ✓. (Par Rolle : deux racines imposeraient \(f'\) nulle quelque part.)
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{encadrement-par-le-taf}{%
+\subsection{2Encadrement par le TAF}\label{encadrement-par-le-taf}}
+
+Pour \(x>0\), montrer \(\frac x{1+x}\lt \ln(1+x)\lt x\).
+
+Solution
+
+TAF pour \(\ln\) sur \([1,1+x]\) : \(\ln(1+x)-\ln1=\frac x c\) avec \(c\in]1,1+x[\), donc \(\frac x{1+x}\lt \frac xc\lt x\) ✓. Contrôle \(x=1\) : \(0{,}5\lt 0{,}693\lt 1\) ✓.
+
+\end{boxex}
+
+\hypertarget{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}{%
+\subsubsection{Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)}\label{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}}
+
+\begin{boxex}
+
+\hypertarget{thuxe9oruxe8me-de-darboux}{%
+\subsection{3Théorème de Darboux}\label{thuxe9oruxe8me-de-darboux}}
+
+Si \(f\) est dérivable sur \([a,b]\) et \(f'(a)\lt y\lt f'(b)\), montrer qu\textquotesingle il existe \(c\in]a,b[\) avec \(f'(c)=y\).
+
+Solution
+
+\(g(x)=f(x)-yx\) est dérivable avec \(g'(a)\lt 0\lt g'(b)\). \(g\) atteint son minimum sur \([a,b]\) ; il n\textquotesingle est pas en \(a\) (car \(g'(a)\lt 0\) : \(g\) décroît juste après \(a\)) ni en \(b\) (car \(g'(b)>0\) : \(g\) est plus petite juste avant \(b\)). Le minimum est donc en un point intérieur \(c\) avec \(g'(c)=0\), c\textquotesingle est-à-dire \(f'(c)=y\) ✓. Une dérivée vérifie donc le TVI sans être continue.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{uxe9quation-fonctionnelle-exponentielle}{%
+\subsection{4Équation fonctionnelle exponentielle}\label{uxe9quation-fonctionnelle-exponentielle}}
+
+Soit \(f:\mathbb R\to\mathbb R\) dérivable, non nulle, avec \(f(x+y)=f(x)f(y)\). Montrer que \(f(x)=e^{kx}\) avec \(k=f'(0)\).
+
+Solution
+
+\(f(0)=f(0)^2\) et \(f\not\equiv0\) donnent \(f(0)=1\). En dérivant par rapport à \(y\) en \(y=0\) : \(f'(x)=f(x)f'(0)=kf(x)\). Alors \(\big(f(x)e^{-kx}\big)'=(f'-kf)e^{-kx}=0\) : \(fe^{-k\cdot}\) est constante égale à \(f(0)=1\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{rolle-sur-mathbb-r}{%
+\subsection{\texorpdfstring{5Rolle sur \(\mathbb R\)}{5Rolle sur \textbackslash mathbb R}}\label{rolle-sur-mathbb-r}}
+
+Soit \(f:\mathbb R\to\mathbb R\) dérivable avec \(f(x)\to0\) en \(+\infty\) et en \(-\infty\). Montrer que \(f'\) s\textquotesingle annule.
+
+Solution
+
+Si \(f\equiv0\) c\textquotesingle est clair. Sinon soit \(x_0\) avec \(f(x_0)\ne0\), par exemple \(f(x_0)>0\). Il existe \(A\) tel que \(f(x)\lt \frac{f(x_0)}2\) pour \(|x|\ge A\) ; sur \([-A,A]\) (qui contient \(x_0\)), \(f\) atteint son maximum, qui est \(\ge f(x_0)>\frac{f(x_0)}2\) : il est atteint en un point intérieur (car en \(\pm A\), \(f\lt \frac{f(x_0)}2\)), où \(f'=0\) ✓.
+
+\end{boxex}
+
+\hypertarget{dp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{dp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(f'(a)=0\Rightarrow\) extremum en \(a\) & Réciproque fausse : \(x^3\) en \(0\) (point d\textquotesingle inflexion). Condition nécessaire seulement, et en un point \emph{intérieur}. \\
+\(f\) strictement croissante \(\Rightarrow f'>0\) & Seulement \(f'\ge0\) : \(x^3\) est strictement croissante et \(f'(0)=0\). \\
+\(f\) dérivable \(\Rightarrow f'\) continue & \(x^2\sin\frac1x\) : dérivable partout, \(f'\) non continue en \(0\). \\
+Rolle sans continuité sur \([a,b]\) & \(f(x)=x\) sur \([0,1[\) et \(f(1)=0\) : \(f(0)=f(1)\) mais \(f'\ne0\). \\
+TAF pour \(f:\mathbb R\to\mathbb C\) & Faux : \(e^{it}\) sur \([0,2\pi]\) (\(f(0)=f(2\pi)\) mais \(f'\ne0\)) ; on a seulement l\textquotesingle inégalité des accroissements finis. \\
+On peut dériver une inégalité & Non : \(x\le x^2+1\) mais \(1\not\le2x\) en \(x=0\) ; on \emph{intègre} une inégalité entre fonctions. \\
+\((fg)'=f'g'\) & \((fg)'=f'g+fg'\). \\
+\(f''(a)=0\Rightarrow\) inflexion & Il faut un changement de signe : \(x^4\) a \(f''(0)=0\) sans inflexion. \\
+\end{longtable}
+
+\hypertarget{d6}{%
+\section{À savoir refaire (checklist de colle)}\label{d6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Dérivable \(\Rightarrow\) continue ; dérivée d\textquotesingle un produit et d\textquotesingle une composée.
+\item
+  Rolle (via bornes et extremum local) puis TAF, IAF, monotonie.
+\item
+  Leibniz par récurrence ; convexité \(\Rightarrow\) au-dessus des tangentes.
+\item
+  Étudier une fonction et prouver une inégalité par étude de fonction.
+\item
+  Darboux ; théorème de la limite de la dérivée.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de première année (MPSI / PCSI). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\end{document}

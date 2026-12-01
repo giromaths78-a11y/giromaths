@@ -1,0 +1,581 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Suites réelles}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Convergence, monotonie, suites adjacentes, Bolzano-Weierstrass, récurrences linéaires, suites u(n+1)=f(u(n)), Cesàro, comparaison. Preuves, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Prérequis.} Propriété de la borne supérieure de \(\mathbb R\), continuité, trinôme, récurrence.
+\textbf{Synthèse.} \(u_n\to\ell\iff\forall\varepsilon>0,\exists N,\forall n\ge N,\ |u_n-\ell|\le\varepsilon\) ; croissante majorée \(\Rightarrow\) convergente ; \(u_{n+1}=f(u_n)\) : \emph{intervalle stable, monotonie, point fixe} ; \(u_n\to\ell\Rightarrow\frac1n\sum u_k\to\ell\).\\
+\textbf{Niveau.} ★ programme ; ★★★ style concours. Les preuves sont exigibles.
+
+\end{boxintro}
+
+\hypertarget{s1}{%
+\section{1. Convergence : bases}\label{s1}}
+
+\begin{boxdf}
+
+\textbf{Définition 1.} \(u_n\to\ell\in\mathbb R\) si \(\forall\varepsilon>0,\ \exists N\in\mathbb N,\ \forall n\ge N,\ |u_n-\ell|\le\varepsilon\). On dit que \(u_n\to+\infty\) si \(\forall A,\exists N,\forall n\ge N,\ u_n\ge A\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 2.} (i) La limite est unique. (ii) Une suite convergente est bornée. (iii) Si \(u_n\to\ell\) et \(v_n\to\ell'\) alors \(u_n+v_n\to\ell+\ell'\) et \(u_nv_n\to\ell\ell'\). (iv) Si \(u_n\to\ell>0\) alors \(u_n>0\) à partir d\textquotesingle un certain rang.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) Si \(\ell\ne\ell'\) sont deux limites, soit \(\varepsilon=\frac{|\ell-\ell'|}3\) : à partir d\textquotesingle un rang, \(|u_n-\ell|\le\varepsilon\) et \(|u_n-\ell'|\le\varepsilon\), donc \(|\ell-\ell'|\le2\varepsilon\lt |\ell-\ell'|\) : contradiction. (ii) Avec \(\varepsilon=1\), \(|u_n|\le|\ell|+1\) pour \(n\ge N\) ; on prend \(\max(|u_0|,\dots,|u_{N-1}|,|\ell|+1)\). (iii) Produit : \(u_nv_n-\ell\ell'=(u_n-\ell)v_n+\ell(v_n-\ell')\) ; \((v_n)\) est bornée par \(M\), donc \(|u_nv_n-\ell\ell'|\le M|u_n-\ell|+|\ell||v_n-\ell'|\to0\). (iv) Avec \(\varepsilon=\frac\ell2\) : \(u_n\ge\frac\ell2>0\) à partir d\textquotesingle un rang. ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 3 (inégalités et gendarmes).} (i) Si \(u_n\le v_n\) à partir d\textquotesingle un rang et \(u_n\to\ell\), \(v_n\to\ell'\) alors \(\ell\le\ell'\). (ii) Si \(u_n\le v_n\le w_n\) et \(u_n\to\ell\), \(w_n\to\ell\) alors \(v_n\to\ell\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) \(v_n-u_n\ge0\) converge vers \(\ell'-\ell\) ; si \(\ell'-\ell\lt 0\), la Proposition 2 (iv) donne \(v_n-u_n\lt 0\) à partir d\textquotesingle un rang, absurde. (ii) Pour \(\varepsilon>0\), à partir d\textquotesingle un rang \(\ell-\varepsilon\le u_n\le v_n\le w_n\le\ell+\varepsilon\). ∎
+
+\end{boxpf}
+
+\begin{boxatt}
+
+\textbf{⚠ Piège.} Les inégalités strictes deviennent larges à la limite : \(\frac1n>0\) mais \(\lim\frac1n=0\).
+
+\end{boxatt}
+
+\hypertarget{s2}{%
+\section{2. Monotonie, adjacentes, Bolzano-Weierstrass}\label{s2}}
+
+\begin{boxth}
+
+\textbf{Théorème 4 (convergence monotone).} Une suite croissante et majorée converge, vers \(\sup_nu_n\). Une suite croissante non majorée tend vers \(+\infty\). (Énoncé symétrique pour une suite décroissante.)
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Par la propriété de la borne supérieure, \(M=\sup u_n\) existe. Pour \(\varepsilon>0\), \(M-\varepsilon\) n\textquotesingle est pas un majorant : il existe \(N\) avec \(u_N>M-\varepsilon\) ; pour \(n\ge N\), \(M-\varepsilon\lt u_N\le u_n\le M\). Si la suite n\textquotesingle est pas majorée, pour tout \(A\) un \(u_N\ge A\) et la croissance donne \(u_n\ge A\) pour \(n\ge N\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 5 (suites adjacentes).} Si \((u_n)\) est croissante, \((v_n)\) décroissante et \(v_n-u_n\to0\), alors elles convergent vers la même limite \(\ell\) et \(u_n\le\ell\le v_n\) pour tout \(n\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} \(v_n-u_n\) est décroissante de limite \(0\) donc \(\ge0\) : \(u_n\le v_n\). Alors \(u_n\le v_n\le v_0\) : \((u_n)\) croissante majorée converge vers \(\ell\) ; de même \((v_n)\) décroissante minorée par \(u_0\) converge vers \(\ell'\) ; \(\ell'-\ell=\lim(v_n-u_n)=0\). Enfin \(u_n\le\ell\) (croissante) et \(\ell\le v_n\) (décroissante). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1 (irrationalité de \(e\)) ★★★.} Soit \(u_n=\sum_{k=0}^n\frac1{k!}\) et \(v_n=u_n+\frac1{n\cdot n!}\) (\(n\ge1\)). \((u_n)\) croît et \(v_{n+1}-v_n=\frac1{(n+1)!}\Big(1+\frac1{n+1}-\frac{n+1}n\Big)=-\frac1{n(n+1)\,(n+1)!}\lt 0\) ; et \(v_n-u_n\to0\) : adjacentes, de limite \(e\) (admis : \(e=\lim u_n\)). Si \(e=\frac pq\) avec \(q\ge2\) (car \(2\lt e\lt 3\)), on aurait \(u_q\lt e\lt v_q\), donc en multipliant par \(q!\) : \(N\lt q!\,e\lt N+\frac1q\le N+1\) avec \(N=q!\,u_q\in\mathbb Z\) ; or \(q!\,e=(q-1)!\,p\in\mathbb Z\) : contradiction. Donc \(e\notin\mathbb Q\).
+
+\end{boxexm}
+
+\begin{boxth}
+
+\textbf{Théorème 6 (Bolzano-Weierstrass).} Toute suite réelle bornée possède une suite extraite convergente.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} \emph{Lemme :} toute suite réelle admet une suite extraite monotone. Appelons \emph{pic} un indice \(n\) tel que \(u_n\ge u_m\) pour tout \(m>n\). S\textquotesingle il y a une infinité de pics \(n_0\lt n_1\lt \dots\), alors \(u_{n_0}\ge u_{n_1}\ge\dots\) est extraite décroissante. Sinon, il existe \(n_0\) au-delà duquel aucun indice n\textquotesingle est un pic : pour tout \(n>n_0\) il existe \(m>n\) avec \(u_m>u_n\) ; on construit ainsi une suite extraite strictement croissante. Si de plus \((u_n)\) est bornée, l\textquotesingle extraite monotone est bornée donc converge (Théorème 4). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Corollaire 7.} \((u_n)\) converge vers \(\ell\) si et seulement si \((u_{2n})\) et \((u_{2n+1})\) convergent vers \(\ell\). Si une suite converge, toute suite extraite converge vers la même limite.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} « ⇒ » est clair. « ⇐ » : pour \(\varepsilon>0\) il existe \(N_1,N_2\) avec \(|u_{2n}-\ell|\le\varepsilon\) pour \(n\ge N_1\) et \(|u_{2n+1}-\ell|\le\varepsilon\) pour \(n\ge N_2\) ; pour \(m\ge2\max(N_1,N_2)+1\), \(|u_m-\ell|\le\varepsilon\). ∎
+
+\end{boxpf}
+
+\begin{boxcex}
+
+\textbf{⚠ Contre-exemple.} \(u_n=(-1)^n\) est bornée et diverge : ses deux extraites \(u_{2n}\to1\) et \(u_{2n+1}\to-1\) ont des limites différentes. Bornée \(\not\Rightarrow\) convergente.
+
+\end{boxcex}
+
+\hypertarget{s3}{%
+\section{3. Suites usuelles}\label{s3}}
+
+\begin{boxth}
+
+\textbf{Théorème 8 (arithmético-géométrique).} Si \(u_{n+1}=au_n+b\) avec \(a\ne1\), alors \(u_n=a^n(u_0-r)+r\) où \(r=\frac b{1-a}\) (point fixe de \(x\mapsto ax+b\)).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} \(r=ar+b\), donc \(u_{n+1}-r=a(u_n-r)\) : \((u_n-r)\) est géométrique de raison \(a\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 9 (récurrence linéaire d\textquotesingle ordre 2).} Soit \(u_{n+2}=au_{n+1}+bu_n\) (\(b\ne0\)) et \(r^2=ar+b\) l\textquotesingle équation caractéristique, de discriminant \(\Delta\). Les suites solutions sont :
+\(\Delta>0\) : \(u_n=\lambda r_1^n+\mu r_2^n\) ; \(\ \Delta=0\) : \(u_n=(\lambda+\mu n)r_0^n\) ; \(\ \Delta\lt 0\) (complexes \(\rho e^{\pm i\theta}\)) : \(u_n=\rho^n(\lambda\cos n\theta+\mu\sin n\theta)\). Les constantes se déterminent par \(u_0,u_1\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Une solution est déterminée par \((u_0,u_1)\) : l\textquotesingle ensemble des solutions est de dimension \(2\). On vérifie que chaque suite proposée est solution : \(r_i^n\) vérifie \(r^{n+2}=ar^{n+1}+br^n\) ; pour \(\Delta=0\), \(n r_0^n\) convient car \(r_0=\frac a2\) annule \(r^2-ar-b\) et sa dérivée \(2r-a\) ; dans le cas complexe on prend parties réelle et imaginaire de \(r^n\). Enfin l\textquotesingle application \((\lambda,\mu)\mapsto(u_0,u_1)\) est bijective (déterminant \(r_2-r_1\ne0\), \(r_0\ne0\), \(\rho\sin\theta\ne0\)). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 2.} Fibonacci \(F_{n+2}=F_{n+1}+F_n\), \(F_0=0,F_1=1\) : \(r=\frac{1\pm\sqrt5}2\), \(F_n=\frac{\varphi^n-\psi^n}{\sqrt5}\) ; contrôle : \(F_{10}=55\) ✓.\\
+\(u_{n+2}=u_{n+1}-u_n\), \(u_0=u_1=1\) : \(r=e^{\pm i\pi/3}\), \(u_n=\cos\frac{n\pi}3+\frac1{\sqrt3}\sin\frac{n\pi}3\) ; contrôle : \(u_2=-\frac12+\frac12=0=u_1-u_0\) ✓ (suite 6-périodique).
+
+\end{boxexm}
+
+\begin{boxth}
+
+\textbf{Croissances comparées.} Pour \(a>0\), \(b>0\), \(q>1\) : \(\dfrac{(\ln n)^a}{n^b}\to0\), \(\dfrac{n^b}{q^n}\to0\), \(\dfrac{q^n}{n!}\to0\), \(\dfrac{n!}{n^n}\to0\). Formule de Stirling (admise) : \(n!\sim\sqrt{2\pi n}\,(n/e)^n\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve de \(q^n/n!\to0\).} Pour \(w_n=\frac{q^n}{n!}\), \(\frac{w_{n+1}}{w_n}=\frac q{n+1}\to0\) : à partir de \(N\), ce rapport est \(\le\frac12\), donc \(0\le w_n\le w_N2^{-(n-N)}\to0\). ∎
+
+\end{boxpf}
+
+\hypertarget{s4}{%
+\section{\texorpdfstring{4. Suites \(u_{n+1}=f(u_n)\)}{4. Suites u\_\{n+1\}=f(u\_n)}}\label{s4}}
+
+\begin{boxth}
+
+\textbf{Proposition 10 (point fixe).} Si \(u_{n+1}=f(u_n)\), \(f\) continue sur un intervalle fermé \(I\) stable par \(f\) (c\textquotesingle est-à-dire \(f(I)\subset I\), avec \(u_0\in I\)) et \(u_n\to\ell\), alors \(\ell\in I\) et \(f(\ell)=\ell\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} \(I\) fermé donne \(\ell\in I\) ; la continuité donne \(f(u_n)\to f(\ell)\), et \(f(u_n)=u_{n+1}\to\ell\) ; unicité de la limite. ∎
+
+\end{boxpf}
+
+\begin{boxmeth}
+
+\textbf{Méthode.} (1) Trouver un intervalle \(I\) stable contenant \(u_0\) (récurrence). (2) Si \(f\) est \textbf{croissante} sur \(I\) : \((u_n)\) est monotone, croissante si \(u_1\ge u_0\), décroissante sinon (récurrence : \(u_n\le u_{n+1}\Rightarrow f(u_n)\le f(u_{n+1})\)). Si \(f\) est \textbf{décroissante}, \((u_{2n})\) et \((u_{2n+1})\) sont monotones de sens contraires (car \(f\circ f\) est croissante). (3) Monotone et bornée : convergence (Théorème 4) ; la limite est un point fixe de \(f\) dans \(I\) ; on \textbf{élimine} les points fixes incompatibles avec la monotonie. (4) Si \(|f'|\le k\lt 1\) sur \(I\) : \(|u_{n+1}-\ell|\le k|u_n-\ell|\) (inégalité des accroissements finis), d\textquotesingle où \(|u_n-\ell|\le k^n|u_0-\ell|\).
+
+\end{boxmeth}
+
+\begin{boxexm}
+
+\textbf{Exemple 3.} \(u_0=0\), \(u_{n+1}=\sqrt{2+u_n}\). \(I=[0,2]\) est stable, \(f\) croissante, \(u_1=\sqrt2\ge u_0\) : \((u_n)\) croît, majorée par \(2\), converge vers \(\ell\in[0,2]\) avec \(\ell^2=2+\ell\), soit \(\ell=2\) (\(-1\) est exclu). Et \(u_n=2\cos\frac\pi{2^{n+1}}\) : \(2\cos\frac\alpha2=\sqrt{2+2\cos\alpha}\) pour \(\alpha\in[0,\pi]\) ; contrôle \(u_2=\sqrt{2+\sqrt2}=2\cos\frac\pi8\) ✓.\\
+\textbf{Exemple 4 (\(f\) décroissante).} \(u_0=1\), \(u_{n+1}=\frac1{1+u_n}\) : \([\frac12,1]\) est stable (\(f([\frac12,1])=[\frac12,\frac23]\)), \(|f'(x)|=\frac1{(1+x)^2}\le\frac49\) sur cet intervalle, donc \(|u_n-\ell|\le(\frac49)^n|u_0-\ell|\) avec \(\ell=\frac{\sqrt5-1}2\approx0{,}618\) (solution positive de \(\ell^2+\ell-1=0\)). C\textquotesingle est \(\frac{F_n}{F_{n+1}}\to\frac1\varphi\).
+
+\end{boxexm}
+
+\begin{boxatt}
+
+\textbf{⚠ Piège.} Résoudre \(\ell=f(\ell)\) ne \emph{prouve pas} que la suite converge : \(u_{n+1}=2u_n\), \(u_0=1\) a pour seul point fixe \(0\) et tend vers \(+\infty\) ; \(u_{n+1}=-u_n\) a le point fixe \(0\) mais diverge.
+
+\end{boxatt}
+
+\hypertarget{s5}{%
+\section{5. Cesàro et comparaison}\label{s5}}
+
+\begin{boxth}
+
+\textbf{Théorème 11 (Cesàro).} Si \(u_n\to\ell\) alors \(\dfrac1n\displaystyle\sum_{k=1}^nu_k\to\ell\). Conséquence : si \(u_{n+1}-u_n\to\ell\) alors \(\frac{u_n}n\to\ell\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Soit \(\varepsilon>0\) et \(N\) tel que \(|u_k-\ell|\le\varepsilon\) pour \(k\ge N\). Alors \(\Big|\frac1n\sum_{k=1}^n(u_k-\ell)\Big|\le\frac1n\sum_{k\lt N}|u_k-\ell|+\frac{n-N+1}n\varepsilon\le\frac Cn+\varepsilon\), avec \(C=\sum_{k\lt N}|u_k-\ell|\) ; pour \(n\ge C/\varepsilon\) cela est \(\le2\varepsilon\). Pour la conséquence, on applique le résultat à \(v_k=u_k-u_{k-1}\) : \(\frac1n\sum_{k=1}^nv_k=\frac{u_n-u_0}n\). ∎
+
+\end{boxpf}
+
+\begin{boxcex}
+
+\textbf{⚠ Contre-exemple (réciproque fausse).} \(u_n=(-1)^n\) : la moyenne tend vers \(0\) mais \((u_n)\) diverge.
+
+\end{boxcex}
+
+\begin{boxatt}
+
+\textbf{⚠ Piège (équivalents).} \(u_n\sim v_n\) signifie \(u_n/v_n\to1\) (pour \(v_n\) non nul). On peut multiplier, diviser, élever à une puissance fixe, mais \emph{pas} additionner ni composer : \(n+1\sim n\) et \(-n\sim-n\) mais la somme donne \(1\not\sim0\) ; et \(e^{n+1}\not\sim e^n\) (rapport \(e\)). On écrit \(\ln(1+u_n)\sim u_n\) seulement si \(u_n\to0\).
+
+\end{boxatt}
+
+\hypertarget{s9}{%
+\section{Méthodes}\label{s9}}
+
+\begin{boxmeth}
+
+\textbf{Méthode 1 --- Montrer qu\textquotesingle une suite converge.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Monotone et bornée} : étudier \(u_{n+1}-u_n\) (ou le rapport) puis majorer/minorer par récurrence ; ou
+\item
+  \textbf{Adjacentes} : deux suites de monotonies contraires dont la différence tend vers \(0\) ; ou
+\item
+  \textbf{Encadrement} : \(|u_n-\ell|\le v_n\to0\) (gendarmes) ; ou
+\item
+  \textbf{Définition} : trouver \(N(\varepsilon)\) explicite (rare).
+\end{enumerate}
+
+\emph{Exemple.} \(H_n-\ln n\) : décroissante et minorée par \(0\) (Exercice 3) ; \(\frac{\sin n}n\to0\) par encadrement \(\big|\frac{\sin n}n\big|\le\frac1n\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 2 --- Étudier \(u_{n+1}=f(u_n)\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Domaine et intervalle \(I\) stable : \(f(I)\subset I\), \(u_0\in I\) (récurrence).
+\item
+  Sens de variation de \(f\) sur \(I\) ; \(f\) croissante : \((u_n)\) monotone (signe de \(u_1-u_0\)) ; \(f\) décroissante : étudier \(u_{2n}\) et \(u_{2n+1}\).
+\item
+  Monotone et bornée : convergence ; limite \(\ell\) point fixe \(f(\ell)=\ell\) dans \(I\).
+\item
+  Si \(|f'|\le k\lt 1\) : vitesse \(|u_n-\ell|\le k^n|u_0-\ell|\).
+\end{enumerate}
+
+\emph{Exemple.} Exemples 3 et 4 ci-dessus ; ne \emph{jamais} résoudre \(\ell=f(\ell)\) avant d\textquotesingle avoir prouvé la convergence.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 3 --- Calculer une limite en levant une forme indéterminée.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Polynôme/fraction : factoriser le \textbf{terme dominant}.
+\item
+  Différence de racines : multiplier par la \textbf{quantité conjuguée}.
+\item
+  Puissances \(u_n^{v_n}\) : passer en \(e^{v_n\ln u_n}\).
+\item
+  Croissances comparées : \(\ln n\ll n^\alpha\ll q^n\ll n!\ll n^n\).
+\item
+  Équivalents : multiplier et diviser, jamais additionner.
+\end{enumerate}
+
+\emph{Exemple.} \(\frac{n^2+3n}{2n^2-1}=\frac{1+3/n}{2-1/n^2}\to\frac12\) ; \(\sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}\to0\) ; \(n^{1/n}=e^{\ln n/n}\to1\) ; \(\big(1+\frac xn\big)^n=e^{n\ln(1+x/n)}\to e^x\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 4 --- Montrer qu\textquotesingle une suite diverge.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Une extraite non bornée, ou non bornée : divergence.
+\item
+  Deux extraites de limites différentes (Corollaire 7).
+\item
+  Une suite récurrente dont les seuls points fixes sont incompatibles avec la monotonie.
+\end{enumerate}
+
+\emph{Exemple.} \(u_n=\cos\frac{n\pi}2\) : \(u_{4k}=1\), \(u_{4k+2}=-1\) ; elle diverge.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 5 --- Obtenir un équivalent d\textquotesingle une suite récurrente.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Trouver une quantité \(g(u_n)\) dont l\textquotesingle accroissement \(g(u_{n+1})-g(u_n)\) a une limite \(\ell\).
+\item
+  Cesàro : \(\frac{g(u_n)}n\to\ell\).
+\item
+  Inverser pour obtenir \(u_n\sim g^{-1}(\ell n)\).
+\end{enumerate}
+
+\emph{Exemple.} Exercices 5 et 6 (\(g=u_n^2\) puis \(g=1/u_n^2\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 6 --- Suite arithmético-géométrique \(u_{n+1}=au_n+b\) (\(a\ne1\)).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Chercher le point fixe \(\ell\) : \(\ell=a\ell+b\), soit \(\ell=\frac b{1-a}\).
+\item
+  Poser \(v_n=u_n-\ell\) : alors \(v_{n+1}=av_n\) (soustraire les deux relations).
+\item
+  \(v_n=a^nv_0\), donc \(u_n=\ell+a^n(u_0-\ell)\).
+\item
+  Conclure : si \(|a|\lt 1\), \(u_n\to\ell\) ; sinon étudier \(a^n\) (divergence si \(u_0\ne\ell\)).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(u_0=1\), \(u_{n+1}=\frac12u_n+3\) : \(\ell=6\), \(u_n=6-5\big(\frac12\big)^n\). Contrôle : \(u_1=\frac72=6-\frac52\) ✓, \(u_2=\frac{19}4=6-\frac54\) ✓.\\
+\emph{À éviter.} Écrire \(u_n=\ell+a^n\) en oubliant le facteur \(u_0-\ell\) ; ou chercher un point fixe quand \(a=1\) (suite arithmétique, pas de point fixe si \(b\ne0\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 7 --- Récurrence linéaire d\textquotesingle ordre 2 à coefficients constants.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire l\textquotesingle équation caractéristique \(r^2=ar+b\) pour \(u_{n+2}=au_{n+1}+bu_n\).
+\item
+  Deux racines réelles distinctes \(r_1,r_2\) : \(u_n=\lambda r_1^n+\mu r_2^n\) ; racine double \(r\) : \(u_n=(\lambda+\mu n)r^n\) ; racines complexes \(\rho e^{\pm i\theta}\) : \(u_n=\rho^n(\lambda\cos n\theta+\mu\sin n\theta)\).
+\item
+  Déterminer \(\lambda,\mu\) avec \(u_0\) et \(u_1\) (système \(2\times2\)).
+\item
+  Contrôler en calculant \(u_2\) de deux manières.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(u_{n+2}=5u_{n+1}-6u_n\), \(u_0=1\), \(u_1=0\) : \(r\in\{2,3\}\), \(\lambda+\mu=1\) et \(2\lambda+3\mu=0\) donnent \(\mu=-2\), \(\lambda=3\), \(u_n=3\cdot2^n-2\cdot3^n\). Contrôle : \(u_2=5\cdot0-6\cdot1=-6\) et \(12-18=-6\) ✓. Autre : \(u_{n+2}=2u_{n+1}-u_n\), \(u_0=1\), \(u_1=3\) : racine double \(1\), \(u_n=1+2n\) ✓.\\
+\emph{À éviter.} Utiliser \(u_0\) et \(u_1\) pour deux \emph{racines} (on obtient des constantes, pas les racines) ; oublier le facteur \(n\) dans le cas de la racine double.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 8 --- Étudier une suite définie implicitement (\(x_n\) solution de \(f_n(x)=0\)).}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Existence et unicité} : \(f_n\) strictement monotone et continue, valeurs de signes contraires aux bornes (TVI + bijection).
+\item
+  \textbf{Monotonie de \((x_n)\)} : évaluer \(f_{n+1}(x_n)\) ; son signe, avec la monotonie de \(f_{n+1}\), donne l\textquotesingle ordre de \(x_{n+1}\) et \(x_n\).
+\item
+  \textbf{Convergence} : monotone et bornée ; soit \(\ell\) la limite.
+\item
+  \textbf{Identification de \(\ell\)} : par l\textquotesingle absurde, ou en passant à la limite dans l\textquotesingle équation.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(x^n+x=1\) sur \([0,1]\) : \(f_n(0)=0\lt 1\lt 2=f_n(1)\) et \(f_n\) croît, donc \(x_n\) existe et est unique. \(f_{n+1}(x_n)=x_n^{n+1}+x_n\lt x_n^n+x_n=1\) donc \(x_{n+1}>x_n\). Si \(\ell\lt 1\), \(x_n^n\le\ell^n\to0\) et \(x_n\to1\) : contradiction ; donc \(\ell=1\). Valeurs : \(x_1=0{,}5\), \(x_2\approx0{,}618\), \(x_5\approx0{,}755\), \(x_{10}\approx0{,}835\) (calculées numériquement).\\
+\emph{À éviter.} Passer à la limite dans \(x_n^n\) sans justification (forme \(\ell^\infty\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 9 --- Montrer qu\textquotesingle une suite tend vers \(0\) par comparaison à une géométrique.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer le rapport \(\big|\frac{u_{n+1}}{u_n}\big|\) et chercher sa limite \(L\).
+\item
+  Si \(L\lt 1\) : choisir \(q\in]L,1[\) ; à partir d\textquotesingle un rang \(N\), \(|u_{n+1}|\le q|u_n|\), donc \(|u_n|\le q^{n-N}|u_N|\to0\).
+\item
+  Si \(L>1\) : \(|u_n|\to+\infty\) ; si \(L=1\) : aucune conclusion.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(u_n=\frac{n!}{n^n}\) : \(\frac{u_{n+1}}{u_n}=\big(\frac n{n+1}\big)^n=\big(1+\frac1n\big)^{-n}\to\frac1e\approx0{,}368\lt 1\), donc \(u_n\to0\). Contrôle : \(n=1000\) : rapport \(\approx0{,}3681\), proche de \(\frac1e\approx0{,}3679\).\\
+\emph{À éviter.} Conclure « \(\to0\) » avec \(\frac{u_{n+1}}{u_n}\lt 1\) \emph{sans} \(L\lt 1\) : \(u_n=\frac1n\) a des rapports \(\lt 1\) mais \(L=1\) (et \(u_n=1+\frac1n\) des rapports \(\lt 1\) sans tendre vers \(0\)).
+
+\end{boxmeth}
+
+\hypertarget{quelle-muxe9thode-choisir}{%
+\subsection{Quelle méthode choisir ?}\label{quelle-muxe9thode-choisir}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Si la suite est\ldots{} & Réflexe \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(u_{n+1}=au_n+b\) & point fixe et \(v_n=u_n-\ell\) (Méthode 6) \\
+\(u_{n+2}=au_{n+1}+bu_n\) & équation caractéristique (Méthode 7) \\
+\(u_{n+1}=f(u_n)\) & intervalle stable, monotonie, point fixe (Méthode 2) \\
+définie par une équation \(f_n(x_n)=0\) & existence/unicité, \(f_{n+1}(x_n)\), limite par l\textquotesingle absurde (Méthode 8) \\
+faisant intervenir \(n!\), \(q^n\), \(n^\alpha\) & rapport \(\frac{u_{n+1}}{u_n}\) (Méthode 9) ou croissances comparées \\
+de limite \(\ell\) à prouver sans la connaître & monotone bornée, adjacentes, encadrement (Méthode 1) \\
+\end{longtable}
+
+\hypertarget{s6}{%
+\section{6. Exercices types corrigés}\label{s6}}
+
+\begin{boxex}
+
+\hypertarget{ruxe9currences-linuxe9aires}{%
+\subsection{1Récurrences linéaires}\label{ruxe9currences-linuxe9aires}}
+
+Exprimer \(u_n\) : (a) \(u_{n+1}=3u_n-4\), \(u_0=0\) ; (b) \(u_{n+2}=4u_{n+1}-4u_n\), \(u_0=1\), \(u_1=0\).
+
+Solution
+
+(a) \(r=\frac{-4}{1-3}=2\), \(u_n=3^n(0-2)+2=2-2\cdot3^n\) ; contrôle \(u_1=-4=3\cdot0-4\) ✓. (b) \(r^2-4r+4=0\), \(r=2\) double : \(u_n=(\lambda+\mu n)2^n\) ; \(\lambda=1\), \(2(1+\mu)=0\), \(\mu=-1\) : \(u_n=(1-n)2^n\) ; contrôle \(u_2=-4=4\cdot0-4\cdot1\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{limite-par-quantituxe9-conjuguuxe9e}{%
+\subsection{2Limite par quantité conjuguée}\label{limite-par-quantituxe9-conjuguuxe9e}}
+
+Limite de \(u_n=\sqrt{n^2+n}-n\).
+
+Solution
+
+\(u_n=\frac{n}{\sqrt{n^2+n}+n}=\frac1{\sqrt{1+1/n}+1}\to\frac12\) ✓ (numériquement, \(n=10^6\) : \(0{,}4999999\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{constante-deuler}{%
+\subsection{3Constante d\textquotesingle Euler ★★}\label{constante-deuler}}
+
+Montrer que \(u_n=\sum_{k=1}^n\frac1k-\ln n\) converge.
+
+Solution
+
+Avec \(\ln(1+x)\ge\frac x{1+x}\) pour \(x\ge0\) : \(u_{n+1}-u_n=\frac1{n+1}-\ln\big(1+\frac1n\big)\le\frac1{n+1}-\frac{1/n}{1+1/n}=0\) : décroissante. Avec \(\ln(1+x)\le x\) : \(\ln(k+1)-\ln k\le\frac1k\) ; en sommant, \(\ln(n+1)\le\sum_{k\le n}\frac1k\), d\textquotesingle où \(u_n\ge\ln\frac{n+1}n>0\) : minorée. Elle converge (Théorème 4) vers \(\gamma\approx0{,}5772\) ✓.
+
+\end{boxex}
+
+\hypertarget{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}{%
+\subsubsection{Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)}\label{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}}
+
+\begin{boxex}
+
+\hypertarget{moyenne-arithmuxe9tico-guxe9omuxe9trique}{%
+\subsection{4Moyenne arithmético-géométrique}\label{moyenne-arithmuxe9tico-guxe9omuxe9trique}}
+
+Soit \(0\lt a\lt b\), \(u_0=a\), \(v_0=b\), \(u_{n+1}=\sqrt{u_nv_n}\), \(v_{n+1}=\frac{u_n+v_n}2\). Montrer que \((u_n)\) et \((v_n)\) convergent vers une même limite.
+
+Solution
+
+Par récurrence \(0\lt u_n\le v_n\) (inégalité arithmético-géométrique). Alors \(u_{n+1}=\sqrt{u_nv_n}\ge u_n\) et \(v_{n+1}=\frac{u_n+v_n}2\le v_n\) : monotonies. De plus \(v_{n+1}-u_{n+1}\le v_{n+1}-u_n=\frac{v_n-u_n}2\), donc \(0\le v_n-u_n\le\frac{b-a}{2^n}\to0\) : suites adjacentes (Théorème 5). Contrôle : \(a=1\), \(b=2\) : limite \(\approx1{,}4567910\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{uxe9quivalent-dune-suite-u_n1u_nfrac1u_n}{%
+\subsection{\texorpdfstring{5Équivalent d\textquotesingle une suite \(u_{n+1}=u_n+\frac1{u_n}\)}{5Équivalent d\textquotesingle une suite u\_\{n+1\}=u\_n+\textbackslash frac1\{u\_n\}}}\label{uxe9quivalent-dune-suite-u_n1u_nfrac1u_n}}
+
+Soit \(u_0=1\), \(u_{n+1}=u_n+\frac1{u_n}\). Montrer \(u_n\sim\sqrt{2n}\).
+
+Solution
+
+\(u_n\ge1\) et \(u_n\) croît. \(u_{n+1}^2=u_n^2+2+\frac1{u_n^2}\), donc \(u_n^2=1+2n+\sum_{k\lt n}\frac1{u_k^2}\ge2n+1\). Alors \(\sum_{k\lt n}\frac1{u_k^2}\le1+\sum_{k=1}^{n-1}\frac1{2k+1}\le1+\frac12(1+\ln n)=o(n)\). D\textquotesingle où \(\frac{u_n^2}{2n}\to1\) et \(u_n\sim\sqrt{2n}\) ✓ (numériquement, \(n=10^6\) : rapport \(1{,}000002\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ituxe9ruxe9e-du-sinus-cesuxe0ro}{%
+\subsection{6Itérée du sinus (Cesàro)}\label{ituxe9ruxe9e-du-sinus-cesuxe0ro}}
+
+Soit \(u_0=1\), \(u_{n+1}=\sin u_n\). Montrer \(u_n\to0\) puis \(u_n\sim\sqrt{\frac3n}\).
+
+Solution
+
+\(u_n\in]0,1]\), \(\sin x\lt x\) : décroissante minorée, limite \(\ell=\sin\ell\), donc \(\ell=0\). Le développement \(\sin x=x-\frac{x^3}6+o(x^3)\) donne \(\frac1{u_{n+1}^2}-\frac1{u_n^2}=\frac1{\sin^2u_n}-\frac1{u_n^2}\to\frac13\) (car \(\frac1{\sin^2x}=\frac1{x^2}+\frac13+o(1)\)). Par Cesàro (Théorème 11) : \(\frac1{n\,u_n^2}\to\frac13\), d\textquotesingle où \(u_n\sim\sqrt{3/n}\) ✓ (numériquement, \(n=10^5\) : \(u_n\sqrt{n/3}=0{,}99995\)).
+
+\end{boxex}
+
+\hypertarget{sp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{sp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Bornée \(\Rightarrow\) convergente & Faux : \((-1)^n\). Il faut \emph{monotone} et bornée (ou extraire : Bolzano-Weierstrass). \\
+\(u_n>0\Rightarrow\lim u_n>0\) & Les inégalités strictes deviennent larges : \(\lim\frac1n=0\). \\
+Résoudre \(\ell=f(\ell)\) prouve la convergence & Il faut d\textquotesingle abord montrer que la suite converge (monotonie + borne, ou contraction). \\
+\(u_{n+1}-u_n\to0\Rightarrow(u_n)\) converge & Faux : \(\sqrt n\) a \(u_{n+1}-u_n\to0\) et diverge ; \(H_n=\sum\frac1k\) aussi. \\
+\(u_{2n}\) converge \(\Rightarrow\) \(u_n\) converge & Il faut les deux extraites (\(u_{2n}\) et \(u_{2n+1}\)) avec la même limite. \\
+\((1+\frac1n)^n\to1\) car \(1+\frac1n\to1\) & Forme indéterminée \(1^\infty\) : écrire \(e^{n\ln(1+1/n)}\to e\). \\
+\(u\sim v\Rightarrow u+w\sim v+w\) ou \(e^u\sim e^v\) & Les équivalents ne s\textquotesingle additionnent pas ni ne se composent par exp (contre-exemple \(u=n+1\), \(v=n\)). \\
+Cesàro : « \(\frac1n\sum u_k\to\ell\Rightarrow u_n\to\ell\) » & Réciproque fausse (\((-1)^n\)). \\
+\(f\) décroissante \(\Rightarrow(u_n)\) monotone & Non : \((u_{2n})\) et \((u_{2n+1})\) sont monotones de sens contraires. \\
+\end{longtable}
+
+\hypertarget{s8}{%
+\section{8. À savoir refaire (checklist de colle)}\label{s8}}
+
+\begin{itemize}
+\tightlist
+\item
+  Unicité de la limite, convergente \(\Rightarrow\) bornée, théorème des gendarmes.
+\item
+  Convergence monotone et suites adjacentes ; Bolzano-Weierstrass par les pics.
+\item
+  Arithmético-géométrique et récurrence d\textquotesingle ordre 2 (trois cas) ; Binet pour Fibonacci.
+\item
+  Étudier \(u_{n+1}=f(u_n)\) : intervalle stable, monotonie, point fixe, vitesse par IAF.
+\item
+  Cesàro et sa conséquence \(\frac{u_n}n\to\ell\) ; croissances comparées.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de première année (MPSI / PCSI). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\end{document}

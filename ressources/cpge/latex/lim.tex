@@ -1,0 +1,388 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Limites et continuité}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Limites de fonctions, caractérisation séquentielle, continuité, théorème des valeurs intermédiaires, image d'un segment, méthodes de calcul. Preuves, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} \(f(x)\to\ell\) en \(a\) : \(\forall\varepsilon>0,\exists\eta>0,\ |x-a|\le\eta\Rightarrow|f(x)-\ell|\le\varepsilon\) ; caractérisation séquentielle ; \(f\) continue en \(a\) \(\iff\lim_af=f(a)\) ; TVI : \(f\) continue sur un intervalle prend toute valeur entre deux de ses valeurs ; l\textquotesingle image d\textquotesingle un segment par une fonction continue est un segment.\\
+\textbf{Niveau.} ★ programme ; ★★★ concours. Les preuves sont exigibles.
+
+\end{boxintro}
+
+\hypertarget{l1}{%
+\section{1. Limites de fonctions}\label{l1}}
+
+Soit \(f\) définie sur \(I\) et \(a\in I\) ou extrémité de \(I\) (éventuellement \(\pm\infty\)). L\textquotesingle idée : \(f(x)\) est aussi proche qu\textquotesingle on veut de \(\ell\) dès que \(x\) est assez proche de \(a\) \emph{(en ignorant la valeur \(f(a)\) elle-même)}.
+
+\begin{boxdf}
+
+\textbf{Définition 1.} \(\lim_{x\to a}f(x)=\ell\in\mathbb R\) si \(\forall\varepsilon>0,\ \exists\eta>0,\ \forall x\in I,\ 0\lt |x-a|\le\eta\Rightarrow|f(x)-\ell|\le\varepsilon\) (pour \(a=+\infty\) : \(\exists A,\ x\ge A\Rightarrow|f(x)-\ell|\le\varepsilon\) ; pour \(\ell=+\infty\) : \(f(x)\ge B\)).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Théorème 2 (caractérisation séquentielle).} \(\lim_af=\ell\) si et seulement si, pour toute suite \((x_n)\) de \(I\) de limite \(a\), \(f(x_n)\to\ell\). Conséquences : unicité de la limite ; opérations (somme, produit, quotient) ; composition : si \(\lim_af=b\) et \(\lim_bg=\ell\) alors \(\lim_ag\circ f=\ell\) ; passage à la limite dans les inégalités larges ; théorème des gendarmes.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} « ⇒ » : pour \(\varepsilon>0\), on prend \(\eta\) de la définition, puis \(N\) tel que \(|x_n-a|\le\eta\) pour \(n\ge N\). « ⇐ » par contraposée : si la définition est fausse, il existe \(\varepsilon>0\) tel que pour tout \(n\) il y a \(x_n\) avec \(|x_n-a|\le\frac1n\) et \(|f(x_n)-\ell|>\varepsilon\) ; alors \(x_n\to a\) mais \(f(x_n)\not\to\ell\). Les conséquences se déduisent des résultats sur les suites. ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1 (outil pour montrer qu\textquotesingle une limite n\textquotesingle existe pas).} \(\sin\frac1x\) n\textquotesingle a pas de limite en \(0\) : avec \(x_n=\frac1{n\pi}\) on obtient \(0\), avec \(x_n'=\frac1{2n\pi+\pi/2}\) on obtient \(1\) ; deux suites tendant vers \(0\) donnent deux limites distinctes.
+
+\end{boxexm}
+
+\begin{boxth}
+
+\textbf{Théorème 3 (limite monotone).} Si \(f\) est croissante sur \(]a,b[\), alors \(f\) a une limite à droite en \(a\) et à gauche en \(b\) (finies ou infinies) ; si elle est majorée, la limite en \(b\) est \(\sup f\).
+
+\end{boxth}
+
+\begin{boxth}
+
+\textbf{Limites de référence.} \(\frac{\sin x}x\to1\), \(\frac{1-\cos x}{x^2}\to\frac12\), \(\frac{e^x-1}x\to1\), \(\frac{\ln(1+x)}x\to1\) en \(0\) (nombres dérivés de \(\sin\), \(\exp\), \(\ln\) en \(0\) et \(1\)) ; \(x\ln x\to0\) en \(0^+\) ; \(\frac{\ln x}{x^\alpha}\to0\) et \(x^\alpha e^{-x}\to0\) en \(+\infty\) (\(\alpha>0\)).
+
+\end{boxth}
+
+\hypertarget{l2}{%
+\section{2. Continuité}\label{l2}}
+
+\begin{boxdf}
+
+\textbf{Définition 4.} \(f\) est continue en \(a\in I\) si \(\lim_{x\to a}f(x)=f(a)\) ; continue sur \(I\) si elle l\textquotesingle est en tout point. Si \(f\) n\textquotesingle est définie qu\textquotesingle en dehors de \(a\) et a une limite finie \(\ell\) en \(a\), on la \textbf{prolonge par continuité} en posant \(f(a)=\ell\).
+
+\end{boxdf}
+
+La continuité est stable par somme, produit, quotient (dénominateur non nul), composition ; les fonctions usuelles sont continues sur leur domaine. Une fonction dérivable est continue (la réciproque est fausse : \(|x|\) en \(0\)).
+
+\begin{boxexm}
+
+\textbf{Exemple 2.} \(f(x)=x\sin\frac1x\) (\(x\ne0\)) : \(|f(x)|\le|x|\to0\), donc \(f\) se prolonge en une fonction continue en \(0\) avec \(f(0)=0\). Par contre \(\sin\frac1x\) ne se prolonge pas (Exemple 1).
+
+\end{boxexm}
+
+\hypertarget{l3}{%
+\section{3. Théorème des valeurs intermédiaires et théorème des bornes}\label{l3}}
+
+\begin{boxth}
+
+\textbf{Théorème 5 (TVI).} Si \(f\) est continue sur un intervalle \(I\), \(a,b\in I\) et \(y\) est compris entre \(f(a)\) et \(f(b)\), il existe \(c\) compris entre \(a\) et \(b\) avec \(f(c)=y\). Ainsi l\textquotesingle image d\textquotesingle un intervalle par une fonction continue est un intervalle.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve (dichotomie).} Quitte à remplacer \(f\) par \(f-y\) ou \(y-f\), on suppose \(a\lt b\), \(f(a)\le0\le f(b)\). Posons \(a_0=a\), \(b_0=b\) et, à chaque étape, \(m=\frac{a_n+b_n}2\) : si \(f(m)\le0\), \(a_{n+1}=m\), \(b_{n+1}=b_n\) ; sinon \(a_{n+1}=a_n\), \(b_{n+1}=m\). Les suites \((a_n)\) croissante et \((b_n)\) décroissante sont adjacentes (\(b_n-a_n=\frac{b-a}{2^n}\)), de limite commune \(c\) ; \(f(a_n)\le0\le f(b_n)\) et la continuité en \(c\) donnent \(f(c)\le0\le f(c)\) par passage à la limite, donc \(f(c)=0\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 6 (théorème des bornes).} Si \(f\) est continue sur un segment \([a,b]\), elle est bornée et atteint ses bornes. Donc \(f([a,b])=[m,M]\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} \emph{Bornée :} sinon il existe \(x_n\) avec \(|f(x_n)|\ge n\) ; par Bolzano-Weierstrass une extraite \(x_{\varphi(n)}\to c\in[a,b]\), et la continuité donne \(f(x_{\varphi(n)})\to f(c)\), ce qui contredit \(|f(x_{\varphi(n)})|\ge\varphi(n)\to\infty\). \emph{Atteint :} soit \(M=\sup f\) ; il existe \(x_n\) avec \(f(x_n)\to M\) ; une extraite converge vers \(c\in[a,b]\) et \(f(c)=M\). De même pour \(\inf\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 7 (bijection).} Si \(f\) est continue et strictement monotone sur un intervalle \(I\), alors \(f\) est une bijection de \(I\) sur l\textquotesingle intervalle \(f(I)\) et \(f^{-1}\) est continue et de même monotonie.
+
+\end{boxth}
+
+\hypertarget{l9}{%
+\section{Méthodes}\label{l9}}
+
+\begin{boxmeth}
+
+\textbf{Méthode 1 --- Lever une forme indéterminée.}
+
+\begin{enumerate}
+\item
+  \begin{enumerate}
+  \tightlist
+  \item
+    Repérer une forme \(\frac{g(u)-g(0)}{u}\) avec \(u\to0\) : c\textquotesingle est \(g'(0)\) (\(\frac{e^u-1}u\to1\), \(\frac{\ln(1+u)}u\to1\), \(\frac{\sin u}u\to1\), \(\frac{1-\cos u}{u^2}\to\frac12\)).
+  \item
+    Faire apparaître \(u\) \textbf{identique} au numérateur et au dénominateur en multipliant et divisant.
+  \item
+    Conclure en multipliant les limites partielles.
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \tightlist
+  \item
+    Trouver deux fonctions \(g\le f\le h\) au voisinage du point.
+  \item
+    Montrer que \(g\) et \(h\) ont la \textbf{même} limite \(\ell\).
+  \item
+    Conclure \(f\to\ell\). Pour \(|f|\le h\) avec \(h\to0\) : \(f\to0\).
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \tightlist
+  \item
+    Calculer les limites aux bornes ouvertes.
+  \item
+    Si \(f\) prend une valeur strictement plus grande que ces limites, se ramener à un segment \([a,b]\) en dehors duquel \(f\) reste plus petite que cette valeur.
+  \item
+    Sur le segment, \(f\) continue est bornée et \textbf{atteint} ses bornes (Weierstrass) : le maximum obtenu est le maximum global.
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \tightlist
+  \item
+    Vérifier que \(f\) est \textbf{continue et strictement monotone} sur un intervalle \(I\).
+  \item
+    Alors \(f\) réalise une bijection de \(I\) sur l\textquotesingle intervalle \(f(I)\), déterminé par les limites aux bornes.
+  \item
+    La réciproque est continue, de même monotonie ; si \(f'\) ne s\textquotesingle annule pas, \((f^{-1})'(y)=\frac1{f'(f^{-1}(y))}\).
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \tightlist
+  \item
+    Choisir \(u=\varphi(x)\) avec \(\varphi\) continue et préciser la limite de \(u\) (par exemple \(x\to+\infty\Rightarrow u=\frac1x\to0^+\)).
+  \item
+    Réécrire l\textquotesingle expression en \(u\) pour retrouver une limite usuelle.
+  \item
+    Conclure par composition des limites.
+  \end{enumerate}
+\item
+  \textbf{Quotient de polynômes} en \(\pm\infty\) : factoriser le terme dominant ; en un point : factoriser \((x-a)\).
+\item
+  \textbf{Racines} : multiplier par la quantité conjuguée.
+\item
+  \textbf{Taux d\textquotesingle accroissement} : reconnaître \(\frac{f(x)-f(a)}{x-a}\to f'(a)\).
+\item
+  \textbf{Changement de variable} \(u=\frac1x\), \(u=x-a\) pour se ramener à une limite de référence.
+\item
+  \textbf{Croissances comparées} \(\ln\ll x^\alpha\ll e^x\) ; équivalents (produits, quotients seulement).
+\item
+  \textbf{Encadrement} (gendarmes) si des fonctions bornées interviennent.
+\end{enumerate}
+
+\emph{Exemples.} \(\frac{x^2+3x}{2x^2-1}\to\frac12\) en \(+\infty\) ; \(\frac{\sqrt{1+x}-1}x=\frac1{\sqrt{1+x}+1}\to\frac12\) ; \(\frac{\sin x}{x}\to1\) ; \((1+x)^{1/x}=e^{\ln(1+x)/x}\to e\) en \(0\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 2 --- Montrer qu\textquotesingle une limite n\textquotesingle existe pas.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Deux suites \(x_n,x_n'\to a\) avec \(f(x_n)\) et \(f(x_n')\) de limites différentes.
+\item
+  Limites à gauche et à droite différentes.
+\end{enumerate}
+
+\emph{Exemple.} \(\sin\frac1x\) en \(0\) ; \(\frac{|x|}x\) en \(0\) (\(-1\) à gauche, \(1\) à droite).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 3 --- Étudier la continuité (et prolonger).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Sur les intervalles où \(f\) est donnée par une formule usuelle : opérations et composition.
+\item
+  Aux points de raccord : comparer limite à gauche, limite à droite et valeur.
+\item
+  Point où \(f\) n\textquotesingle est pas définie : calculer la limite et prolonger si elle est finie.
+\end{enumerate}
+
+\emph{Exemple.} \(f(x)=\frac{\sin x}x\) (\(x\ne0\)) se prolonge par \(f(0)=1\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 4 --- Prouver l\textquotesingle existence d\textquotesingle une solution à \(f(x)=0\) (TVI).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Vérifier la continuité sur un intervalle.
+\item
+  Trouver \(a,b\) avec \(f(a)f(b)\le0\) (calculer aux extrémités ou en des valeurs simples).
+\item
+  Pour l\textquotesingle unicité : montrer la stricte monotonie (dérivée) ; pour un encadrement : dichotomie.
+\end{enumerate}
+
+\emph{Exemple.} \(x^3+x-1=0\) : \(f(0)=-1\lt 0\lt 1=f(1)\), \(f\) strictement croissante : unique racine dans \(]0,1[\) (\(\approx0{,}682\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 5 --- Point fixe et équations fonctionnelles.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Pour un point fixe : appliquer le TVI à \(g(x)=f(x)-x\).
+\item
+  Pour une équation fonctionnelle continue : établir la relation sur \(\mathbb N\), \(\mathbb Z\), \(\mathbb Q\) puis conclure par densité et continuité.
+\end{enumerate}
+
+\end{boxmeth}
+
+\hypertarget{l4}{%
+\section{4. Exercices types corrigés}\label{l4}}
+
+\begin{boxex}
+
+\hypertarget{limites}{%
+\subsection{1Limites}\label{limites}}
+
+Calculer \(\lim_{x\to0}\frac{1-\cos x}{x^2}\) et \(\lim_{x\to+\infty}\big(\sqrt{x^2+x}-x\big)\).
+
+Solution
+
+\(1-\cos x=2\sin^2\frac x2\), donc \(\frac{1-\cos x}{x^2}=\frac12\Big(\frac{\sin(x/2)}{x/2}\Big)^2\to\frac12\). Ensuite \(\sqrt{x^2+x}-x=\frac x{\sqrt{x^2+x}+x}=\frac1{\sqrt{1+1/x}+1}\to\frac12\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{existence-dune-solution}{%
+\subsection{2Existence d\textquotesingle une solution}\label{existence-dune-solution}}
+
+Montrer que \(\cos x=x\) a une unique solution dans \([0,1]\).
+
+Solution
+
+\(g(x)=\cos x-x\) est continue, \(g(0)=1>0\), \(g(1)=\cos1-1\lt 0\) : le TVI donne une racine ; \(g'(x)=-\sin x-1\lt 0\) sur \([0,1]\) (\(\sin x\ge0\)) : \(g\) strictement décroissante, la racine est unique (\(\approx0{,}739\)) ✓.
+
+\end{boxex}
+
+\hypertarget{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}{%
+\subsubsection{Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)}\label{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}}
+
+\begin{boxex}
+
+\hypertarget{point-fixe}{%
+\subsection{3Point fixe}\label{point-fixe}}
+
+Soit \(f:[0,1]\to[0,1]\) continue. Montrer que \(f\) a un point fixe.
+
+Solution
+
+\(g(x)=f(x)-x\) est continue, \(g(0)=f(0)\ge0\) et \(g(1)=f(1)-1\le0\) : par le TVI, \(g\) s\textquotesingle annule ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{corde-universelle}{%
+\subsection{4Corde universelle}\label{corde-universelle}}
+
+Soit \(f:[0,1]\to\mathbb R\) continue avec \(f(0)=f(1)\). Montrer qu\textquotesingle il existe \(x\in[0,\frac12]\) tel que \(f(x+\frac12)=f(x)\).
+
+Solution
+
+\(g(x)=f(x+\frac12)-f(x)\) est continue sur \([0,\frac12]\) ; \(g(0)=f(\frac12)-f(0)\) et \(g(\frac12)=f(1)-f(\frac12)=f(0)-f(\frac12)=-g(0)\) : \(g(0)\) et \(g(\frac12)\) sont de signes opposés, et le TVI donne un zéro ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{uxe9quation-fonctionnelle-de-cauchy}{%
+\subsection{5Équation fonctionnelle de Cauchy}\label{uxe9quation-fonctionnelle-de-cauchy}}
+
+Soit \(f:\mathbb R\to\mathbb R\) continue avec \(f(x+y)=f(x)+f(y)\). Montrer que \(f(x)=xf(1)\).
+
+Solution
+
+\(f(0)=2f(0)\) donc \(f(0)=0\) ; par récurrence \(f(nx)=nf(x)\) pour \(n\in\mathbb N\), et \(f(-x)=-f(x)\) : cela vaut pour \(n\in\mathbb Z\). Pour \(x=\frac pq\) : \(qf(\frac pq)=f(p)=pf(1)\), donc \(f(\frac pq)=\frac pq f(1)\). Pour \(x\in\mathbb R\), on prend des rationnels \(r_n\to x\) ; la continuité donne \(f(x)=\lim f(r_n)=\lim r_nf(1)=xf(1)\) ✓.
+
+\end{boxex}
+
+\hypertarget{lp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{lp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\lim_{x\to a}f(x)=f(a)\) toujours & Vrai seulement si \(f\) est continue en \(a\) ; la limite ignore la valeur en \(a\). \\
+\(f\) continue sur \(]0,1[\) \(\Rightarrow\) bornée & Faux : \(\frac1x\). Le théorème des bornes exige un \emph{segment}. \\
+TVI sans hypothèse de continuité & \(f(x)=\frac1x\) sur \([-1,1]\) change de signe sans s\textquotesingle annuler (non continue en \(0\)). \\
+\(\lim\sin\frac1x\) existe car \(\sin\) est bornée & Bornée n\textquotesingle implique pas limite : deux suites donnent \(0\) et \(1\). \\
+\(0\times\infty=0\) ; \(1^\infty=1\) & Formes indéterminées : \(x\cdot\frac1x\to1\) ; \((1+\frac1x)^x\to e\). \\
+\(\lim g(f(x))=\lim g\) en \(\lim f\) sans condition & La limite de \(g\) en \(b\) doit exister ; cas pathologique si \(f(x)=b\) pour \(x\) proche de \(a\). \\
+\(f\) dérivable \(\Leftarrow\) continue & \(|x|\) est continue non dérivable en \(0\) ; \(x\sin\frac1x\) est continue non dérivable en \(0\). \\
+Un équivalent s\textquotesingle ajoute : \(f\sim g\Rightarrow f+h\sim g+h\) & Faux ; \(x+1\sim x\) et \(-x\sim-x\) mais \(1\not\sim0\). \\
+\end{longtable}
+
+\hypertarget{l6}{%
+\section{À savoir refaire (checklist de colle)}\label{l6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Caractérisation séquentielle de la limite (les deux sens) ; unicité.
+\item
+  TVI par dichotomie ; théorème des bornes par Bolzano-Weierstrass.
+\item
+  Montrer qu\textquotesingle une limite n\textquotesingle existe pas (suites) ; prolonger par continuité.
+\item
+  Calculer les limites de référence et lever les formes indéterminées.
+\item
+  Point fixe et corde universelle ; équation de Cauchy continue.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de première année (MPSI / PCSI). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\end{document}

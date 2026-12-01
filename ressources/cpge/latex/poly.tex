@@ -1,0 +1,458 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Polynômes}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Division euclidienne, racines et multiplicité, relations coefficients-racines, interpolation de Lagrange, polynômes de Tchebychev. Preuves, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} \(\mathbb K[X]\) avec \(\mathbb K=\mathbb R\) ou \(\mathbb C\). \(\deg(PQ)=\deg P+\deg Q\) ; division : \(A=BQ+R\), \(\deg R\lt \deg B\) ; \(a\) racine \(\iff(X-a)\mid P\) ; racine de multiplicité \(m\) \(\iff P(a)=\dots=P^{(m-1)}(a)=0\ne P^{(m)}(a)\) ; un polynôme de degré \(n\) a au plus \(n\) racines ; \(\mathbb C[X]\) : tout polynôme est scindé.\\
+\textbf{Niveau.} ★ programme ; ★★★ concours.
+
+\end{boxintro}
+
+\hypertarget{p1}{%
+\section{1. Degré et division euclidienne}\label{p1}}
+
+Pour \(P=\sum a_kX^k\ne0\), \(\deg P=\max\{k:a_k\ne0\}\) et \(\deg0=-\infty\). Alors \(\deg(P+Q)\le\max(\deg P,\deg Q)\) et \(\deg(PQ)=\deg P+\deg Q\) (le produit des coefficients dominants n\textquotesingle est pas nul dans un corps). En particulier \(PQ=0\Rightarrow P=0\) ou \(Q=0\).
+
+\begin{boxth}
+
+\textbf{Théorème 1 (division euclidienne).} Pour \(A,B\in\mathbb K[X]\) avec \(B\ne0\), il existe un unique couple \((Q,R)\) tel que \(A=BQ+R\) et \(\deg R\lt \deg B\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} \emph{Unicité.} Si \(BQ+R=BQ'+R'\), alors \(B(Q-Q')=R'-R\) de degré \(\lt \deg B\) ; si \(Q\ne Q'\) le membre de gauche serait de degré \(\ge\deg B\) : donc \(Q=Q'\) puis \(R=R'\). \emph{Existence} par récurrence forte sur \(\deg A\) : si \(\deg A\lt \deg B\), \((0,A)\) convient. Sinon, soit \(\alpha X^m\) et \(\beta X^d\) les termes dominants de \(A\) et \(B\) (\(m\ge d\)) ; \(A_1=A-\frac\alpha\beta X^{m-d}B\) est de degré \(\lt m\), d\textquotesingle où \(A_1=BQ_1+R\), puis \(A=B\big(Q_1+\frac\alpha\beta X^{m-d}\big)+R\). ∎
+
+\end{boxpf}
+
+\hypertarget{p2}{%
+\section{2. Racines et multiplicité}\label{p2}}
+
+\begin{boxth}
+
+\textbf{Proposition 2.} (i) \(P(a)=0\iff(X-a)\mid P\). (ii) Un polynôme non nul de degré \(n\) a au plus \(n\) racines. (iii) Un polynôme qui a une infinité de racines est nul ; deux polynômes qui coïncident en une infinité de points sont égaux.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) \(P=(X-a)Q+r\) avec \(r\) constant ; en évaluant en \(a\) : \(r=P(a)\). (ii) Récurrence sur \(n\) : si \(a_1\) est racine, \(P=(X-a_1)Q\) avec \(\deg Q=n-1\) ; une autre racine \(a\ne a_1\) annule \(Q\) (car \(a-a_1\ne0\)) ; \(Q\) a au plus \(n-1\) racines. (iii) conséquence de (ii). ∎
+
+\end{boxpf}
+
+\begin{boxdf}
+
+\textbf{Définition 3.} \(a\) est racine de multiplicité \(m\ge1\) si \((X-a)^m\mid P\) et \((X-a)^{m+1}\nmid P\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Théorème 4 (caractérisation par les dérivées).} \(a\) est racine de multiplicité \(m\) de \(P\) si et seulement si \(P(a)=P'(a)=\dots=P^{(m-1)}(a)=0\) et \(P^{(m)}(a)\ne0\). (Formule de Taylor : \(P=\sum_{k=0}^{\deg P}\frac{P^{(k)}(a)}{k!}(X-a)^k\).)
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Taylor : \(X^n=((X-a)+a)^n=\sum_k\binom nka^{n-k}(X-a)^k\) par le binôme, et le coefficient de \((X-a)^k\) est \(\frac{(X^n)^{(k)}(a)}{k!}=\binom nka^{n-k}\) ; on conclut par linéarité. Alors \((X-a)^m\mid P\) si et seulement si les coefficients \(\frac{P^{(k)}(a)}{k!}\) sont nuls pour \(k\lt m\), et le premier coefficient non nul est celui d\textquotesingle indice \(m\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} \(P=X^3-3X+2\) : \(P(1)=0\), \(P'(1)=3-3=0\), \(P''(1)=6\ne0\) : \(1\) est racine double, \(P=(X-1)^2(X+2)\) ✓.
+
+\end{boxexm}
+
+\hypertarget{p3}{%
+\section{3. Scindés, relations de Viète, interpolation}\label{p3}}
+
+\begin{boxth}
+
+\textbf{Théorème 5 (d\textquotesingle Alembert-Gauss, admis).} Tout polynôme non constant de \(\mathbb C[X]\) a une racine ; donc il est scindé : \(P=\lambda\prod(X-z_i)\). Dans \(\mathbb R[X]\), les irréductibles sont de degré \(1\) ou de degré \(2\) à discriminant \(\lt 0\).
+
+\end{boxth}
+
+\begin{boxth}
+
+\textbf{Théorème 6 (Viète).} Si \(P=X^n+a_{n-1}X^{n-1}+\dots+a_0=\prod_{i=1}^n(X-x_i)\), alors \(a_{n-k}=(-1)^k\sigma_k\) où \(\sigma_k=\sum_{i_1\lt \dots\lt i_k}x_{i_1}\cdots x_{i_k}\). Ainsi \(\sum x_i=-a_{n-1}\) et \(\prod x_i=(-1)^na_0\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} On développe \(\prod(X-x_i)\) : le coefficient de \(X^{n-k}\) s\textquotesingle obtient en choisissant \(-x_i\) dans \(k\) facteurs et \(X\) dans les autres : \((-1)^k\sigma_k\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 7 (interpolation de Lagrange).} Pour \(x_0,\dots,x_n\) distincts et \(y_0,\dots,y_n\) quelconques, il existe un unique \(P\) de degré \(\le n\) tel que \(P(x_i)=y_i\) : \(P=\sum_iy_iL_i\) avec \(L_i=\prod_{j\ne i}\frac{X-x_j}{x_i-x_j}\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} \(L_i(x_k)=\delta_{ik}\) donc \(P=\sum y_iL_i\) convient. Si \(P,Q\) conviennent, \(P-Q\) de degré \(\le n\) a \(n+1\) racines : il est nul (Proposition 2). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 2.} Le polynôme de degré \(\le2\) passant par \((0,1),(1,3),(2,11)\) est \(3X^2-X+1\) (contrôle : \(P(1)=3\), \(P(2)=12-2+1=11\) ✓).
+
+\end{boxexm}
+
+\hypertarget{p9}{%
+\section{Méthodes}\label{p9}}
+
+\begin{boxmeth}
+
+\textbf{Méthode 1 --- Déterminer un reste de division.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(A=BQ+R\) avec \(\deg R\lt \deg B\).
+\item
+  Évaluer en les racines de \(B\) (ou en la racine double et sa dérivée).
+\item
+  Résoudre le système en les coefficients de \(R\).
+\end{enumerate}
+
+\emph{Exemple.} Exercice 1 (\(X^n\) par \((X-1)(X-2)\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 2 --- Factoriser un polynôme.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Chercher une racine évidente (\(0,\pm1,\pm2\), diviseurs du terme constant).
+\item
+  Diviser par \((X-a)\) (schéma de Horner).
+\item
+  Recommencer sur le quotient ; sur \(\mathbb R\), regrouper les racines conjuguées.
+\end{enumerate}
+
+\emph{Exemple.} \(X^3-6X^2+11X-6\) : \(P(1)=0\), Horner : \(X^2-5X+6=(X-2)(X-3)\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 3 --- Trouver les polynômes vérifiant une équation fonctionnelle.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Déterminer le \textbf{degré} par comparaison des termes dominants.
+\item
+  Écrire \(P\) avec des coefficients inconnus.
+\item
+  Identifier les coefficients ; vérifier la réciproque.
+\end{enumerate}
+
+\emph{Exemple.} \(P(X+1)-P(X)=X\) : degré \(2\), \(P=\frac{X^2}2-\frac X2+c\) ; contrôle \(P(2)-P(1)=1\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 4 --- Étudier les racines multiples.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer \(P'\) ; \(a\) racine de multiplicité \(\ge2\) si \(P(a)=P'(a)=0\).
+\item
+  Plus généralement \(\gcd(P,P')\) rassemble les racines multiples.
+\end{enumerate}
+
+\emph{Exemple.} \(X^3-3X+2\) et \(3X^2-3\) ont \(X-1\) pour pgcd : \(1\) est racine double.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 5 --- Utiliser les relations de Viète.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(\sigma_1,\sigma_2,\dots\) avec les coefficients.
+\item
+  Exprimer la quantité demandée avec \(\sigma_k\) (ex. \(\sum x_i^2=\sigma_1^2-2\sigma_2\)).
+\end{enumerate}
+
+\emph{Exemple.} Exercice 2.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 6 --- Diviser rapidement par \(X-a\) (schéma de Horner).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire les coefficients de \(P\) par degrés décroissants (avec les \(0\) des termes absents).
+\item
+  Recopier le premier coefficient ; puis chaque nouveau nombre est \textbf{(nombre précédent)\(\times a\) + (coefficient suivant)}.
+\item
+  Les nombres obtenus sont les coefficients du quotient ; le dernier est le reste, égal à \(P(a)\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(P=X^4-3X^2+X+5\), \(a=2\) : coefficients \(1,0,-3,1,5\) donnent \(1,\ 2,\ 1,\ 3,\ 11\). Quotient \(X^3+2X^2+X+3\), reste \(11\). Contrôle : \(P(2)=16-12+2+5=11\) ✓.\\
+\emph{À éviter.} Oublier les coefficients nuls, ou diviser par \(X+a\) avec le mauvais signe (pour \(X+2\), prendre \(a=-2\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 7 --- Interpolation de Lagrange.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Pour des points d\textquotesingle abscisses distinctes \(x_0,\dots,x_n\), former \(L_i=\prod_{j\ne i}\frac{X-x_j}{x_i-x_j}\) (valeur \(1\) en \(x_i\), \(0\) aux autres).
+\item
+  Le polynôme cherché, de degré \(\le n\), est \(P=\sum_iy_iL_i\).
+\item
+  Unicité : deux polynômes de degré \(\le n\) prenant les mêmes \(n+1\) valeurs ont une différence de degré \(\le n\) avec \(n+1\) racines, donc nulle.
+\end{enumerate}
+
+\emph{Exemple chiffré.} Points \((-1,2)\), \((0,1)\), \((1,4)\) : \(L_{-1}=\frac{X(X-1)}2\), \(L_0=1-X^2\), \(L_1=\frac{X(X+1)}2\) et \(P=X(X-1)+1-X^2+2X(X+1)=2X^2+X+1\). Contrôle : \(P(-1)=2\), \(P(0)=1\), \(P(1)=4\) ✓.\\
+\emph{À éviter.} Chercher un polynôme de degré \(\le n\) avec \(n+2\) conditions sans vérifier la compatibilité.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 8 --- Factoriser dans \(\mathbb R[X]\) en passant par \(\mathbb C\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Trouver les racines complexes de \(P\) (racines \(n\)-ièmes, discriminant\ldots).
+\item
+  Si \(P\in\mathbb R[X]\), les racines non réelles vont \textbf{par paires conjuguées}.
+\item
+  Regrouper \((X-z)(X-\bar z)=X^2-2\operatorname{Re}(z)X+|z|^2\in\mathbb R[X]\).
+\item
+  Les facteurs irréductibles réels sont de degré \(1\) ou \(2\) (discriminant \(\lt 0\)).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(X^4+1\) a pour racines \(e^{i\pi/4},e^{3i\pi/4},e^{-3i\pi/4},e^{-i\pi/4}\) ; en regroupant : \(X^4+1=(X^2-\sqrt2X+1)(X^2+\sqrt2X+1)\). Contrôle : \((X^2+1)^2-2X^2=X^4+1\) ✓ ; en \(X=1\) : \((2-\sqrt2)(2+\sqrt2)=2=1+1\) ✓.\\
+\emph{À éviter.} Laisser un facteur de degré \(2\) de discriminant \(\ge0\) (il se factorise encore).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 9 --- Décomposer une fraction rationnelle en éléments simples (pôles simples).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Si \(\deg P\ge\deg Q\), effectuer la division euclidienne : partie entière.
+\item
+  Factoriser \(Q\) et écrire \(\frac PQ=\sum\frac{A_i}{X-a_i}\).
+\item
+  Pour un pôle simple \(a\) : \(A=\frac{P(a)}{Q'(a)}\), ou « multiplier par \(X-a\) et évaluer en \(a\) ».
+\item
+  Contrôler en évaluant en une valeur numérique.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\frac{3X+5}{(X+1)(X+2)}\) : en \(-1\), \(\frac{-3+5}{-1+2}=2\) ; en \(-2\), \(\frac{-6+5}{-2+1}=1\) ; donc \(\frac2{X+1}+\frac1{X+2}\). Contrôle en \(X=0\) : \(\frac52=2+\frac12\) ✓.\\
+\emph{À éviter.} Décomposer sans avoir fait la division quand le degré du numérateur est \(\ge\) celui du dénominateur.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 10 --- Montrer qu\textquotesingle un polynôme a toutes ses racines réelles (Rolle).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Partir d\textquotesingle un polynôme \(P\) ayant \(n\) racines réelles \textbf{comptées avec multiplicité}.
+\item
+  Entre deux racines consécutives distinctes, Rolle donne une racine de \(P'\) ; une racine de multiplicité \(m\) de \(P\) est de multiplicité \(m-1\) pour \(P'\).
+\item
+  Compter : \(P'\) a au moins \(n-1\) racines réelles ; or \(\deg P'=n-1\) ; donc toutes ses racines sont réelles et le compte est exact.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(P=(X^2-1)^3\) a \(\pm1\) pour racines triples ; \(P^{(3)}=120X^3-72X\) a \(3\) racines réelles distinctes \(0\), \(\pm\sqrt{0{,}6}\approx\pm0{,}775\), toutes dans \(]-1,1[\). Contrôle : \(120\cdot0{,}6^{3/2}-72\sqrt{0{,}6}=\sqrt{0{,}6}(72-72)=0\) ✓.\\
+\emph{À éviter.} Compter les racines sans tenir compte des multiplicités.
+
+\end{boxmeth}
+
+\hypertarget{quelle-muxe9thode-choisir}{%
+\subsection{Quelle méthode choisir ?}\label{quelle-muxe9thode-choisir}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Si l\textquotesingle énoncé demande\ldots{} & Réflexe \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+le reste de la division par un polynôme de degré \(d\) & \(R\) de degré \(\lt d\), évaluer en les racines du diviseur (Méthode 1) \\
+le quotient par \(X-a\) & schéma de Horner (Méthode 6) \\
+factoriser, trouver les racines & racine évidente, \(\mathbb C\) puis regroupement (Méthodes 2, 8) \\
+un polynôme prenant des valeurs données & Lagrange (Méthode 7) \\
+« \(P(a)=0\) et multiplicité » & dériver : \(P(a)=P'(a)=\dots=0\) (Méthode 4) \\
+une équation fonctionnelle sur les polynômes & degré, coefficient dominant, racines (Méthode 3) \\
+toutes les racines sont-elles réelles ? & Rolle et comptage des multiplicités (Méthode 10) \\
+une fraction \(\frac PQ\) à intégrer ou sommer & éléments simples (Méthode 9) \\
+\end{longtable}
+
+\hypertarget{p4}{%
+\section{4. Exercices types corrigés}\label{p4}}
+
+\begin{boxex}
+
+\hypertarget{reste-dune-division}{%
+\subsection{1Reste d\textquotesingle une division}\label{reste-dune-division}}
+
+Déterminer le reste de \(X^n\) dans la division par \((X-1)(X-2)\).
+
+Solution
+
+Le reste est \(R=aX+b\) ; en évaluant \(X^n=(X-1)(X-2)Q+R\) en \(1\) et \(2\) : \(a+b=1\) et \(2a+b=2^n\), d\textquotesingle où \(R=(2^n-1)X+2-2^n\) ✓ (contrôle \(n=2\) : \(X^2=(X-1)(X-2)+3X-2\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{sommes-de-carruxe9s-de-racines}{%
+\subsection{2Sommes de carrés de racines}\label{sommes-de-carruxe9s-de-racines}}
+
+Soit \(x_1,x_2,x_3\) les racines de \(X^3-6X^2+11X-6\). Calculer \(\sum x_i^2\).
+
+Solution
+
+Viète : \(\sigma_1=6\), \(\sigma_2=11\). Donc \(\sum x_i^2=\sigma_1^2-2\sigma_2=36-22=14\) ✓ (les racines sont \(1,2,3\) : \(1+4+9=14\)).
+
+\end{boxex}
+
+\hypertarget{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}{%
+\subsubsection{Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)}\label{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}}
+
+\begin{boxex}
+
+\hypertarget{polynuxf4mes-de-tchebychev}{%
+\subsection{3Polynômes de Tchebychev}\label{polynuxf4mes-de-tchebychev}}
+
+Soit \(T_0=1\), \(T_1=X\), \(T_{n+1}=2XT_n-T_{n-1}\). Montrer \(T_n(\cos\theta)=\cos n\theta\), que \(T_n\) est de degré \(n\) de coefficient dominant \(2^{n-1}\) (\(n\ge1\)) et que ses racines sont \(\cos\frac{(2k+1)\pi}{2n}\), \(0\le k\lt n\).
+
+Solution
+
+\(\cos(n+1)\theta+\cos(n-1)\theta=2\cos\theta\cos n\theta\) donne la récurrence, d\textquotesingle où \(T_n(\cos\theta)=\cos n\theta\) par récurrence double. Degré et coefficient dominant : \(2X\cdot2^{n-1}X^n=2^nX^{n+1}\). Les \(n\) nombres \(\cos\frac{(2k+1)\pi}{2n}\) (angles distincts dans \(]0,\pi[\), où \(\cos\) est injectif) annulent \(T_n\) car \(\cos\frac{(2k+1)\pi}2=0\) ; avec \(\deg T_n=n\), ce sont toutes les racines ✓. Contrôle : \(T_4=8X^4-8X^2+1\).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{duxe9rivuxe9e-dun-polynuxf4me-uxe0-racines-ruxe9elles}{%
+\subsection{4Dérivée d\textquotesingle un polynôme à racines réelles}\label{duxe9rivuxe9e-dun-polynuxf4me-uxe0-racines-ruxe9elles}}
+
+Si \(P\in\mathbb R[X]\) de degré \(n\ge2\) a toutes ses racines réelles (comptées avec multiplicité), montrer qu\textquotesingle il en est de même de \(P'\).
+
+Solution
+
+Soit \(x_1\lt \dots\lt x_k\) les racines distinctes, de multiplicités \(m_i\) avec \(\sum m_i=n\). Chaque \(x_i\) est racine de \(P'\) de multiplicité \(m_i-1\) (Théorème 4). De plus, le théorème de Rolle donne une racine de \(P'\) dans chaque \(]x_i,x_{i+1}[\) : \(k-1\) racines supplémentaires, distinctes des précédentes. Au total \(\sum(m_i-1)+(k-1)=n-1=\deg P'\) : toutes les racines de \(P'\) sont réelles ✓. Contrôle : \(P=(X-1)^2(X+2)\), \(P'=3X^2-3=3(X-1)(X+1)\), racines \(1\) (double de \(P\)) et \(-1\in]-2,1[\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{factorisation-sur-mathbb-r}{%
+\subsection{\texorpdfstring{5Factorisation sur \(\mathbb R\)}{5Factorisation sur \textbackslash mathbb R}}\label{factorisation-sur-mathbb-r}}
+
+Factoriser \(X^4+1\) dans \(\mathbb R[X]\).
+
+Solution
+
+\(X^4+1=(X^2+1)^2-2X^2=(X^2-\sqrt2X+1)(X^2+\sqrt2X+1)\) ✓ ; les discriminants valent \(2-4=-2\lt 0\) : facteurs irréductibles. Dans \(\mathbb C\), les racines sont \(e^{i(2k+1)\pi/4}\).
+
+\end{boxex}
+
+\hypertarget{pp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{pp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\deg(P+Q)=\max(\deg P,\deg Q)\) & Seulement \(\le\) : \((X^2+X)+(-X^2)\) est de degré \(1\). \\
+\(P(a)=0\Rightarrow(X-a)^2\mid P\) & Seulement \((X-a)\mid P\) ; multiplicité \(2\) si de plus \(P'(a)=0\). \\
+Un polynôme de degré \(n\) a \(n\) racines réelles & \(n\) racines \emph{complexes} comptées avec multiplicité ; \(X^2+1\) n\textquotesingle en a aucune réelle. \\
+Le reste de \(A\) par \(B\) a pour degré \(\deg B\) & \(\deg R\lt \deg B\) strictement. \\
+\(P\) est nul s\textquotesingle il a \(n\) racines & Il faut une infinité (ou plus que \(\deg P\)) de racines. \\
+Irréductibles de \(\mathbb R[X]\) : degré \(\le2\) quelconque & Degré \(1\), ou degré \(2\) de discriminant \(\lt 0\) ; sur \(\mathbb C\), degré \(1\) seulement. \\
+Racine multiple de \(P\) \(\Rightarrow\) racine de \(P'\) de même multiplicité & La multiplicité baisse de \(1\) : \(m_P(a)=m_{P'}(a)+1\). \\
+Les relations de Viète valent sans hypothèse & Il faut \(P\) scindé (valable sur \(\mathbb C\)), unitaire ; sinon diviser par \(a_n\). \\
+\end{longtable}
+
+\hypertarget{p6}{%
+\section{À savoir refaire (checklist de colle)}\label{p6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Division euclidienne (existence par récurrence sur le degré, unicité).
+\item
+  « \(a\) racine \(\iff X-a\) divise » et « au plus \(\deg P\) racines ».
+\item
+  Caractérisation de la multiplicité par les dérivées (Taylor).
+\item
+  Viète par développement ; Lagrange (existence et unicité).
+\item
+  Calculer un reste par évaluation en des racines du diviseur.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de première année (MPSI / PCSI). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\end{document}

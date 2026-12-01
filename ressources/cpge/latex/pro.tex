@@ -1,0 +1,516 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Probabilités sur un univers fini}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Espace probabilisé fini, conditionnement, formules des probabilités composées et totales, Bayes, indépendance, variables aléatoires, espérance, variance, lois usuelles, Markov et Tchebychev. Preuves, 10 méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\) ; \(P(A|B)=\frac{P(A\cap B)}{P(B)}\) ; probabilités totales \(P(A)=\sum P(A|B_i)P(B_i)\) ; Bayes \(P(B_i|A)=\frac{P(A|B_i)P(B_i)}{P(A)}\) ; indépendance \(P(A\cap B)=P(A)P(B)\). \(E(X)=\sum xP(X=x)\) linéaire ; \(V(X)=E(X^2)-E(X)^2\) ; \(X\sim\mathcal B(n,p)\) : \(E=np\), \(V=np(1-p)\) ; Markov, Bienaymé-Tchebychev \(P(|X-E(X)|\ge\varepsilon)\le\frac{V(X)}{\varepsilon^2}\).\\
+\textbf{Niveau.} ★ programme ; ★★★ concours. Les preuves sont exigibles.
+
+\end{boxintro}
+
+\hypertarget{b1}{%
+\section{1. Espace probabilisé fini}\label{b1}}
+
+\begin{boxdf}
+
+\textbf{Définition 1.} Un \textbf{univers} \(\Omega\) est un ensemble fini ; les \textbf{événements} sont les parties de \(\Omega\). Une \textbf{probabilité} sur \(\Omega\) est une application \(P:\mathcal P(\Omega)\to[0,1]\) avec \(P(\Omega)=1\) et \(P(A\cup B)=P(A)+P(B)\) si \(A\cap B=\varnothing\). Elle est entièrement déterminée par les \(p_\omega=P(\{\omega\})\) (positifs de somme \(1\)) : \(P(A)=\sum_{\omega\in A}p_\omega\). \textbf{Équiprobabilité} : \(P(A)=\frac{|A|}{|\Omega|}\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 2.} (i) \(P(\overline A)=1-P(A)\), \(P(\varnothing)=0\). (ii) \(A\subset B\Rightarrow P(A)\le P(B)\). (iii) \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\). (iv) Pour \(A_1,\dots,A_n\) : \(P\big(\bigcup A_i\big)\le\sum P(A_i)\) (\textbf{sous-additivité}) ; et formule du crible. (v) Si \((B_i)\) est un \textbf{système complet d\textquotesingle événements} (partition de \(\Omega\)), \(P(A)=\sum_iP(A\cap B_i)\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) \(1=P(A\cup\overline A)=P(A)+P(\overline A)\). (ii) \(P(B)=P(A)+P(B\setminus A)\ge P(A)\). (iii) \(A\cup B=A\sqcup(B\setminus A)\) et \(B=(B\setminus A)\sqcup(A\cap B)\) : \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\). (iv) récurrence avec (iii) ; le crible est le Théorème du chapitre « Dénombrement » appliqué aux probabilités (l\textquotesingle additivité fait passer les cardinaux aux probabilités). (v) \(A=\bigsqcup(A\cap B_i)\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} Deux dés équilibrés, \(\Omega=\{1,\dots,6\}^2\) (\(36\) issues équiprobables) : \(P(\text{somme}=7)=\frac6{36}=\frac16\) ; \(P(\max=4)=\frac7{36}\) (couples \((4,j)\) et \((i,4)\) avec \(i,j\le4\) : \(4+4-1=7\)) ; \(P(\text{au moins un }6)=1-\frac{25}{36}=\frac{11}{36}\).
+
+\end{boxexm}
+
+\hypertarget{b2}{%
+\section{2. Conditionnement et indépendance}\label{b2}}
+
+\begin{boxdf}
+
+\textbf{Définition 3.} Si \(P(B)>0\), la probabilité de \(A\) \textbf{sachant} \(B\) est \(P_B(A)=P(A|B)=\frac{P(A\cap B)}{P(B)}\) ; \(P_B\) est une probabilité sur \(\Omega\). Deux événements \(A,B\) sont \textbf{indépendants} si \(P(A\cap B)=P(A)P(B)\) ; \(A_1,\dots,A_n\) sont \textbf{mutuellement indépendants} si pour toute sous-famille \(I\) : \(P\big(\bigcap_{i\in I}A_i\big)=\prod_{i\in I}P(A_i)\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Théorème 4.} (i) \textbf{Probabilités composées} : \(P(A_1\cap\dots\cap A_n)=P(A_1)P(A_2|A_1)\cdots P(A_n|A_1\cap\dots\cap A_{n-1})\) (si le conditionnement a un sens). (ii) \textbf{Probabilités totales} : pour un système complet \((B_i)\) avec \(P(B_i)>0\) : \(P(A)=\sum_iP(A|B_i)P(B_i)\). (iii) \textbf{Formule de Bayes} : \(P(B_j|A)=\frac{P(A|B_j)P(B_j)}{\sum_iP(A|B_i)P(B_i)}\) si \(P(A)>0\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) Récurrence : \(P(A_1\cap\dots\cap A_n)=P(A_n|A_1\cap\dots\cap A_{n-1})P(A_1\cap\dots\cap A_{n-1})\) par définition. (ii) \(P(A)=\sum_iP(A\cap B_i)=\sum_iP(A|B_i)P(B_i)\) (Proposition 2 (v)). (iii) \(P(B_j|A)=\frac{P(A\cap B_j)}{P(A)}\) avec \(P(A\cap B_j)=P(A|B_j)P(B_j)\) et \(P(A)\) donné par (ii). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Proposition 5.} Si \(A,B\) sont indépendants, alors \(A\) et \(\overline B\), \(\overline A\) et \(B\), \(\overline A\) et \(\overline B\) le sont aussi. Si \(P(B)>0\) : \(A,B\) indépendants \(\iff P(A|B)=P(A)\). L\textquotesingle indépendance \textbf{deux à deux} n\textquotesingle entraîne pas l\textquotesingle indépendance mutuelle.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} \(P(A\cap\overline B)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)P(\overline B)\) ; on échange les rôles pour les autres. L\textquotesingle équivalence avec \(P(A|B)=P(A)\) est la définition. Contre-exemple : deux pièces équilibrées ; \(A\) : pile au premier lancer, \(B\) : pile au deuxième, \(C\) : les deux résultats sont identiques. Alors \(P(A\cap B)=\frac14=P(A)P(B)\), de même pour les autres paires, mais \(P(A\cap B\cap C)=\frac14\ne\frac18\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 2 (Bayes).} Une maladie touche \(1\,\%\) de la population ; un test est positif avec probabilité \(0{,}95\) chez un malade et \(0{,}10\) chez un non-malade. Alors \(P(+)=0{,}95\cdot0{,}01+0{,}10\cdot0{,}99=0{,}1085\) et \(P(M|+)=\frac{0{,}0095}{0{,}1085}=\frac{19}{217}\approx0{,}0876\) : un test positif ne donne que \(8{,}8\,\%\) de chances d\textquotesingle être malade. \emph{Contrôle :} \(P(\overline M|+)=\frac{0{,}099}{0{,}1085}=\frac{198}{217}\) et \(\frac{19+198}{217}=1\) ✓. Urnes : \(U_1\) (\(3\) rouges, \(2\) bleues), \(U_2\) (\(1\) rouge, \(4\) bleues), choisie au hasard : \(P(R)=\frac12\cdot\frac35+\frac12\cdot\frac15=\frac25\) et \(P(U_1|R)=\frac{3/10}{2/5}=\frac34\).
+
+\end{boxexm}
+
+\hypertarget{b3}{%
+\section{3. Variables aléatoires}\label{b3}}
+
+\begin{boxdf}
+
+\textbf{Définition 6.} Une \textbf{variable aléatoire} (réelle) est une application \(X:\Omega\to\mathbb R\) ; sa \textbf{loi} est la donnée de \(P(X=x)\) pour \(x\in X(\Omega)\) (somme \(1\)). \textbf{Espérance} : \(E(X)=\sum_{x\in X(\Omega)}xP(X=x)=\sum_\omega X(\omega)p_\omega\) ; \textbf{variance} : \(V(X)=E\big((X-E(X))^2\big)\) ; écart-type \(\sigma(X)=\sqrt{V(X)}\). Deux variables \(X,Y\) sont \textbf{indépendantes} si \(P(X=x,Y=y)=P(X=x)P(Y=y)\) pour tout \((x,y)\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Théorème 7.} (i) \(E\) est \textbf{linéaire} et croissante. (ii) \textbf{Transfert} : \(E(g(X))=\sum_xg(x)P(X=x)\). (iii) \textbf{Koenig-Huygens} : \(V(X)=E(X^2)-E(X)^2\) ; \(V(aX+b)=a^2V(X)\). (iv) Si \(X,Y\) sont indépendantes : \(E(XY)=E(X)E(Y)\) et \(V(X+Y)=V(X)+V(Y)\) (pour \(n\) variables deux à deux indépendantes, la variance de la somme est la somme des variances).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) \(E(X+Y)=\sum_\omega(X+Y)(\omega)p_\omega\) ; linéarité de la somme. (ii) On regroupe les \(\omega\) selon la valeur de \(X\). (iii) \(V(X)=E(X^2-2E(X)X+E(X)^2)=E(X^2)-E(X)^2\) ; \(V(aX+b)=E(a^2(X-E(X))^2)\). (iv) \(E(XY)=\sum_{x,y}xyP(X=x)P(Y=y)=E(X)E(Y)\). Avec Koenig-Huygens : \(V(X+Y)=E(X^2)+2E(XY)+E(Y^2)-(E(X)+E(Y))^2=V(X)+V(Y)+2\big(E(XY)-E(X)E(Y)\big)=V(X)+V(Y)\). ∎
+
+\end{boxpf}
+
+\begin{boxdf}
+
+\textbf{Lois usuelles.} \(\mathcal U(\{1,\dots,n\})\) : \(P(X=k)=\frac1n\), \(E=\frac{n+1}2\), \(V=\frac{n^2-1}{12}\). \textbf{Bernoulli} \(\mathcal B(p)\) : \(P(X=1)=p\), \(P(X=0)=1-p\), \(E=p\), \(V=p(1-p)\). \textbf{Binomiale} \(\mathcal B(n,p)\) : \(P(X=k)=\binom nkp^k(1-p)^{n-k}\), nombre de succès de \(n\) épreuves de Bernoulli indépendantes de paramètre \(p\) ; \(E=np\), \(V=np(1-p)\).
+
+\end{boxdf}
+
+\begin{boxpf}
+
+\textbf{Preuve (binomiale).} \(X=X_1+\dots+X_n\) avec \(X_i\sim\mathcal B(p)\) indépendantes : \(E=np\) par linéarité, \(V=np(1-p)\) par (iv). Vérification directe de l\textquotesingle espérance : \(\sum_kk\binom nkp^kq^{n-k}=n\sum_k\binom{n-1}{k-1}p^kq^{n-k}=np(p+q)^{n-1}=np\) (formule du capitaine). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 8 (inégalités).} Pour \(X\ge0\) et \(a>0\) : \textbf{Markov} \(P(X\ge a)\le\frac{E(X)}a\). Pour \(X\) quelconque et \(\varepsilon>0\) : \textbf{Bienaymé-Tchebychev} \(P\big(|X-E(X)|\ge\varepsilon\big)\le\frac{V(X)}{\varepsilon^2}\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Markov : \(E(X)\ge E(a\mathbf 1_{X\ge a})=aP(X\ge a)\) car \(X\ge a\mathbf 1_{X\ge a}\). Tchebychev : appliquer Markov à \((X-E(X))^2\) avec \(a=\varepsilon^2\) : \(P(|X-E(X)|\ge\varepsilon)=P((X-E(X))^2\ge\varepsilon^2)\le\frac{V(X)}{\varepsilon^2}\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 3.} \(X\) = résultat d\textquotesingle un dé : \(E=\frac72\), \(E(X^2)=\frac{91}6\), \(V=\frac{91}6-\frac{49}4=\frac{35}{12}\). \(X\sim\mathcal B(10,0{,}3)\) : \(P(X=3)=\binom{10}30{,}3^30{,}7^7\approx0{,}2668\), \(E=3\), \(V=2{,}1\). Pièce équilibrée lancée \(n=1000\) fois, \(S\) = nombre de piles : \(E=500\), \(V=250\) et Tchebychev donne \(P(|S-500|\ge50)\le\frac{250}{2500}=0{,}1\) (la vraie valeur est \(\approx0{,}0016\), plus petite ; la borne est valide mais grossière).
+
+\end{boxexm}
+
+\hypertarget{b9}{%
+\section{Méthodes}\label{b9}}
+
+\begin{boxmeth}
+
+\textbf{Méthode 1 --- Modéliser : univers, probabilité, équiprobabilité.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Décrire l\textquotesingle expérience et choisir un univers \(\Omega\) dont les issues sont \textbf{équiprobables} si possible (tirages numérotés, dés discernables).
+\item
+  Traduire l\textquotesingle événement par un ensemble d\textquotesingle issues ; calculer \(\frac{|A|}{|\Omega|}\) par dénombrement.
+\item
+  Si l\textquotesingle équiprobabilité est fausse (sommes de dés), revenir à l\textquotesingle univers fin (couples).
+\end{enumerate}
+
+\emph{Exemple chiffré.} Deux dés : \(P(\text{somme}=7)=\frac6{36}=\frac16\) ; \(P(\text{somme}\ge10)=\frac{3+2+1}{36}=\frac16\) ; avec l\textquotesingle univers « somme \(\in\{2,\dots,12\}\) » (non équiprobable) on se trompe.\\
+\emph{À éviter.} Considérer les sommes comme équiprobables.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 2 --- Arbre pondéré et probabilités composées.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Dessiner l\textquotesingle arbre : chaque branche porte une probabilité \textbf{conditionnelle}.
+\item
+  La probabilité d\textquotesingle un chemin est le \textbf{produit} des probabilités des branches.
+\item
+  La probabilité d\textquotesingle un événement est la \textbf{somme} des chemins qui le réalisent.
+\end{enumerate}
+
+\emph{Exemple chiffré.} On tire sans remise deux boules d\textquotesingle une urne (\(3\) rouges, \(2\) bleues) : \(P(RR)=\frac35\cdot\frac24=\frac3{10}\), \(P(BB)=\frac25\cdot\frac14=\frac1{10}\), \(P(\text{couleurs différentes})=1-\frac3{10}-\frac1{10}=\frac35\). Contrôle par dénombrement : \(\frac{3\cdot2\cdot2}{5\cdot4}=\frac35\) ✓.\\
+\emph{À éviter.} Oublier de conditionner (remise ou non).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 3 --- Formule des probabilités totales.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Choisir un système complet \((B_i)\) « naturel » (ce qui se passe au premier tirage, quelle urne, quelle machine).
+\item
+  Écrire \(P(A)=\sum P(A|B_i)P(B_i)\).
+\item
+  Vérifier que \(\sum P(B_i)=1\) et que les \(B_i\) sont disjoints.
+\end{enumerate}
+
+\emph{Exemple chiffré.} Deux urnes \(U_1\) (\(3\) R, \(2\) B) et \(U_2\) (\(1\) R, \(4\) B), choisie au hasard : \(P(R)=\frac12\cdot\frac35+\frac12\cdot\frac15=\frac25\).\\
+\emph{À éviter.} Prendre des \(B_i\) qui ne recouvrent pas \(\Omega\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 4 --- Formule de Bayes (probabilité d\textquotesingle une cause).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Identifier la « cause » (système complet \((B_i)\)) et l\textquotesingle« effet » observé \(A\).
+\item
+  Calculer \(P(A\cap B_j)=P(A|B_j)P(B_j)\) et \(P(A)=\sum_i\dots\) (probabilités totales).
+\item
+  Diviser : \(P(B_j|A)\). Contrôler que \(\sum_jP(B_j|A)=1\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} Test médical (Exemple 2) : \(P(M|+)=\frac{0{,}0095}{0{,}1085}=\frac{19}{217}\approx8{,}8\,\%\). Avec la prévalence \(10\,\%\) : \(\frac{0{,}095}{0{,}095+0{,}09}=\frac{19}{37}\approx51\,\%\).\\
+\emph{À éviter.} Confondre \(P(A|B)\) et \(P(B|A)\) (« biais du procureur »).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 5 --- Montrer ou réfuter une indépendance.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer \(P(A)\), \(P(B)\) et \(P(A\cap B)\).
+\item
+  Comparer \(P(A\cap B)\) et \(P(A)P(B)\) ; pour plusieurs événements, tester \textbf{toutes} les sous-familles.
+\item
+  Dans une épreuve répétée, l\textquotesingle indépendance vient du modèle ; la conclusion n\textquotesingle est \emph{pas} automatique entre événements « liés » par une somme ou un maximum.
+\end{enumerate}
+
+\emph{Exemple chiffré.} Deux dés, \(A\) : « premier dé pair », \(B\) : « somme paire » : \(P(A)=\frac12\), \(P(B)=\frac12\), \(P(A\cap B)=\frac9{36}=\frac14\) : indépendants. \(C\) : « somme \(=7\) » et \(A\) : \(P(C)=\frac16\), \(P(A\cap C)=\frac3{36}=\frac1{12}=\frac12\cdot\frac16\) : indépendants aussi (alors que \(A\cap C\ne\varnothing\)).\\
+\emph{À éviter.} Confondre « incompatibles » (\(A\cap B=\varnothing\)) et « indépendants ».
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 6 --- Déterminer la loi d\textquotesingle une variable.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Déterminer les valeurs possibles \(X(\Omega)\).
+\item
+  Pour chaque valeur \(x\) calculer \(P(X=x)\) (dénombrement, arbre).
+\item
+  Vérifier \(\sum P(X=x)=1\) ; calculer \(E\) et \(V\) par la définition ou par les lois usuelles.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(X=\max\) de deux dés : \(P(X=k)=\frac{2k-1}{36}\) (\(k=1,\dots,6\)) ; somme \(=\frac{1+3+5+7+9+11}{36}=1\) ; \(E(X)=\frac{1+6+15+28+45+66}{36}=\frac{161}{36}\approx4{,}47\).\\
+\emph{À éviter.} Oublier une valeur de \(X(\Omega)\) de probabilité faible.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 7 --- Espérance par linéarité et indicatrices.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(X=\sum_i\mathbf 1_{A_i}\) (compteur d\textquotesingle événements).
+\item
+  \(E(X)=\sum_iP(A_i)\) : \textbf{aucune indépendance requise}.
+\item
+  Pour la variance : \(E(X^2)=\sum_iP(A_i)+\sum_{i\ne j}P(A_i\cap A_j)\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} Nombre de points fixes d\textquotesingle une permutation aléatoire de \(\{1,\dots,n\}\) : \(X=\sum_i\mathbf 1_{\sigma(i)=i}\) et \(P(\sigma(i)=i)=\frac1n\), donc \(E(X)=1\) pour tout \(n\). Contrôle \(n=4\) : la moyenne des points fixes sur les \(24\) permutations est \(\frac{24}{24}=1\) ✓.\\
+\emph{À éviter.} Utiliser \(E(XY)=E(X)E(Y)\) sans indépendance.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 8 --- Calculer une variance.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer \(E(X)\) et \(E(X^2)\) (formule de transfert).
+\item
+  \(V(X)=E(X^2)-E(X)^2\).
+\item
+  Pour une somme de variables indépendantes : additionner les variances ; sinon passer par \(E(X^2)\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} Dé : \(E=\frac72\), \(E(X^2)=\frac{1+4+9+16+25+36}6=\frac{91}6\), \(V=\frac{91}6-\frac{49}4=\frac{35}{12}\) ; formule uniforme \(\frac{n^2-1}{12}=\frac{35}{12}\) ✓. Somme de \(2\) dés : \(V=\frac{35}6\).\\
+\emph{À éviter.} \(V(X+Y)=V(X)+V(Y)\) sans indépendance ; \(V(2X)=2V(X)\) (c\textquotesingle est \(4V(X)\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 9 --- Reconnaître une loi binomiale.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Vérifier : \(n\) épreuves \textbf{identiques} et \textbf{indépendantes}, deux issues, même \(p\) de succès.
+\item
+  \(X\) = nombre de succès \(\sim\mathcal B(n,p)\) ; utiliser \(E=np\), \(V=np(1-p)\) et \(P(X=k)=\binom nkp^kq^{n-k}\).
+\item
+  « Au moins un succès » : \(1-(1-p)^n\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} On lance \(4\) fois un dé : \(P(\text{au moins un }6)=1-\big(\frac56\big)^4=\frac{671}{1296}\approx0{,}5177\) ; \(P(\text{exactement deux }6)=\binom42\big(\frac16\big)^2\big(\frac56\big)^2=\frac{150}{1296}\approx0{,}1157\).\\
+\emph{À éviter.} Appliquer la binomiale à un tirage \textbf{sans remise} (loi hypergéométrique, hors programme).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 10 --- Majorer une probabilité avec Markov / Tchebychev.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer \(E(X)\) et \(V(X)\).
+\item
+  Écrire l\textquotesingle événement sous la forme \(\{|X-E(X)|\ge\varepsilon\}\) (ou \(\{X\ge a\}\) pour \(X\ge0\)).
+\item
+  Appliquer l\textquotesingle inégalité ; une borne sert à prouver une convergence, pas à approximer.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(S\sim\mathcal B(1000,\frac12)\) : \(P(|S-500|\ge50)\le\frac{250}{50^2}=0{,}1\) ; la fréquence \(\frac Sn\) vérifie \(P\big(|\frac Sn-\frac12|\ge\varepsilon\big)\le\frac1{4n\varepsilon^2}\to0\) (loi faible des grands nombres). Markov : \(P(X\ge6)\le\frac{3{,}5}6\approx0{,}58\) pour un dé (vrai : \(\frac16\)).\\
+\emph{À éviter.} Appliquer Markov à une variable qui peut être négative.
+
+\end{boxmeth}
+
+\hypertarget{quelle-muxe9thode-choisir}{%
+\subsection{Quelle méthode choisir ?}\label{quelle-muxe9thode-choisir}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Si l\textquotesingle énoncé demande\ldots{} & Réflexe \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+une probabilité simple, issues équiprobables & dénombrement \(\frac{|A|}{|\Omega|}\) (Méthode 1) \\
+des étapes successives & arbre, probabilités composées (Méthode 2) \\
+une probabilité « à travers des cas » & probabilités totales (Méthode 3) \\
+« sachant que », une cause & Bayes (Méthode 4) \\
+« les événements sont-ils indépendants ? » & comparer \(P(A\cap B)\) à \(P(A)P(B)\) (Méthode 5) \\
+la loi, \(E\), \(V\) d\textquotesingle une variable & valeurs, probabilités, Koenig-Huygens (Méthodes 6, 8) \\
+compter un nombre d\textquotesingle événements réalisés & indicatrices et linéarité (Méthode 7) \\
+\(n\) essais identiques indépendants & binomiale (Méthode 9) \\
+majorer un écart à la moyenne & Markov, Tchebychev (Méthode 10) \\
+\end{longtable}
+
+\hypertarget{b5}{%
+\section{4. Exercices types corrigés}\label{b5}}
+
+\begin{boxex}
+
+\hypertarget{loi-du-maximum-de-deux-duxe9s}{%
+\subsection{1Loi du maximum de deux dés}\label{loi-du-maximum-de-deux-duxe9s}}
+
+Donner la loi, l\textquotesingle espérance et la variance de \(M=\max(D_1,D_2)\).
+
+Solution
+
+\(P(M\le k)=\frac{k^2}{36}\) donc \(P(M=k)=\frac{k^2-(k-1)^2}{36}=\frac{2k-1}{36}\). \(E(M)=\frac{161}{36}\) ; \(E(M^2)=\frac{\sum k^2(2k-1)}{36}=\frac{2\cdot441-91}{36}=\frac{791}{36}\) et \(V(M)=\frac{791}{36}-\big(\frac{161}{36}\big)^2=\frac{28476-25921}{1296}=\frac{2555}{1296}\approx1{,}97\). Contrôle par énumération des \(36\) couples ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{bayes-avec-des-urnes}{%
+\subsection{2Bayes avec des urnes}\label{bayes-avec-des-urnes}}
+
+On choisit une urne au hasard (\(U_1\) : \(3\) R \(2\) B ; \(U_2\) : \(1\) R \(4\) B), on tire une boule : elle est rouge. Quelle est la probabilité qu\textquotesingle elle provienne de \(U_1\) ?
+
+Solution
+
+\(P(R)=\frac25\) (probabilités totales) et \(P(U_1|R)=\frac{P(R|U_1)P(U_1)}{P(R)}=\frac{\frac35\cdot\frac12}{\frac25}=\frac34\). Contrôle : \(P(U_2|R)=\frac{\frac15\cdot\frac12}{\frac25}=\frac14\) et \(\frac34+\frac14=1\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{monty-hall}{%
+\subsection{3Monty Hall ★★}\label{monty-hall}}
+
+Un candidat choisit une porte parmi \(3\) (une voiture, deux chèvres) ; l\textquotesingle animateur, qui sait où est la voiture, ouvre une autre porte cachant une chèvre et propose de changer. Quelle stratégie est la meilleure ?
+
+Solution
+
+Si le candidat \textbf{ne change pas}, il gagne ssi son choix initial était la voiture : \(\frac13\). S\textquotesingle il \textbf{change} : il gagne ssi son choix initial était une chèvre (alors l\textquotesingle animateur est forcé d\textquotesingle ouvrir l\textquotesingle autre chèvre, et la porte restante cache la voiture) : \(\frac23\). Contrôle : énumération des \(9\) couples (voiture, choix) : changer gagne dans \(6\) cas ✓.
+
+\end{boxex}
+
+\hypertarget{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}{%
+\subsubsection{Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)}\label{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}}
+
+\begin{boxex}
+
+\hypertarget{collectionneur-de-coupons}{%
+\subsection{4Collectionneur de coupons}\label{collectionneur-de-coupons}}
+
+Un paquet contient \(n\) vignettes différentes ; on en tire une au hasard (avec remise) à chaque fois. Soit \(T\) le nombre de tirages pour les obtenir toutes. Montrer que \(E(T)=n\sum_{k=1}^n\frac1k\).
+
+Solution
+
+\(T=T_1+\dots+T_n\) où \(T_k\) est le nombre de tirages nécessaires pour passer de \(k-1\) à \(k\) vignettes distinctes. Quand on a \(k-1\) vignettes, un tirage donne une nouvelle vignette avec probabilité \(p_k=\frac{n-k+1}n\) ; \(T_k\) suit une loi géométrique de paramètre \(p_k\) (indépendante des autres), d\textquotesingle espérance \(\frac1{p_k}=\frac n{n-k+1}\). Donc \(E(T)=\sum_{k=1}^n\frac n{n-k+1}=n\sum_{j=1}^n\frac1j\). Contrôle : \(n=6\) : \(6\cdot\frac{49}{20}=14{,}7\) ✓ ; \(n=2\) : \(2\cdot\frac32=3\) (tirages) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{variance-du-nombre-de-points-fixes}{%
+\subsection{5Variance du nombre de points fixes}\label{variance-du-nombre-de-points-fixes}}
+
+Soit \(X\) le nombre de points fixes d\textquotesingle une permutation uniforme de \(\{1,\dots,n\}\) (\(n\ge2\)). Montrer que \(E(X)=V(X)=1\).
+
+Solution
+
+\(X=\sum_i\mathbf 1_{A_i}\), \(A_i=\{\sigma(i)=i\}\) : \(P(A_i)=\frac1n\), \(P(A_i\cap A_j)=\frac{(n-2)!}{n!}=\frac1{n(n-1)}\) pour \(i\ne j\). \(E(X)=1\) ; \(E(X^2)=\sum_iP(A_i)+\sum_{i\ne j}P(A_i\cap A_j)=1+n(n-1)\cdot\frac1{n(n-1)}=2\) ; \(V=2-1=1\) ✓. Contrôle : énumération des \(24\) permutations pour \(n=4\) : \(E(X)=1\) et \(E(X^2)=2\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{somme-de-deux-binomiales}{%
+\subsection{6Somme de deux binomiales}\label{somme-de-deux-binomiales}}
+
+Soient \(X\sim\mathcal B(m,p)\) et \(Y\sim\mathcal B(n,p)\) indépendantes. Montrer que \(X+Y\sim\mathcal B(m+n,p)\).
+
+Solution
+
+\(P(X+Y=k)=\sum_{i}P(X=i)P(Y=k-i)=\sum_i\binom mi\binom n{k-i}p^kq^{m+n-k}=\binom{m+n}kp^kq^{m+n-k}\) par Vandermonde (chapitre « Dénombrement »). Contrôle : \(m=3\), \(n=4\), \(p=0{,}3\) : \(P(X+Y=2)=0{,}3177\) des deux côtés ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{probluxe8me-des-chapeaux}{%
+\subsection{7Problème des chapeaux}\label{probluxe8me-des-chapeaux}}
+
+\(n\) personnes déposent leur chapeau et en reprennent un au hasard. Quelle est la probabilité que personne ne retrouve le sien ? Limite ?
+
+Solution
+
+C\textquotesingle est \(\frac{D_n}{n!}=\sum_{k=0}^n\frac{(-1)^k}{k!}\) (dérangements, crible), qui tend vers \(e^{-1}\approx0{,}3679\). Contrôle : \(n=4\) : \(\frac9{24}=\frac38=0{,}375\) ; \(n=5\) : \(\frac{44}{120}=0{,}3667\) ✓.
+
+\end{boxex}
+
+\hypertarget{bp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{bp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Somme de deux dés : \(11\) résultats équiprobables & Univers équiprobable = les \(36\) couples ; \(P(7)=\frac16\), \(P(2)=\frac1{36}\). \\
+\(P(A|B)=P(B|A)\) & \(P(A|B)P(B)=P(B|A)P(A)\) ; avec Bayes \(P(M|+)\ne P(+|M)\) (Exemple 2). \\
+Incompatibles \(\Rightarrow\) indépendants & Si \(A\cap B=\varnothing\) et \(P(A),P(B)>0\), \(P(A\cap B)=0\ne P(A)P(B)\) : ils sont \textbf{dépendants}. \\
+\(P(A\cup B)=P(A)+P(B)\) & Seulement si \(A\cap B=\varnothing\) ; sinon retrancher \(P(A\cap B)\). \\
+Indépendants deux à deux \(\Rightarrow\) mutuellement indépendants & Faux (deux pièces, \(A,B,C\) de la Proposition 5). \\
+\(E(XY)=E(X)E(Y)\) toujours & Seulement si \(X,Y\) sont indépendantes (ou non corrélées). \\
+\(V(X+Y)=V(X)+V(Y)\), \(V(2X)=2V(X)\) & Indépendance requise pour la somme ; \(V(aX)=a^2V(X)\). \\
+\(E(X^2)=E(X)^2\) & \(E(X^2)=V(X)+E(X)^2\ge E(X)^2\) (Koenig-Huygens). \\
+Binomiale pour un tirage sans remise & Les tirages ne sont pas indépendants : modèle hypergéométrique ; la binomiale suppose remise. \\
+Tchebychev donne la valeur exacte & Il ne donne qu\textquotesingle une \emph{majoration} souvent large. \\
+\end{longtable}
+
+\hypertarget{b6}{%
+\section{À savoir refaire (checklist de colle)}\label{b6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Propriétés élémentaires d\textquotesingle une probabilité ; formules composées, totales, Bayes.
+\item
+  Indépendance de \(A,\overline B\) ; contre-exemple « deux à deux mais pas mutuellement ».
+\item
+  Linéarité de l\textquotesingle espérance, transfert, Koenig-Huygens ; variance d\textquotesingle une somme indépendante.
+\item
+  Espérance et variance de la loi binomiale (par somme de Bernoulli).
+\item
+  Markov puis Bienaymé-Tchebychev ; application à la fréquence.
+\item
+  Indicatrices : nombre de points fixes, coupons ; dérangements et chapeaux.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de première année (MPSI / PCSI). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\end{document}
