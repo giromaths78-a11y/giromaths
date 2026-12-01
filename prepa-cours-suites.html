@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suites réelles · Cours CPGE · GiroMaths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=cf299910">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="visibilite.js"></script>
+</head>
+<body class="lvl pc" style="--accent:#991b1b;--accent-light:#fde8e8">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></a>
+    <nav class="main-nav"><a href="6eme.html" style="--c:#2563eb">6<sup>ème</sup></a><a href="5eme.html" style="--c:#0d9488">5<sup>ème</sup></a><a href="4eme.html" style="--c:#ea580c">4<sup>ème</sup></a><a href="3eme.html" style="--c:#c026d3">3<sup>ème</sup></a><a href="brevet.html" style="--c:#1e293b">Brevet</a><a href="vers-lycee.html" style="--c:#334155">Lycée</a><a href="prepa-cpge.html" style="--c:#991b1b">CPGE</a><span class="sep"></span><a href="concours.html" class="ic" title="Concours" aria-label="Concours" style="--c:#4f46e5"><em>🏆</em><span class="tip">Concours</span></a><a href="podcasts.html" class="ic" title="Podcasts/Vidéos" aria-label="Podcasts/Vidéos" style="--c:#e11d48"><em>🎧</em><span class="tip">Podcasts/Vidéos</span></a><a href="culture.html" class="ic" title="Culture" aria-label="Culture" style="--c:#0891b2"><em>🎬</em><span class="tip">Culture</span></a><a href="enigmes.html" class="ic" title="Énigmes" aria-label="Énigmes" style="--c:#7c3aed"><em>🧩</em><span class="tip">Énigmes</span></a><a href="tableur.html" class="ic" title="Tableur" aria-label="Tableur" style="--c:#0f766e"><em>📊</em><span class="tip">Tableur</span></a><a href="scratch.html" class="ic" title="Scratch" aria-label="Scratch" style="--c:#4d7c0f"><em>🐱</em><span class="tip">Scratch</span></a><span class="sep adm"></span><a href="admin.html" class="ic" title="Admin" aria-label="Admin" style="--c:#475569"><em>⚙️</em><span class="tip">Admin</span></a></nav>
+  </div>
+</header>
+<main>
+<style>
+.vl-tab{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002}.vl-tab th,.vl-tab td{padding:12px 14px;text-align:left;border-bottom:1px solid #e2e8f0;vertical-align:middle}.vl-tab th{background:#991b1b;color:#fff}.vl-logo{display:flex;gap:14px;align-items:center}.vl-logo img{border-radius:8px;flex:none;width:150px;height:100px;object-fit:contain}.vl-logo>div{min-width:0}.vl-tab small{opacity:.75}.vl-tab .vl-btn{background:#991b1b;color:#fff;display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;white-space:nowrap}.vl-tab .vl-btn2{background:#991b1b}@media(max-width:640px){.vl-tab thead{display:none}.vl-tab,.vl-tab tbody{display:block}.vl-tab tr{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid #e2e8f0}.vl-tab td{padding:0;border:0;flex:1 1 40%}.vl-tab td.vl-logo{flex:1 1 100%;flex-direction:column;align-items:flex-start;gap:10px}.vl-logo img{width:auto;max-width:100%;height:80px}.vl-tab td .vl-btn{display:block;text-align:center}}
+.vl-btn{font:inherit;font-weight:700;border:0;cursor:pointer}.vl-tab .vl-btn{box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pc-page{max-width:900px}
+.th,.df,.gl,.att,.cex,.exm,.meth,.cr-intro{border-radius:10px;padding:10px 14px;margin:14px 0;line-height:1.6}
+.df{background:#fff;border:2px solid #991b1b}.th{background:#fde8e8;border-left:5px solid #991b1b}.gl{background:#fef9c3;border-left:5px solid #b45309}
+.att{background:#fff1f2;border-left:5px solid #e11d48}.cex{background:#f1f5f9;border-left:5px solid #475569}.exm{background:#f0fdf4;border-left:5px solid #16a34a}.meth{background:#eff6ff;border-left:5px solid #2563eb}.cr-intro{background:#fff;border:2px dashed #991b1b}
+.pf{margin:6px 0 14px 8px;padding:6px 12px;border-left:3px solid #d1d5db;line-height:1.65}.pf>summary{cursor:pointer;font-weight:700;color:#991b1b}
+.cr-pieges{width:100%;border-collapse:collapse;background:#fff;margin:8px 0}.cr-pieges th,.cr-pieges td{border:1px solid #e11d48;padding:6px 10px;text-align:left;vertical-align:top}.cr-pieges th{background:#e11d48;color:#fff}.cr-pieges td:first-child{background:#fff1f2}.cr-list li{margin:4px 0}.cr-toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cr-toc a{border:2px solid #991b1b;border-radius:999px;padding:3px 12px;text-decoration:none;color:#991b1b;font-weight:600;font-size:.9rem}
+.pc-page h4{color:#991b1b;margin:18px 0 6px}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+@media print{.cr-toc,.pc-noprint{display:none}.pf{break-inside:avoid}}
+
+.pc-tab{width:100%;border-collapse:collapse;margin:8px 0 26px}
+.pc-tab th{text-align:left;font-size:.85rem;color:#62677f;padding:6px 10px;border-bottom:2px solid #e7e5df}
+.pc-tab td{padding:12px 10px;border-bottom:1px solid #e7e5df;vertical-align:middle}
+.pc-tab td small{display:block;color:#62677f;margin-top:2px}
+.pc-btn{display:inline-block;font:700 .98rem var(--font-head,inherit);padding:9px 18px;border-radius:12px;background:#991b1b;color:#fff;text-decoration:none;white-space:nowrap}
+.pc-btn.alt{background:#fff;color:#991b1b;border:2px solid #991b1b}
+.pc-card{border:2px solid #151831;border-radius:14px;box-shadow:4px 4px 0 #991b1b;background:#fff;padding:14px 18px;margin:16px 0}
+.pc-cours{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin:8px 0}.pc-cours h4{margin:10px 0 4px;color:#991b1b}.pc-cours table{border-collapse:collapse}.pc-cours th,.pc-cours td{border:1px solid #991b1b;padding:2px 8px;text-align:center}@media print{.pc-cours>*{display:block}}
+.pc-st{color:#b45309;letter-spacing:1px;font-weight:700}
+.pc-th{margin:30px 0 8px;padding-bottom:4px;border-bottom:3px solid #991b1b;color:#991b1b}
+.pc-ex{border:2px solid #151831;border-radius:14px;background:#fff;padding:12px 18px 14px;margin:14px 0}
+.pc-ex h3{margin:0 0 6px;font-size:1.05rem}.pc-ex h3 span{display:inline-block;background:#991b1b;color:#fff;border-radius:8px;padding:0 9px;margin-right:8px}
+.pc-ex details{margin-top:8px}.pc-ex summary{cursor:pointer;font-weight:700;color:#991b1b}
+.pc-ex details>div{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin-top:6px;line-height:1.55}
+.pc-q{border-bottom:1px solid #e7e5df;padding:12px 0}.pc-q .pc-n{font-weight:700;color:#991b1b}
+.pc-rep{display:inline-block;background:#dcfce7;color:#14532d;font-weight:700;border-radius:8px;padding:1px 10px}
+.pc-sol{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin-top:6px;line-height:1.55}
+.pc-q ol{margin:6px 0 6px 0;padding-left:1.4em}.pc-q li.ok{color:#14532d;font-weight:700}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.1;font-size:.85em}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.mat{display:inline-grid;gap:2px 14px;padding:2px 10px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:8px;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.25;font-size:.9em}.mat i{font-style:normal}
+.pc-filtre{background:#fff;border:2px solid #151831;border-radius:14px;padding:10px 16px;margin:14px 0}
+.pc-filtre p{margin:8px 0 4px}.pc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pc-chip{font:600 .9rem inherit;padding:5px 12px;border-radius:999px;border:2px solid #991b1b;background:#fff;color:#991b1b;cursor:pointer}
+.pc-chip.on{background:#991b1b;color:#fff}.pc-cnt{font-weight:700;color:#62677f}
+.pc-meta{margin:0 0 6px;color:#62677f;font-size:.88rem}.pc-bd{font-style:normal;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;background:#e7e5df;color:#23263d}.pc-bd.conc{background:#991b1b;color:#fff}
+.pc-ex[hidden]{display:none}.pc-bd.an{background:#fde8e8;color:#991b1b}
+@media print{.site-header,.site-footer,.level-hero,.pc-noprint{display:none!important}}
+</style><section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="prepa-cpge.html">CPGE</a> / Cours / Suites réelles</p><h1>Suites réelles</h1><p class="lead">Convergence, monotonie, suites adjacentes, Bolzano-Weierstrass, récurrences linéaires, suites u(n+1)=f(u(n)), Cesàro, comparaison. Preuves, pièges, exercices niveau grandes prépas.</p></div><span class="hero-sym" aria-hidden="true">∫</span></section><div class="wrap seq-page pc-page"><p class="pc-noprint"><button class="pc-btn alt" onclick="window.print()">Imprimer</button> <button class="pc-btn alt" onclick="document.querySelectorAll('details.pf').forEach(function(d){d.open=false})">Replier les preuves</button> <button class="pc-btn alt" onclick="document.querySelectorAll('details.pf').forEach(function(d){d.open=true})">Déplier les preuves</button> <a class="pc-btn" href="ressources/calcul-mental/index.html?niveau=prepa&amp;quiz=1" target="_blank" rel="noopener">Quiz CPGE</a></p><div class="cr-toc pc-noprint"><a href="#s1">Convergence : bases</a><a href="#s2">Monotonie, adjacentes, Bolzano-Weierstrass</a><a href="#s3">Suites usuelles</a><a href="#s4">Suites u(n+1)=f(u(n))</a><a href="#s5">Cesàro et comparaison</a><a href="#s6">Exercices et série grandes prépas</a><a href="#sp">⚠ Pièges classiques</a><a href="#s8">À savoir refaire</a></div>
+<div class="cr-intro"><b>Prérequis.</b> Propriété de la borne supérieure de $\mathbb R$, continuité, trinôme, récurrence.
+<b>Synthèse.</b> $u_n\to\ell\iff\forall\varepsilon>0,\exists N,\forall n\ge N,\ |u_n-\ell|\le\varepsilon$ ; croissante majorée $\Rightarrow$ convergente ; $u_{n+1}=f(u_n)$ : <i>intervalle stable, monotonie, point fixe</i> ; $u_n\to\ell\Rightarrow\frac1n\sum u_k\to\ell$.
+<br><b>Niveau.</b> <span class="pc-st">★</span> programme ; <span class="pc-st">★★★</span> style concours. Les preuves sont exigibles.</div>
+
+<h2 class="pc-th" id="s1">1. Convergence : bases</h2>
+
+<div class="df"><b>Définition 1.</b> $u_n\to\ell\in\mathbb R$ si $\forall\varepsilon>0,\ \exists N\in\mathbb N,\ \forall n\ge N,\ |u_n-\ell|\le\varepsilon$. On dit que $u_n\to+\infty$ si $\forall A,\exists N,\forall n\ge N,\ u_n\ge A$.</div>
+
+<div class="th"><b>Proposition 2.</b> (i) La limite est unique. (ii) Une suite convergente est bornée. (iii) Si $u_n\to\ell$ et $v_n\to\ell'$ alors $u_n+v_n\to\ell+\ell'$ et $u_nv_n\to\ell\ell'$. (iv) Si $u_n\to\ell>0$ alors $u_n>0$ à partir d'un certain rang.</div>
+<details class="pf"><summary>Preuve</summary>(i) Si $\ell\ne\ell'$ sont deux limites, soit $\varepsilon=\frac{|\ell-\ell'|}3$ : à partir d'un rang, $|u_n-\ell|\le\varepsilon$ et $|u_n-\ell'|\le\varepsilon$, donc $|\ell-\ell'|\le2\varepsilon<|\ell-\ell'|$ : contradiction. (ii) Avec $\varepsilon=1$, $|u_n|\le|\ell|+1$ pour $n\ge N$ ; on prend $\max(|u_0|,\dots,|u_{N-1}|,|\ell|+1)$. (iii) Produit : $u_nv_n-\ell\ell'=(u_n-\ell)v_n+\ell(v_n-\ell')$ ; $(v_n)$ est bornée par $M$, donc $|u_nv_n-\ell\ell'|\le M|u_n-\ell|+|\ell||v_n-\ell'|\to0$. (iv) Avec $\varepsilon=\frac\ell2$ : $u_n\ge\frac\ell2>0$ à partir d'un rang. ∎</details>
+
+<div class="th"><b>Théorème 3 (inégalités et gendarmes).</b> (i) Si $u_n\le v_n$ à partir d'un rang et $u_n\to\ell$, $v_n\to\ell'$ alors $\ell\le\ell'$. (ii) Si $u_n\le v_n\le w_n$ et $u_n\to\ell$, $w_n\to\ell$ alors $v_n\to\ell$.</div>
+<details class="pf"><summary>Preuve</summary>(i) $v_n-u_n\ge0$ converge vers $\ell'-\ell$ ; si $\ell'-\ell<0$, la Proposition 2 (iv) donne $v_n-u_n<0$ à partir d'un rang, absurde. (ii) Pour $\varepsilon>0$, à partir d'un rang $\ell-\varepsilon\le u_n\le v_n\le w_n\le\ell+\varepsilon$. ∎</details>
+<div class="att"><b>⚠ Piège.</b> Les inégalités strictes deviennent larges à la limite : $\frac1n>0$ mais $\lim\frac1n=0$.</div>
+
+<h2 class="pc-th" id="s2">2. Monotonie, adjacentes, Bolzano-Weierstrass</h2>
+
+<div class="th"><b>Théorème 4 (convergence monotone).</b> Une suite croissante et majorée converge, vers $\sup_nu_n$. Une suite croissante non majorée tend vers $+\infty$. (Énoncé symétrique pour une suite décroissante.)</div>
+<details class="pf"><summary>Preuve</summary>Par la propriété de la borne supérieure, $M=\sup u_n$ existe. Pour $\varepsilon>0$, $M-\varepsilon$ n'est pas un majorant : il existe $N$ avec $u_N>M-\varepsilon$ ; pour $n\ge N$, $M-\varepsilon<u_N\le u_n\le M$. Si la suite n'est pas majorée, pour tout $A$ un $u_N\ge A$ et la croissance donne $u_n\ge A$ pour $n\ge N$. ∎</details>
+
+<div class="th"><b>Théorème 5 (suites adjacentes).</b> Si $(u_n)$ est croissante, $(v_n)$ décroissante et $v_n-u_n\to0$, alors elles convergent vers la même limite $\ell$ et $u_n\le\ell\le v_n$ pour tout $n$.</div>
+<details class="pf"><summary>Preuve</summary>$v_n-u_n$ est décroissante de limite $0$ donc $\ge0$ : $u_n\le v_n$. Alors $u_n\le v_n\le v_0$ : $(u_n)$ croissante majorée converge vers $\ell$ ; de même $(v_n)$ décroissante minorée par $u_0$ converge vers $\ell'$ ; $\ell'-\ell=\lim(v_n-u_n)=0$. Enfin $u_n\le\ell$ (croissante) et $\ell\le v_n$ (décroissante). ∎</details>
+
+<div class="exm"><b>Exemple 1 (irrationalité de $e$) ★★★.</b> Soit $u_n=\sum_{k=0}^n\frac1{k!}$ et $v_n=u_n+\frac1{n\cdot n!}$ ($n\ge1$). $(u_n)$ croît et $v_{n+1}-v_n=\frac1{(n+1)!}\Big(1+\frac1{n+1}-\frac{n+1}n\Big)=-\frac1{n(n+1)\,(n+1)!}<0; et $v_n-u_n\to0$ : adjacentes, de limite $e$ (admis : $e=\lim u_n$). Si $e=\frac pq$ avec $q\ge2$ (car $2<e<3$), on aurait $u_q<e<v_q$, donc en multipliant par $q!$ : $N<q!\,e<N+\frac1q\le N+1$ avec $N=q!\,u_q\in\mathbb Z$ ; or $q!\,e=(q-1)!\,p\in\mathbb Z$ : contradiction. Donc $e\notin\mathbb Q$.</div>
+
+<div class="th"><b>Théorème 6 (Bolzano-Weierstrass).</b> Toute suite réelle bornée possède une suite extraite convergente.</div>
+<details class="pf"><summary>Preuve</summary><i>Lemme :</i> toute suite réelle admet une suite extraite monotone. Appelons <em>pic</em> un indice $n$ tel que $u_n\ge u_m$ pour tout $m>n$. S'il y a une infinité de pics $n_0<n_1<\dots$, alors $u_{n_0}\ge u_{n_1}\ge\dots$ est extraite décroissante. Sinon, il existe $n_0$ au-delà duquel aucun indice n'est un pic : pour tout $n>n_0$ il existe $m>n$ avec $u_m>u_n$ ; on construit ainsi une suite extraite strictement croissante. Si de plus $(u_n)$ est bornée, l'extraite monotone est bornée donc converge (Théorème 4). ∎</details>
+<div class="th"><b>Corollaire 7.</b> $(u_n)$ converge vers $\ell$ si et seulement si $(u_{2n})$ et $(u_{2n+1})$ convergent vers $\ell$. Si une suite converge, toute suite extraite converge vers la même limite.</div>
+<details class="pf"><summary>Preuve</summary>« ⇒ » est clair. « ⇐ » : pour $\varepsilon>0$ il existe $N_1,N_2$ avec $|u_{2n}-\ell|\le\varepsilon$ pour $n\ge N_1$ et $|u_{2n+1}-\ell|\le\varepsilon$ pour $n\ge N_2$ ; pour $m\ge2\max(N_1,N_2)+1$, $|u_m-\ell|\le\varepsilon$. ∎</details>
+<div class="cex"><b>⚠ Contre-exemple.</b> $u_n=(-1)^n$ est bornée et diverge : ses deux extraites $u_{2n}\to1$ et $u_{2n+1}\to-1$ ont des limites différentes. Bornée $\not\Rightarrow$ convergente.</div>
+
+<h2 class="pc-th" id="s3">3. Suites usuelles</h2>
+
+<div class="th"><b>Théorème 8 (arithmético-géométrique).</b> Si $u_{n+1}=au_n+b$ avec $a\ne1$, alors $u_n=a^n(u_0-r)+r$ où $r=\frac b{1-a}$ (point fixe de $x\mapsto ax+b$).</div>
+<details class="pf"><summary>Preuve</summary>$r=ar+b$, donc $u_{n+1}-r=a(u_n-r)$ : $(u_n-r)$ est géométrique de raison $a$. ∎</details>
+
+<div class="th"><b>Théorème 9 (récurrence linéaire d'ordre 2).</b> Soit $u_{n+2}=au_{n+1}+bu_n$ ($b\ne0$) et $r^2=ar+b$ l'équation caractéristique, de discriminant $\Delta$. Les suites solutions sont :
+$\Delta>0$ : $u_n=\lambda r_1^n+\mu r_2^n$ ; $\ \Delta=0$ : $u_n=(\lambda+\mu n)r_0^n$ ; $\ \Delta<0$ (complexes $\rho e^{\pm i\theta}$) : $u_n=\rho^n(\lambda\cos n\theta+\mu\sin n\theta)$. Les constantes se déterminent par $u_0,u_1$.</div>
+<details class="pf"><summary>Preuve</summary>Une solution est déterminée par $(u_0,u_1)$ : l'ensemble des solutions est de dimension $2$. On vérifie que chaque suite proposée est solution : $r_i^n$ vérifie $r^{n+2}=ar^{n+1}+br^n$ ; pour $\Delta=0$, $n r_0^n$ convient car $r_0=\frac a2$ annule $r^2-ar-b$ et sa dérivée $2r-a$ ; dans le cas complexe on prend parties réelle et imaginaire de $r^n$. Enfin l'application $(\lambda,\mu)\mapsto(u_0,u_1)$ est bijective (déterminant $r_2-r_1\ne0$, $r_0\ne0$, $\rho\sin\theta\ne0$). ∎</details>
+<div class="exm"><b>Exemple 2.</b> Fibonacci $F_{n+2}=F_{n+1}+F_n$, $F_0=0,F_1=1$ : $r=\frac{1\pm\sqrt5}2$, $F_n=\frac{\varphi^n-\psi^n}{\sqrt5}$ ; contrôle : $F_{10}=55$ ✓. <br>
+$u_{n+2}=u_{n+1}-u_n$, $u_0=u_1=1$ : $r=e^{\pm i\pi/3}$, $u_n=\cos\frac{n\pi}3+\frac1{\sqrt3}\sin\frac{n\pi}3$ ; contrôle : $u_2=-\frac12+\frac12=0=u_1-u_0$ ✓ (suite 6-périodique).</div>
+
+<div class="th"><b>Croissances comparées.</b> Pour $a>0$, $b>0$, $q>1$ : $\dfrac{(\ln n)^a}{n^b}\to0$, $\dfrac{n^b}{q^n}\to0$, $\dfrac{q^n}{n!}\to0$, $\dfrac{n!}{n^n}\to0$. Formule de Stirling (admise) : $n!\sim\sqrt{2\pi n}\,(n/e)^n$.</div>
+<details class="pf"><summary>Preuve de $q^n/n!\to0$</summary>Pour $w_n=\frac{q^n}{n!}$, $\frac{w_{n+1}}{w_n}=\frac q{n+1}\to0$ : à partir de $N$, ce rapport est $\le\frac12$, donc $0\le w_n\le w_N2^{-(n-N)}\to0$. ∎</details>
+
+<h2 class="pc-th" id="s4">4. Suites $u_{n+1}=f(u_n)$</h2>
+
+<div class="th"><b>Proposition 10 (point fixe).</b> Si $u_{n+1}=f(u_n)$, $f$ continue sur un intervalle fermé $I$ stable par $f$ (c'est-à-dire $f(I)\subset I$, avec $u_0\in I$) et $u_n\to\ell$, alors $\ell\in I$ et $f(\ell)=\ell$.</div>
+<details class="pf"><summary>Preuve</summary>$I$ fermé donne $\ell\in I$ ; la continuité donne $f(u_n)\to f(\ell)$, et $f(u_n)=u_{n+1}\to\ell$ ; unicité de la limite. ∎</details>
+<div class="meth"><b>Méthode.</b> (1) Trouver un intervalle $I$ stable contenant $u_0$ (récurrence). (2) Si $f$ est <b>croissante</b> sur $I$ : $(u_n)$ est monotone, croissante si $u_1\ge u_0$, décroissante sinon (récurrence : $u_n\le u_{n+1}\Rightarrow f(u_n)\le f(u_{n+1})$). Si $f$ est <b>décroissante</b>, $(u_{2n})$ et $(u_{2n+1})$ sont monotones de sens contraires (car $f\circ f$ est croissante). (3) Monotone et bornée : convergence (Théorème 4) ; la limite est un point fixe de $f$ dans $I$ ; on <b>élimine</b> les points fixes incompatibles avec la monotonie. (4) Si $|f'|\le k<1$ sur $I$ : $|u_{n+1}-\ell|\le k|u_n-\ell|$ (inégalité des accroissements finis), d'où $|u_n-\ell|\le k^n|u_0-\ell|$.</div>
+<div class="exm"><b>Exemple 3.</b> $u_0=0$, $u_{n+1}=\sqrt{2+u_n}$. $I=[0,2]$ est stable, $f$ croissante, $u_1=\sqrt2\ge u_0$ : $(u_n)$ croît, majorée par $2$, converge vers $\ell\in[0,2]$ avec $\ell^2=2+\ell$, soit $\ell=2$ ($-1$ est exclu). Et $u_n=2\cos\frac\pi{2^{n+1}}$ : $2\cos\frac\alpha2=\sqrt{2+2\cos\alpha}$ pour $\alpha\in[0,\pi]$ ; contrôle $u_2=\sqrt{2+\sqrt2}=2\cos\frac\pi8$ ✓.
+<br><b>Exemple 4 ($f$ décroissante).</b> $u_0=1$, $u_{n+1}=\frac1{1+u_n}$ : $[\frac12,1]$ est stable ($f([\frac12,1])=[\frac12,\frac23]$), $|f'(x)|=\frac1{(1+x)^2}\le\frac49$ sur cet intervalle, donc $|u_n-\ell|\le(\frac49)^n|u_0-\ell|$ avec $\ell=\frac{\sqrt5-1}2\approx0{,}618$ (solution positive de $\ell^2+\ell-1=0$). C'est $\frac{F_n}{F_{n+1}}\to\frac1\varphi$.</div>
+<div class="att"><b>⚠ Piège.</b> Résoudre $\ell=f(\ell)$ ne <em>prouve pas</em> que la suite converge : $u_{n+1}=2u_n$, $u_0=1$ a pour seul point fixe $0$ et tend vers $+\infty$ ; $u_{n+1}=-u_n$ a le point fixe $0$ mais diverge.</div>
+
+<h2 class="pc-th" id="s5">5. Cesàro et comparaison</h2>
+
+<div class="th"><b>Théorème 11 (Cesàro).</b> Si $u_n\to\ell$ alors $\dfrac1n\displaystyle\sum_{k=1}^nu_k\to\ell$. Conséquence : si $u_{n+1}-u_n\to\ell$ alors $\frac{u_n}n\to\ell$.</div>
+<details class="pf"><summary>Preuve</summary>Soit $\varepsilon>0$ et $N$ tel que $|u_k-\ell|\le\varepsilon$ pour $k\ge N$. Alors $\Big|\frac1n\sum_{k=1}^n(u_k-\ell)\Big|\le\frac1n\sum_{k<N}|u_k-\ell|+\frac{n-N+1}n\varepsilon\le\frac Cn+\varepsilon$, avec $C=\sum_{k<N}|u_k-\ell|$ ; pour $n\ge C/\varepsilon$ cela est $\le2\varepsilon$. Pour la conséquence, on applique le résultat à $v_k=u_k-u_{k-1}$ : $\frac1n\sum_{k=1}^nv_k=\frac{u_n-u_0}n$. ∎</details>
+<div class="cex"><b>⚠ Contre-exemple (réciproque fausse).</b> $u_n=(-1)^n$ : la moyenne tend vers $0$ mais $(u_n)$ diverge.</div>
+<div class="att"><b>⚠ Piège (équivalents).</b> $u_n\sim v_n$ signifie $u_n/v_n\to1$ (pour $v_n$ non nul). On peut multiplier, diviser, élever à une puissance fixe, mais <em>pas</em> additionner ni composer : $n+1\sim n$ et $-n\sim-n$ mais la somme donne $1\not\sim0$ ; et $e^{n+1}\not\sim e^n$ (rapport $e$). On écrit $\ln(1+u_n)\sim u_n$ seulement si $u_n\to0$.</div>
+
+<h2 class="pc-th" id="s6">6. Exercices types corrigés</h2>
+<div class="pc-ex"><h3><span>1</span>Récurrences linéaires</h3><p>Exprimer $u_n$ : (a) $u_{n+1}=3u_n-4$, $u_0=0$ ; (b) $u_{n+2}=4u_{n+1}-4u_n$, $u_0=1$, $u_1=0$.</p>
+<details><summary>Solution</summary><div>(a) $r=\frac{-4}{1-3}=2$, $u_n=3^n(0-2)+2=2-2\cdot3^n$ ; contrôle $u_1=-4=3\cdot0-4$ ✓. (b) $r^2-4r+4=0$, $r=2$ double : $u_n=(\lambda+\mu n)2^n$ ; $\lambda=1$, $2(1+\mu)=0$, $\mu=-1$ : $u_n=(1-n)2^n$ ; contrôle $u_2=-4=4\cdot0-4\cdot1$ ✓.</div></details></div>
+<div class="pc-ex"><h3><span>2</span>Limite par quantité conjuguée</h3><p>Limite de $u_n=\sqrt{n^2+n}-n$.</p>
+<details><summary>Solution</summary><div>$u_n=\frac{n}{\sqrt{n^2+n}+n}=\frac1{\sqrt{1+1/n}+1}\to\frac12$ ✓ (numériquement, $n=10^6$ : $0{,}4999999$).</div></details></div>
+<div class="pc-ex"><h3><span>3</span>Constante d'Euler ★★</h3><p>Montrer que $u_n=\sum_{k=1}^n\frac1k-\ln n$ converge.</p>
+<details><summary>Solution</summary><div>Avec $\ln(1+x)\ge\frac x{1+x}$ pour $x\ge0$ : $u_{n+1}-u_n=\frac1{n+1}-\ln\big(1+\frac1n\big)\le\frac1{n+1}-\frac{1/n}{1+1/n}=0$ : décroissante. Avec $\ln(1+x)\le x$ : $\ln(k+1)-\ln k\le\frac1k$ ; en sommant, $\ln(n+1)\le\sum_{k\le n}\frac1k$, d'où $u_n\ge\ln\frac{n+1}n>0$ : minorée. Elle converge (Théorème 4) vers $\gamma\approx0{,}5772$ ✓.</div></details></div>
+
+<h4>Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)</h4>
+<div class="pc-ex"><h3><span>4</span>Moyenne arithmético-géométrique</h3><p>Soit $0<a<b$, $u_0=a$, $v_0=b$, $u_{n+1}=\sqrt{u_nv_n}$, $v_{n+1}=\frac{u_n+v_n}2$. Montrer que $(u_n)$ et $(v_n)$ convergent vers une même limite.</p>
+<details><summary>Solution</summary><div>Par récurrence $0<u_n\le v_n$ (inégalité arithmético-géométrique). Alors $u_{n+1}=\sqrt{u_nv_n}\ge u_n$ et $v_{n+1}=\frac{u_n+v_n}2\le v_n$ : monotonies. De plus $v_{n+1}-u_{n+1}\le v_{n+1}-u_n=\frac{v_n-u_n}2$, donc $0\le v_n-u_n\le\frac{b-a}{2^n}\to0$ : suites adjacentes (Théorème 5). Contrôle : $a=1$, $b=2$ : limite $\approx1{,}4567910$ ✓.</div></details></div>
+<div class="pc-ex"><h3><span>5</span>Équivalent d'une suite $u_{n+1}=u_n+\frac1{u_n}$</h3><p>Soit $u_0=1$, $u_{n+1}=u_n+\frac1{u_n}$. Montrer $u_n\sim\sqrt{2n}$.</p>
+<details><summary>Solution</summary><div>$u_n\ge1$ et $u_n$ croît. $u_{n+1}^2=u_n^2+2+\frac1{u_n^2}$, donc $u_n^2=1+2n+\sum_{k<n}\frac1{u_k^2}\ge2n+1$. Alors $\sum_{k<n}\frac1{u_k^2}\le1+\sum_{k=1}^{n-1}\frac1{2k+1}\le1+\frac12(1+\ln n)=o(n)$. D'où $\frac{u_n^2}{2n}\to1$ et $u_n\sim\sqrt{2n}$ ✓ (numériquement, $n=10^6$ : rapport $1{,}000002$).</div></details></div>
+<div class="pc-ex"><h3><span>6</span>Itérée du sinus (Cesàro)</h3><p>Soit $u_0=1$, $u_{n+1}=\sin u_n$. Montrer $u_n\to0$ puis $u_n\sim\sqrt{\frac3n}$.</p>
+<details><summary>Solution</summary><div>$u_n\in]0,1]$, $\sin x<x$ : décroissante minorée, limite $\ell=\sin\ell$, donc $\ell=0$. Le développement $\sin x=x-\frac{x^3}6+o(x^3)$ donne $\frac1{u_{n+1}^2}-\frac1{u_n^2}=\frac1{\sin^2u_n}-\frac1{u_n^2}\to\frac13$ (car $\frac1{\sin^2x}=\frac1{x^2}+\frac13+o(1)$). Par Cesàro (Théorème 11) : $\frac1{n\,u_n^2}\to\frac13$, d'où $u_n\sim\sqrt{3/n}$ ✓ (numériquement, $n=10^5$ : $u_n\sqrt{n/3}=0{,}99995$).</div></details></div>
+
+<h2 class="pc-th" id="sp">⚠ Pièges classiques (à connaître avant la colle)</h2>
+<table class="cr-pieges"><thead><tr><th>Faux</th><th>Correct</th></tr></thead><tbody>
+<tr><td>Bornée $\Rightarrow$ convergente</td><td>Faux : $(-1)^n$. Il faut <em>monotone</em> et bornée (ou extraire : Bolzano-Weierstrass).</td></tr>
+<tr><td>$u_n>0\Rightarrow\lim u_n>0$</td><td>Les inégalités strictes deviennent larges : $\lim\frac1n=0$.</td></tr>
+<tr><td>Résoudre $\ell=f(\ell)$ prouve la convergence</td><td>Il faut d'abord montrer que la suite converge (monotonie + borne, ou contraction).</td></tr>
+<tr><td>$u_{n+1}-u_n\to0\Rightarrow(u_n)$ converge</td><td>Faux : $\sqrt n$ a $u_{n+1}-u_n\to0$ et diverge ; $H_n=\sum\frac1k$ aussi.</td></tr>
+<tr><td>$u_{2n}$ converge $\Rightarrow$ $u_n$ converge</td><td>Il faut les deux extraites ($u_{2n}$ et $u_{2n+1}$) avec la même limite.</td></tr>
+<tr><td>$(1+\frac1n)^n\to1$ car $1+\frac1n\to1$</td><td>Forme indéterminée $1^\infty$ : écrire $e^{n\ln(1+1/n)}\to e$.</td></tr>
+<tr><td>$u\sim v\Rightarrow u+w\sim v+w$ ou $e^u\sim e^v$</td><td>Les équivalents ne s'additionnent pas ni ne se composent par exp (contre-exemple $u=n+1$, $v=n$).</td></tr>
+<tr><td>Cesàro : « $\frac1n\sum u_k\to\ell\Rightarrow u_n\to\ell$ »</td><td>Réciproque fausse ($(-1)^n$).</td></tr>
+<tr><td>$f$ décroissante $\Rightarrow(u_n)$ monotone</td><td>Non : $(u_{2n})$ et $(u_{2n+1})$ sont monotones de sens contraires.</td></tr>
+</tbody></table>
+
+<h2 class="pc-th" id="s8">8. À savoir refaire (checklist de colle)</h2>
+<ul class="cr-list">
+<li>Unicité de la limite, convergente $\Rightarrow$ bornée, théorème des gendarmes.</li>
+<li>Convergence monotone et suites adjacentes ; Bolzano-Weierstrass par les pics.</li>
+<li>Arithmético-géométrique et récurrence d'ordre 2 (trois cas) ; Binet pour Fibonacci.</li>
+<li>Étudier $u_{n+1}=f(u_n)$ : intervalle stable, monotonie, point fixe, vitesse par IAF.</li>
+<li>Cesàro et sa conséquence $\frac{u_n}n\to\ell$ ; croissances comparées.</li>
+</ul>
+<p class="pc-meta">Sources d'inspiration : programme officiel de première année (MPSI / PCSI). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.</p>
+</div><link rel="stylesheet" href="ressources/cpge/katex/katex.min.css"><script src="ressources/cpge/katex/katex.min.js"></script><script src="ressources/cpge/katex/auto-render.min.js"></script><script>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})</script>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span class="logo small"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></span><span>Cours de mathématiques de la 6ème à la 3ème</span><p class="copyright">© 2026 Stéphane GIROLD - Professeur Certifié de Mathématiques - Collège Claude DEBUSSY - ST. GERMAIN-EN-LAYE. Tous droits réservés.</p></div></footer>
+</body>
+</html>
