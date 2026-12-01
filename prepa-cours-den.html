@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dénombrement · Cours CPGE · GiroMaths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=cf299910">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="visibilite.js"></script>
+</head>
+<body class="lvl pc" style="--accent:#991b1b;--accent-light:#fde8e8">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></a>
+    <nav class="main-nav"><a href="6eme.html" style="--c:#2563eb">6<sup>ème</sup></a><a href="5eme.html" style="--c:#0d9488">5<sup>ème</sup></a><a href="4eme.html" style="--c:#ea580c">4<sup>ème</sup></a><a href="3eme.html" style="--c:#c026d3">3<sup>ème</sup></a><a href="brevet.html" style="--c:#1e293b">Brevet</a><a href="vers-lycee.html" style="--c:#334155">Lycée</a><a href="prepa-cpge.html" style="--c:#991b1b">CPGE</a><span class="sep"></span><a href="concours.html" class="ic" title="Concours" aria-label="Concours" style="--c:#4f46e5"><em>🏆</em><span class="tip">Concours</span></a><a href="podcasts.html" class="ic" title="Podcasts/Vidéos" aria-label="Podcasts/Vidéos" style="--c:#e11d48"><em>🎧</em><span class="tip">Podcasts/Vidéos</span></a><a href="culture.html" class="ic" title="Culture" aria-label="Culture" style="--c:#0891b2"><em>🎬</em><span class="tip">Culture</span></a><a href="enigmes.html" class="ic" title="Énigmes" aria-label="Énigmes" style="--c:#7c3aed"><em>🧩</em><span class="tip">Énigmes</span></a><a href="tableur.html" class="ic" title="Tableur" aria-label="Tableur" style="--c:#0f766e"><em>📊</em><span class="tip">Tableur</span></a><a href="scratch.html" class="ic" title="Scratch" aria-label="Scratch" style="--c:#4d7c0f"><em>🐱</em><span class="tip">Scratch</span></a><span class="sep adm"></span><a href="admin.html" class="ic" title="Admin" aria-label="Admin" style="--c:#475569"><em>⚙️</em><span class="tip">Admin</span></a></nav>
+  </div>
+</header>
+<main>
+<style>
+.vl-tab{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002}.vl-tab th,.vl-tab td{padding:12px 14px;text-align:left;border-bottom:1px solid #e2e8f0;vertical-align:middle}.vl-tab th{background:#991b1b;color:#fff}.vl-logo{display:flex;gap:14px;align-items:center}.vl-logo img{border-radius:8px;flex:none;width:150px;height:100px;object-fit:contain}.vl-logo>div{min-width:0}.vl-tab small{opacity:.75}.vl-tab .vl-btn{background:#991b1b;color:#fff;display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;white-space:nowrap}.vl-tab .vl-btn2{background:#991b1b}@media(max-width:640px){.vl-tab thead{display:none}.vl-tab,.vl-tab tbody{display:block}.vl-tab tr{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid #e2e8f0}.vl-tab td{padding:0;border:0;flex:1 1 40%}.vl-tab td.vl-logo{flex:1 1 100%;flex-direction:column;align-items:flex-start;gap:10px}.vl-logo img{width:auto;max-width:100%;height:80px}.vl-tab td .vl-btn{display:block;text-align:center}}
+.vl-btn{font:inherit;font-weight:700;border:0;cursor:pointer}.vl-tab .vl-btn{box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pc-page{max-width:900px}
+.th,.df,.gl,.att,.cex,.exm,.meth,.cr-intro{border-radius:10px;padding:10px 14px;margin:14px 0;line-height:1.6}
+.df{background:#fff;border:2px solid #991b1b}.th{background:#fde8e8;border-left:5px solid #991b1b}.gl{background:#fef9c3;border-left:5px solid #b45309}
+.att{background:#fff1f2;border-left:5px solid #e11d48}.cex{background:#f1f5f9;border-left:5px solid #475569}.exm{background:#f0fdf4;border-left:5px solid #16a34a}.meth{background:#eff6ff;border-left:5px solid #2563eb}.cr-intro{background:#fff;border:2px dashed #991b1b}
+.pf{margin:6px 0 14px 8px;padding:6px 12px;border-left:3px solid #d1d5db;line-height:1.65}.pf>summary{cursor:pointer;font-weight:700;color:#991b1b}
+.cr-pieges{width:100%;border-collapse:collapse;background:#fff;margin:8px 0}.cr-pieges th,.cr-pieges td{border:1px solid #e11d48;padding:6px 10px;text-align:left;vertical-align:top}.cr-pieges th{background:#e11d48;color:#fff}.cr-pieges td:first-child{background:#fff1f2}.cr-list li{margin:4px 0}.cr-toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cr-toc a{border:2px solid #991b1b;border-radius:999px;padding:3px 12px;text-decoration:none;color:#991b1b;font-weight:600;font-size:.9rem}
+.pc-page h4{color:#991b1b;margin:18px 0 6px}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+@media print{.cr-toc,.pc-noprint{display:none}.pf{break-inside:avoid}}
+
+.pc-tab{width:100%;border-collapse:collapse;margin:8px 0 26px}
+.pc-tab th{text-align:left;font-size:.85rem;color:#62677f;padding:6px 10px;border-bottom:2px solid #e7e5df}
+.pc-tab td{padding:12px 10px;border-bottom:1px solid #e7e5df;vertical-align:middle}
+.pc-tab td small{display:block;color:#62677f;margin-top:2px}
+.pc-btn{display:inline-block;font:700 .98rem var(--font-head,inherit);padding:9px 18px;border-radius:12px;background:#991b1b;color:#fff;text-decoration:none;white-space:nowrap}
+.pc-btn.alt{background:#fff;color:#991b1b;border:2px solid #991b1b}
+.pc-card{border:2px solid #151831;border-radius:14px;box-shadow:4px 4px 0 #991b1b;background:#fff;padding:14px 18px;margin:16px 0}
+.pc-cours{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin:8px 0}.pc-cours h4{margin:10px 0 4px;color:#991b1b}.pc-cours table{border-collapse:collapse}.pc-cours th,.pc-cours td{border:1px solid #991b1b;padding:2px 8px;text-align:center}@media print{.pc-cours>*{display:block}}
+.pc-st{color:#b45309;letter-spacing:1px;font-weight:700}
+.pc-th{margin:30px 0 8px;padding-bottom:4px;border-bottom:3px solid #991b1b;color:#991b1b}
+.pc-ex{border:2px solid #151831;border-radius:14px;background:#fff;padding:12px 18px 14px;margin:14px 0}
+.pc-ex h3{margin:0 0 6px;font-size:1.05rem}.pc-ex h3>span:first-child{display:inline-block;background:#991b1b;color:#fff;border-radius:8px;padding:0 9px;margin-right:8px}
+.pc-ex details{margin-top:8px}.pc-ex summary{cursor:pointer;font-weight:700;color:#991b1b}
+.pc-ex details>div{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin-top:6px;line-height:1.55}
+.pc-q{border-bottom:1px solid #e7e5df;padding:12px 0}.pc-q .pc-n{font-weight:700;color:#991b1b}
+.pc-rep{display:inline-block;background:#dcfce7;color:#14532d;font-weight:700;border-radius:8px;padding:1px 10px}
+.pc-sol{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin-top:6px;line-height:1.55}
+.pc-q ol{margin:6px 0 6px 0;padding-left:1.4em}.pc-q li.ok{color:#14532d;font-weight:700}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.1;font-size:.85em}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.mat{display:inline-grid;gap:2px 14px;padding:2px 10px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:8px;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.25;font-size:.9em}.mat i{font-style:normal}
+.pc-filtre{background:#fff;border:2px solid #151831;border-radius:14px;padding:10px 16px;margin:14px 0}
+.pc-filtre p{margin:8px 0 4px}.pc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pc-chip{font:600 .9rem inherit;padding:5px 12px;border-radius:999px;border:2px solid #991b1b;background:#fff;color:#991b1b;cursor:pointer}
+.pc-chip.on{background:#991b1b;color:#fff}.pc-cnt{font-weight:700;color:#62677f}
+.pc-meta{margin:0 0 6px;color:#62677f;font-size:.88rem}.pc-bd{font-style:normal;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;background:#e7e5df;color:#23263d}.pc-bd.conc{background:#991b1b;color:#fff}
+.pc-ex[hidden]{display:none}.pc-bd.an{background:#fde8e8;color:#991b1b}
+@media print{.site-header,.site-footer,.level-hero,.pc-noprint{display:none!important}}
+</style><section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="prepa-cpge.html">CPGE</a> / Cours / Dénombrement</p><h1>Dénombrement</h1><p class="lead">Cardinaux, listes, arrangements, combinaisons, double comptage, Vandermonde, formule du crible, dérangements, surjections, étoiles et barres. Preuves, 10 méthodes, pièges, exercices niveau grandes prépas.</p></div><span class="hero-sym" aria-hidden="true">∫</span></section><div class="wrap seq-page pc-page"><p class="pc-noprint"><button class="pc-btn alt" onclick="window.print()">Imprimer</button> <button class="pc-btn alt" onclick="document.querySelectorAll('details.pf').forEach(function(d){d.open=false})">Replier les preuves</button> <button class="pc-btn alt" onclick="document.querySelectorAll('details.pf').forEach(function(d){d.open=true})">Déplier les preuves</button> <a class="pc-btn" href="ressources/calcul-mental/index.html?niveau=prepa&amp;quiz=1" target="_blank" rel="noopener">Quiz CPGE</a></p><div class="cr-toc pc-noprint"><a href="#n1">Cardinaux et modèles de base</a><a href="#n2">Coefficients binomiaux</a><a href="#n3">Crible et dénombrements classiques</a><a href="#n9">Méthodes</a><a href="#n5">Exercices et série grandes prépas</a><a href="#np">⚠ Pièges classiques</a><a href="#n6">À savoir refaire</a></div>
+<div class="cr-intro"><b>Synthèse.</b> $|A\cup B|=|A|+|B|-|A\cap B|$, $|A\times B|=|A||B|$, $|\mathcal P(E)|=2^n$, $|F^E|=|F|^{|E|}$. Listes $n^p$ ; arrangements $A_n^p=\frac{n!}{(n-p)!}$ ; combinaisons $\binom np=\frac{n!}{p!(n-p)!}$ ; Pascal, Vandermonde ; crible de Poincaré ; dérangements $D_n=n!\sum_{k\le n}\frac{(-1)^k}{k!}$ ; solutions de $x_1+\dots+x_k=n$ en entiers $\ge0$ : $\binom{n+k-1}{k-1}$.
+<br><b>Niveau.</b> <span class="pc-st">★</span> programme ; <span class="pc-st">★★★</span> concours. Les preuves sont exigibles.</div>
+
+<h2 class="pc-th" id="n1">1. Cardinaux et modèles de base</h2>
+<div class="th"><b>Proposition 1.</b> Pour $A,B$ finis : (i) $|A\cup B|=|A|+|B|-|A\cap B|$ ; (ii) $|A\times B|=|A|\,|B|$ ; (iii) s'il existe une bijection $A\to B$ alors $|A|=|B|$ (<b>principe des bergers</b>) ; (iv) si $A\subset E$ : $|E\setminus A|=|E|-|A|$ (<b>complémentaire</b>).</div>
+<details class="pf"><summary>Preuve</summary>(i) $A\cup B$ est la réunion disjointe de $A\setminus B$, $A\cap B$, $B\setminus A$ ; donc $|A\cup B|=(|A|-|A\cap B|)+|A\cap B|+(|B|-|A\cap B|)$. (ii) $A\times B=\bigsqcup_{a\in A}\{a\}\times B$ : $|A|$ blocs de $|B|$ éléments. (iii) définition du cardinal. (iv) $E=A\sqcup(E\setminus A)$. ∎</details>
+<div class="th"><b>Théorème 2 (modèles de base).</b> Soit $E$ à $n$ éléments, $F$ à $p$ éléments.
+<br>(i) <b>$p$-listes</b> (ordre, répétition) d'éléments de $E$ : $n^p$ ; applications $F\to E$ : $n^p$ ; $|\mathcal P(E)|=2^n$.
+<br>(ii) <b>Arrangements</b> (ordre, sans répétition) ou injections $F\to E$ : $A_n^p=n(n-1)\cdots(n-p+1)=\frac{n!}{(n-p)!}$ ; bijections de $E$ sur $E$ (permutations) : $n!$.
+<br>(iii) <b>Combinaisons</b> (sans ordre, sans répétition) : le nombre de parties à $p$ éléments de $E$ est $\binom np=\frac{n!}{p!\,(n-p)!}$ (nul si $p>n$).</div>
+<details class="pf"><summary>Preuve</summary>(i) Chaque coordonnée a $n$ choix indépendants ; une application $F\to E$ est une $p$-liste (images des éléments de $F$) ; une partie de $E$ est codée par sa fonction indicatrice, application $E\to\{0,1\}$ : $2^n$. (ii) Le premier élément a $n$ choix, le deuxième $n-1$, etc. (iii) Chaque partie à $p$ éléments donne exactement $p!$ arrangements (on les ordonne) ; l'application « arrangement $\mapsto$ ensemble sous-jacent » est $p!$-à-$1$ : $A_n^p=p!\binom np$. ∎</details>
+<div class="exm"><b>Exemple 1.</b> Mains de $5$ cartes dans un jeu de $32$ : $\binom{32}5=201\,376$ ; exactement $2$ as : $\binom42\binom{28}3=6\cdot3276=19\,656$ ; au moins un as : $\binom{32}5-\binom{28}5=201\,376-98\,280=103\,096$ (complémentaire). Anagrammes de ANANAS : $\frac{6!}{3!\,2!}=60$ (on place les $3$ A parmi $6$ positions : $\binom63=20$, puis les $2$ N parmi $3$ restantes : $\binom32=3$, soit $60$).</div>
+
+<h2 class="pc-th" id="n2">2. Coefficients binomiaux</h2>
+<div class="th"><b>Théorème 3.</b> (i) Symétrie : $\binom np=\binom n{n-p}$. (ii) <b>Pascal</b> : $\binom np=\binom{n-1}p+\binom{n-1}{p-1}$ ($n\ge1$). (iii) <b>Formule du capitaine</b> : $p\binom np=n\binom{n-1}{p-1}$ ($p\ge1$). (iv) <b>Binôme</b> : $(a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k}$. (v) <b>Vandermonde</b> : $\sum_{k=0}^p\binom mk\binom n{p-k}=\binom{m+n}p$. (vi) <b>Hockey-stick</b> : $\sum_{k=p}^n\binom kp=\binom{n+1}{p+1}$.</div>
+<details class="pf"><summary>Preuve</summary>(i) Passer au complémentaire d'une partie. (ii) Parties à $p$ éléments de $\{1,\dots,n\}$ : celles qui ne contiennent pas $n$ ($\binom{n-1}p$) et celles qui le contiennent ($\binom{n-1}{p-1}$). (iii) On choisit une partie de $p$ éléments puis un « capitaine » dedans : $p\binom np$ ; ou d'abord le capitaine ($n$) puis les $p-1$ autres : $n\binom{n-1}{p-1}$. (iv) Dans le développement de $\prod_{i=1}^n(a+b)$, on choisit le facteur $a$ dans $k$ des $n$ parenthèses : $\binom nk$ façons. (v) Une partie à $p$ éléments d'un ensemble $M\sqcup N$ ($|M|=m$, $|N|=n$) contient $k$ éléments de $M$ et $p-k$ de $N$ ; on somme sur $k$. (vi) Parties à $p+1$ éléments de $\{1,\dots,n+1\}$ classées selon leur plus grand élément $k+1$ : les $p$ autres sont dans $\{1,\dots,k\}$, soit $\binom kp$. ∎</details>
+<div class="exm"><b>Exemple 2.</b> $\sum_{k=0}^n\binom nk^2=\binom{2n}n$ (Vandermonde avec $m=n=p$ et $\binom nk=\binom n{n-k}$). $\sum_kk\binom nk=n2^{n-1}$ : par (iii), $\sum_kn\binom{n-1}{k-1}=n2^{n-1}$. Contrôle : $n=5$ : $0+5+20+30+20+5=80=5\cdot16$ ✓ ; $\sum\binom4k^2=1+16+36+16+1=70=\binom84$ ✓.</div>
+
+<h2 class="pc-th" id="n3">3. Crible et dénombrements classiques</h2>
+<div class="th"><b>Théorème 4 (formule du crible, Poincaré).</b> Pour $A_1,\dots,A_n$ finis : $\Big|\bigcup_{i=1}^nA_i\Big|=\sum_{k=1}^n(-1)^{k-1}\sum_{1\le i_1\lt \dots\lt i_k\le n}|A_{i_1}\cap\dots\cap A_{i_k}|$.</div>
+<details class="pf"><summary>Preuve</summary>Sur un ensemble ambiant fini $\Omega\supset\bigcup A_i$ : $\mathbf 1_{\bigcup A_i}=1-\prod_{i}(1-\mathbf 1_{A_i})$. On développe le produit : $\prod(1-\mathbf 1_{A_i})=\sum_{I}(-1)^{|I|}\mathbf 1_{\bigcap_{i\in I}A_i}$ (car $\prod_{i\in I}\mathbf 1_{A_i}=\mathbf 1_{\bigcap_I A_i}$) ; le terme $I=\varnothing$ vaut $1$. D'où $\mathbf 1_{\bigcup A_i}=\sum_{I\ne\varnothing}(-1)^{|I|-1}\mathbf 1_{\bigcap_IA_i}$ ; on somme sur $\Omega$ (le cardinal est la somme des indicatrices). ∎</details>
+<div class="th"><b>Corollaire 5 (dérangements et surjections).</b> (i) Le nombre de permutations de $\{1,\dots,n\}$ <b>sans point fixe</b> (dérangements) est $D_n=\sum_{k=0}^n(-1)^k\binom nk(n-k)!=n!\sum_{k=0}^n\frac{(-1)^k}{k!}$. (ii) Le nombre de surjections d'un ensemble à $n$ éléments sur un ensemble à $p$ éléments est $\sum_{k=0}^p(-1)^k\binom pk(p-k)^n$.</div>
+<details class="pf"><summary>Preuve</summary>(i) Soit $A_i$ l'ensemble des permutations fixant $i$ : $|A_{i_1}\cap\dots\cap A_{i_k}|=(n-k)!$. Par le crible, le nombre de permutations ayant au moins un point fixe est $\sum_{k\ge1}(-1)^{k-1}\binom nk(n-k)!$ ; on retranche à $n!$. (ii) $A_j$ : applications qui « manquent » la valeur $j$ ; $|A_{j_1}\cap\dots\cap A_{j_k}|=(p-k)^n$ ; on retranche à $p^n$ de la même façon. ∎</details>
+<div class="th"><b>Proposition 6 (étoiles et barres).</b> Le nombre de solutions de $x_1+\dots+x_k=n$ en entiers $x_i\ge0$ est $\binom{n+k-1}{k-1}$ ; en entiers $x_i\ge1$, c'est $\binom{n-1}{k-1}$.</div>
+<details class="pf"><summary>Preuve</summary>On aligne $n$ « étoiles » et $k-1$ « barres » : une solution correspond à la position des barres, c'est-à-dire à une partie de $k-1$ places parmi $n+k-1$ ; $x_i$ est le nombre d'étoiles entre deux barres consécutives. Pour $x_i\ge1$, on pose $x_i'=x_i-1\ge0$ : $\sum x_i'=n-k$ et $\binom{n-k+k-1}{k-1}=\binom{n-1}{k-1}$. ∎</details>
+<div class="th"><b>Théorème 7 (principe des tiroirs).</b> Si l'on range $n$ objets dans $p$ tiroirs, l'un des tiroirs contient au moins $\big\lceil\frac np\big\rceil$ objets ; en particulier il n'y a pas d'injection d'un ensemble à $n$ éléments dans un ensemble à $p\lt n$ éléments.</div>
+<details class="pf"><summary>Preuve</summary>Si chaque tiroir contenait au plus $\lceil\frac np\rceil-1\lt \frac np$ objets, le total serait $\lt n$. ∎</details>
+<div class="exm"><b>Exemple 3.</b> $D_4=24\big(1-1+\frac12-\frac16+\frac1{24}\big)=9$ ; $D_5=120\big(\frac12-\frac16+\frac1{24}-\frac1{120}\big)=44$ ; surjections de $5$ éléments sur $3$ : $3^5-3\cdot2^5+3\cdot1=243-96+3=150$ ; solutions de $x+y+z=10$ en entiers $\ge0$ : $\binom{12}2=66$, en entiers $\ge1$ : $\binom92=36$. Entiers de $1$ à $100$ premiers avec $30$ (non divisibles par $2,3,5$) : $100-(50+33+20)+(16+10+6)-3=26$.</div>
+
+<h2 class="pc-th" id="n9">Méthodes</h2>
+<div class="meth"><b>Méthode 1 — Choisir le bon modèle (ordre ? répétition ?).</b><ol><li>L'<b>ordre</b> compte-t-il ? Les <b>répétitions</b> sont-elles autorisées ?</li><li>Ordre + répétitions : $n^p$ (listes) ; ordre sans répétition : $A_n^p$ ; sans ordre sans répétition : $\binom np$ ; sans ordre avec répétition : $\binom{n+p-1}p$ (multi-ensembles).</li><li>Ré-écrire le problème comme un <b>tirage</b> ou une <b>application</b> pour vérifier.</li></ol><em>Exemple chiffré.</em> Codes à $4$ chiffres : $10^4=10\,000$ ; à $4$ chiffres distincts : $A_{10}^4=5040$ ; une main de $4$ chiffres distincts non ordonnés : $\binom{10}4=210$ ; $4$ boules identiques dans $3$ urnes : $\binom{6}2=15$.<br><em>À éviter.</em> Compter avec ordre un tirage « simultané », ou l'inverse.</div>
+<div class="meth"><b>Méthode 2 — Compter par le complémentaire.</b><ol><li>Repérer « au moins un », « au plus », « pas tous égaux ».</li><li>Compter le cas contraire (souvent un produit simple).</li><li>Soustraire du total.</li></ol><em>Exemple chiffré.</em> Entiers de $4$ chiffres (de $1000$ à $9999$, soit $9000$) contenant au moins un $7$ : $9000-8\cdot9^3=9000-5832=3168$ (premier chiffre $\ne0,7$ : $8$ choix ; les trois autres $\ne7$ : $9$ choix chacun).<br><em>À éviter.</em> Oublier la restriction « premier chiffre $\ne0$ » dans le total.</div>
+<div class="meth"><b>Méthode 3 — Partitionner en cas disjoints.</b><ol><li>Découper selon un critère exhaustif (valeur d'un paramètre, position d'un élément particulier).</li><li>Vérifier que les cas sont <b>disjoints</b> et <b>couvrent tout</b>.</li><li>Additionner les cardinaux des cas ; chaque cas est un produit.</li></ol><em>Exemple chiffré.</em> Nombre de nombres pairs de $3$ chiffres distincts : terminés par $0$ : $9\cdot8=72$ ; terminés par un chiffre pair non nul ($4$ choix) : $4\cdot8\cdot8=256$ (le premier chiffre ne peut pas être $0$ ni le dernier : $8$ choix, puis $8$ pour le milieu) ; total $328$.<br><em>À éviter.</em> Compter deux fois un élément qui relève de deux cas.</div>
+<div class="meth"><b>Méthode 4 — Compter avec répétition d'éléments identiques (anagrammes).</b><ol><li>Compter les mots comme si les lettres étaient distinctes : $n!$.</li><li>Diviser par $m_i!$ pour chaque lettre répétée $m_i$ fois (permutations qui ne changent pas le mot).</li><li>Ou placer les lettres groupe par groupe avec des $\binom{\cdot}{\cdot}$.</li></ol><em>Exemple chiffré.</em> MISSISSIPPI : $\frac{11!}{1!\,4!\,4!\,2!}=34\,650$ ; vérification par choix successifs : $\binom{11}4\binom74\binom32=330\cdot35\cdot3=34\,650$ ✓.<br><em>À éviter.</em> Diviser par $m_i$ au lieu de $m_i!$.</div>
+<div class="meth"><b>Méthode 5 — Étoiles et barres (équations en entiers, répartitions).</b><ol><li>Traduire en solutions de $x_1+\dots+x_k=n$.</li><li>Contraintes $x_i\ge a_i$ : poser $x_i'=x_i-a_i\ge0$ pour se ramener au cas $\ge0$.</li><li>Appliquer $\binom{n'+k-1}{k-1}$ avec $n'=n-\sum a_i$.</li></ol><em>Exemple chiffré.</em> $x+y+z=10$ avec $x\ge2$, $y\ge1$, $z\ge0$ : $x'=x-2$, $y'=y-1$ : $x'+y'+z=7$, $\binom92=36$.<br><em>À éviter.</em> Oublier qu'une borne supérieure ($x_i\le b$) demande le crible.</div>
+<div class="meth"><b>Méthode 6 — Double comptage.</b><ol><li>Choisir un ensemble de configurations (paires $(a,S)$, objets marqués, etc.).</li><li>Compter ces configurations de <b>deux manières</b> (en commençant par $a$, puis par $S$).</li><li>Égaler les deux résultats : on obtient une identité ou une valeur.</li></ol><em>Exemple chiffré.</em> $\sum_kk\binom nk=n2^{n-1}$ : on compte les paires (partie, élément marqué de la partie). Contrôle : $n=5$, $\sum k\binom5k=0+5+20+30+20+5=80=5\cdot16$ ✓. Poignées de main : $n$ personnes, chacune serre $m$ mains : $\frac{nm}2$ poignées.<br><em>À éviter.</em> Compter deux familles différentes.</div>
+<div class="meth"><b>Méthode 7 — Formule du crible.</b><ol><li>Définir les événements $A_i$ ou les propriétés à exclure.</li><li>Calculer les cardinaux des intersections : en général, ne dépendent que de leur taille $k$.</li><li>Appliquer $\sum(-1)^{k-1}\binom nk c_k$ (ou le complémentaire).</li></ol><em>Exemple chiffré.</em> Entiers de $1$ à $100$ non divisibles par $2$, $3$ ni $5$ : $\lfloor\frac{100}{2}\rfloor=50$, $33$, $20$ ; deux à deux : $\lfloor\frac{100}6\rfloor=16$, $10$, $6$ ; trois : $\lfloor\frac{100}{30}\rfloor=3$ ; réponse $100-(50+33+20)+(16+10+6)-3=26$. Dérangements : $D_5=44$ (Exemple 3).<br><em>À éviter.</em> Oublier d'alterner les signes ; confondre le crible avec la somme des cardinaux.</div>
+<div class="meth"><b>Méthode 8 — Établir une identité par bijection ou interprétation.</b><ol><li>Interpréter chaque membre comme le cardinal d'un ensemble.</li><li>Construire une bijection ou un double comptage.</li><li>Vérifier sur de petites valeurs.</li></ol><em>Exemple chiffré.</em> $\sum_{k=0}^n\binom nk^2=\binom{2n}n$ : choisir $n$ éléments parmi $2n$ répartis en deux groupes de $n$ (Vandermonde). Contrôle $n=4$ : $70=\binom84$ ✓. Hockey-stick : $\sum_{k=2}^6\binom k2=1+3+6+10+15=35=\binom73$ ✓.<br><em>À éviter.</em> Ne pas préciser l'ensemble de base : l'argument est alors invérifiable.</div>
+<div class="meth"><b>Méthode 9 — Dénombrer par récurrence (relations de récurrence).</b><ol><li>Fixer la taille $n$ et chercher comment un objet de taille $n$ se ramène à un objet plus petit (dernier élément, premier élément).</li><li>Distinguer les cas disjoints (dernier symbole $0$ ou $1$, élément isolé ou apparié).</li><li>Écrire la récurrence avec ses conditions initiales et la résoudre.</li></ol><em>Exemple chiffré.</em> Mots binaires de longueur $n$ sans deux $1$ consécutifs : $u_n=u_{n-1}+u_{n-2}$ (dernier symbole $0$, ou fin « $01$ »), $u_1=2$, $u_2=3$ : $u_5=13$ (Fibonacci). Dérangements : $D_n=(n-1)(D_{n-1}+D_{n-2})$ ; $D_5=4(9+2)=44$.<br><em>À éviter.</em> Oublier les conditions initiales.</div>
+<div class="meth"><b>Méthode 10 — Utiliser le principe des tiroirs.</b><ol><li>Identifier les « objets » et les « tiroirs » (classes d'équivalence naturelles : mois, restes modulo $m$, parties de plan).</li><li>Vérifier $\text{objets}>\text{tiroirs}$.</li><li>Conclure qu'un tiroir contient au moins deux objets (ou $\lceil\frac np\rceil$).</li></ol><em>Exemple chiffré.</em> Parmi $n+1$ entiers de $\{1,\dots,2n\}$, il y en a deux consécutifs (tiroirs $\{1,2\},\{3,4\},\dots$ : $n$ tiroirs, $n+1$ objets) et il y en a deux dont l'un divise l'autre (tiroir : partie impaire $m$ du nombre, $n$ valeurs possibles). Pour $n=5$ : tout choix de $6$ nombres dans $\{1,\dots,10\}$ vérifie les deux propriétés (vérifié par énumération).<br><em>À éviter.</em> Un tiroir peut rester vide : le principe donne un minimum, pas une égalité.</div>
+<h3>Quelle méthode choisir ?</h3>
+<table class="cr-pieges"><thead><tr><th>Si l'énoncé demande…</th><th>Réflexe</th></tr></thead><tbody>
+<tr><td>combien de mots, codes, tirages</td><td>modèle ordre/répétition (Méthode 1)</td></tr>
+<tr><td>« au moins un », « pas tous »</td><td>complémentaire (Méthode 2)</td></tr>
+<tr><td>plusieurs cas de figure</td><td>partition en cas disjoints (Méthode 3)</td></tr>
+<tr><td>lettres ou objets répétés</td><td>$\frac{n!}{\prod m_i!}$ (Méthode 4)</td></tr>
+<tr><td>solutions entières d'une somme</td><td>étoiles et barres (Méthode 5)</td></tr>
+<tr><td>identité sur des $\binom nk$</td><td>double comptage, Vandermonde (Méthodes 6, 8)</td></tr>
+<tr><td>contraintes « au moins une des propriétés »</td><td>crible (Méthode 7)</td></tr>
+<tr><td>objets construits pas à pas</td><td>récurrence (Méthode 9)</td></tr>
+<tr><td>« montrer qu'il existe deux… »</td><td>tiroirs (Méthode 10)</td></tr>
+</tbody></table>
+
+<h2 class="pc-th" id="n5">4. Exercices types corrigés</h2>
+<div class="pc-ex"><h3><span>1</span>Tirage de boules</h3><p>Une urne contient $4$ boules rouges, $3$ vertes et $2$ bleues. On tire simultanément $4$ boules. Combien de tirages contiennent exactement $2$ rouges ? au moins une bleue ?</p>
+<details><summary>Solution</summary><div>Exactement $2$ rouges : $\binom42\binom52=6\cdot10=60$ (les $2$ autres parmi les $5$ non rouges). Au moins une bleue : $\binom94-\binom74=126-35=91$. Contrôle par énumération ✓.</div></details></div>
+<div class="pc-ex"><h3><span>2</span>Placement avec contrainte</h3><p>De combien de façons peut-on asseoir $5$ personnes sur $5$ chaises en ligne si deux d'entre elles, $A$ et $B$, ne veulent pas être voisines ?</p>
+<details><summary>Solution</summary><div>Total $5!=120$ ; $A$ et $B$ voisins : on les colle en un bloc ($2$ ordres), qui se place parmi les $4$ « objets » : $2\cdot4!=48$. Réponse $120-48=72$. Contrôle par énumération ✓.</div></details></div>
+<div class="pc-ex"><h3><span>3</span>Répartition de bonbons</h3><p>De combien de façons répartir $10$ bonbons identiques entre $4$ enfants si chacun en reçoit au moins un ? au plus $3$ ?</p>
+<details><summary>Solution</summary><div>Au moins un : $\binom{9}{3}=84$. Au plus $3$ chacun : crible sur les événements $A_i=\{x_i\ge4\}$ : total $\binom{13}3=286$ ; $|A_i|=\binom{9}3=84$ (on retire $4$ bonbons à l'enfant $i$) ; $|A_i\cap A_j|=\binom53=10$ ; $|A_i\cap A_j\cap A_k|=0$ ($12>10$). D'où $286-4\cdot84+6\cdot10=286-336+60=10$ ✓ (énumération : $\{3,3,3,1\}$ et permutations : $4$, $\{3,3,2,2\}$ : $6$ ; total $10$).</div></details></div>
+<div class="pc-ex"><h3><span>4</span>Surjections et partitions ★★</h3><p>Combien d'applications $f:\{1,\dots,6\}\to\{1,2,3\}$ sont surjectives ?</p>
+<details><summary>Solution</summary><div>Corollaire 5 : $3^6-3\cdot2^6+3\cdot1^6=729-192+3=540$. Contrôle : $3!\cdot S(6,3)=6\cdot90=540$ où $S(6,3)=90$ (nombre de partitions en $3$ blocs non vides) ✓.</div></details></div>
+
+<h4>Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)</h4>
+<div class="pc-ex"><h3><span>5</span>Une somme pondérée</h3><p>Montrer que $\sum_{k=0}^nk\binom nk^2=n\binom{2n-1}{n-1}$.</p>
+<details><summary>Solution</summary><div>Pour $k\ge1$ : $k\binom nk=n\binom{n-1}{k-1}$ (formule du capitaine) et $\binom nk=\binom n{n-k}$, donc $\sum_kk\binom nk^2=n\sum_{k\ge1}\binom{n-1}{k-1}\binom n{n-k}$. Les indices en bas somment à $(k-1)+(n-k)=n-1$ : Vandermonde donne $\binom{(n-1)+n}{n-1}=\binom{2n-1}{n-1}$ ✓. Contrôle $n=4$ : $1\cdot16+2\cdot36+3\cdot16+4\cdot1=140$ et $4\binom73=4\cdot35=140$ ✓.</div></details></div>
+<div class="pc-ex"><h3><span>6</span>Nombres de Catalan par réflexion</h3><p>Soit $C_n$ le nombre de chemins de $(0,0)$ à $(n,n)$ formés de pas $(1,0)$ et $(0,1)$ qui ne passent jamais strictement au-dessus de la diagonale $y=x$. Montrer que $C_n=\binom{2n}n-\binom{2n}{n+1}=\frac1{n+1}\binom{2n}n$.</p>
+<details><summary>Solution</summary><div>Les chemins de $(0,0)$ à $(n,n)$ sont au nombre de $\binom{2n}n$ (on choisit les $n$ pas horizontaux). Un chemin « mauvais » touche la droite $y=x+1$ ; en réfléchissant son début, jusqu'au premier contact, par rapport à cette droite, on obtient une bijection avec les chemins de $(-1,1)$ à $(n,n)$, dont le nombre est $\binom{2n}{n+1}$ ($n+1$ pas horizontaux et $n-1$ verticaux). D'où $C_n=\binom{2n}n-\binom{2n}{n+1}$, et $\binom{2n}{n+1}=\frac n{n+1}\binom{2n}n$ donne $C_n=\frac1{n+1}\binom{2n}n$. Contrôle : $n=4$ : $70-56=14=\frac{70}5$ ✓ ; énumération : $C_1,\dots,C_5=1,2,5,14,42$ ✓.</div></details></div>
+<div class="pc-ex"><h3><span>7</span>Équilibre d'un tirage : dérangements et crible ★★★</h3><p>Montrer que $\frac{D_n}{n!}\to e^{-1}$ et que $D_n$ est l'entier le plus proche de $\frac{n!}e$ pour $n\ge1$.</p>
+<details><summary>Solution</summary><div>Par le Corollaire 5 : $\frac{D_n}{n!}=\sum_{k=0}^n\frac{(-1)^k}{k!}\to e^{-1}$. Le reste de cette série alternée vérifie $\big|\frac{D_n}{n!}-e^{-1}\big|\le\frac1{(n+1)!}$ (critère de Leibniz), donc $\big|D_n-\frac{n!}e\big|\le\frac1{n+1}\lt \frac12$ pour $n\ge2$ ; pour $n=1$, $D_1=0$ et $\frac1e\approx0{,}37$ : l'entier le plus proche est $0$ ✓. Contrôle : $\frac{5!}e=44{,}15$ et $D_5=44$ ; $\frac{4!}e=8{,}83$ et $D_4=9$ ✓.</div></details></div>
+
+<h2 class="pc-th" id="np">⚠ Pièges classiques (à connaître avant la colle)</h2>
+<table class="cr-pieges"><thead><tr><th>Faux</th><th>Correct</th></tr></thead><tbody>
+<tr><td>Tirage simultané compté avec ordre ($A_n^p$)</td><td>Sans ordre : $\binom np$ ; avec ordre : $A_n^p=p!\binom np$.</td></tr>
+<tr><td>« Au moins $2$ rouges » = choisir $2$ rouges puis le reste</td><td>Compte plusieurs fois les mains à $3$ rouges : partitionner (exactement $2$, exactement $3$, …) ou passer au complémentaire.</td></tr>
+<tr><td>$|A\cup B|=|A|+|B|$</td><td>Seulement si $A\cap B=\varnothing$ ; sinon retrancher $|A\cap B|$ (et alterner dans le crible).</td></tr>
+<tr><td>Anagrammes de lettres répétées : $n!$</td><td>Diviser par $m_i!$ pour chaque lettre répétée $m_i$ fois (pas par $m_i$).</td></tr>
+<tr><td>$\binom{n}{p}$ avec $p>n$ « n'existe pas »</td><td>$\binom np=0$ : il n'y a aucune partie à $p$ éléments.</td></tr>
+<tr><td>Étoiles et barres : $\binom{n+k}{k}$</td><td>$k$ variables $\Rightarrow$ $k-1$ barres : $\binom{n+k-1}{k-1}$ (et $x_i\ge1$ : $\binom{n-1}{k-1}$).</td></tr>
+<tr><td>Un nombre de $4$ chiffres : $10^4$</td><td>Un nombre de $4$ chiffres commence par un chiffre $\ne0$ : $9\cdot10^3$ ; $10^4$ compte $0000$ à $9999$.</td></tr>
+<tr><td>Le principe des tiroirs donne le nombre de tiroirs vides</td><td>Il garantit un tiroir avec <em>au moins</em> $\lceil\frac np\rceil$ objets, rien sur les autres.</td></tr>
+<tr><td>$A_n^p=\binom np$</td><td>$A_n^p=p!\binom np$.</td></tr>
+</tbody></table>
+
+<h2 class="pc-th" id="n6">À savoir refaire (checklist de colle)</h2>
+<ul class="cr-list">
+<li>Démontrer $|A\cup B|$, le nombre de parties $2^n$, $A_n^p$ puis $\binom np$.</li>
+<li>Pascal, formule du capitaine, binôme, Vandermonde (avec interprétation ensembliste).</li>
+<li>Formule du crible par les fonctions indicatrices ; en déduire les dérangements et les surjections.</li>
+<li>Étoiles et barres ; principe des tiroirs et une application ($n+1$ entiers dans $\{1,\dots,2n\}$).</li>
+<li>Choisir entre complémentaire, partition en cas, double comptage, récurrence.</li>
+</ul>
+<p class="pc-meta">Sources d'inspiration : programme officiel de première année (MPSI / PCSI). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.</p>
+</div><link rel="stylesheet" href="ressources/cpge/katex/katex.min.css"><script src="ressources/cpge/katex/katex.min.js"></script><script src="ressources/cpge/katex/auto-render.min.js"></script><script>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})</script>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span class="logo small"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></span><span>Cours de mathématiques de la 6ème à la 3ème</span><p class="copyright">© 2026 Stéphane GIROLD - Professeur Certifié de Mathématiques - Collège Claude DEBUSSY - ST. GERMAIN-EN-LAYE. Tous droits réservés.</p></div></footer>
+</body>
+</html>
