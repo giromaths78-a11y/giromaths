@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\small\setlength{\parskip}{3pt}}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\footnotesize\setlength{\parskip}{3pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Calculs algébriques et inégalités}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Sommes et produits, télescopage, binôme, récurrence, inégalités classiques (Bernoulli, Cauchy-Schwarz, arithmético-géométrique). Preuves, pièges, exercices niveau grandes prépas.}}
@@ -59,13 +59,19 @@ Pour \(q\ne1\) : \(\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}\), et plus généraleme
 
 \textbf{Preuve.}
 
-(1) On écrit \(S=\sum k\) dans les deux sens : \(2S=\sum_{k=1}^n\big(k+(n+1-k)\big)=n(n+1)\).
+\textbf{Cadre.} \(n\in\mathbb N^*\) et \(q\ne1\) ; on établit successivement les cinq formules.
 
-(2) Télescopage de \((k+1)^3-k^3=3k^2+3k+1\) pour \(k=0..n\) : \((n+1)^3=3\sum k^2+3\frac{n(n+1)}2+(n+1)\), d\textquotesingle où \(\sum k^2=\frac{(n+1)}3\big((n+1)^2-\frac{3n}2-1\big)=\frac{n(n+1)(2n+1)}6\).
+(1) \textbf{Somme des entiers.} Posons \(S=\sum_{k=1}^nk\). L\textquotesingle application \(k\mapsto n+1-k\) est une bijection de \(\{1,\dots,n\}\) sur lui-même, donc \(S=\sum_{k=1}^n(n+1-k)\). En additionnant les deux écritures de \(S\) terme à terme : \(2S=\sum_{k=1}^n\big(k+(n+1-k)\big)=\sum_{k=1}^n(n+1)=n(n+1)\). Donc \(S=\frac{n(n+1)}2\).
 
-(3) Par récurrence : \(\big(\frac{n(n+1)}2\big)^2+(n+1)^3=(n+1)^2\frac{n^2+4n+4}4=\big(\frac{(n+1)(n+2)}2\big)^2\).
+(2) \textbf{Somme des carrés.} Pour tout entier \(k\), \((k+1)^3-k^3=3k^2+3k+1\) (développement). Sommons pour \(k=0,\dots,n\) : le membre de gauche est télescopique et vaut \((n+1)^3-0^3\) ; celui de droite vaut \(3T+3S+(n+1)\), où \(T=\sum_{k=1}^nk^2\) (le terme \(k=0\) ne contribue pas à \(T\) ni à \(S\)). Avec (1) : \(3T=(n+1)^3-\frac{3n(n+1)}2-(n+1)=(n+1)\big(n^2+\frac n2\big)=\frac{n(n+1)(2n+1)}2\). Donc \(T=\frac{n(n+1)(2n+1)}6\).
 
-(4) \((1-q)\sum_{k=0}^nq^k=\sum q^k-\sum q^{k+1}=1-q^{n+1}\) (télescopage) ; on obtient \(a^n-b^n\) en posant \(q=a/b\) ou en développant. ∎
+(3) \textbf{Somme des cubes}, par récurrence sur \(n\ge1\). Pour \(n=1\) : \(1=\big(\frac{1\cdot2}2\big)^2\). Hérédité : supposons \(\sum_{k=1}^nk^3=\big(\frac{n(n+1)}2\big)^2\). Alors \(\sum_{k=1}^{n+1}k^3=\frac{n^2(n+1)^2}4+(n+1)^3=\frac{(n+1)^2}4\big(n^2+4(n+1)\big)=\frac{(n+1)^2(n+2)^2}4=\Big(\frac{(n+1)(n+2)}2\Big)^2\), ce qui est la formule au rang \(n+1\).
+
+(4) \textbf{Somme géométrique.} \((1-q)\sum_{k=0}^nq^k=\sum_{k=0}^nq^k-\sum_{k=1}^{n+1}q^k=1-q^{n+1}\) (les termes \(q^1,\dots,q^n\) se détruisent). Comme \(1-q\ne0\), on divise : \(\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}\).
+
+(5) \textbf{Factorisation de \(a^n-b^n\)} (\(a,b\) complexes, \(n\ge1\)). \((a-b)\sum_{k=0}^{n-1}a^kb^{n-1-k}=\sum_{k=0}^{n-1}a^{k+1}b^{n-1-k}-\sum_{k=0}^{n-1}a^kb^{n-k}=\sum_{j=1}^{n}a^jb^{n-j}-\sum_{k=0}^{n-1}a^kb^{n-k}=a^n-b^n\) : les termes d\textquotesingle indice \(1,\dots,n-1\) se détruisent, il reste \(a^n\) et \(-b^n\). Aucune hypothèse \(b\ne0\) n\textquotesingle est nécessaire.
+
+∎
 
 \end{boxpf}
 
@@ -95,15 +101,17 @@ Pour \(q\ne1\) : \(\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}\), et plus généraleme
 
 \textbf{Preuve.}
 
-(i) On réduit au même dénominateur : \(\binom n k+\binom n{k+1}=\frac{n!}{(k+1)!(n-k)!}\big((k+1)+(n-k)\big)=\binom{n+1}{k+1}\).
+\textbf{Conventions.} \(\binom nk=\frac{n!}{k!(n-k)!}\) pour \(0\le k\le n\), et \(\binom nk=0\) si \(k\lt 0\) ou \(k>n\).
 
-(ii) Récurrence : \((a+b)^{n+1}=(a+b)\sum_k\binom nka^kb^{n-k}=\sum_k\binom nka^{k+1}b^{n-k}+\sum_k\binom nka^kb^{n+1-k}\) ; on change d\textquotesingle indice dans la première somme (\(k\to k-1\)) et on regroupe avec Pascal.
+(i) \textbf{Pascal} (\(0\le k\le n-1\)). Au dénominateur commun \((k+1)!(n-k)!\) : \(\binom nk+\binom n{k+1}=\frac{n!}{k!(n-k)!}+\frac{n!}{(k+1)!(n-k-1)!}=\frac{n!\,\big((k+1)+(n-k)\big)}{(k+1)!(n-k)!}=\frac{(n+1)!}{(k+1)!(n-k)!}=\binom{n+1}{k+1}\). Pour \(k=n\) : \(\binom nn+\binom n{n+1}=1+0=\binom{n+1}{n+1}\) ; pour \(k\lt 0\) la relation se réduit à \(0+\binom n{k+1}=\binom{n+1}{k+1}\), vraie (\(1=1\) si \(k=-1\), \(0=0\) sinon).
 
-(iii) Première formule : on simplifie les factorielles.
+(ii) \textbf{Binôme de Newton}, par récurrence sur \(n\) (\(a,b\) vérifiant \(ab=ba\)). Pour \(n=0\) : \((a+b)^0=1=\binom00a^0b^0\). Hérédité : \((a+b)^{n+1}=(a+b)\sum_{k=0}^n\binom nk a^kb^{n-k}=\sum_{k=0}^n\binom nka^{k+1}b^{n-k}+\sum_{k=0}^n\binom nka^kb^{n+1-k}\) (on a utilisé \(ab=ba\) pour ranger les facteurs). Dans la première somme, le changement d\textquotesingle indice \(j=k+1\) donne \(\sum_{j=1}^{n+1}\binom n{j-1}a^jb^{n+1-j}\). Le coefficient de \(a^jb^{n+1-j}\) est donc \(\binom n{j-1}+\binom nj\), qui vaut \(\binom{n+1}j\) par (i) pour \(1\le j\le n\), et vaut \(1=\binom{n+1}j\) pour \(j=0\) et \(j=n+1\).
 
-Pour \(a=b=1\) puis \(a=1,b=-1\) dans (ii). Pour la dernière : \(\sum k\binom nk=n\sum_{k\ge1}\binom{n-1}{k-1}=n2^{n-1}\).
+(iii) \textbf{Identités.} Pour \(1\le k\le n\) : \(k\binom nk=\frac{n!}{(k-1)!(n-k)!}=n\frac{(n-1)!}{(k-1)!\,((n-1)-(k-1))!}=n\binom{n-1}{k-1}\). En prenant \(a=b=1\) dans (ii) : \(\sum_k\binom nk=2^n\). En prenant \(a=-1\), \(b=1\) : \(\sum_k(-1)^k\binom nk=(1-1)^n=0\) si \(n\ge1\). Enfin \(\sum_{k=0}^nk\binom nk=n\sum_{k=1}^n\binom{n-1}{k-1}=n\sum_{j=0}^{n-1}\binom{n-1}j=n2^{n-1}\) (le terme \(k=0\) est nul, puis \(j=k-1\) et \(a=b=1\) au rang \(n-1\)).
 
-(iv) Le coefficient de \(x^r\) dans \((1+x)^m(1+x)^n=(1+x)^{m+n}\) vaut \(\binom{m+n}r\) d\textquotesingle une part, \(\sum_k\binom mk\binom n{r-k}\) d\textquotesingle autre part. ∎
+(iv) \textbf{Vandermonde.} Dans l\textquotesingle anneau commutatif \(\mathbb R[x]\), \((1+x)^m(1+x)^n=(1+x)^{m+n}\). Par (ii), \((1+x)^m=\sum_k\binom mkx^k\) et \((1+x)^n=\sum_l\binom nlx^l\) ; le coefficient de \(x^r\) dans le produit est donc \(\sum_{k+l=r}\binom mk\binom nl=\sum_k\binom mk\binom n{r-k}\) (avec la convention de nullité). Il est aussi égal au coefficient de \(x^r\) de \((1+x)^{m+n}\), c\textquotesingle est-à-dire \(\binom{m+n}r\), car deux polynômes égaux ont les mêmes coefficients.
+
+∎
 
 \end{boxpf}
 
@@ -126,7 +134,15 @@ Pour \(a=b=1\) puis \(a=1,b=-1\) dans (ii). Pour la dernière : \(\sum k\binom n
 
 \textbf{Preuve.}
 
-\(n=0\) : \(1\ge1\). Si \((1+x)^n\ge1+nx\), comme \(1+x\ge0\) : \((1+x)^{n+1}\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x\). ∎
+\textbf{Énoncé.} Soit \(x\in\mathbb R\) avec \(x\ge-1\). On montre par récurrence sur \(n\in\mathbb N\) la propriété \(\mathcal P(n)\) : \((1+x)^n\ge1+nx\).
+
+(1) \textbf{Initialisation.} \(\mathcal P(0)\) : \((1+x)^0=1\ge1+0\).
+
+(2) \textbf{Hérédité.} Supposons \(\mathcal P(n)\) pour un \(n\in\mathbb N\). Comme \(1+x\ge0\), on peut multiplier l\textquotesingle inégalité \((1+x)^n\ge1+nx\) par \(1+x\) sans la changer de sens : \((1+x)^{n+1}\ge(1+nx)(1+x)=1+(n+1)x+nx^2\). Or \(nx^2\ge0\), donc \((1+x)^{n+1}\ge1+(n+1)x\) : c\textquotesingle est \(\mathcal P(n+1)\).
+
+\textbf{Conclusion.} \(\mathcal P(n)\) est vraie pour tout \(n\in\mathbb N\).
+
+∎
 
 \end{boxpf}
 
@@ -149,9 +165,15 @@ Pour \(a=b=1\) puis \(a=1,b=-1\) dans (ii). Pour la dernière : \(\sum k\binom n
 
 \textbf{Preuve.}
 
-Si tous les \(a_k\) sont nuls, l\textquotesingle inégalité est triviale.
+\textbf{Notations.} \(A=\sum_ka_k^2\), \(B=\sum_ka_kb_k\), \(C=\sum_kb_k^2\) ; il s\textquotesingle agit de montrer \(B^2\le AC\), avec égalité si et seulement s\textquotesingle il existe \((\lambda,\mu)\ne(0,0)\) tel que \(\lambda a_k+\mu b_k=0\) pour tout \(k\) (familles proportionnelles).
 
-Sinon \(P(x)=\sum(a_kx+b_k)^2=Ax^2+2Bx+C\ge0\) pour tout \(x\) avec \(A=\sum a_k^2>0\), \(B=\sum a_kb_k\), \(C=\sum b_k^2\) ; le discriminant \(4B^2-4AC\) est donc \(\le0\) : \(B^2\le AC\). Égalité si et seulement si \(P\) s\textquotesingle annule en un \(x_0\), i.e. \(b_k=-x_0a_k\) pour tout \(k\). ∎
+(1) \textbf{Cas \(A=0\).} Tous les \(a_k\) sont nuls : \(B=0\) et \(AC=0\), l\textquotesingle égalité a lieu, et les familles sont proportionnelles (\(1\cdot a_k+0\cdot b_k=0\)).
+
+(2) \textbf{Cas \(A>0\) : l\textquotesingle inégalité.} Pour tout réel \(x\), \(P(x)=\sum_k(a_kx+b_k)^2=Ax^2+2Bx+C\ge0\), comme somme de carrés. Un trinôme du second degré (\(A\ne0\)) toujours positif ou nul a un discriminant \(\Delta=4B^2-4AC\le0\) : sinon il aurait deux racines réelles distinctes et prendrait des valeurs strictement négatives entre elles. Donc \(B^2\le AC\).
+
+(3) \textbf{Cas d\textquotesingle égalité (\(A>0\)).} \(B^2=AC\iff\Delta=0\iff P\) admet une racine réelle \(x_0\) (si \(\Delta=0\), \(x_0=-B/A\) est racine ; réciproquement une racine réelle impose \(\Delta\ge0\), donc \(\Delta=0\) d\textquotesingle après (2)). Or \(P(x_0)=0\iff\sum_k(a_kx_0+b_k)^2=0\iff a_kx_0+b_k=0\) pour tout \(k\) (une somme de carrés est nulle si et seulement si chaque terme l\textquotesingle est). Cela signifie que les deux familles sont proportionnelles (\(\lambda=x_0\), \(\mu=1\)). Réciproquement, des familles proportionnelles avec \(A>0\) imposent \(\mu\ne0\) et se ramènent à cette forme.
+
+∎
 
 \end{boxpf}
 
@@ -165,9 +187,17 @@ Sinon \(P(x)=\sum(a_kx+b_k)^2=Ax^2+2Bx+C\ge0\) pour tout \(x\) avec \(A=\sum a_k
 
 \textbf{Preuve.}
 
-\(\ln\) est strictement concave (sa dérivée seconde \(-1/x^2\) est négative) : l\textquotesingle inégalité de Jensen donne \(\ln\big(\frac1n\sum x_k\big)\ge\frac1n\sum\ln x_k=\ln\sqrt[n]{\prod x_k}\) ; on compose avec \(\exp\) croissante.
+\textbf{Hypothèses.} \(n\ge2\), \(x_1,\dots,x_n>0\) ; \(m=\frac1n\sum x_k\) (moyenne arithmétique), \(g=\sqrt[n]{x_1\cdots x_n}\) (moyenne géométrique).
 
-L\textquotesingle égalité exige que tous les \(x_k\) soient égaux (stricte concavité). ∎
+(1) \textbf{Concavité de \(\ln\).} La fonction \(\ln\) est deux fois dérivable sur \(]0,+\infty[\) et \(\ln''(x)=-\frac1{x^2}\lt 0\) : elle est strictement concave.
+
+(2) \textbf{Jensen.} Pour une fonction strictement concave \(f\) et des poids égaux \(\frac1n\), l\textquotesingle inégalité de Jensen donne \(f\big(\frac1n\sum x_k\big)\ge\frac1n\sum f(x_k)\), avec égalité si et seulement si tous les \(x_k\) sont égaux. Pour \(f=\ln\) : \(\ln m\ge\frac1n\sum\ln x_k=\ln\big(\prod x_k\big)^{1/n}=\ln g\).
+
+(3) \textbf{Retour à \(m\) et \(g\).} La fonction \(\exp\) est croissante, donc \(m\ge g\), avec égalité si et seulement si l\textquotesingle égalité a lieu dans Jensen, c\textquotesingle est-à-dire si et seulement si tous les \(x_k\) sont égaux.
+
+(4) \textbf{Cas \(n=2\), preuve directe.} \((\sqrt x-\sqrt y)^2=x+y-2\sqrt{xy}\ge0\), donc \(\sqrt{xy}\le\frac{x+y}2\), avec égalité si et seulement si \(\sqrt x=\sqrt y\), soit \(x=y\).
+
+∎
 
 \end{boxpf}
 

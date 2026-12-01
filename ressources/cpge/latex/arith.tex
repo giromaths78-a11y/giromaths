@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\small\setlength{\parskip}{3pt}}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\footnotesize\setlength{\parskip}{3pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Arithmétique dans ℤ}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Division euclidienne, pgcd, Bézout, Gauss, nombres premiers, congruences, petit théorème de Fermat, Wilson. Preuves, pièges, exercices niveau grandes prépas.}}
@@ -55,7 +55,13 @@
 
 \textbf{Preuve.}
 
-\emph{Existence.} L\textquotesingle ensemble \(\{a-bk:k\in\mathbb Z\}\cap\mathbb N\) est non vide (prendre \(k=-|a|\)) ; il a un plus petit élément \(r=a-bq\). Si \(r\ge b\), alors \(r-b=a-b(q+1)\in\mathbb N\) serait plus petit : donc \(r\lt b\). \emph{Unicité.} Si \(bq+r=bq'+r'\), alors \(b(q-q')=r'-r\in]-b,b[\) est un multiple de \(b\) strictement compris entre \(-b\) et \(b\) : il est nul. ∎
+\textbf{Hypothèses.} \(a\in\mathbb Z\), \(b\in\mathbb N^*\).
+
+(1) \textbf{Existence.} Soit \(E=\{a-bk\ :\ k\in\mathbb Z\}\cap\mathbb N\). Il est non vide : pour \(k=-|a|\), \(a-bk=a+b|a|\ge a+|a|\ge0\) car \(b\ge1\). Toute partie non vide de \(\mathbb N\) a un plus petit élément : notons \(r=a-bq\) celui de \(E\). Si on avait \(r\ge b\), alors \(r-b=a-b(q+1)\) serait un élément de \(E\) strictement plus petit que \(r\), ce qui contredit la minimalité. Donc \(0\le r\lt b\) et \(a=bq+r\).
+
+(2) \textbf{Unicité.} Supposons \(bq+r=bq'+r'\) avec \(0\le r,r'\lt b\). Alors \(b|q-q'|=|r'-r|\lt b\) (deux éléments de \([0,b[\) sont à distance \(\lt b\)), d\textquotesingle où \(|q-q'|\lt 1\), donc \(q=q'\) puisque ce sont des entiers, puis \(r=r'\).
+
+∎
 
 \end{boxpf}
 
@@ -84,7 +90,17 @@
 
 \textbf{Preuve.}
 
-L\textquotesingle ensemble \(E=\{au+bv\}\cap\mathbb N^*\) est non vide ; soit \(m\) son plus petit élément, \(m=au_0+bv_0\). La division de \(a\) par \(m\) : \(a=mq+r\), avec \(r=a-mq=a(1-qu_0)+b(-qv_0)\in\{au+bv\}\) et \(0\le r\lt m\) ; par minimalité \(r=0\) : \(m\mid a\), de même \(m\mid b\). Donc \(m\le d\) ; et \(d\mid a,b\) donne \(d\mid m\) donc \(d\le m\) : \(m=d\). ∎
+\textbf{Hypothèses.} \(a,b\in\mathbb Z\) non tous deux nuls, \(d=\gcd(a,b)\) ; on note \(\mathcal C=\{au+bv\ :\ u,v\in\mathbb Z\}\).
+
+(1) \textbf{\(d\in\mathcal C\).} L\textquotesingle ensemble \(\mathcal C\cap\mathbb N^*\) est non vide (il contient \(a\cdot a+b\cdot b>0\)) ; soit \(m=au_0+bv_0\) son plus petit élément. Division euclidienne de \(a\) par \(m\) : \(a=mq+r\) avec \(0\le r\lt m\). Alors \(r=a-mq=a(1-qu_0)+b(-qv_0)\in\mathcal C\) ; si \(r>0\), \(r\) serait un élément de \(\mathcal C\cap\mathbb N^*\) plus petit que \(m\) : impossible. Donc \(r=0\) et \(m\mid a\) ; de même \(m\mid b\). Ainsi \(m\) est un diviseur commun, donc \(m\le d\).
+
+(2) \textbf{\(m=d\).} Comme \(d\mid a\) et \(d\mid b\), \(d\) divise \(au_0+bv_0=m\), et \(m>0\), donc \(d\le m\). Avec (1) : \(m=d\), c\textquotesingle est-à-dire \(au_0+bv_0=d\).
+
+(3) \textbf{Cas \(d=1\).} Si \(a\wedge b=1\), (2) donne \(u,v\) avec \(au+bv=1\). Réciproquement, si \(au+bv=1\), tout diviseur commun de \(a\) et \(b\) divise \(1\), donc \(d=1\).
+
+(4) \textbf{Équation \(ax+by=c\).} Si elle a une solution entière, \(d\) divise \(ax+by=c\). Réciproquement, si \(c=dk\), alors \((x,y)=(u_0k,v_0k)\) est solution d\textquotesingle après (2).
+
+∎
 
 \end{boxpf}
 
@@ -98,7 +114,13 @@ L\textquotesingle ensemble \(E=\{au+bv\}\cap\mathbb N^*\) est non vide ; soit \(
 
 \textbf{Preuve.}
 
-Bézout : \(au+bv=1\), donc \(c=acu+bcv\) ; \(a\) divise \(acu\) et \(bc\), donc \(c\). Pour le corollaire : si \(p\nmid b\) alors \(p\wedge b=1\) (les seuls diviseurs positifs de \(p\) sont \(1\) et \(p\)). ∎
+\textbf{Hypothèses.} \(a\mid bc\) et \(a\wedge b=1\).
+
+(1) \textbf{Gauss.} Par Bézout, \(au+bv=1\) avec \(u,v\in\mathbb Z\). En multipliant par \(c\) : \(c=acu+bcv\). L\textquotesingle entier \(a\) divise \(acu\) ; il divise aussi \(bcv\) car \(a\mid bc\). Donc \(a\) divise la somme, c\textquotesingle est-à-dire \(c\).
+
+(2) \textbf{Lemme d\textquotesingle Euclide.} Soit \(p\) premier avec \(p\mid bc\). Si \(p\nmid b\) : \(p\wedge b\) est un diviseur positif de \(p\), donc vaut \(1\) ou \(p\), et ne peut valoir \(p\) puisque \(p\nmid b\) ; ainsi \(p\wedge b=1\) et (1) donne \(p\mid c\). Donc \(p\mid b\) ou \(p\mid c\).
+
+∎
 
 \end{boxpf}
 
@@ -121,9 +143,13 @@ Bézout : \(au+bv=1\), donc \(c=acu+bcv\) ; \(a\) divise \(acu\) et \(bc\), donc
 
 \textbf{Preuve.}
 
-(i) \emph{Existence} par récurrence forte : si \(n\) est premier, c\textquotesingle est fini ; sinon \(n=ab\) avec \(1\lt a,b\lt n\), on décompose \(a\) et \(b\). \emph{Unicité} : si \(p_1\cdots p_r=q_1\cdots q_s\), \(p_1\) divise le produit des \(q_j\) ; par le lemme d\textquotesingle Euclide, \(p_1=q_j\) pour un \(j\) ; on simplifie et on recommence.
+(i) \textbf{Existence, par récurrence forte.} Soit \(n\ge2\) et supposons que tout entier \(m\) avec \(2\le m\lt n\) est produit de nombres premiers. Si \(n\) est premier, c\textquotesingle est un produit à un facteur. Sinon \(n=ab\) avec \(1\lt a\lt n\) et \(1\lt b\lt n\) ; par hypothèse, \(a\) et \(b\) sont produits de nombres premiers, donc \(n\) aussi (on met bout à bout les deux produits).
 
-(ii) Si \(p_1,\dots,p_k\) étaient tous les premiers, \(N=p_1\cdots p_k+1\ge2\) aurait un diviseur premier \(p_i\), qui diviserait \(N-p_1\cdots p_k=1\) : absurde. ∎
+(i) \textbf{Unicité, par récurrence sur \(r\).} Montrons : si \(p_1\cdots p_r=q_1\cdots q_s\) avec tous les \(p_i\) et \(q_j\) premiers (\(r,s\ge1\)), alors \(r=s\) et les \(q_j\) sont les \(p_i\) à l\textquotesingle ordre près. Le nombre premier \(p_1\) divise \(q_1\cdots q_s\) ; par le lemme d\textquotesingle Euclide appliqué de proche en proche, \(p_1\) divise un \(q_j\), et comme \(q_j\) est premier et \(p_1>1\), \(p_1=q_j\). On simplifie par \(p_1\ne0\) : \(p_2\cdots p_r=\prod_{i\ne j}q_i\). Si \(r=1\), le membre de gauche vaut \(1\), donc le produit de droite est vide (chaque \(q_i\ge2\)) et \(s=1\). Si \(r\ge2\), le membre de gauche est \(\ge2\), donc le produit de droite n\textquotesingle est pas vide, et l\textquotesingle hypothèse de récurrence (au rang \(r-1\)) conclut.
+
+(ii) \textbf{Infinité, par l\textquotesingle absurde.} Supposons l\textquotesingle ensemble des nombres premiers fini : \(\{p_1,\dots,p_k\}\) (non vide, il contient \(2\)). Posons \(N=p_1\cdots p_k+1\ge2\). D\textquotesingle après l\textquotesingle existence en (i), \(N\) possède un diviseur premier \(p\), donc \(p=p_i\) pour un \(i\). Alors \(p\) divise \(p_1\cdots p_k\) et \(N\), donc divise leur différence \(N-p_1\cdots p_k=1\) : contradiction avec \(p\ge2\).
+
+∎
 
 \end{boxpf}
 
@@ -152,7 +178,19 @@ Bézout : \(au+bv=1\), donc \(c=acu+bcv\) ; \(a\) divise \(acu\) et \(bc\), donc
 
 \textbf{Preuve.}
 
-Pour \(1\le k\le p-1\), \(\binom pk=\frac{p!}{k!(p-k)!}\) est divisible par \(p\) (car \(p\) divise le numérateur et est premier avec \(k!(p-k)!\), Gauss). Le binôme donne \((a+1)^p\equiv a^p+1\ [p]\). Récurrence sur \(a\ge0\) : \((a+1)^p\equiv a^p+1\equiv a+1\) ; le cas \(a\lt 0\) s\textquotesingle en déduit (congruence modulo \(p\)). Si \(p\nmid a\), on simplifie par \(a\) (premier avec \(p\)). ∎
+\textbf{Hypothèse.} \(p\) est premier.
+
+(1) \textbf{\(p\mid\binom pk\) pour \(1\le k\le p-1\).} On a \(k!\,(p-k)!\,\binom pk=p!\), donc \(p\) divise \(k!\,(p-k)!\binom pk\). Or \(p\) est premier avec \(k!\,(p-k)!\) : c\textquotesingle est un produit d\textquotesingle entiers compris entre \(1\) et \(p-1\), dont aucun n\textquotesingle est divisible par \(p\) (lemme d\textquotesingle Euclide). Par le théorème de Gauss, \(p\mid\binom pk\).
+
+(2) \textbf{\((a+1)^p\equiv a^p+1\ [p]\).} Par le binôme de Newton, \((a+1)^p=\sum_{k=0}^p\binom pka^k\) ; d\textquotesingle après (1), les termes \(1\le k\le p-1\) sont divisibles par \(p\), il reste \(a^p+1\) modulo \(p\).
+
+(3) \textbf{\(a^p\equiv a\ [p]\) pour \(a\in\mathbb N\), par récurrence.} \(0^p=0\). Si \(a^p\equiv a\), alors par (2) \((a+1)^p\equiv a^p+1\equiv a+1\).
+
+(4) \textbf{Entiers négatifs.} Si \(a\lt 0\), il existe \(a'\in\mathbb N\) avec \(a\equiv a'\ [p]\) ; alors \(a^p\equiv a'^p\equiv a'\equiv a\).
+
+(5) \textbf{Cas \(p\nmid a\).} De \(a^p\equiv a\) on tire \(p\mid a(a^{p-1}-1)\). Comme \(p\nmid a\), le lemme d\textquotesingle Euclide donne \(p\mid a^{p-1}-1\), c\textquotesingle est-à-dire \(a^{p-1}\equiv1\ [p]\).
+
+∎
 
 \end{boxpf}
 
@@ -166,7 +204,17 @@ Pour \(1\le k\le p-1\), \(\binom pk=\frac{p!}{k!(p-k)!}\) est divisible par \(p\
 
 \textbf{Preuve.}
 
-\(p=2\) : \(1\equiv-1\). Pour \(p\ge3\), chaque \(a\in\{1,\dots,p-1\}\) a un inverse unique \(a'\) dans ce même ensemble modulo \(p\) (Bézout) ; \(a=a'\) équivaut à \(p\mid a^2-1=(a-1)(a+1)\), donc \(a=1\) ou \(a=p-1\). Les autres éléments se regroupent en paires \(\{a,a'\}\) de produit \(\equiv1\) : \((p-1)!\equiv1\cdot(p-1)\equiv-1\). ∎
+\textbf{Hypothèse.} \(p\) est premier.
+
+(1) \textbf{Cas \(p=2\).} \((p-1)!=1\equiv-1\ [2]\).
+
+(2) \textbf{Cas \(p\ge3\) : inverses.} Soit \(a\in\{1,\dots,p-1\}\). Alors \(p\wedge a=1\), donc par Bézout il existe \(u,v\) avec \(au+pv=1\), soit \(au\equiv1\ [p]\). Notons \(a'\) le reste de \(u\) dans la division par \(p\) : \(aa'\equiv1\), et \(a'\ne0\) (sinon \(0\equiv1\)), donc \(a'\in\{1,\dots,p-1\}\). Cet \(a'\) est unique : si \(aa'\equiv aa''\equiv1\), alors \(a'\equiv a'(aa'')=(aa')a''\equiv a''\), et deux éléments de \(\{1,\dots,p-1\}\) congrus modulo \(p\) sont égaux. De plus \((a')'=a\).
+
+(3) \textbf{Points fixes.} \(a=a'\iff a^2\equiv1\iff p\mid(a-1)(a+1)\iff p\mid a-1\) ou \(p\mid a+1\) (lemme d\textquotesingle Euclide) \(\iff a=1\) ou \(a=p-1\), pour \(1\le a\le p-1\).
+
+(4) \textbf{Regroupement.} L\textquotesingle application \(a\mapsto a'\) est une involution de \(\{2,\dots,p-2\}\) sans point fixe (d\textquotesingle après (3), et elle laisse stable cet ensemble puisque \(1'=1\) et \((p-1)'=p-1\)). Cet ensemble se partitionne donc en paires \(\{a,a'\}\), de produit \(aa'\equiv1\). Ainsi \((p-1)!=1\cdot(p-1)\cdot\prod_{\text{paires}}aa'\equiv p-1\equiv-1\ [p]\).
+
+∎
 
 \end{boxpf}
 

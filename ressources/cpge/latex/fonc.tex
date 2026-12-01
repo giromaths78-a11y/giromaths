@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\small\setlength{\parskip}{3pt}}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\footnotesize\setlength{\parskip}{3pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Fonctions usuelles}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{ln, exp, puissances, fonctions hyperboliques, arcsin, arccos, arctan : domaines, dérivées, identités, équations. Preuves, pièges, exercices niveau grandes prépas.}}
@@ -53,9 +53,21 @@
 
 \begin{boxpf}
 
-\textbf{Preuve de \(\ln(ab)=\ln a+\ln b\).}
+\textbf{Preuve.}
 
-Fixons \(a\) ; \(g(x)=\ln(ax)-\ln x\) a pour dérivée \(\frac{a}{ax}-\frac1x=0\) : constante, égale à \(g(1)=\ln a\). ∎
+\textbf{Cadre.} \(\ln\) est définie comme la primitive de \(x\mapsto\frac1x\) sur \(\mathbb R_+^*\) qui s\textquotesingle annule en \(1\) : \(\ln'(x)=\frac1x\) et \(\ln1=0\).
+
+(1) \textbf{\(\ln(ab)=\ln a+\ln b\).} Fixons \(a>0\) et posons \(g(x)=\ln(ax)-\ln x\) sur \(\mathbb R_+^*\). Par dérivation d\textquotesingle une composée, \(g'(x)=a\cdot\frac1{ax}-\frac1x=0\). Une fonction de dérivée nulle sur un intervalle y est constante : \(g(x)=g(1)=\ln a-\ln1=\ln a\). Donc \(\ln(ax)=\ln a+\ln x\) pour tout \(x>0\).
+
+(2) \textbf{Bijection.} \(\ln'>0\), donc \(\ln\) est strictement croissante et continue. D\textquotesingle après (1), \(\ln(2^n)=n\ln2\) et \(\ln(2^{-n})=-n\ln2\) avec \(\ln2>0\) : \(\ln\) prend des valeurs arbitrairement grandes et arbitrairement petites. Par le théorème des valeurs intermédiaires, \(\ln\) est une bijection de \(\mathbb R_+^*\) sur \(\mathbb R\) ; \(\exp\) est sa réciproque. En appliquant \(\exp\) à (1) : \(e^{u+v}=e^ue^v\).
+
+(3) \textbf{Carré.} Pour \(x\ne0\), \(x^2=|x|\cdot|x|\) donc \(\ln(x^2)=\ln|x|+\ln|x|=2\ln|x|\) d\textquotesingle après (1).
+
+(4) \textbf{Puissances réelles.} Par définition \(a^b=e^{b\ln a}\). Alors \(a^{b+c}=e^{b\ln a+c\ln a}=a^ba^c\) par (2), et \((a^b)^c=e^{c\ln(a^b)}=e^{c\cdot b\ln a}=a^{bc}\) car \(\ln(e^u)=u\).
+
+(5) \textbf{Croissances comparées.} Pour tout \(t>0\), \(\ln t\le t-1\lt t\) (la fonction \(t\mapsto t-1-\ln t\) a pour dérivée \(1-\frac1t\), elle est minimale en \(1\) où elle vaut \(0\)). Soit \(\alpha>0\) et \(x>1\). On applique cette inégalité à \(t=x^{\alpha/2}\) : \(\frac\alpha2\ln x\le x^{\alpha/2}\), donc \(0\lt \frac{\ln x}{x^\alpha}\le\frac2\alpha x^{-\alpha/2}\xrightarrow[x\to+\infty]{}0\). Ensuite, pour \(x^\alpha e^{-x}\), posons \(u=e^x\to+\infty\) : \(x^\alpha e^{-x}=\frac{(\ln u)^\alpha}{u}=\Big(\frac{\ln u}{u^{1/\alpha}}\Big)^\alpha\to0\) d\textquotesingle après la première limite appliquée à l\textquotesingle exposant \(1/\alpha\).
+
+∎
 
 \end{boxpf}
 
@@ -84,13 +96,19 @@ Fixons \(a\) ; \(g(x)=\ln(ax)-\ln x\) a pour dérivée \(\frac{a}{ax}-\frac1x=0\
 
 \textbf{Preuve.}
 
-(i) \(\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}4=\frac{4}{4}=1\).
+\textbf{Définitions.} \(\cosh x=\frac{e^x+e^{-x}}2\), \(\sinh x=\frac{e^x-e^{-x}}2\), \(\tanh x=\frac{\sinh x}{\cosh x}\) (bien défini car \(\cosh x\ge1>0\)).
 
-(ii) dérivation directe, et \(\tanh'=\frac{\cosh^2-\sinh^2}{\cosh^2}\).
+(i) \(\cosh^2x-\sinh^2x=\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}4=\frac{4e^xe^{-x}}4=1\).
 
-(iii) développement de \(\frac{e^{a+b}+e^{-a-b}}2\) en \(\frac14\big[(e^a+e^{-a})(e^b+e^{-b})+(e^a-e^{-a})(e^b-e^{-b})\big]\).
+(ii) \textbf{Dérivées et parité.} \(\cosh'x=\frac{e^x-e^{-x}}2=\sinh x\) et \(\sinh'x=\cosh x\). Par la dérivée d\textquotesingle un quotient et (i) : \(\tanh'=\frac{\cosh^2-\sinh^2}{\cosh^2}=\frac1{\cosh^2}=1-\tanh^2\) (car \(1-\tanh^2=\frac{\cosh^2-\sinh^2}{\cosh^2}\)). Le changement \(x\to-x\) échange \(e^x\) et \(e^{-x}\) : \(\cosh\) est paire, \(\sinh\) est impaire, donc \(\tanh\) (quotient d\textquotesingle une impaire par une paire) est impaire.
 
-(iv) \(\sinh\) est continue, strictement croissante de \(-\infty\) à \(+\infty\). Résolution de \(\sinh y=x\) : en posant \(t=e^y>0\), \(t^2-2xt-1=0\), de racines \(x\pm\sqrt{x^2+1}\) dont seule \(x+\sqrt{x^2+1}>0\) convient. ∎
+(iii) \textbf{Addition.} \(\cosh a\cosh b+\sinh a\sinh b=\frac14\big[(e^a+e^{-a})(e^b+e^{-b})+(e^a-e^{-a})(e^b-e^{-b})\big]=\frac14\big[2e^{a+b}+2e^{-a-b}\big]=\cosh(a+b)\) (les termes \(e^{a-b}\) et \(e^{b-a}\) se détruisent).
+
+(iv) \textbf{Bijectivité de \(\sinh\).} \(\sinh'=\cosh>0\), donc \(\sinh\) est continue et strictement croissante ; elle tend vers \(\pm\infty\) en \(\pm\infty\) : c\textquotesingle est une bijection de \(\mathbb R\) sur \(\mathbb R\) (TVI). Pour \(x\in\mathbb R\), résolvons \(\sinh y=x\) : en posant \(t=e^y>0\), l\textquotesingle équation devient \(t-\frac1t=2x\), soit \(t^2-2xt-1=0\), de racines \(x\pm\sqrt{x^2+1}\). Leur produit vaut \(-1\lt 0\) : une seule est positive, c\textquotesingle est \(x+\sqrt{x^2+1}\) (positive car \(\sqrt{x^2+1}>|x|\)). Donc \(y=\ln\big(x+\sqrt{x^2+1}\big)\).
+
+(v) \textbf{Bijectivité de \(\tanh\).} \(\tanh'=\frac1{\cosh^2}>0\) : \(\tanh\) est continue et strictement croissante. De \(\cosh^2-\sinh^2=1\) on tire \(|\tanh|\lt 1\). Enfin \(\tanh x=\frac{1-e^{-2x}}{1+e^{-2x}}\to1\) en \(+\infty\), et \(\to-1\) en \(-\infty\) par imparité. Par le TVI, \(\tanh\) est une bijection de \(\mathbb R\) sur \(]-1,1[\).
+
+∎
 
 \end{boxpf}
 
@@ -119,13 +137,17 @@ Fixons \(a\) ; \(g(x)=\ln(ax)-\ln x\) a pour dérivée \(\frac{a}{ax}-\frac1x=0\
 
 \textbf{Preuve.}
 
-(i) \(\sin(\arcsin x)=x\) ; en dérivant, \(\cos(\arcsin x)\cdot\arcsin'x=1\), et \(\cos(\arcsin x)=\sqrt{1-x^2}>0\) car \(\arcsin x\in]-\frac\pi2,\frac\pi2[\) ; pour \(\arctan\), \(\tan'=1+\tan^2\).
+\textbf{Rappel.} \(\arcsin\) est la réciproque de \(\sin:[-\frac\pi2,\frac\pi2]\to[-1,1]\), \(\arccos\) celle de \(\cos:[0,\pi]\to[-1,1]\), \(\arctan\) celle de \(\tan:]-\frac\pi2,\frac\pi2[\to\mathbb R\). Si \(f\) est bijective, dérivable et si \(f'(f^{-1}(x))\ne0\), alors \(f^{-1}\) est dérivable en \(x\) et \((f^{-1})'(x)=\frac1{f'(f^{-1}(x))}\).
 
-(ii) La dérivée de \(\arcsin+\arccos\) est nulle sur \(]-1,1[\), la somme est constante, égale à \(\frac\pi2\) en \(0\) (et par continuité en \(\pm1\)).
+(i) \textbf{Dérivées.} Pour \(x\in]-1,1[\), \(\arcsin x\in]-\frac\pi2,\frac\pi2[\) où \(\cos>0\) ; donc \(\cos(\arcsin x)=\sqrt{1-\sin^2(\arcsin x)}=\sqrt{1-x^2}>0\) et \(\arcsin'x=\frac1{\cos(\arcsin x)}=\frac1{\sqrt{1-x^2}}\). De même \(\arccos x\in]0,\pi[\) où \(\sin>0\), \(\sin(\arccos x)=\sqrt{1-x^2}\) et \(\arccos'x=\frac{1}{-\sin(\arccos x)}=-\frac1{\sqrt{1-x^2}}\). Enfin \(\tan'=1+\tan^2>0\), donc \(\arctan'x=\frac1{1+\tan^2(\arctan x)}=\frac1{1+x^2}\).
 
-(iii) La dérivée de \(\arctan x+\arctan\frac1x\) est \(\frac1{1+x^2}-\frac1{x^2}\cdot\frac1{1+1/x^2}=0\) sur chaque intervalle \(]0,+\infty[\) et \(]-\infty,0[\) ; les constantes valent \(2\arctan1=\frac\pi2\) en \(1\), et \(-\frac\pi2\) en \(-1\).
+(ii) \textbf{\(\arcsin+\arccos=\frac\pi2\).} La dérivée de la somme est nulle sur l\textquotesingle intervalle \(]-1,1[\) d\textquotesingle après (i) : la somme est constante, égale à sa valeur en \(0\), soit \(0+\frac\pi2\). Aux bords, par continuité ou directement : \(\arcsin1+\arccos1=\frac\pi2+0\) et \(\arcsin(-1)+\arccos(-1)=-\frac\pi2+\pi\), soit \(\frac\pi2\) dans les deux cas.
 
-(iv) Pour \(x\in[\frac\pi2,\frac{3\pi}2]\), \(\sin x=\sin(\pi-x)\) avec \(\pi-x\in[-\frac\pi2,\frac\pi2]\). ∎
+(iii) \textbf{\(\arctan x+\arctan\frac1x\).} Sur chaque intervalle \(]0,+\infty[\) et \(]-\infty,0[\), la dérivée est \(\frac1{1+x^2}-\frac1{x^2}\cdot\frac1{1+1/x^2}=\frac1{1+x^2}-\frac1{x^2+1}=0\). La fonction est donc constante sur chacun : elle vaut \(2\arctan1=\frac\pi2\) sur \(]0,+\infty[\) (valeur en \(1\)) et \(2\arctan(-1)=-\frac\pi2\) sur \(]-\infty,0[\) (valeur en \(-1\)).
+
+(iv) \textbf{Composées.} Si \(x\in[-\frac\pi2,\frac\pi2]\), \(\arcsin(\sin x)=x\) car \(\arcsin\) est la réciproque de la restriction de \(\sin\) à cet intervalle. Si \(x\in[\frac\pi2,\frac{3\pi}2]\), alors \(\pi-x\in[-\frac\pi2,\frac\pi2]\) et \(\sin x=\sin(\pi-x)\), donc \(\arcsin(\sin x)=\pi-x\). Si \(x\in[-\pi,\pi]\), \(\cos x=\cos|x|\) (parité) avec \(|x|\in[0,\pi]\), donc \(\arccos(\cos x)=|x|\).
+
+∎
 
 \end{boxpf}
 
@@ -139,7 +161,17 @@ Fixons \(a\) ; \(g(x)=\ln(ax)-\ln x\) a pour dérivée \(\frac{a}{ax}-\frac1x=0\
 
 \textbf{Preuve.}
 
-Posons \(a=\arctan x\), \(b=\arctan y\). Alors \(\cos(a+b)=\cos a\cos b\,(1-\tan a\tan b)=\cos a\cos b\,(1-xy)>0\) ; comme \(a+b\in]-\pi,\pi[\), on a \(a+b\in]-\frac\pi2,\frac\pi2[\), où \(\tan\) est injective ; or \(\tan(a+b)=\frac{x+y}{1-xy}\). ∎
+\textbf{Hypothèses.} \(x,y\in\mathbb R\) avec \(xy\lt 1\) ; \(a=\arctan x\) et \(b=\arctan y\) appartiennent à \(]-\frac\pi2,\frac\pi2[\), donc \(\cos a>0\), \(\cos b>0\), et \(\tan a=x\), \(\tan b=y\).
+
+(1) \textbf{Signe de \(\cos(a+b)\).} \(\cos(a+b)=\cos a\cos b-\sin a\sin b=\cos a\cos b\,(1-\tan a\tan b)=\cos a\cos b\,(1-xy)>0\).
+
+(2) \textbf{Localisation.} \(a+b\in]-\pi,\pi[\). Sur cet intervalle, \(\cos\) est négatif ou nul en dehors de \(]-\frac\pi2,\frac\pi2[\) ; comme \(\cos(a+b)>0\), on a \(a+b\in]-\frac\pi2,\frac\pi2[\).
+
+(3) \textbf{Tangente de la somme.} Comme \(\cos a\cos b\ne0\) et \(\cos(a+b)\ne0\), \(\tan(a+b)=\frac{\sin a\cos b+\cos a\sin b}{\cos a\cos b-\sin a\sin b}=\frac{\tan a+\tan b}{1-\tan a\tan b}=\frac{x+y}{1-xy}\) (division du numérateur et du dénominateur par \(\cos a\cos b\)).
+
+(4) \textbf{Conclusion.} D\textquotesingle après (2), \(a+b\in]-\frac\pi2,\frac\pi2[\), où \(\arctan(\tan t)=t\) ; donc \(a+b=\arctan\big(\tan(a+b)\big)=\arctan\frac{x+y}{1-xy}\).
+
+∎
 
 \end{boxpf}
 

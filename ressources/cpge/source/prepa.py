@@ -64,7 +64,7 @@ CSS = """
 .pc-meta{margin:0 0 6px;color:#62677f;font-size:.88rem}.pc-bd{font-style:normal;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;background:#e7e5df;color:#23263d}.pc-bd.conc{background:#991b1b;color:#fff}
 .pc-ex[hidden]{display:none}.pc-bd.an{background:#fde8e8;color:#991b1b}
 @media print{.site-header,.site-footer,.level-hero,.pc-noprint{display:none!important}}
-.pf{font-size:.9rem}.pf>p{margin:.35em 0}.pf>summary{margin-bottom:.4em}
+.pf{font-size:.8rem}.pf>p{margin:.35em 0}.pf>summary{margin-bottom:.4em}
 """
 
 
