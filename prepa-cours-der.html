@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dérivation · Cours CPGE · GiroMaths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=cf299910">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="visibilite.js"></script>
+</head>
+<body class="lvl pc" style="--accent:#991b1b;--accent-light:#fde8e8">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></a>
+    <nav class="main-nav"><a href="6eme.html" style="--c:#2563eb">6<sup>ème</sup></a><a href="5eme.html" style="--c:#0d9488">5<sup>ème</sup></a><a href="4eme.html" style="--c:#ea580c">4<sup>ème</sup></a><a href="3eme.html" style="--c:#c026d3">3<sup>ème</sup></a><a href="brevet.html" style="--c:#1e293b">Brevet</a><a href="vers-lycee.html" style="--c:#334155">Lycée</a><a href="prepa-cpge.html" style="--c:#991b1b">CPGE</a><span class="sep"></span><a href="concours.html" class="ic" title="Concours" aria-label="Concours" style="--c:#4f46e5"><em>🏆</em><span class="tip">Concours</span></a><a href="podcasts.html" class="ic" title="Podcasts/Vidéos" aria-label="Podcasts/Vidéos" style="--c:#e11d48"><em>🎧</em><span class="tip">Podcasts/Vidéos</span></a><a href="culture.html" class="ic" title="Culture" aria-label="Culture" style="--c:#0891b2"><em>🎬</em><span class="tip">Culture</span></a><a href="enigmes.html" class="ic" title="Énigmes" aria-label="Énigmes" style="--c:#7c3aed"><em>🧩</em><span class="tip">Énigmes</span></a><a href="tableur.html" class="ic" title="Tableur" aria-label="Tableur" style="--c:#0f766e"><em>📊</em><span class="tip">Tableur</span></a><a href="scratch.html" class="ic" title="Scratch" aria-label="Scratch" style="--c:#4d7c0f"><em>🐱</em><span class="tip">Scratch</span></a><span class="sep adm"></span><a href="admin.html" class="ic" title="Admin" aria-label="Admin" style="--c:#475569"><em>⚙️</em><span class="tip">Admin</span></a></nav>
+  </div>
+</header>
+<main>
+<style>
+.vl-tab{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002}.vl-tab th,.vl-tab td{padding:12px 14px;text-align:left;border-bottom:1px solid #e2e8f0;vertical-align:middle}.vl-tab th{background:#991b1b;color:#fff}.vl-logo{display:flex;gap:14px;align-items:center}.vl-logo img{border-radius:8px;flex:none;width:150px;height:100px;object-fit:contain}.vl-logo>div{min-width:0}.vl-tab small{opacity:.75}.vl-tab .vl-btn{background:#991b1b;color:#fff;display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;white-space:nowrap}.vl-tab .vl-btn2{background:#991b1b}@media(max-width:640px){.vl-tab thead{display:none}.vl-tab,.vl-tab tbody{display:block}.vl-tab tr{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid #e2e8f0}.vl-tab td{padding:0;border:0;flex:1 1 40%}.vl-tab td.vl-logo{flex:1 1 100%;flex-direction:column;align-items:flex-start;gap:10px}.vl-logo img{width:auto;max-width:100%;height:80px}.vl-tab td .vl-btn{display:block;text-align:center}}
+.vl-btn{font:inherit;font-weight:700;border:0;cursor:pointer}.vl-tab .vl-btn{box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pc-page{max-width:900px}
+.th,.df,.gl,.att,.cex,.exm,.meth,.cr-intro{border-radius:10px;padding:10px 14px;margin:14px 0;line-height:1.6}
+.df{background:#fff;border:2px solid #991b1b}.th{background:#fde8e8;border-left:5px solid #991b1b}.gl{background:#fef9c3;border-left:5px solid #b45309}
+.att{background:#fff1f2;border-left:5px solid #e11d48}.cex{background:#f1f5f9;border-left:5px solid #475569}.exm{background:#f0fdf4;border-left:5px solid #16a34a}.meth{background:#eff6ff;border-left:5px solid #2563eb}.cr-intro{background:#fff;border:2px dashed #991b1b}
+.pf{margin:6px 0 14px 8px;padding:6px 12px;border-left:3px solid #d1d5db;line-height:1.65}.pf>summary{cursor:pointer;font-weight:700;color:#991b1b}
+.cr-pieges{width:100%;border-collapse:collapse;background:#fff;margin:8px 0}.cr-pieges th,.cr-pieges td{border:1px solid #e11d48;padding:6px 10px;text-align:left;vertical-align:top}.cr-pieges th{background:#e11d48;color:#fff}.cr-pieges td:first-child{background:#fff1f2}.cr-list li{margin:4px 0}.cr-toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cr-toc a{border:2px solid #991b1b;border-radius:999px;padding:3px 12px;text-decoration:none;color:#991b1b;font-weight:600;font-size:.9rem}
+.pc-page h4{color:#991b1b;margin:18px 0 6px}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+@media print{.cr-toc,.pc-noprint{display:none}.pf{break-inside:avoid}}
+
+.pc-tab{width:100%;border-collapse:collapse;margin:8px 0 26px}
+.pc-tab th{text-align:left;font-size:.85rem;color:#62677f;padding:6px 10px;border-bottom:2px solid #e7e5df}
+.pc-tab td{padding:12px 10px;border-bottom:1px solid #e7e5df;vertical-align:middle}
+.pc-tab td small{display:block;color:#62677f;margin-top:2px}
+.pc-btn{display:inline-block;font:700 .98rem var(--font-head,inherit);padding:9px 18px;border-radius:12px;background:#991b1b;color:#fff;text-decoration:none;white-space:nowrap}
+.pc-btn.alt{background:#fff;color:#991b1b;border:2px solid #991b1b}
+.pc-card{border:2px solid #151831;border-radius:14px;box-shadow:4px 4px 0 #991b1b;background:#fff;padding:14px 18px;margin:16px 0}
+.pc-cours{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin:8px 0}.pc-cours h4{margin:10px 0 4px;color:#991b1b}.pc-cours table{border-collapse:collapse}.pc-cours th,.pc-cours td{border:1px solid #991b1b;padding:2px 8px;text-align:center}@media print{.pc-cours>*{display:block}}
+.pc-st{color:#b45309;letter-spacing:1px;font-weight:700}
+.pc-th{margin:30px 0 8px;padding-bottom:4px;border-bottom:3px solid #991b1b;color:#991b1b}
+.pc-ex{border:2px solid #151831;border-radius:14px;background:#fff;padding:12px 18px 14px;margin:14px 0}
+.pc-ex h3{margin:0 0 6px;font-size:1.05rem}.pc-ex h3>span:first-child{display:inline-block;background:#991b1b;color:#fff;border-radius:8px;padding:0 9px;margin-right:8px}
+.pc-ex details{margin-top:8px}.pc-ex summary{cursor:pointer;font-weight:700;color:#991b1b}
+.pc-ex details>div{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin-top:6px;line-height:1.55}
+.pc-q{border-bottom:1px solid #e7e5df;padding:12px 0}.pc-q .pc-n{font-weight:700;color:#991b1b}
+.pc-rep{display:inline-block;background:#dcfce7;color:#14532d;font-weight:700;border-radius:8px;padding:1px 10px}
+.pc-sol{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin-top:6px;line-height:1.55}
+.pc-q ol{margin:6px 0 6px 0;padding-left:1.4em}.pc-q li.ok{color:#14532d;font-weight:700}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.1;font-size:.85em}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.mat{display:inline-grid;gap:2px 14px;padding:2px 10px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:8px;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.25;font-size:.9em}.mat i{font-style:normal}
+.pc-filtre{background:#fff;border:2px solid #151831;border-radius:14px;padding:10px 16px;margin:14px 0}
+.pc-filtre p{margin:8px 0 4px}.pc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pc-chip{font:600 .9rem inherit;padding:5px 12px;border-radius:999px;border:2px solid #991b1b;background:#fff;color:#991b1b;cursor:pointer}
+.pc-chip.on{background:#991b1b;color:#fff}.pc-cnt{font-weight:700;color:#62677f}
+.pc-meta{margin:0 0 6px;color:#62677f;font-size:.88rem}.pc-bd{font-style:normal;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;background:#e7e5df;color:#23263d}.pc-bd.conc{background:#991b1b;color:#fff}
+.pc-ex[hidden]{display:none}.pc-bd.an{background:#fde8e8;color:#991b1b}
+@media print{.site-header,.site-footer,.level-hero,.pc-noprint{display:none!important}}
+</style><section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="prepa-cpge.html">CPGE</a> / Cours / Dérivation</p><h1>Dérivation</h1><p class="lead">Nombre dérivé, opérations, Leibniz, Rolle, accroissements finis, monotonie, convexité, Darboux. Preuves, méthodes, pièges, exercices niveau grandes prépas.</p></div><span class="hero-sym" aria-hidden="true">∫</span></section><div class="wrap seq-page pc-page"><p class="pc-noprint"><button class="pc-btn alt" onclick="window.print()">Imprimer</button> <button class="pc-btn alt" onclick="document.querySelectorAll('details.pf').forEach(function(d){d.open=false})">Replier les preuves</button> <button class="pc-btn alt" onclick="document.querySelectorAll('details.pf').forEach(function(d){d.open=true})">Déplier les preuves</button> <a class="pc-btn" href="ressources/calcul-mental/index.html?niveau=prepa&amp;quiz=1" target="_blank" rel="noopener">Quiz CPGE</a></p><div class="cr-toc pc-noprint"><a href="#d1">Dérivabilité et calculs</a><a href="#d2">Rolle, accroissements finis, monotonie</a><a href="#d3">Convexité</a><a href="#d9">Méthodes</a><a href="#d4">Exercices et série grandes prépas</a><a href="#dp">⚠ Pièges classiques</a><a href="#d6">À savoir refaire</a></div>
+<div class="cr-intro"><b>Synthèse.</b> $f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}$ ; dérivable $\Rightarrow$ continue ; Rolle : $f(a)=f(b)\Rightarrow\exists c,\ f'(c)=0$ ; TAF : $\frac{f(b)-f(a)}{b-a}=f'(c)$ ; $f'\ge0\iff f$ croissante ; $f''\ge0\iff f$ convexe $\Rightarrow$ $f$ au-dessus de ses tangentes.
+<br><b>Niveau.</b> <span class="pc-st">★</span> programme ; <span class="pc-st">★★★</span> concours. Les preuves sont exigibles.</div>
+
+<h2 class="pc-th" id="d1">1. Dérivabilité et calculs</h2>
+<div class="df"><b>Définition 1.</b> $f$ est dérivable en $a$ si le taux d'accroissement $\tau(x)=\frac{f(x)-f(a)}{x-a}$ a une limite finie en $a$, notée $f'(a)$. La droite d'équation $y=f(a)+f'(a)(x-a)$ est la <b>tangente</b>. De façon équivalente : $f(a+h)=f(a)+f'(a)h+h\varepsilon(h)$ avec $\varepsilon(h)\to0$.</div>
+<div class="th"><b>Proposition 2.</b> (i) $f$ dérivable en $a$ $\Rightarrow$ $f$ continue en $a$. (ii) $(f+g)'=f'+g'$ ; $(fg)'=f'g+fg'$ ; $\big(\frac fg\big)'=\frac{f'g-fg'}{g^2}$ ; $(g\circ f)'=f'\cdot g'\circ f$. (iii) Si $f$ est bijective, dérivable, et $f'(a)\ne0$, alors $f^{-1}$ est dérivable en $b=f(a)$ avec $(f^{-1})'(b)=\frac1{f'(a)}$.</div>
+<details class="pf"><summary>Preuve</summary>(i) $f(x)-f(a)=\tau(x)(x-a)\to f'(a)\cdot0=0$. (ii) Produit : $\frac{f(x)g(x)-f(a)g(a)}{x-a}=\frac{f(x)-f(a)}{x-a}g(x)+f(a)\frac{g(x)-g(a)}{x-a}\to f'(a)g(a)+f(a)g'(a)$ car $g$ est continue en $a$. Composée : avec $f(a+h)=f(a)+f'(a)h+h\varepsilon(h)$ et le même développement pour $g$ en $f(a)$, on obtient $g(f(a+h))=g(f(a))+g'(f(a))f'(a)h+h\,o(1)$. (iii) On dérive $f^{-1}\circ f=\mathrm{id}$ (si $f^{-1}$ est dérivable) : $(f^{-1})'(f(a))f'(a)=1$. ∎</details>
+<div class="th"><b>Théorème 3 (formule de Leibniz).</b> Si $f,g$ sont $n$ fois dérivables, $(fg)^{(n)}=\sum_{k=0}^n\binom nkf^{(k)}g^{(n-k)}$.</div>
+<details class="pf"><summary>Preuve</summary>Récurrence, exactement comme le binôme : on dérive la somme, on change d'indice et on applique Pascal $\binom nk+\binom n{k-1}=\binom{n+1}k$. ∎</details>
+<div class="exm"><b>Exemple 1.</b> $(x^2e^x)^{(3)}=\sum_{k=0}^2\binom3k(x^2)^{(k)}e^x=e^x(x^2+6x+6)$ (seuls $k=0,1,2$ contribuent). <em>Contrôle :</em> $\frac{d}{dx}$ de $e^x(x^2+4x+2)$ [la dérivée seconde] donne $e^x(x^2+6x+6)$ ✓.</div>
+
+<h2 class="pc-th" id="d2">2. Rolle, accroissements finis, monotonie</h2>
+<div class="th"><b>Proposition 4 (extremum local).</b> Si $f$ est dérivable en $a$ intérieur à $I$ et admet un extremum local en $a$, alors $f'(a)=0$.</div>
+<details class="pf"><summary>Preuve</summary>Si $a$ est un maximum local, $\tau(x)\ge0$ pour $x\lt a$ proche et $\tau(x)\le0$ pour $x>a$ ; les limites à gauche et à droite sont égales à $f'(a)$, donc $f'(a)\ge0$ et $f'(a)\le0$. ∎</details>
+<div class="th"><b>Théorème 5 (Rolle).</b> Si $f$ est continue sur $[a,b]$, dérivable sur $]a,b[$ et $f(a)=f(b)$, il existe $c\in]a,b[$ tel que $f'(c)=0$.</div>
+<details class="pf"><summary>Preuve</summary>$f$ atteint son maximum $M$ et son minimum $m$ sur $[a,b]$ (Théorème des bornes). Si $M=m$, $f$ est constante. Sinon l'un des deux est différent de $f(a)=f(b)$ et est atteint en un point intérieur $c$, où $f'(c)=0$ (Proposition 4). ∎</details>
+<div class="th"><b>Théorème 6 (accroissements finis, TAF).</b> Si $f$ est continue sur $[a,b]$, dérivable sur $]a,b[$, il existe $c\in]a,b[$ avec $f(b)-f(a)=f'(c)(b-a)$.
+<br><b>Corollaire 7 (IAF).</b> Si $|f'|\le M$ sur $]a,b[$ alors $|f(b)-f(a)|\le M|b-a|$. <b>Corollaire 8 (monotonie).</b> Sur un intervalle, $f'\ge0\iff f$ croissante ; $f'>0\Rightarrow$ strictement croissante ; $f'=0\iff f$ constante.</div>
+<details class="pf"><summary>Preuve</summary>Poser $g(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a)$ : $g(a)=g(b)=0$, Rolle donne $c$ avec $g'(c)=0$. IAF : conséquence immédiate. Monotonie : « ⇒ » le taux d'accroissement est positif ; « ⇐ » par le TAF, $f(y)-f(x)=f'(c)(y-x)\ge0$. ∎</details>
+<div class="th"><b>Théorème 9 (limite de la dérivée).</b> Si $f$ est continue sur $I$, dérivable sur $I\setminus\{a\}$ et $f'(x)\to\ell$ en $a$, alors $f$ est dérivable en $a$ et $f'(a)=\ell$ ($\ell$ fini).</div>
+<details class="pf"><summary>Preuve</summary>Le TAF donne $\frac{f(x)-f(a)}{x-a}=f'(c_x)$ avec $c_x$ entre $a$ et $x$, donc $c_x\to a$ et $f'(c_x)\to\ell$. ∎</details>
+
+<h2 class="pc-th" id="d3">3. Convexité</h2>
+<div class="df"><b>Définition 10.</b> $f$ est convexe sur $I$ si pour $x,y\in I$ et $\lambda\in[0,1]$ : $f(\lambda x+(1-\lambda)y)\le\lambda f(x)+(1-\lambda)f(y)$ (la corde est au-dessus de la courbe) ; concave si l'inégalité est renversée.</div>
+<div class="th"><b>Théorème 11.</b> Si $f$ est dérivable, $f$ est convexe $\iff f'$ est croissante $\iff$ la courbe est au-dessus de chaque tangente : $f(x)\ge f(a)+f'(a)(x-a)$. Si $f$ est deux fois dérivable : convexe $\iff f''\ge0$.</div>
+<details class="pf"><summary>Preuve de « $f'$ croissante $\Rightarrow$ au-dessus des tangentes »</summary>Pour $x>a$, le TAF donne $f(x)-f(a)=f'(c)(x-a)$ avec $c\in]a,x[$ et $f'(c)\ge f'(a)$ ; donc $f(x)\ge f(a)+f'(a)(x-a)$. Pour $x\lt a$ : $f(a)-f(x)=f'(c)(a-x)$ avec $c\lt a$, $f'(c)\le f'(a)$, d'où $f(x)\ge f(a)+f'(a)(x-a)$. ∎</details>
+<div class="exm"><b>Exemple 2.</b> $e^x\ge1+x$ (tangente en $0$ de la fonction convexe $\exp$) ; $\ln(1+x)\le x$ (tangente en $0$ de $\ln(1+x)$, concave) ; $\sin x\ge\frac{2x}\pi$ sur $[0,\frac\pi2]$ ($\sin$ est concave sur $[0,\pi]$, la corde de $0$ à $\frac\pi2$ est $\frac{2x}\pi$).</div>
+
+<h2 class="pc-th" id="d9">Méthodes</h2>
+<div class="meth"><b>Méthode 1 — Étudier une fonction.</b><ol>
+<li>Domaine, parité/périodicité (réduction).</li>
+<li>Dérivée : la factoriser pour en lire le signe.</li>
+<li>Tableau de variations avec les limites aux bornes.</li>
+<li>Asymptotes, branches infinies ; points particuliers (extrema, inflexions via $f''$).</li></ol>
+<em>Exemple.</em> $f(x)=xe^{-x}$ : $f'(x)=(1-x)e^{-x}$, maximum $f(1)=\frac1e$, $f\to0$ en $+\infty$ et $-\infty$ en $-\infty$.</div>
+<div class="meth"><b>Méthode 2 — Démontrer une inégalité par étude de fonction.</b><ol>
+<li>Poser $g=$ différence (ou $f(x)-\text{minorant}$) et se ramener à $g\ge0$.</li>
+<li>Dériver, étudier les variations, repérer le minimum.</li>
+<li>Si $g'$ est compliquée, dériver encore ou utiliser la convexité (tangente).</li></ol>
+<em>Exemple.</em> $x-\frac{x^2}2\le\ln(1+x)\le x$ pour $x\ge0$ : $g(x)=\ln(1+x)-x+\frac{x^2}2$ a pour dérivée $\frac{x^2}{1+x}\ge0$ et $g(0)=0$.</div>
+<div class="meth"><b>Méthode 3 — Utiliser Rolle ou le TAF.</b><ol>
+<li>Chercher une fonction auxiliaire $g$ construite pour que $g(a)=g(b)$.</li>
+<li>Vérifier continuité sur le segment et dérivabilité à l'intérieur.</li>
+<li>Pour borner une différence : IAF avec $M=\sup|f'|$.</li></ol>
+<em>Exemple.</em> $|\sin a-\sin b|\le|a-b|$ car $|\cos|\le1$ ; encadrement $\frac x{1+x}\le\ln(1+x)\le x$ par TAF sur $[1,1+x]$ pour $\ln$.</div>
+<div class="meth"><b>Méthode 4 — Dériver $n$ fois.</b><ol>
+<li>Produit : formule de Leibniz (si l'un des facteurs est polynôme, seuls peu de termes survivent).</li>
+<li>Sinon calculer $f',f'',f'''$, conjecturer, démontrer par <b>récurrence</b>.</li></ol>
+<em>Exemple.</em> $\big(\sin x\big)^{(n)}=\sin\big(x+\frac{n\pi}2\big)$ (récurrence : dériver $\sin(x+\frac{n\pi}2)$ donne $\cos(\ldots)=\sin(x+\frac{(n+1)\pi}2)$).</div>
+<div class="meth"><b>Méthode 5 — Dérivabilité en un point.</b><ol>
+<li>Écrire le taux d'accroissement et chercher sa limite.</li>
+<li>Pour une fonction définie par morceaux : limites à gauche et à droite du taux.</li>
+<li>Théorème de la limite de la dérivée si $f$ est continue et $f'$ a une limite.</li></ol>
+<em>Exemple.</em> $f(x)=x^2\sin\frac1x$, $f(0)=0$ : $\frac{f(x)}x=x\sin\frac1x\to0$ donc $f'(0)=0$ ; mais $f'(x)=2x\sin\frac1x-\cos\frac1x$ n'a pas de limite en $0$ : $f'$ n'est pas continue.</div>
+
+<h2 class="pc-th" id="d4">4. Exercices types corrigés</h2>
+<div class="pc-ex"><h3><span>1</span>Unicité d'une racine</h3><p>Montrer que $x^3+x-1=0$ a une seule racine réelle.</p>
+<details><summary>Solution</summary><div>$f'(x)=3x^2+1>0$ : $f$ est strictement croissante et continue, de limites $\mp\infty$ : une seule racine (TVI + monotonie). Contrôle : $f(0)=-1$, $f(1)=1$, racine $\approx0{,}682$ ✓. (Par Rolle : deux racines imposeraient $f'$ nulle quelque part.)</div></details></div>
+<div class="pc-ex"><h3><span>2</span>Encadrement par le TAF</h3><p>Pour $x>0$, montrer $\frac x{1+x}\lt \ln(1+x)\lt x$.</p>
+<details><summary>Solution</summary><div>TAF pour $\ln$ sur $[1,1+x]$ : $\ln(1+x)-\ln1=\frac x c$ avec $c\in]1,1+x[$, donc $\frac x{1+x}\lt \frac xc\lt x$ ✓. Contrôle $x=1$ : $0{,}5\lt 0{,}693\lt 1$ ✓.</div></details></div>
+
+<h4>Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)</h4>
+<div class="pc-ex"><h3><span>3</span>Théorème de Darboux</h3><p>Si $f$ est dérivable sur $[a,b]$ et $f'(a)\lt y\lt f'(b)$, montrer qu'il existe $c\in]a,b[$ avec $f'(c)=y$.</p>
+<details><summary>Solution</summary><div>$g(x)=f(x)-yx$ est dérivable avec $g'(a)\lt 0\lt g'(b)$. $g$ atteint son minimum sur $[a,b]$ ; il n'est pas en $a$ (car $g'(a)\lt 0$ : $g$ décroît juste après $a$) ni en $b$ (car $g'(b)>0$ : $g$ est plus petite juste avant $b$). Le minimum est donc en un point intérieur $c$ avec $g'(c)=0$, c'est-à-dire $f'(c)=y$ ✓. Une dérivée vérifie donc le TVI sans être continue.</div></details></div>
+<div class="pc-ex"><h3><span>4</span>Équation fonctionnelle exponentielle</h3><p>Soit $f:\mathbb R\to\mathbb R$ dérivable, non nulle, avec $f(x+y)=f(x)f(y)$. Montrer que $f(x)=e^{kx}$ avec $k=f'(0)$.</p>
+<details><summary>Solution</summary><div>$f(0)=f(0)^2$ et $f\not\equiv0$ donnent $f(0)=1$. En dérivant par rapport à $y$ en $y=0$ : $f'(x)=f(x)f'(0)=kf(x)$. Alors $\big(f(x)e^{-kx}\big)'=(f'-kf)e^{-kx}=0$ : $fe^{-k\cdot}$ est constante égale à $f(0)=1$ ✓.</div></details></div>
+<div class="pc-ex"><h3><span>5</span>Rolle sur $\mathbb R$</h3><p>Soit $f:\mathbb R\to\mathbb R$ dérivable avec $f(x)\to0$ en $+\infty$ et en $-\infty$. Montrer que $f'$ s'annule.</p>
+<details><summary>Solution</summary><div>Si $f\equiv0$ c'est clair. Sinon soit $x_0$ avec $f(x_0)\ne0$, par exemple $f(x_0)>0$. Il existe $A$ tel que $f(x)\lt \frac{f(x_0)}2$ pour $|x|\ge A$ ; sur $[-A,A]$ (qui contient $x_0$), $f$ atteint son maximum, qui est $\ge f(x_0)>\frac{f(x_0)}2$ : il est atteint en un point intérieur (car en $\pm A$, $f\lt \frac{f(x_0)}2$), où $f'=0$ ✓.</div></details></div>
+
+<h2 class="pc-th" id="dp">⚠ Pièges classiques (à connaître avant la colle)</h2>
+<table class="cr-pieges"><thead><tr><th>Faux</th><th>Correct</th></tr></thead><tbody>
+<tr><td>$f'(a)=0\Rightarrow$ extremum en $a$</td><td>Réciproque fausse : $x^3$ en $0$ (point d'inflexion). Condition nécessaire seulement, et en un point <em>intérieur</em>.</td></tr>
+<tr><td>$f$ strictement croissante $\Rightarrow f'>0$</td><td>Seulement $f'\ge0$ : $x^3$ est strictement croissante et $f'(0)=0$.</td></tr>
+<tr><td>$f$ dérivable $\Rightarrow f'$ continue</td><td>$x^2\sin\frac1x$ : dérivable partout, $f'$ non continue en $0$.</td></tr>
+<tr><td>Rolle sans continuité sur $[a,b]$</td><td>$f(x)=x$ sur $[0,1[$ et $f(1)=0$ : $f(0)=f(1)$ mais $f'\ne0$.</td></tr>
+<tr><td>TAF pour $f:\mathbb R\to\mathbb C$</td><td>Faux : $e^{it}$ sur $[0,2\pi]$ ($f(0)=f(2\pi)$ mais $f'\ne0$) ; on a seulement l'inégalité des accroissements finis.</td></tr>
+<tr><td>On peut dériver une inégalité</td><td>Non : $x\le x^2+1$ mais $1\not\le2x$ en $x=0$ ; on <em>intègre</em> une inégalité entre fonctions.</td></tr>
+<tr><td>$(fg)'=f'g'$</td><td>$(fg)'=f'g+fg'$.</td></tr>
+<tr><td>$f''(a)=0\Rightarrow$ inflexion</td><td>Il faut un changement de signe : $x^4$ a $f''(0)=0$ sans inflexion.</td></tr>
+</tbody></table>
+
+<h2 class="pc-th" id="d6">À savoir refaire (checklist de colle)</h2>
+<ul class="cr-list">
+<li>Dérivable $\Rightarrow$ continue ; dérivée d'un produit et d'une composée.</li>
+<li>Rolle (via bornes et extremum local) puis TAF, IAF, monotonie.</li>
+<li>Leibniz par récurrence ; convexité $\Rightarrow$ au-dessus des tangentes.</li>
+<li>Étudier une fonction et prouver une inégalité par étude de fonction.</li>
+<li>Darboux ; théorème de la limite de la dérivée.</li>
+</ul>
+<p class="pc-meta">Sources d'inspiration : programme officiel de première année (MPSI / PCSI). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.</p>
+</div><link rel="stylesheet" href="ressources/cpge/katex/katex.min.css"><script src="ressources/cpge/katex/katex.min.js"></script><script src="ressources/cpge/katex/auto-render.min.js"></script><script>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})</script>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span class="logo small"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></span><span>Cours de mathématiques de la 6ème à la 3ème</span><p class="copyright">© 2026 Stéphane GIROLD - Professeur Certifié de Mathématiques - Collège Claude DEBUSSY - ST. GERMAIN-EN-LAYE. Tous droits réservés.</p></div></footer>
+</body>
+</html>
