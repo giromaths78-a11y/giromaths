@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\small\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Développements limités et équivalents}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Négligeabilité, équivalents, Taylor-Young, DL usuels, opérations, applications (limites, tangente, asymptotes). Preuves, 10 méthodes, pièges, exercices niveau grandes prépas.}}
@@ -61,7 +61,11 @@
 
 \textbf{Preuve.}
 
-(ii) \(\frac{fh}{gk}=\frac fg\cdot\frac hk\to1\) et de même pour le quotient ; \(\big(\frac fg\big)^\alpha\to1\) par continuité de \(t\mapsto t^\alpha\) en \(1\). (iii) \(f=\frac fg\cdot g\to1\cdot\ell\). (v) \(\frac{f+g}g=\frac fg+1\to1\). ∎
+(ii) \(\frac{fh}{gk}=\frac fg\cdot\frac hk\to1\) et de même pour le quotient ; \(\big(\frac fg\big)^\alpha\to1\) par continuité de \(t\mapsto t^\alpha\) en \(1\).
+
+(iii) \(f=\frac fg\cdot g\to1\cdot\ell\).
+
+(v) \(\frac{f+g}g=\frac fg+1\to1\). ∎
 
 \end{boxpf}
 
@@ -153,7 +157,11 @@ Pour \(e^x,\sin,\cos,\operatorname{ch},\operatorname{sh}\) : Taylor-Young, car l
 
 \textbf{Preuve.}
 
-(ii) Le produit de deux DL donne un polynôme de degré \(2n\) ; les termes de degré \(>n\) sont des \(o(x^n)\), les restes aussi (\(o(x^n)\cdot O(1)\)). (iii) Écrire \(f(u)=\sum a_ku^k+o(u^n)\) avec \(u=O(x)\) car \(u(0)=0\) : \(u^k=O(x^k)\) et \(o(u^n)=o(x^n)\). (iv) Composition avec \(t\mapsto\frac1{1+t}\). ∎
+(ii) Le produit de deux DL donne un polynôme de degré \(2n\) ; les termes de degré \(>n\) sont des \(o(x^n)\), les restes aussi (\(o(x^n)\cdot O(1)\)).
+
+(iii) Écrire \(f(u)=\sum a_ku^k+o(u^n)\) avec \(u=O(x)\) car \(u(0)=0\) : \(u^k=O(x^k)\) et \(o(u^n)=o(x^n)\).
+
+(iv) Composition avec \(t\mapsto\frac1{1+t}\). ∎
 
 \end{boxpf}
 
