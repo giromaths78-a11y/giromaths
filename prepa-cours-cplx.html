@@ -66,7 +66,7 @@
 <b>Objectifs.</b> Manipuler module et argument sans erreur, passer de la forme algébrique à la forme exponentielle, résoudre $z^n=a$ et les équations du second degré, linéariser, sommer des lignes trigonométriques, traduire un problème géométrique en complexes.
 <br><b>Niveau.</b> <span class="pc-st">★</span> programme de première année ; <span class="pc-st">★★★</span> style khôlle des grandes classes préparatoires (marqué « Pour aller plus loin »). Les preuves sont <em>exigibles</em> : ce sont celles qu'un examinateur demande.</div>
 
-<div class="cr-intro"><b>Synthèse en 6 lignes.</b> $z=a+ib=\rho e^{i\theta}$ ; $z\bar z=|z|^2$ ; $|zw|=|z||w|$, $\arg zw=\arg z+\arg w$ ; $|z+w|\le|z|+|w|$ ; $z^n=a$ a $n$ racines $z_0\,\mathbb U_n$, $\sum_{k<n}\omega^k=0$ ; $e^{i\theta}$ : Euler, Moivre, angle moitié.</div>
+<div class="cr-intro"><b>Synthèse en 6 lignes.</b> $z=a+ib=\rho e^{i\theta}$ ; $z\bar z=|z|^2$ ; $|zw|=|z||w|$, $\arg zw=\arg z+\arg w$ ; $|z+w|\le|z|+|w|$ ; $z^n=a$ a $n$ racines $z_0\,\mathbb U_n$, $\sum_{k\lt n}\omega^k=0$ ; $e^{i\theta}$ : Euler, Moivre, angle moitié.</div>
 <h2 class="pc-th" id="c1">1. Le corps ℂ, conjugaison, module</h2>
 
 <div class="df"><b>Définition 1 (ℂ).</b> Il existe un ensemble $\mathbb C$ contenant $\mathbb R$, muni d'une addition et d'une multiplication prolongeant celles de $\mathbb R$, qui en fait un <b>corps</b>, contenant un élément $i$ tel que $i^2=-1$, et dont tout élément s'écrit de façon <b>unique</b> $z=a+ib$ avec $a,b\in\mathbb R$.
@@ -74,7 +74,7 @@ On note $a=\operatorname{Re}(z)$ (partie réelle), $b=\operatorname{Im}(z)$ (par
 <p>L'unicité de l'écriture donne : $z=z'\iff \operatorname{Re}z=\operatorname{Re}z'$ et $\operatorname{Im}z=\operatorname{Im}z'$. Deux conséquences de la structure de corps : $zw=0\Rightarrow z=0$ ou $w=0$ (intégrité), et les identités remarquables, le binôme de Newton, la somme géométrique $\sum_{k=0}^{n}z^k=\frac{1-z^{n+1}}{1-z}$ ($z\neq1$) restent valables dans $\mathbb C$ (leurs preuves n'utilisent que les règles de calcul d'un corps commutatif).</p>
 
 <div class="th"><b>Proposition 2 (ℂ n'est pas ordonné).</b> Il n'existe aucune relation d'ordre total $\le$ sur $\mathbb C$ compatible avec l'addition et la multiplication (c'est-à-dire : $x\ge0$ et $y\ge0\Rightarrow xy\ge0$, et $x\le y\Rightarrow x+z\le y+z$).</div>
-<details class="pf"><summary>Preuve</summary>Supposons un tel ordre. Dans un ordre total compatible, un carré est positif : si $x\ge0$ alors $x^2\ge0$ ; si $x\le0$ alors $-x\ge0$ et $x^2=(-x)^2\ge0$. Donc $1=1^2\ge0$, et $1\ne0$ donne $1>0$, d'où $-1<0$. Or $i^2=-1$ est un carré donc $-1\ge0$ : contradiction. ∎</details>
+<details class="pf"><summary>Preuve</summary>Supposons un tel ordre. Dans un ordre total compatible, un carré est positif : si $x\ge0$ alors $x^2\ge0$ ; si $x\le0$ alors $-x\ge0$ et $x^2=(-x)^2\ge0$. Donc $1=1^2\ge0$, et $1\ne0$ donne $1>0$, d'où $-1\lt 0$. Or $i^2=-1$ est un carré donc $-1\ge0$ : contradiction. ∎</details>
 <div class="att"><b>⚠ Piège.</b> Écrire « $z\le w$ » ou « $z>0$ » pour des complexes non réels n'a aucun sens. On compare des <em>modules</em> (réels) : $|z|\le|w|$.</div>
 
 <div class="df"><b>Définition 3 (conjugué, module).</b> Pour $z=a+ib$ : $\bar z=a-ib$ et $|z|=\sqrt{a^2+b^2}$.</div>
@@ -93,7 +93,7 @@ Conséquence : $\big||z|-|w|\big|\le|z-w|$.</div>
 <details class="pf"><summary>Preuve</summary>On développe : $|z+w|^2=(z+w)(\bar z+\bar w)=|z|^2+|w|^2+2\operatorname{Re}(z\bar w)$, car $z\bar w+\bar z w=2\operatorname{Re}(z\bar w)$. Or $\operatorname{Re}(u)\le|u|$ pour tout $u$ et $|z\bar w|=|z||w|$, donc $|z+w|^2\le(|z|+|w|)^2$ ; on conclut par croissance de la racine carrée.
 <br><i>Égalité.</i> Elle a lieu si et seulement si $\operatorname{Re}(z\bar w)=|z\bar w|$, c'est-à-dire $z\bar w\in\mathbb R_+$ (un complexe vérifie $\operatorname{Re}u=|u|$ si et seulement si $u$ est réel positif). Si $z\ne0$, posons $z\bar w=t\ge0$ ; alors $\bar w=t/z=t\bar z/|z|^2$, donc $w=\lambda z$ avec $\lambda=t/|z|^2\ge0$. Réciproquement $w=\lambda z$, $\lambda\ge0$, donne $|z+w|=(1+\lambda)|z|=|z|+|w|$.
 <br><i>Conséquence.</i> $|z|=|(z-w)+w|\le|z-w|+|w|$ donne $|z|-|w|\le|z-w|$ ; en échangeant les rôles, $|w|-|z|\le|z-w|$. ∎</details>
-<div class="cex"><b>⚠ Contre-exemple.</b> $|1+i|=\sqrt2<2=|1|+|i|$ : $1$ et $i$ ne sont pas « positivement liés ». L'égalité $|z+w|=|z|+|w|$ n'est donc <em>pas</em> une identité.</div>
+<div class="cex"><b>⚠ Contre-exemple.</b> $|1+i|=\sqrt2\lt 2=|1|+|i|$ : $1$ et $i$ ne sont pas « positivement liés ». L'égalité $|z+w|=|z|+|w|$ n'est donc <em>pas</em> une identité.</div>
 
 <div class="th"><b>Identité du parallélogramme.</b> $|z+w|^2+|z-w|^2=2\big(|z|^2+|w|^2\big)$.</div>
 <details class="pf"><summary>Preuve</summary>$|z\pm w|^2=|z|^2+|w|^2\pm2\operatorname{Re}(z\bar w)$ ; on additionne. ∎</details>
@@ -109,14 +109,14 @@ Conséquence : $\big||z|-|w|\big|\le|z-w|$.</div>
 
 <div class="th"><b>Proposition 10.</b> Pour $z,w\in\mathbb C^*$ et $n\in\mathbb Z$ : $\arg(zw)\equiv\arg z+\arg w$ ; $\arg(1/z)\equiv\arg(\bar z)\equiv-\arg z$ ; $\arg(z^n)\equiv n\arg z$ (tout modulo $2\pi$).
 $z\in\mathbb R^*\iff\arg z\equiv0\ [\pi]$ ; $z\in i\mathbb R^*\iff\arg z\equiv\pi/2\ [\pi]$.</div>
-<details class="pf"><summary>Preuve</summary>Si $z=\rho e^{i\theta}$ et $w=\rho'e^{i\theta'}$, alors $zw=\rho\rho'e^{i(\theta+\theta')}$ avec $\rho\rho'>0$ : c'est l'écriture trigonométrique de $zw$. De même pour l'inverse et le conjugué ; la puissance suit par récurrence (puis par inverse si $n<0$). ∎</details>
+<details class="pf"><summary>Preuve</summary>Si $z=\rho e^{i\theta}$ et $w=\rho'e^{i\theta'}$, alors $zw=\rho\rho'e^{i(\theta+\theta')}$ avec $\rho\rho'>0$ : c'est l'écriture trigonométrique de $zw$. De même pour l'inverse et le conjugué ; la puissance suit par récurrence (puis par inverse si $n\lt 0$). ∎</details>
 <div class="att"><b>⚠ Piège.</b> Il n'existe <em>aucune formule</em> simple pour $\arg(z+w)$ ni pour $|z+w|$. Et $\arg$ est défini modulo $2\pi$ : écrire « $\arg z=\dots$ » sans « $[2\pi]$ » est une faute.</div>
 
 <h2 class="pc-th" id="c3">3. Trigonométrie par les complexes</h2>
 
 <div class="th"><b>Formules d'Euler et de Moivre.</b> Pour $\theta\in\mathbb R$ et $n\in\mathbb Z$ :
 $$\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2,\qquad \sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i},\qquad (\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta.$$</div>
-<details class="pf"><summary>Preuve</summary>Euler : Proposition 4 appliquée à $z=e^{i\theta}$, dont le conjugué est $e^{-i\theta}$. Moivre : $(e^{i\theta})^n=e^{in\theta}$ par la Proposition 8 (ii) et récurrence (et $e^{-i\theta}=1/e^{i\theta}$ pour $n<0$). ∎</details>
+<details class="pf"><summary>Preuve</summary>Euler : Proposition 4 appliquée à $z=e^{i\theta}$, dont le conjugué est $e^{-i\theta}$. Moivre : $(e^{i\theta})^n=e^{in\theta}$ par la Proposition 8 (ii) et récurrence (et $e^{-i\theta}=1/e^{i\theta}$ pour $n\lt 0$). ∎</details>
 
 <h4>Méthode A : linéariser (puissances de cos et sin → combinaisons de $\cos k\theta$)</h4>
 <div class="exm"><b>Exemple 1.</b> $\cos^3\theta=\Big(\dfrac{e^{i\theta}+e^{-i\theta}}2\Big)^3=\dfrac{e^{3i\theta}+3e^{i\theta}+3e^{-i\theta}+e^{-3i\theta}}8=\dfrac{\cos3\theta+3\cos\theta}4$.
@@ -132,7 +132,7 @@ $$e^{ia}+e^{ib}=2\cos\!\Big(\frac{a-b}2\Big)e^{i\frac{a+b}2},\qquad e^{ia}-e^{ib
 En particulier $1+e^{i\theta}=2\cos\frac\theta2\,e^{i\theta/2}$ et $1-e^{i\theta}=-2i\sin\frac\theta2\,e^{i\theta/2}$.
 Les parties réelles donnent $\cos a+\cos b=2\cos\frac{a+b}2\cos\frac{a-b}2$.</div>
 <details class="pf"><summary>Preuve</summary>$e^{ia}+e^{ib}=e^{i\frac{a+b}2}\big(e^{i\frac{a-b}2}+e^{-i\frac{a-b}2}\big)$ et Euler ; de même avec la différence. On prend la partie réelle de la première identité. ∎</details>
-<div class="att"><b>⚠ Piège (signe).</b> $2\cos\frac\theta2$ est un <em>réel qui peut être négatif</em> : ce n'est le module de $1+e^{i\theta}$ que si $\cos\frac\theta2\ge0$. Si $\cos\frac\theta2<0$, le module est $-2\cos\frac\theta2$ et l'argument est $\frac\theta2+\pi$. <em>Exemple :</em> $\theta=\frac{4\pi}3$ : $1+e^{i4\pi/3}=\frac12-i\frac{\sqrt3}2=e^{-i\pi/3}$, de module $1=-2\cos\frac{2\pi}3$ et d'argument $\frac{2\pi}3+\pi\equiv-\frac\pi3\ [2\pi]$ ✓.</div>
+<div class="att"><b>⚠ Piège (signe).</b> $2\cos\frac\theta2$ est un <em>réel qui peut être négatif</em> : ce n'est le module de $1+e^{i\theta}$ que si $\cos\frac\theta2\ge0$. Si $\cos\frac\theta2\lt 0$, le module est $-2\cos\frac\theta2$ et l'argument est $\frac\theta2+\pi$. <em>Exemple :</em> $\theta=\frac{4\pi}3$ : $1+e^{i4\pi/3}=\frac12-i\frac{\sqrt3}2=e^{-i\pi/3}$, de module $1=-2\cos\frac{2\pi}3$ et d'argument $\frac{2\pi}3+\pi\equiv-\frac\pi3\ [2\pi]$ ✓.</div>
 
 <h4>Méthode D : angle auxiliaire</h4>
 <div class="th"><b>Proposition 12.</b> Si $(a,b)\ne(0,0)$ et $a+ib=re^{i\varphi}$ ($r>0$), alors pour tout $\theta$ : $a\cos\theta+b\sin\theta=r\cos(\theta-\varphi)$.</div>
@@ -167,7 +167,7 @@ De plus $\prod_{k=0}^{n-1}\omega^k=(-1)^{n-1}$, et $z^n-1=\prod_{k=0}^{n-1}(z-\o
 $x^2-y^2=a$, $\ x^2+y^2=|a+ib|=\sqrt{a^2+b^2}$ (module de $\delta^2$) et $\ 2xy=b$.
 Les deux premières donnent $x^2,y^2$ ; la troisième fixe le signe relatif de $x$ et $y$. <em>Exemple :</em> $\delta^2=3+4i$ : $|3+4i|=5$, $x^2=4$, $y^2=1$, $xy=2>0$ : $\delta=\pm(2+i)$ ✓ ($(2+i)^2=3+4i$). Autre : $-5+12i$ : module $13$, $x^2=4$, $y^2=9$, $xy=6>0$ : $\delta=\pm(2+3i)$ ✓.</div>
 
-<div class="th"><b>Théorème 16 (équation du second degré dans ℂ).</b> Soit $a\ne0$, $b,c\in\mathbb C$, $\Delta=b^2-4ac$ et $\delta\in\mathbb C$ tel que $\delta^2=\Delta$. Les solutions de $az^2+bz+c=0$ sont $\dfrac{-b-\delta}{2a}$ et $\dfrac{-b+\delta}{2a}$ (une seule si $\Delta=0$). Leur somme est $-b/a$, leur produit $c/a$. Si $a,b,c$ sont réels et $\Delta<0$, les solutions sont les conjuguées $\dfrac{-b\pm i\sqrt{|\Delta|}}{2a}$.</div>
+<div class="th"><b>Théorème 16 (équation du second degré dans ℂ).</b> Soit $a\ne0$, $b,c\in\mathbb C$, $\Delta=b^2-4ac$ et $\delta\in\mathbb C$ tel que $\delta^2=\Delta$. Les solutions de $az^2+bz+c=0$ sont $\dfrac{-b-\delta}{2a}$ et $\dfrac{-b+\delta}{2a}$ (une seule si $\Delta=0$). Leur somme est $-b/a$, leur produit $c/a$. Si $a,b,c$ sont réels et $\Delta\lt 0$, les solutions sont les conjuguées $\dfrac{-b\pm i\sqrt{|\Delta|}}{2a}$.</div>
 <details class="pf"><summary>Preuve</summary>Mise sous forme canonique : $az^2+bz+c=a\Big[\big(z+\tfrac b{2a}\big)^2-\tfrac{\Delta}{4a^2}\Big]=a\Big(z+\tfrac b{2a}-\tfrac\delta{2a}\Big)\Big(z+\tfrac b{2a}+\tfrac\delta{2a}\Big)$ (différence de carrés) ; un produit est nul si et seulement si l'un des facteurs l'est. La somme et le produit se lisent sur la factorisation $a(z-z_1)(z-z_2)$ en identifiant les coefficients. ∎</details>
 <div class="exm"><b>Exemple 5.</b> $z^2-(3+i)z+2+2i=0$ : $\Delta=(3+i)^2-4(2+2i)=8+6i-8-8i=-2i=(1-i)^2$. Solutions $\frac{(3+i)\pm(1-i)}2$ : $\;z_1=2$ et $z_2=1+i$. <em>Contrôle :</em> somme $=3+i$, produit $=2(1+i)=2+2i$ ✓.</div>
 <div class="exm"><b>Exemple 6 ($z^4=-4$ et factorisation).</b> $-4=4e^{i\pi}$ donc les solutions sont $\sqrt2e^{i(\pi/4+k\pi/2)}=\pm1\pm i$. Et $z^4+4=(z^2+2z+2)(z^2-2z+2)$ : en développant, $(z^2+2)^2-(2z)^2=z^4+4z^2+4-4z^2$ ✓ (identité de Sophie Germain), avec racines $-1\pm i$ et $1\pm i$.</div>
@@ -206,8 +206,8 @@ Les deux premières donnent $x^2,y^2$ ; la troisième fixe le signe relatif de $
 <div class="pc-ex"><h3><span>1</span>Racines et factorisation</h3><p>Résoudre dans $\mathbb C$ : $z^2-2z+5=0$ puis $z^3=-8$.</p>
 <details><summary>Solution</summary><div>$\Delta=4-20=-16=(4i)^2$, donc $z=\frac{2\pm4i}2=1\pm2i$ ; contrôle : somme $2$, produit $1+4=5$ ✓. Pour $z^3=-8=8e^{i\pi}$ : $z=2e^{i(\pi+2k\pi)/3}$, soit $2e^{i\pi/3}=1+i\sqrt3$, $\ 2e^{i\pi}=-2$, $\ 2e^{i5\pi/3}=1-i\sqrt3$. Contrôle : $z^3+8=(z+2)(z^2-2z+4)$ et $z^2-2z+4$ a pour racines $1\pm i\sqrt3$ ✓.</div></details></div>
 
-<div class="pc-ex"><h3><span>2</span>Disque unité et quotient ★★</h3><p>Soient $z,w\in\mathbb C$ avec $|z|<1$ et $|w|<1$. Montrer que $|1-\bar zw|^2-|w-z|^2=(1-|z|^2)(1-|w|^2)$ et en déduire $\left|\dfrac{w-z}{1-\bar zw}\right|<1$.</p>
-<details><summary>Solution</summary><div>$|1-\bar zw|^2=1-2\operatorname{Re}(\bar zw)+|z|^2|w|^2$ et $|w-z|^2=|w|^2+|z|^2-2\operatorname{Re}(w\bar z)$ ; la différence est $1+|z|^2|w|^2-|z|^2-|w|^2=(1-|z|^2)(1-|w|^2)>0$. Donc $|w-z|<|1-\bar zw|$ (en particulier $1-\bar zw\ne0$) et le quotient est de module $<1$. Contrôle : $z=\frac12$, $w=\frac i2$ : $1-\bar zw=1-\frac i4$, $|\cdot|^2=\frac{17}{16}$ ; $|w-z|^2=\frac12$ ; différence $\frac{9}{16}=\frac34\cdot\frac34$ ✓.</div></details></div>
+<div class="pc-ex"><h3><span>2</span>Disque unité et quotient ★★</h3><p>Soient $z,w\in\mathbb C$ avec $|z|\lt 1$ et $|w|\lt 1$. Montrer que $|1-\bar zw|^2-|w-z|^2=(1-|z|^2)(1-|w|^2)$ et en déduire $\left|\dfrac{w-z}{1-\bar zw}\right|\lt 1$.</p>
+<details><summary>Solution</summary><div>$|1-\bar zw|^2=1-2\operatorname{Re}(\bar zw)+|z|^2|w|^2$ et $|w-z|^2=|w|^2+|z|^2-2\operatorname{Re}(w\bar z)$ ; la différence est $1+|z|^2|w|^2-|z|^2-|w|^2=(1-|z|^2)(1-|w|^2)>0$. Donc $|w-z|\lt |1-\bar zw|$ (en particulier $1-\bar zw\ne0$) et le quotient est de module $\lt 1$. Contrôle : $z=\frac12$, $w=\frac i2$ : $1-\bar zw=1-\frac i4$, $|\cdot|^2=\frac{17}{16}$ ; $|w-z|^2=\frac12$ ; différence $\frac{9}{16}=\frac34\cdot\frac34$ ✓.</div></details></div>
 
 <div class="pc-ex"><h3><span>3</span>Linéarisation et intégrale</h3><p>Calculer $\displaystyle\int_0^{\pi}\cos^3 t\,dt$ en linéarisant.</p>
 <details><summary>Solution</summary><div>Exemple 1 : $\cos^3t=\frac{\cos3t+3\cos t}4$. Primitive : $\frac{\sin3t}{12}+\frac{3\sin t}4$, qui vaut $0$ en $0$ et en $\pi$ : l'intégrale est $0$ ✓ (par symétrie $t\mapsto\pi-t$, $\cos^3$ change de signe : cohérent).</div></details></div>
@@ -220,7 +220,7 @@ Les deux premières donnent $x^2,y^2$ ; la troisième fixe le signe relatif de $
 
 <h4>Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)</h4>
 <div class="pc-ex"><h3><span>6</span>Valeur exacte de $\cos\frac{2\pi}5$</h3><p>Montrer que $\cos\frac{2\pi}5=\frac{\sqrt5-1}4$.</p>
-<details><summary>Solution</summary><div>Soit $\omega=e^{2i\pi/5}$ ; $1+\omega+\omega^2+\omega^3+\omega^4=0$ (Prop. 15). On divise par $\omega^2$ : $\omega^{-2}+\omega^{-1}+1+\omega+\omega^2=0$, soit $1+2\cos\frac{2\pi}5+2\cos\frac{4\pi}5=0$. Avec $c=\cos\frac{2\pi}5$ et $\cos\frac{4\pi}5=2c^2-1$ : $4c^2+2c-1=0$, de racines $\frac{-1\pm\sqrt5}4$. Comme $c>0$ ($\frac{2\pi}5<\frac\pi2$), $c=\frac{\sqrt5-1}4$ ✓ (≈ 0,309).</div></details></div>
+<details><summary>Solution</summary><div>Soit $\omega=e^{2i\pi/5}$ ; $1+\omega+\omega^2+\omega^3+\omega^4=0$ (Prop. 15). On divise par $\omega^2$ : $\omega^{-2}+\omega^{-1}+1+\omega+\omega^2=0$, soit $1+2\cos\frac{2\pi}5+2\cos\frac{4\pi}5=0$. Avec $c=\cos\frac{2\pi}5$ et $\cos\frac{4\pi}5=2c^2-1$ : $4c^2+2c-1=0$, de racines $\frac{-1\pm\sqrt5}4$. Comme $c>0$ ($\frac{2\pi}5\lt \frac\pi2$), $c=\frac{\sqrt5-1}4$ ✓ (≈ 0,309).</div></details></div>
 
 <div class="pc-ex"><h3><span>7</span>Somme des inverses</h3><p>Pour $n\ge1$ et $z\notin\mathbb U_n$, montrer $\displaystyle\sum_{k=0}^{n-1}\frac1{z-\omega^k}=\frac{nz^{n-1}}{z^n-1}$ ; en déduire $\displaystyle\sum_{k=0}^{n-1}\frac1{2-\omega^k}=\frac{n\,2^{n-1}}{2^n-1}$.</p>
 <details><summary>Solution</summary><div>Avec $P=z^n-1=\prod_k(z-\omega^k)$, la dérivée d'un produit donne $P'=\sum_k\prod_{j\ne k}(z-\omega^j)$, donc $\frac{P'}P=\sum_k\frac1{z-\omega^k}$ (pour $P(z)\ne0$) ; or $P'=nz^{n-1}$. En $z=2$ : $\frac{n2^{n-1}}{2^n-1}$. Contrôle : $n=3$ : $\frac{3\cdot4}{7}$ ; direct : somme $=\frac{12}7$ ✓ (calculée numériquement).</div></details></div>
@@ -237,11 +237,11 @@ Les deux premières donnent $x^2,y^2$ ; la troisième fixe le signe relatif de $
 <h2 class="pc-th" id="cp">⚠ Pièges classiques (à connaître avant la colle)</h2>
 <table class="cr-pieges"><thead><tr><th>Faux</th><th>Correct</th></tr></thead><tbody>
 <tr><td>« $z\le w$ », « $z>0$ » pour $z\notin\mathbb R$</td><td>Aucun ordre sur $\mathbb C$ : comparer des modules, $|z|\le|w|$.</td></tr>
-<tr><td>$|z+w|=|z|+|w|$</td><td>Seulement $\le$ ; égalité si $w=\lambda z$, $\lambda\ge0$. Ex. $|1+i|=\sqrt2<2$.</td></tr>
+<tr><td>$|z+w|=|z|+|w|$</td><td>Seulement $\le$ ; égalité si $w=\lambda z$, $\lambda\ge0$. Ex. $|1+i|=\sqrt2\lt 2$.</td></tr>
 <tr><td>$|z|^2=z^2$</td><td>$|z|^2=z\bar z$ ; $z^2$ est un complexe en général non réel.</td></tr>
 <tr><td>$\sqrt{-1}\sqrt{-1}=\sqrt{1}=1$</td><td>$\sqrt{\ }$ n'est définie que sur $\mathbb R_+$ ; écrire $\delta^2=-1$, $\delta=\pm i$.</td></tr>
 <tr><td>« $\arg z=\dots$ » sans modulo ; $\arg(z+w)$ par une formule</td><td>$\arg$ est défini modulo $2\pi$, et n'a pas de formule pour une somme ; $\arg0$ n'existe pas.</td></tr>
-<tr><td>$|1+e^{i\theta}|=2\cos\frac\theta2$ pour tout $\theta$</td><td>Module $=2|\cos\frac\theta2|$ ; si $\cos\frac\theta2<0$, l'argument est $\frac\theta2+\pi$.</td></tr>
+<tr><td>$|1+e^{i\theta}|=2\cos\frac\theta2$ pour tout $\theta$</td><td>Module $=2|\cos\frac\theta2|$ ; si $\cos\frac\theta2\lt 0$, l'argument est $\frac\theta2+\pi$.</td></tr>
 <tr><td>$e^z=e^w\Rightarrow z=w$</td><td>Seulement $z-w\in2i\pi\mathbb Z$ (exp non injective) ; pas de $\ln$ complexe global.</td></tr>
 <tr><td>$1=e^{2i\pi}\Rightarrow\sqrt1=e^{i\pi}=-1$</td><td>Faux : la racine n'est pas compatible avec le choix de l'argument.</td></tr>
 <tr><td>$z^n=a$ a une solution</td><td>$n$ solutions si $a\ne0$ (Théorème 14) : $z_0\,\mathbb U_n$.</td></tr>
