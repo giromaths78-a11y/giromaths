@@ -61,9 +61,7 @@ Pour \(P=\sum a_kX^k\ne0\), \(\deg P=\max\{k:a_k\ne0\}\) et \(\deg0=-\infty\). A
 
 (1) \textbf{Unicité.} Supposons \(BQ+R=BQ'+R'\) avec \(\deg R\lt \deg B\) et \(\deg R'\lt \deg B\). Alors \(B(Q-Q')=R'-R\), et \(\deg(R'-R)\le\max(\deg R,\deg R')\lt \deg B\). Si on avait \(Q\ne Q'\), comme \(\mathbb K\) est intègre, \(\deg\big(B(Q-Q')\big)=\deg B+\deg(Q-Q')\ge\deg B\) : contradiction. Donc \(Q=Q'\), puis \(R=R'\).
 
-(2) \textbf{Existence, par récurrence forte sur \(\deg A\).} Si \(A=0\) ou \(\deg A\lt \deg B\), le couple \((0,A)\) convient. Sinon, soit \(m=\deg A\ge d=\deg B\), de coefficients dominants \(\alpha\) (pour \(A\)) et \(\beta\ne0\) (pour \(B\)). Posons \(A_1=A-\frac\alpha\beta X^{m-d}B\) : les deux termes ont même degré \(m\) et même coefficient dominant \(\alpha\), donc \(\deg A_1\lt m\). Par hypothèse de récurrence, \(A_1=BQ_1+R\) avec \(\deg R\lt \deg B\). Alors \(A=B\big(Q_1+\frac\alpha\beta X^{m-d}\big)+R\), ce qui est la division cherchée.
-
-∎
+(2) \textbf{Existence, par récurrence forte sur \(\deg A\).} Si \(A=0\) ou \(\deg A\lt \deg B\), le couple \((0,A)\) convient. Sinon, soit \(m=\deg A\ge d=\deg B\), de coefficients dominants \(\alpha\) (pour \(A\)) et \(\beta\ne0\) (pour \(B\)). Posons \(A_1=A-\frac\alpha\beta X^{m-d}B\) : les deux termes ont même degré \(m\) et même coefficient dominant \(\alpha\), donc \(\deg A_1\lt m\). Par hypothèse de récurrence, \(A_1=BQ_1+R\) avec \(\deg R\lt \deg B\). Alors \(A=B\big(Q_1+\frac\alpha\beta X^{m-d}\big)+R\), ce qui est la division cherchée. ∎
 
 \end{boxpf}
 
@@ -84,9 +82,7 @@ Pour \(P=\sum a_kX^k\ne0\), \(\deg P=\max\{k:a_k\ne0\}\) et \(\deg0=-\infty\). A
 
 (ii) \textbf{Au plus \(n\) racines}, par récurrence sur \(n=\deg P\ge0\) (\(P\ne0\)). Pour \(n=0\), \(P\) est une constante non nulle : aucune racine. Pour \(n\ge1\) : si \(P\) n\textquotesingle a pas de racine, c\textquotesingle est fini ; sinon soit \(a_1\) une racine, et \(P=(X-a_1)Q\) d\textquotesingle après (i), avec \(\deg Q=n-1\). Si \(a\ne a_1\) est une autre racine de \(P\), alors \((a-a_1)Q(a)=0\) avec \(a-a_1\ne0\), donc \(Q(a)=0\). Les racines de \(P\) sont donc \(a_1\) et des racines de \(Q\), qui sont au plus \(n-1\) par hypothèse de récurrence : au total, au plus \(n\) racines.
 
-(iii) \textbf{Infinité de racines.} Si \(P\ne0\), il a au plus \(\deg P\) racines d\textquotesingle après (ii) ; un polynôme qui a une infinité de racines est donc nul. Si \(P\) et \(Q\) coïncident en une infinité de points, \(P-Q\) a une infinité de racines, donc \(P-Q=0\).
-
-∎
+(iii) \textbf{Infinité de racines.} Si \(P\ne0\), il a au plus \(\deg P\) racines d\textquotesingle après (ii) ; un polynôme qui a une infinité de racines est donc nul. Si \(P\) et \(Q\) coïncident en une infinité de points, \(P-Q\) a une infinité de racines, donc \(P-Q=0\). ∎
 
 \end{boxpf}
 
@@ -112,9 +108,7 @@ Pour \(P=\sum a_kX^k\ne0\), \(\deg P=\max\{k:a_k\ne0\}\) et \(\deg0=-\infty\). A
 
 (2) \textbf{Divisibilité.} Montrons \((X-a)^m\mid P\iff c_0=\dots=c_{m-1}=0\). (\(\Leftarrow\)) Alors \(P=(X-a)^m\sum_{k\ge m}c_k(X-a)^{k-m}\). (\(\Rightarrow\)) Si \(P=(X-a)^mS\), la formule de Taylor appliquée à \(S\) donne \(S=\sum_js_j(X-a)^j\), d\textquotesingle où \(P=\sum_js_j(X-a)^{j+m}\) ; la famille \(\big((X-a)^k\big)_k\) est de degrés échelonnés, donc l\textquotesingle écriture de \(P\) dans cette famille est unique, et \(c_k=0\) pour \(k\lt m\).
 
-(3) \textbf{Conclusion.} \(a\) est de multiplicité exactement \(m\) si et seulement si \((X-a)^m\mid P\) et \((X-a)^{m+1}\nmid P\). Par (2), cela équivaut à \(c_0=\dots=c_{m-1}=0\) et (\(c_m\ne0\)) : en effet \(c_m=0\) avec les précédents nuls signifierait \((X-a)^{m+1}\mid P\). Comme \(c_k=\frac{P^{(k)}(a)}{k!}\) et \(k!\ne0\), c\textquotesingle est \(P(a)=\dots=P^{(m-1)}(a)=0\) et \(P^{(m)}(a)\ne0\).
-
-∎
+(3) \textbf{Conclusion.} \(a\) est de multiplicité exactement \(m\) si et seulement si \((X-a)^m\mid P\) et \((X-a)^{m+1}\nmid P\). Par (2), cela équivaut à \(c_0=\dots=c_{m-1}=0\) et (\(c_m\ne0\)) : en effet \(c_m=0\) avec les précédents nuls signifierait \((X-a)^{m+1}\mid P\). Comme \(c_k=\frac{P^{(k)}(a)}{k!}\) et \(k!\ne0\), c\textquotesingle est \(P(a)=\dots=P^{(m-1)}(a)=0\) et \(P^{(m)}(a)\ne0\). ∎
 
 \end{boxpf}
 
@@ -149,9 +143,7 @@ Pour \(P=\sum a_kX^k\ne0\), \(\deg P=\max\{k:a_k\ne0\}\) et \(\deg0=-\infty\). A
 
 (2) \textbf{Regroupement par degré.} Les monômes de degré \(n-k\) sont ceux avec \(|I|=k\) ; leur somme vaut \((-1)^k\sigma_kX^{n-k}\) où \(\sigma_k=\sum_{i_1\lt \dots\lt i_k}x_{i_1}\cdots x_{i_k}\). Deux polynômes égaux ont les mêmes coefficients, donc \(a_{n-k}=(-1)^k\sigma_k\) pour \(0\le k\le n\) (avec \(\sigma_0=1\)).
 
-(3) \textbf{Cas particuliers.} \(k=1\) : \(a_{n-1}=-\sigma_1=-\sum x_i\). \(k=n\) : \(a_0=(-1)^n\sigma_n=(-1)^n\prod x_i\).
-
-∎
+(3) \textbf{Cas particuliers.} \(k=1\) : \(a_{n-1}=-\sigma_1=-\sum x_i\). \(k=n\) : \(a_0=(-1)^n\sigma_n=(-1)^n\prod x_i\). ∎
 
 \end{boxpf}
 
@@ -173,9 +165,7 @@ Pour \(P=\sum a_kX^k\ne0\), \(\deg P=\max\{k:a_k\ne0\}\) et \(\deg0=-\infty\). A
 
 (3) \textbf{Existence.} \(P=\sum_iy_iL_i\) est de degré \(\le n\) et \(P(x_k)=\sum_iy_i\delta_{ik}=y_k\).
 
-(4) \textbf{Unicité.} Si \(P\) et \(Q\) de degré \(\le n\) conviennent, \(P-Q\) est de degré \(\le n\) et s\textquotesingle annule aux \(n+1\) points distincts \(x_0,\dots,x_n\). D\textquotesingle après la Proposition 2 (ii), un polynôme non nul de degré \(\le n\) a au plus \(n\) racines : \(P-Q=0\).
-
-∎
+(4) \textbf{Unicité.} Si \(P\) et \(Q\) de degré \(\le n\) conviennent, \(P-Q\) est de degré \(\le n\) et s\textquotesingle annule aux \(n+1\) points distincts \(x_0,\dots,x_n\). D\textquotesingle après la Proposition 2 (ii), un polynôme non nul de degré \(\le n\) a au plus \(n\) racines : \(P-Q=0\). ∎
 
 \end{boxpf}
 

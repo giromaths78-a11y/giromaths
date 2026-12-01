@@ -59,9 +59,7 @@
 
 (1) \textbf{Existence.} Soit \(E=\{a-bk\ :\ k\in\mathbb Z\}\cap\mathbb N\). Il est non vide : pour \(k=-|a|\), \(a-bk=a+b|a|\ge a+|a|\ge0\) car \(b\ge1\). Toute partie non vide de \(\mathbb N\) a un plus petit élément : notons \(r=a-bq\) celui de \(E\). Si on avait \(r\ge b\), alors \(r-b=a-b(q+1)\) serait un élément de \(E\) strictement plus petit que \(r\), ce qui contredit la minimalité. Donc \(0\le r\lt b\) et \(a=bq+r\).
 
-(2) \textbf{Unicité.} Supposons \(bq+r=bq'+r'\) avec \(0\le r,r'\lt b\). Alors \(b|q-q'|=|r'-r|\lt b\) (deux éléments de \([0,b[\) sont à distance \(\lt b\)), d\textquotesingle où \(|q-q'|\lt 1\), donc \(q=q'\) puisque ce sont des entiers, puis \(r=r'\).
-
-∎
+(2) \textbf{Unicité.} Supposons \(bq+r=bq'+r'\) avec \(0\le r,r'\lt b\). Alors \(b|q-q'|=|r'-r|\lt b\) (deux éléments de \([0,b[\) sont à distance \(\lt b\)), d\textquotesingle où \(|q-q'|\lt 1\), donc \(q=q'\) puisque ce sont des entiers, puis \(r=r'\). ∎
 
 \end{boxpf}
 
@@ -98,9 +96,7 @@
 
 (3) \textbf{Cas \(d=1\).} Si \(a\wedge b=1\), (2) donne \(u,v\) avec \(au+bv=1\). Réciproquement, si \(au+bv=1\), tout diviseur commun de \(a\) et \(b\) divise \(1\), donc \(d=1\).
 
-(4) \textbf{Équation \(ax+by=c\).} Si elle a une solution entière, \(d\) divise \(ax+by=c\). Réciproquement, si \(c=dk\), alors \((x,y)=(u_0k,v_0k)\) est solution d\textquotesingle après (2).
-
-∎
+(4) \textbf{Équation \(ax+by=c\).} Si elle a une solution entière, \(d\) divise \(ax+by=c\). Réciproquement, si \(c=dk\), alors \((x,y)=(u_0k,v_0k)\) est solution d\textquotesingle après (2). ∎
 
 \end{boxpf}
 
@@ -118,9 +114,7 @@
 
 (1) \textbf{Gauss.} Par Bézout, \(au+bv=1\) avec \(u,v\in\mathbb Z\). En multipliant par \(c\) : \(c=acu+bcv\). L\textquotesingle entier \(a\) divise \(acu\) ; il divise aussi \(bcv\) car \(a\mid bc\). Donc \(a\) divise la somme, c\textquotesingle est-à-dire \(c\).
 
-(2) \textbf{Lemme d\textquotesingle Euclide.} Soit \(p\) premier avec \(p\mid bc\). Si \(p\nmid b\) : \(p\wedge b\) est un diviseur positif de \(p\), donc vaut \(1\) ou \(p\), et ne peut valoir \(p\) puisque \(p\nmid b\) ; ainsi \(p\wedge b=1\) et (1) donne \(p\mid c\). Donc \(p\mid b\) ou \(p\mid c\).
-
-∎
+(2) \textbf{Lemme d\textquotesingle Euclide.} Soit \(p\) premier avec \(p\mid bc\). Si \(p\nmid b\) : \(p\wedge b\) est un diviseur positif de \(p\), donc vaut \(1\) ou \(p\), et ne peut valoir \(p\) puisque \(p\nmid b\) ; ainsi \(p\wedge b=1\) et (1) donne \(p\mid c\). Donc \(p\mid b\) ou \(p\mid c\). ∎
 
 \end{boxpf}
 
@@ -147,9 +141,7 @@
 
 (i) \textbf{Unicité, par récurrence sur \(r\).} Montrons : si \(p_1\cdots p_r=q_1\cdots q_s\) avec tous les \(p_i\) et \(q_j\) premiers (\(r,s\ge1\)), alors \(r=s\) et les \(q_j\) sont les \(p_i\) à l\textquotesingle ordre près. Le nombre premier \(p_1\) divise \(q_1\cdots q_s\) ; par le lemme d\textquotesingle Euclide appliqué de proche en proche, \(p_1\) divise un \(q_j\), et comme \(q_j\) est premier et \(p_1>1\), \(p_1=q_j\). On simplifie par \(p_1\ne0\) : \(p_2\cdots p_r=\prod_{i\ne j}q_i\). Si \(r=1\), le membre de gauche vaut \(1\), donc le produit de droite est vide (chaque \(q_i\ge2\)) et \(s=1\). Si \(r\ge2\), le membre de gauche est \(\ge2\), donc le produit de droite n\textquotesingle est pas vide, et l\textquotesingle hypothèse de récurrence (au rang \(r-1\)) conclut.
 
-(ii) \textbf{Infinité, par l\textquotesingle absurde.} Supposons l\textquotesingle ensemble des nombres premiers fini : \(\{p_1,\dots,p_k\}\) (non vide, il contient \(2\)). Posons \(N=p_1\cdots p_k+1\ge2\). D\textquotesingle après l\textquotesingle existence en (i), \(N\) possède un diviseur premier \(p\), donc \(p=p_i\) pour un \(i\). Alors \(p\) divise \(p_1\cdots p_k\) et \(N\), donc divise leur différence \(N-p_1\cdots p_k=1\) : contradiction avec \(p\ge2\).
-
-∎
+(ii) \textbf{Infinité, par l\textquotesingle absurde.} Supposons l\textquotesingle ensemble des nombres premiers fini : \(\{p_1,\dots,p_k\}\) (non vide, il contient \(2\)). Posons \(N=p_1\cdots p_k+1\ge2\). D\textquotesingle après l\textquotesingle existence en (i), \(N\) possède un diviseur premier \(p\), donc \(p=p_i\) pour un \(i\). Alors \(p\) divise \(p_1\cdots p_k\) et \(N\), donc divise leur différence \(N-p_1\cdots p_k=1\) : contradiction avec \(p\ge2\). ∎
 
 \end{boxpf}
 
@@ -188,9 +180,7 @@
 
 (4) \textbf{Entiers négatifs.} Si \(a\lt 0\), il existe \(a'\in\mathbb N\) avec \(a\equiv a'\ [p]\) ; alors \(a^p\equiv a'^p\equiv a'\equiv a\).
 
-(5) \textbf{Cas \(p\nmid a\).} De \(a^p\equiv a\) on tire \(p\mid a(a^{p-1}-1)\). Comme \(p\nmid a\), le lemme d\textquotesingle Euclide donne \(p\mid a^{p-1}-1\), c\textquotesingle est-à-dire \(a^{p-1}\equiv1\ [p]\).
-
-∎
+(5) \textbf{Cas \(p\nmid a\).} De \(a^p\equiv a\) on tire \(p\mid a(a^{p-1}-1)\). Comme \(p\nmid a\), le lemme d\textquotesingle Euclide donne \(p\mid a^{p-1}-1\), c\textquotesingle est-à-dire \(a^{p-1}\equiv1\ [p]\). ∎
 
 \end{boxpf}
 
@@ -212,9 +202,7 @@
 
 (3) \textbf{Points fixes.} \(a=a'\iff a^2\equiv1\iff p\mid(a-1)(a+1)\iff p\mid a-1\) ou \(p\mid a+1\) (lemme d\textquotesingle Euclide) \(\iff a=1\) ou \(a=p-1\), pour \(1\le a\le p-1\).
 
-(4) \textbf{Regroupement.} L\textquotesingle application \(a\mapsto a'\) est une involution de \(\{2,\dots,p-2\}\) sans point fixe (d\textquotesingle après (3), et elle laisse stable cet ensemble puisque \(1'=1\) et \((p-1)'=p-1\)). Cet ensemble se partitionne donc en paires \(\{a,a'\}\), de produit \(aa'\equiv1\). Ainsi \((p-1)!=1\cdot(p-1)\cdot\prod_{\text{paires}}aa'\equiv p-1\equiv-1\ [p]\).
-
-∎
+(4) \textbf{Regroupement.} L\textquotesingle application \(a\mapsto a'\) est une involution de \(\{2,\dots,p-2\}\) sans point fixe (d\textquotesingle après (3), et elle laisse stable cet ensemble puisque \(1'=1\) et \((p-1)'=p-1\)). Cet ensemble se partitionne donc en paires \(\{a,a'\}\), de produit \(aa'\equiv1\). Ainsi \((p-1)!=1\cdot(p-1)\cdot\prod_{\text{paires}}aa'\equiv p-1\equiv-1\ [p]\). ∎
 
 \end{boxpf}
 
