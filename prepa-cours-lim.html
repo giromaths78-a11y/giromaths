@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limites et continuité · Cours CPGE · GiroMaths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=cf299910">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="visibilite.js"></script>
+</head>
+<body class="lvl pc" style="--accent:#991b1b;--accent-light:#fde8e8">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></a>
+    <nav class="main-nav"><a href="6eme.html" style="--c:#2563eb">6<sup>ème</sup></a><a href="5eme.html" style="--c:#0d9488">5<sup>ème</sup></a><a href="4eme.html" style="--c:#ea580c">4<sup>ème</sup></a><a href="3eme.html" style="--c:#c026d3">3<sup>ème</sup></a><a href="brevet.html" style="--c:#1e293b">Brevet</a><a href="vers-lycee.html" style="--c:#334155">Lycée</a><a href="prepa-cpge.html" style="--c:#991b1b">CPGE</a><span class="sep"></span><a href="concours.html" class="ic" title="Concours" aria-label="Concours" style="--c:#4f46e5"><em>🏆</em><span class="tip">Concours</span></a><a href="podcasts.html" class="ic" title="Podcasts/Vidéos" aria-label="Podcasts/Vidéos" style="--c:#e11d48"><em>🎧</em><span class="tip">Podcasts/Vidéos</span></a><a href="culture.html" class="ic" title="Culture" aria-label="Culture" style="--c:#0891b2"><em>🎬</em><span class="tip">Culture</span></a><a href="enigmes.html" class="ic" title="Énigmes" aria-label="Énigmes" style="--c:#7c3aed"><em>🧩</em><span class="tip">Énigmes</span></a><a href="tableur.html" class="ic" title="Tableur" aria-label="Tableur" style="--c:#0f766e"><em>📊</em><span class="tip">Tableur</span></a><a href="scratch.html" class="ic" title="Scratch" aria-label="Scratch" style="--c:#4d7c0f"><em>🐱</em><span class="tip">Scratch</span></a><span class="sep adm"></span><a href="admin.html" class="ic" title="Admin" aria-label="Admin" style="--c:#475569"><em>⚙️</em><span class="tip">Admin</span></a></nav>
+  </div>
+</header>
+<main>
+<style>
+.vl-tab{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002}.vl-tab th,.vl-tab td{padding:12px 14px;text-align:left;border-bottom:1px solid #e2e8f0;vertical-align:middle}.vl-tab th{background:#991b1b;color:#fff}.vl-logo{display:flex;gap:14px;align-items:center}.vl-logo img{border-radius:8px;flex:none;width:150px;height:100px;object-fit:contain}.vl-logo>div{min-width:0}.vl-tab small{opacity:.75}.vl-tab .vl-btn{background:#991b1b;color:#fff;display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;white-space:nowrap}.vl-tab .vl-btn2{background:#991b1b}@media(max-width:640px){.vl-tab thead{display:none}.vl-tab,.vl-tab tbody{display:block}.vl-tab tr{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid #e2e8f0}.vl-tab td{padding:0;border:0;flex:1 1 40%}.vl-tab td.vl-logo{flex:1 1 100%;flex-direction:column;align-items:flex-start;gap:10px}.vl-logo img{width:auto;max-width:100%;height:80px}.vl-tab td .vl-btn{display:block;text-align:center}}
+.vl-btn{font:inherit;font-weight:700;border:0;cursor:pointer}.vl-tab .vl-btn{box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pc-page{max-width:900px}
+.th,.df,.gl,.att,.cex,.exm,.meth,.cr-intro{border-radius:10px;padding:10px 14px;margin:14px 0;line-height:1.6}
+.df{background:#fff;border:2px solid #991b1b}.th{background:#fde8e8;border-left:5px solid #991b1b}.gl{background:#fef9c3;border-left:5px solid #b45309}
+.att{background:#fff1f2;border-left:5px solid #e11d48}.cex{background:#f1f5f9;border-left:5px solid #475569}.exm{background:#f0fdf4;border-left:5px solid #16a34a}.meth{background:#eff6ff;border-left:5px solid #2563eb}.cr-intro{background:#fff;border:2px dashed #991b1b}
+.pf{margin:6px 0 14px 8px;padding:6px 12px;border-left:3px solid #d1d5db;line-height:1.65}.pf>summary{cursor:pointer;font-weight:700;color:#991b1b}
+.cr-pieges{width:100%;border-collapse:collapse;background:#fff;margin:8px 0}.cr-pieges th,.cr-pieges td{border:1px solid #e11d48;padding:6px 10px;text-align:left;vertical-align:top}.cr-pieges th{background:#e11d48;color:#fff}.cr-pieges td:first-child{background:#fff1f2}.cr-list li{margin:4px 0}.cr-toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cr-toc a{border:2px solid #991b1b;border-radius:999px;padding:3px 12px;text-decoration:none;color:#991b1b;font-weight:600;font-size:.9rem}
+.pc-page h4{color:#991b1b;margin:18px 0 6px}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+@media print{.cr-toc,.pc-noprint{display:none}.pf{break-inside:avoid}}
+
+.pc-tab{width:100%;border-collapse:collapse;margin:8px 0 26px}
+.pc-tab th{text-align:left;font-size:.85rem;color:#62677f;padding:6px 10px;border-bottom:2px solid #e7e5df}
+.pc-tab td{padding:12px 10px;border-bottom:1px solid #e7e5df;vertical-align:middle}
+.pc-tab td small{display:block;color:#62677f;margin-top:2px}
+.pc-btn{display:inline-block;font:700 .98rem var(--font-head,inherit);padding:9px 18px;border-radius:12px;background:#991b1b;color:#fff;text-decoration:none;white-space:nowrap}
+.pc-btn.alt{background:#fff;color:#991b1b;border:2px solid #991b1b}
+.pc-card{border:2px solid #151831;border-radius:14px;box-shadow:4px 4px 0 #991b1b;background:#fff;padding:14px 18px;margin:16px 0}
+.pc-cours{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin:8px 0}.pc-cours h4{margin:10px 0 4px;color:#991b1b}.pc-cours table{border-collapse:collapse}.pc-cours th,.pc-cours td{border:1px solid #991b1b;padding:2px 8px;text-align:center}@media print{.pc-cours>*{display:block}}
+.pc-st{color:#b45309;letter-spacing:1px;font-weight:700}
+.pc-th{margin:30px 0 8px;padding-bottom:4px;border-bottom:3px solid #991b1b;color:#991b1b}
+.pc-ex{border:2px solid #151831;border-radius:14px;background:#fff;padding:12px 18px 14px;margin:14px 0}
+.pc-ex h3{margin:0 0 6px;font-size:1.05rem}.pc-ex h3>span:first-child{display:inline-block;background:#991b1b;color:#fff;border-radius:8px;padding:0 9px;margin-right:8px}
+.pc-ex details{margin-top:8px}.pc-ex summary{cursor:pointer;font-weight:700;color:#991b1b}
+.pc-ex details>div{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin-top:6px;line-height:1.55}
+.pc-q{border-bottom:1px solid #e7e5df;padding:12px 0}.pc-q .pc-n{font-weight:700;color:#991b1b}
+.pc-rep{display:inline-block;background:#dcfce7;color:#14532d;font-weight:700;border-radius:8px;padding:1px 10px}
+.pc-sol{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin-top:6px;line-height:1.55}
+.pc-q ol{margin:6px 0 6px 0;padding-left:1.4em}.pc-q li.ok{color:#14532d;font-weight:700}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.1;font-size:.85em}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.mat{display:inline-grid;gap:2px 14px;padding:2px 10px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:8px;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.25;font-size:.9em}.mat i{font-style:normal}
+.pc-filtre{background:#fff;border:2px solid #151831;border-radius:14px;padding:10px 16px;margin:14px 0}
+.pc-filtre p{margin:8px 0 4px}.pc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pc-chip{font:600 .9rem inherit;padding:5px 12px;border-radius:999px;border:2px solid #991b1b;background:#fff;color:#991b1b;cursor:pointer}
+.pc-chip.on{background:#991b1b;color:#fff}.pc-cnt{font-weight:700;color:#62677f}
+.pc-meta{margin:0 0 6px;color:#62677f;font-size:.88rem}.pc-bd{font-style:normal;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;background:#e7e5df;color:#23263d}.pc-bd.conc{background:#991b1b;color:#fff}
+.pc-ex[hidden]{display:none}.pc-bd.an{background:#fde8e8;color:#991b1b}
+@media print{.site-header,.site-footer,.level-hero,.pc-noprint{display:none!important}}
+</style><section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="prepa-cpge.html">CPGE</a> / Cours / Limites et continuité</p><h1>Limites et continuité</h1><p class="lead">Limites de fonctions, caractérisation séquentielle, continuité, théorème des valeurs intermédiaires, image d'un segment, méthodes de calcul. Preuves, pièges, exercices niveau grandes prépas.</p></div><span class="hero-sym" aria-hidden="true">∫</span></section><div class="wrap seq-page pc-page"><p class="pc-noprint"><button class="pc-btn alt" onclick="window.print()">Imprimer</button> <button class="pc-btn alt" onclick="document.querySelectorAll('details.pf').forEach(function(d){d.open=false})">Replier les preuves</button> <button class="pc-btn alt" onclick="document.querySelectorAll('details.pf').forEach(function(d){d.open=true})">Déplier les preuves</button> <a class="pc-btn" href="ressources/calcul-mental/index.html?niveau=prepa&amp;quiz=1" target="_blank" rel="noopener">Quiz CPGE</a></p><div class="cr-toc pc-noprint"><a href="#l1">Limites de fonctions</a><a href="#l2">Continuité</a><a href="#l3">TVI et théorème des bornes</a><a href="#l9">Méthodes</a><a href="#l4">Exercices et série grandes prépas</a><a href="#lp">⚠ Pièges classiques</a><a href="#l6">À savoir refaire</a></div>
+<div class="cr-intro"><b>Synthèse.</b> $f(x)\to\ell$ en $a$ : $\forall\varepsilon>0,\exists\eta>0,\ |x-a|\le\eta\Rightarrow|f(x)-\ell|\le\varepsilon$ ; caractérisation séquentielle ; $f$ continue en $a$ $\iff\lim_af=f(a)$ ; TVI : $f$ continue sur un intervalle prend toute valeur entre deux de ses valeurs ; l'image d'un segment par une fonction continue est un segment.
+<br><b>Niveau.</b> <span class="pc-st">★</span> programme ; <span class="pc-st">★★★</span> concours. Les preuves sont exigibles.</div>
+
+<h2 class="pc-th" id="l1">1. Limites de fonctions</h2>
+<p>Soit $f$ définie sur $I$ et $a\in I$ ou extrémité de $I$ (éventuellement $\pm\infty$). L'idée : $f(x)$ est aussi proche qu'on veut de $\ell$ dès que $x$ est assez proche de $a$ <em>(en ignorant la valeur $f(a)$ elle-même)</em>.</p>
+<div class="df"><b>Définition 1.</b> $\lim_{x\to a}f(x)=\ell\in\mathbb R$ si $\forall\varepsilon>0,\ \exists\eta>0,\ \forall x\in I,\ 0\lt |x-a|\le\eta\Rightarrow|f(x)-\ell|\le\varepsilon$ (pour $a=+\infty$ : $\exists A,\ x\ge A\Rightarrow|f(x)-\ell|\le\varepsilon$ ; pour $\ell=+\infty$ : $f(x)\ge B$).</div>
+<div class="th"><b>Théorème 2 (caractérisation séquentielle).</b> $\lim_af=\ell$ si et seulement si, pour toute suite $(x_n)$ de $I$ de limite $a$, $f(x_n)\to\ell$. Conséquences : unicité de la limite ; opérations (somme, produit, quotient) ; composition : si $\lim_af=b$ et $\lim_bg=\ell$ alors $\lim_ag\circ f=\ell$ ; passage à la limite dans les inégalités larges ; théorème des gendarmes.</div>
+<details class="pf"><summary>Preuve</summary>« ⇒ » : pour $\varepsilon>0$, on prend $\eta$ de la définition, puis $N$ tel que $|x_n-a|\le\eta$ pour $n\ge N$. « ⇐ » par contraposée : si la définition est fausse, il existe $\varepsilon>0$ tel que pour tout $n$ il y a $x_n$ avec $|x_n-a|\le\frac1n$ et $|f(x_n)-\ell|>\varepsilon$ ; alors $x_n\to a$ mais $f(x_n)\not\to\ell$. Les conséquences se déduisent des résultats sur les suites. ∎</details>
+<div class="exm"><b>Exemple 1 (outil pour montrer qu'une limite n'existe pas).</b> $\sin\frac1x$ n'a pas de limite en $0$ : avec $x_n=\frac1{n\pi}$ on obtient $0$, avec $x_n'=\frac1{2n\pi+\pi/2}$ on obtient $1$ ; deux suites tendant vers $0$ donnent deux limites distinctes.</div>
+<div class="th"><b>Théorème 3 (limite monotone).</b> Si $f$ est croissante sur $]a,b[$, alors $f$ a une limite à droite en $a$ et à gauche en $b$ (finies ou infinies) ; si elle est majorée, la limite en $b$ est $\sup f$.</div>
+<div class="th"><b>Limites de référence.</b> $\frac{\sin x}x\to1$, $\frac{1-\cos x}{x^2}\to\frac12$, $\frac{e^x-1}x\to1$, $\frac{\ln(1+x)}x\to1$ en $0$ (nombres dérivés de $\sin$, $\exp$, $\ln$ en $0$ et $1$) ; $x\ln x\to0$ en $0^+$ ; $\frac{\ln x}{x^\alpha}\to0$ et $x^\alpha e^{-x}\to0$ en $+\infty$ ($\alpha>0$).</div>
+
+<h2 class="pc-th" id="l2">2. Continuité</h2>
+<div class="df"><b>Définition 4.</b> $f$ est continue en $a\in I$ si $\lim_{x\to a}f(x)=f(a)$ ; continue sur $I$ si elle l'est en tout point. Si $f$ n'est définie qu'en dehors de $a$ et a une limite finie $\ell$ en $a$, on la <b>prolonge par continuité</b> en posant $f(a)=\ell$.</div>
+<p>La continuité est stable par somme, produit, quotient (dénominateur non nul), composition ; les fonctions usuelles sont continues sur leur domaine. Une fonction dérivable est continue (la réciproque est fausse : $|x|$ en $0$).</p>
+<div class="exm"><b>Exemple 2.</b> $f(x)=x\sin\frac1x$ ($x\ne0$) : $|f(x)|\le|x|\to0$, donc $f$ se prolonge en une fonction continue en $0$ avec $f(0)=0$. Par contre $\sin\frac1x$ ne se prolonge pas (Exemple 1).</div>
+
+<h2 class="pc-th" id="l3">3. Théorème des valeurs intermédiaires et théorème des bornes</h2>
+<div class="th"><b>Théorème 5 (TVI).</b> Si $f$ est continue sur un intervalle $I$, $a,b\in I$ et $y$ est compris entre $f(a)$ et $f(b)$, il existe $c$ compris entre $a$ et $b$ avec $f(c)=y$. Ainsi l'image d'un intervalle par une fonction continue est un intervalle.</div>
+<details class="pf"><summary>Preuve (dichotomie)</summary>Quitte à remplacer $f$ par $f-y$ ou $y-f$, on suppose $a\lt b$, $f(a)\le0\le f(b)$. Posons $a_0=a$, $b_0=b$ et, à chaque étape, $m=\frac{a_n+b_n}2$ : si $f(m)\le0$, $a_{n+1}=m$, $b_{n+1}=b_n$ ; sinon $a_{n+1}=a_n$, $b_{n+1}=m$. Les suites $(a_n)$ croissante et $(b_n)$ décroissante sont adjacentes ($b_n-a_n=\frac{b-a}{2^n}$), de limite commune $c$ ; $f(a_n)\le0\le f(b_n)$ et la continuité en $c$ donnent $f(c)\le0\le f(c)$ par passage à la limite, donc $f(c)=0$. ∎</details>
+<div class="th"><b>Théorème 6 (théorème des bornes).</b> Si $f$ est continue sur un segment $[a,b]$, elle est bornée et atteint ses bornes. Donc $f([a,b])=[m,M]$.</div>
+<details class="pf"><summary>Preuve</summary><i>Bornée :</i> sinon il existe $x_n$ avec $|f(x_n)|\ge n$ ; par Bolzano-Weierstrass une extraite $x_{\varphi(n)}\to c\in[a,b]$, et la continuité donne $f(x_{\varphi(n)})\to f(c)$, ce qui contredit $|f(x_{\varphi(n)})|\ge\varphi(n)\to\infty$. <i>Atteint :</i> soit $M=\sup f$ ; il existe $x_n$ avec $f(x_n)\to M$ ; une extraite converge vers $c\in[a,b]$ et $f(c)=M$. De même pour $\inf$. ∎</details>
+<div class="th"><b>Théorème 7 (bijection).</b> Si $f$ est continue et strictement monotone sur un intervalle $I$, alors $f$ est une bijection de $I$ sur l'intervalle $f(I)$ et $f^{-1}$ est continue et de même monotonie.</div>
+
+<h2 class="pc-th" id="l9">Méthodes</h2>
+<div class="meth"><b>Méthode 1 — Lever une forme indéterminée.</b><ol>
+<li><b>Quotient de polynômes</b> en $\pm\infty$ : factoriser le terme dominant ; en un point : factoriser $(x-a)$.</li>
+<li><b>Racines</b> : multiplier par la quantité conjuguée.</li>
+<li><b>Taux d'accroissement</b> : reconnaître $\frac{f(x)-f(a)}{x-a}\to f'(a)$.</li>
+<li><b>Changement de variable</b> $u=\frac1x$, $u=x-a$ pour se ramener à une limite de référence.</li>
+<li><b>Croissances comparées</b> $\ln\ll x^\alpha\ll e^x$ ; équivalents (produits, quotients seulement).</li>
+<li><b>Encadrement</b> (gendarmes) si des fonctions bornées interviennent.</li></ol>
+<em>Exemples.</em> $\frac{x^2+3x}{2x^2-1}\to\frac12$ en $+\infty$ ; $\frac{\sqrt{1+x}-1}x=\frac1{\sqrt{1+x}+1}\to\frac12$ ; $\frac{\sin x}{x}\to1$ ; $(1+x)^{1/x}=e^{\ln(1+x)/x}\to e$ en $0$.</div>
+<div class="meth"><b>Méthode 2 — Montrer qu'une limite n'existe pas.</b><ol>
+<li>Deux suites $x_n,x_n'\to a$ avec $f(x_n)$ et $f(x_n')$ de limites différentes.</li>
+<li>Limites à gauche et à droite différentes.</li></ol>
+<em>Exemple.</em> $\sin\frac1x$ en $0$ ; $\frac{|x|}x$ en $0$ ($-1$ à gauche, $1$ à droite).</div>
+<div class="meth"><b>Méthode 3 — Étudier la continuité (et prolonger).</b><ol>
+<li>Sur les intervalles où $f$ est donnée par une formule usuelle : opérations et composition.</li>
+<li>Aux points de raccord : comparer limite à gauche, limite à droite et valeur.</li>
+<li>Point où $f$ n'est pas définie : calculer la limite et prolonger si elle est finie.</li></ol>
+<em>Exemple.</em> $f(x)=\frac{\sin x}x$ ($x\ne0$) se prolonge par $f(0)=1$.</div>
+<div class="meth"><b>Méthode 4 — Prouver l'existence d'une solution à $f(x)=0$ (TVI).</b><ol>
+<li>Vérifier la continuité sur un intervalle.</li>
+<li>Trouver $a,b$ avec $f(a)f(b)\le0$ (calculer aux extrémités ou en des valeurs simples).</li>
+<li>Pour l'unicité : montrer la stricte monotonie (dérivée) ; pour un encadrement : dichotomie.</li></ol>
+<em>Exemple.</em> $x^3+x-1=0$ : $f(0)=-1\lt 0\lt 1=f(1)$, $f$ strictement croissante : unique racine dans $]0,1[$ ($\approx0{,}682$).</div>
+<div class="meth"><b>Méthode 5 — Point fixe et équations fonctionnelles.</b><ol>
+<li>Pour un point fixe : appliquer le TVI à $g(x)=f(x)-x$.</li>
+<li>Pour une équation fonctionnelle continue : établir la relation sur $\mathbb N$, $\mathbb Z$, $\mathbb Q$ puis conclure par densité et continuité.</li></ol></div>
+
+<h2 class="pc-th" id="l4">4. Exercices types corrigés</h2>
+<div class="pc-ex"><h3><span>1</span>Limites</h3><p>Calculer $\lim_{x\to0}\frac{1-\cos x}{x^2}$ et $\lim_{x\to+\infty}\big(\sqrt{x^2+x}-x\big)$.</p>
+<details><summary>Solution</summary><div>$1-\cos x=2\sin^2\frac x2$, donc $\frac{1-\cos x}{x^2}=\frac12\Big(\frac{\sin(x/2)}{x/2}\Big)^2\to\frac12$. Ensuite $\sqrt{x^2+x}-x=\frac x{\sqrt{x^2+x}+x}=\frac1{\sqrt{1+1/x}+1}\to\frac12$ ✓.</div></details></div>
+<div class="pc-ex"><h3><span>2</span>Existence d'une solution</h3><p>Montrer que $\cos x=x$ a une unique solution dans $[0,1]$.</p>
+<details><summary>Solution</summary><div>$g(x)=\cos x-x$ est continue, $g(0)=1>0$, $g(1)=\cos1-1\lt 0$ : le TVI donne une racine ; $g'(x)=-\sin x-1\lt 0$ sur $[0,1]$ ($\sin x\ge0$) : $g$ strictement décroissante, la racine est unique ($\approx0{,}739$) ✓.</div></details></div>
+
+<h4>Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)</h4>
+<div class="pc-ex"><h3><span>3</span>Point fixe</h3><p>Soit $f:[0,1]\to[0,1]$ continue. Montrer que $f$ a un point fixe.</p>
+<details><summary>Solution</summary><div>$g(x)=f(x)-x$ est continue, $g(0)=f(0)\ge0$ et $g(1)=f(1)-1\le0$ : par le TVI, $g$ s'annule ✓.</div></details></div>
+<div class="pc-ex"><h3><span>4</span>Corde universelle</h3><p>Soit $f:[0,1]\to\mathbb R$ continue avec $f(0)=f(1)$. Montrer qu'il existe $x\in[0,\frac12]$ tel que $f(x+\frac12)=f(x)$.</p>
+<details><summary>Solution</summary><div>$g(x)=f(x+\frac12)-f(x)$ est continue sur $[0,\frac12]$ ; $g(0)=f(\frac12)-f(0)$ et $g(\frac12)=f(1)-f(\frac12)=f(0)-f(\frac12)=-g(0)$ : $g(0)$ et $g(\frac12)$ sont de signes opposés, et le TVI donne un zéro ✓.</div></details></div>
+<div class="pc-ex"><h3><span>5</span>Équation fonctionnelle de Cauchy</h3><p>Soit $f:\mathbb R\to\mathbb R$ continue avec $f(x+y)=f(x)+f(y)$. Montrer que $f(x)=xf(1)$.</p>
+<details><summary>Solution</summary><div>$f(0)=2f(0)$ donc $f(0)=0$ ; par récurrence $f(nx)=nf(x)$ pour $n\in\mathbb N$, et $f(-x)=-f(x)$ : cela vaut pour $n\in\mathbb Z$. Pour $x=\frac pq$ : $qf(\frac pq)=f(p)=pf(1)$, donc $f(\frac pq)=\frac pq f(1)$. Pour $x\in\mathbb R$, on prend des rationnels $r_n\to x$ ; la continuité donne $f(x)=\lim f(r_n)=\lim r_nf(1)=xf(1)$ ✓.</div></details></div>
+
+<h2 class="pc-th" id="lp">⚠ Pièges classiques (à connaître avant la colle)</h2>
+<table class="cr-pieges"><thead><tr><th>Faux</th><th>Correct</th></tr></thead><tbody>
+<tr><td>$\lim_{x\to a}f(x)=f(a)$ toujours</td><td>Vrai seulement si $f$ est continue en $a$ ; la limite ignore la valeur en $a$.</td></tr>
+<tr><td>$f$ continue sur $]0,1[$ $\Rightarrow$ bornée</td><td>Faux : $\frac1x$. Le théorème des bornes exige un <em>segment</em>.</td></tr>
+<tr><td>TVI sans hypothèse de continuité</td><td>$f(x)=\frac1x$ sur $[-1,1]$ change de signe sans s'annuler (non continue en $0$).</td></tr>
+<tr><td>$\lim\sin\frac1x$ existe car $\sin$ est bornée</td><td>Bornée n'implique pas limite : deux suites donnent $0$ et $1$.</td></tr>
+<tr><td>$0\times\infty=0$ ; $1^\infty=1$</td><td>Formes indéterminées : $x\cdot\frac1x\to1$ ; $(1+\frac1x)^x\to e$.</td></tr>
+<tr><td>$\lim g(f(x))=\lim g$ en $\lim f$ sans condition</td><td>La limite de $g$ en $b$ doit exister ; cas pathologique si $f(x)=b$ pour $x$ proche de $a$.</td></tr>
+<tr><td>$f$ dérivable $\Leftarrow$ continue</td><td>$|x|$ est continue non dérivable en $0$ ; $x\sin\frac1x$ est continue non dérivable en $0$.</td></tr>
+<tr><td>Un équivalent s'ajoute : $f\sim g\Rightarrow f+h\sim g+h$</td><td>Faux ; $x+1\sim x$ et $-x\sim-x$ mais $1\not\sim0$.</td></tr>
+</tbody></table>
+
+<h2 class="pc-th" id="l6">À savoir refaire (checklist de colle)</h2>
+<ul class="cr-list">
+<li>Caractérisation séquentielle de la limite (les deux sens) ; unicité.</li>
+<li>TVI par dichotomie ; théorème des bornes par Bolzano-Weierstrass.</li>
+<li>Montrer qu'une limite n'existe pas (suites) ; prolonger par continuité.</li>
+<li>Calculer les limites de référence et lever les formes indéterminées.</li>
+<li>Point fixe et corde universelle ; équation de Cauchy continue.</li>
+</ul>
+<p class="pc-meta">Sources d'inspiration : programme officiel de première année (MPSI / PCSI). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.</p>
+</div><link rel="stylesheet" href="ressources/cpge/katex/katex.min.css"><script src="ressources/cpge/katex/katex.min.js"></script><script src="ressources/cpge/katex/auto-render.min.js"></script><script>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})</script>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span class="logo small"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></span><span>Cours de mathématiques de la 6ème à la 3ème</span><p class="copyright">© 2026 Stéphane GIROLD - Professeur Certifié de Mathématiques - Collège Claude DEBUSSY - ST. GERMAIN-EN-LAYE. Tous droits réservés.</p></div></footer>
+</body>
+</html>
