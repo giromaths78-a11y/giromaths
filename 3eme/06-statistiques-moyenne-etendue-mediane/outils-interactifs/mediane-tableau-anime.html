@@ -228,12 +228,10 @@ function copieLignes(liste){
   const pos=k.pair?`La médiane est comprise entre la ${eme(k.p)} et la ${eme(k.p+1)} donnée de la série ordonnée.`:`La médiane est la ${eme(k.p)} donnée de la série ordonnée.`;
   const mm=k.pair?`M = ${fr(F(k.a)+" + "+F(k.b),2)} &nbsp;<mark class="final">M = ${F(k.M)}</mark>`:`<mark class="final">M = ${F(k.M)}</mark>`;
   C.push(`Effectif total : N = ${N} (${N} ${s.c.mot} car ${N} ${s.c.ind}).`);
-  if(liste){
-    C.push({serie:`Série ordonnée :`+serieCopie()});
-    C.push(pos);
-  }else{
-    C.push(k.pair?`${N} est pair, donc on calcule ${fr(N,2)} = ${k.p}.`:`${N} est impair, donc on calcule ${fr(N+" + 1",2)} = ${k.p}.`);
-    C.push(pos);
+  if(liste)C.push({serie:`Série ordonnée :`+serieCopie()});
+  C.push(k.pair?`${N} est pair, donc on calcule ${fr(N,2)} = ${k.p}.`:`${N} est impair, donc on calcule ${fr(N+" + 1",2)} = ${k.p}.`);
+  C.push(pos);
+  if(!liste){
     C.push(k.pair?`Par lecture du tableau, la ${eme(k.p)} donnée correspond à la valeur ${F(k.a)} et la ${eme(k.p+1)} donnée à la valeur ${F(k.b)}.`:`Par lecture du tableau, la ${eme(k.p)} donnée correspond à la valeur ${F(k.a)}.`);
   }
   C.push(liste?mm:"Donc "+mm);
