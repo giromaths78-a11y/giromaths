@@ -53,7 +53,7 @@
 
 \begin{boxth}
 
-\textbf{Proposition 2.} (i) \(f\) dérivable en \(a\) \(\Rightarrow\) \(f\) continue en \(a\). (ii) \((f+g)'=f'+g'\) ; \((fg)'=f'g+fg'\) ; \(\big(\frac fg\big)'=\frac{f'g-fg'}{g^2}\) ; \((g\circ f)'=f'\cdot g'\circ f\). (iii) Si \(f\) est bijective, dérivable, et \(f'(a)\ne0\), alors \(f^{-1}\) est dérivable en \(b=f(a)\) avec \((f^{-1})'(b)=\frac1{f'(a)}\).
+\textbf{Proposition 2.} (i) \(f\) dérivable en \(a\) \(\Rightarrow\) \(f\) continue en \(a\). (ii) \((f+g)'=f'+g'\) ; \((fg)'=f'g+fg'\) ; \(\big(\frac fg\big)'=\frac{f'g-fg'}{g^2}\) ; \((g\circ f)'=f'\cdot g'\circ f\). (iii) Si \(f\) est continue et strictement monotone sur un intervalle \(I\), dérivable en \(a\) avec \(f'(a)\ne0\), alors \(f^{-1}\) est dérivable en \(b=f(a)\) avec \((f^{-1})'(b)=\frac1{f'(a)}\).
 
 \end{boxth}
 
@@ -61,11 +61,17 @@
 
 \textbf{Preuve.}
 
-(i) \(f(x)-f(a)=\tau(x)(x-a)\to f'(a)\cdot0=0\).
+\textbf{Notation.} Si \(f\) est dérivable en \(a\), on note \(\tau_f(x)=\frac{f(x)-f(a)}{x-a}\) (\(x\ne a\)), de limite \(f'(a)\) en \(a\).
 
-(ii) Produit : \(\frac{f(x)g(x)-f(a)g(a)}{x-a}=\frac{f(x)-f(a)}{x-a}g(x)+f(a)\frac{g(x)-g(a)}{x-a}\to f'(a)g(a)+f(a)g'(a)\) car \(g\) est continue en \(a\). Composée : avec \(f(a+h)=f(a)+f'(a)h+h\varepsilon(h)\) et le même développement pour \(g\) en \(f(a)\), on obtient \(g(f(a+h))=g(f(a))+g'(f(a))f'(a)h+h\,o(1)\).
+(i) \textbf{Dérivable \(\Rightarrow\) continue.} Pour \(x\ne a\), \(f(x)-f(a)=\tau_f(x)(x-a)\to f'(a)\cdot0=0\) quand \(x\to a\).
 
-(iii) On dérive \(f^{-1}\circ f=\mathrm{id}\) (si \(f^{-1}\) est dérivable) : \((f^{-1})'(f(a))f'(a)=1\). ∎
+(ii-a) \textbf{Somme et produit.} La somme se dérive par linéarité de la limite. Pour le produit : \(\frac{f(x)g(x)-f(a)g(a)}{x-a}=\tau_f(x)\,g(x)+f(a)\,\tau_g(x)\) (on écrit \(fg(x)-fg(a)=(f(x)-f(a))g(x)+f(a)(g(x)-g(a))\)). Comme \(g\) est continue en \(a\) d\textquotesingle après (i), \(g(x)\to g(a)\) et le tout tend vers \(f'(a)g(a)+f(a)g'(a)\).
+
+(ii-b) \textbf{Quotient.} Si \(g(a)\ne0\), \(g\) ne s\textquotesingle annule pas au voisinage de \(a\) (continuité), et \(\frac{1/g(x)-1/g(a)}{x-a}=-\frac{\tau_g(x)}{g(x)g(a)}\to-\frac{g'(a)}{g(a)^2}\). Le quotient \(\frac fg=f\cdot\frac1g\) s\textquotesingle obtient par la règle du produit : \(\frac{f'}{g}-\frac{fg'}{g^2}=\frac{f'g-fg'}{g^2}\).
+
+(ii-c) \textbf{Composée.} Soit \(f\) dérivable en \(a\), \(g\) dérivable en \(b=f(a)\). Posons \(\phi(y)=\frac{g(y)-g(b)}{y-b}\) pour \(y\ne b\) et \(\phi(b)=g'(b)\) : \(\phi\) est continue en \(b\). Pour tout \(x\) (que \(f(x)=b\) ou non), \(g(f(x))-g(f(a))=\phi(f(x))\,\big(f(x)-f(a)\big)\). Donc pour \(x\ne a\), \(\frac{g(f(x))-g(f(a))}{x-a}=\phi(f(x))\,\tau_f(x)\). Or \(f(x)\to b\) (continuité de \(f\) en \(a\)), donc \(\phi(f(x))\to\phi(b)=g'(f(a))\), et le quotient tend vers \(g'(f(a))f'(a)\).
+
+(iii) \textbf{Réciproque.} Soit \(f\) continue strictement monotone sur \(I\) ; alors \(f^{-1}\) est continue sur l\textquotesingle intervalle \(f(I)\). Pour \(y\ne b\) dans \(f(I)\), posons \(x=f^{-1}(y)\ne a\) ; alors \(\frac{f^{-1}(y)-f^{-1}(b)}{y-b}=\frac{x-a}{f(x)-f(a)}=\frac1{\tau_f(x)}\). Quand \(y\to b\), \(x=f^{-1}(y)\to a\) par continuité de \(f^{-1}\), avec \(x\ne a\), donc \(\tau_f(x)\to f'(a)\ne0\) et le quotient tend vers \(\frac1{f'(a)}\). ∎
 
 \end{boxpf}
 
@@ -79,7 +85,13 @@
 
 \textbf{Preuve.}
 
-Récurrence, exactement comme le binôme : on dérive la somme, on change d\textquotesingle indice et on applique Pascal \(\binom nk+\binom n{k-1}=\binom{n+1}k\). ∎
+\textbf{Énoncé précis.} Pour tout \(n\in\mathbb N\) et toutes fonctions \(f,g\) \(n\) fois dérivables sur \(I\) : \((fg)^{(n)}=\sum_{k=0}^n\binom nkf^{(k)}g^{(n-k)}\). Récurrence sur \(n\).
+
+(1) \textbf{Initialisation.} \(n=0\) : \(fg=\binom00f^{(0)}g^{(0)}\).
+
+(2) \textbf{Hérédité.} Soient \(f,g\) \((n+1)\) fois dérivables ; chaque terme \(f^{(k)}g^{(n-k)}\) (\(0\le k\le n\)) est dérivable. En dérivant la formule du rang \(n\) par la règle du produit : \((fg)^{(n+1)}=\sum_{k=0}^n\binom nk\big(f^{(k+1)}g^{(n-k)}+f^{(k)}g^{(n+1-k)}\big)\). Dans la première somme, on pose \(j=k+1\) : \(\sum_{j=1}^{n+1}\binom n{j-1}f^{(j)}g^{(n+1-j)}\) ; la seconde est \(\sum_{j=0}^n\binom njf^{(j)}g^{(n+1-j)}\).
+
+(3) \textbf{Regroupement.} Le coefficient de \(f^{(j)}g^{(n+1-j)}\) est \(\binom n{j-1}+\binom nj\) (avec \(\binom n{-1}=\binom n{n+1}=0\)), qui vaut \(\binom{n+1}j\) par la relation de Pascal. C\textquotesingle est la formule au rang \(n+1\). ∎
 
 \end{boxpf}
 
@@ -102,7 +114,13 @@ Récurrence, exactement comme le binôme : on dérive la somme, on change d\text
 
 \textbf{Preuve.}
 
-Si \(a\) est un maximum local, \(\tau(x)\ge0\) pour \(x\lt a\) proche et \(\tau(x)\le0\) pour \(x>a\) ; les limites à gauche et à droite sont égales à \(f'(a)\), donc \(f'(a)\ge0\) et \(f'(a)\le0\). ∎
+\textbf{Hypothèses.} \(a\) est intérieur à \(I\), \(f\) dérivable en \(a\) et \(f\) a un maximum local en \(a\) : il existe \(\eta>0\) tel que \(]a-\eta,a+\eta[\subset I\) et \(f(x)\le f(a)\) sur cet intervalle.
+
+(1) \textbf{À droite.} Pour \(a\lt x\lt a+\eta\), \(f(x)-f(a)\le0\) et \(x-a>0\), donc \(\tau(x)\le0\) ; en passant à la limite (inégalité large) quand \(x\to a^+\) : \(f'(a)\le0\).
+
+(2) \textbf{À gauche.} Pour \(a-\eta\lt x\lt a\), \(f(x)-f(a)\le0\) et \(x-a\lt 0\), donc \(\tau(x)\ge0\) ; quand \(x\to a^-\) : \(f'(a)\ge0\).
+
+(3) \textbf{Conclusion.} \(f'(a)=0\). Pour un minimum local, on applique ce qui précède à \(-f\). ∎
 
 \end{boxpf}
 
@@ -116,9 +134,13 @@ Si \(a\) est un maximum local, \(\tau(x)\ge0\) pour \(x\lt a\) proche et \(\tau(
 
 \textbf{Preuve.}
 
-\(f\) atteint son maximum \(M\) et son minimum \(m\) sur \([a,b]\) (Théorème des bornes). Si \(M=m\), \(f\) est constante.
+\textbf{Hypothèses.} \(f\) continue sur \([a,b]\), dérivable sur \(]a,b[\), \(f(a)=f(b)\).
 
-Sinon l\textquotesingle un des deux est différent de \(f(a)=f(b)\) et est atteint en un point intérieur \(c\), où \(f'(c)=0\) (Proposition 4). ∎
+(1) \textbf{Extrema.} \(f\) est continue sur un segment : elle atteint son maximum \(M\) en un point \(x_M\) et son minimum \(m\) en un point \(x_m\) (théorème des bornes).
+
+(2) \textbf{Cas \(M=m\).} \(f\) est constante, donc \(f'=0\) sur \(]a,b[\) : tout \(c\in]a,b[\) convient.
+
+(3) \textbf{Cas \(M>m\).} Les deux valeurs \(M\) et \(m\) ne peuvent pas être toutes deux égales à \(f(a)=f(b)\) ; supposons \(M\ne f(a)\) (sinon \(m\ne f(a)\) et on raisonne avec le minimum). Alors \(x_M\notin\{a,b\}\), donc \(c=x_M\in]a,b[\) est intérieur. \(f\) a en \(c\) un maximum global, donc local, et est dérivable en \(c\) : par la Proposition 4, \(f'(c)=0\). ∎
 
 \end{boxpf}
 
@@ -133,9 +155,13 @@ Sinon l\textquotesingle un des deux est différent de \(f(a)=f(b)\) et est attei
 
 \textbf{Preuve.}
 
-Poser \(g(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a)\) : \(g(a)=g(b)=0\), Rolle donne \(c\) avec \(g'(c)=0\). IAF : conséquence immédiate.
+\textbf{(1) TAF.} Soit \(\lambda=\frac{f(b)-f(a)}{b-a}\) et \(g(x)=f(x)-f(a)-\lambda(x-a)\). La fonction \(g\) est continue sur \([a,b]\), dérivable sur \(]a,b[\), et \(g(a)=0\), \(g(b)=f(b)-f(a)-\lambda(b-a)=0\). Par Rolle, il existe \(c\in]a,b[\) avec \(g'(c)=f'(c)-\lambda=0\), soit \(f(b)-f(a)=f'(c)(b-a)\).
 
-Monotonie : « ⇒ » le taux d\textquotesingle accroissement est positif ; « ⇐ » par le TAF, \(f(y)-f(x)=f'(c)(y-x)\ge0\). ∎
+\textbf{(2) IAF.} Si \(|f'|\le M\) sur \(]a,b[\), le TAF donne \(|f(b)-f(a)|=|f'(c)||b-a|\le M|b-a|\).
+
+\textbf{(3) Monotonie.} Soit \(f\) dérivable sur un intervalle \(I\). (\(\Leftarrow\) pour « \(f'\ge0\iff\) croissante ») Si \(f\) est croissante, pour \(x\ne a\) le quotient \(\frac{f(x)-f(a)}{x-a}\) est \(\ge0\) (numérateur et dénominateur de même signe), donc sa limite \(f'(a)\) est \(\ge0\). (\(\Rightarrow\)) Si \(f'\ge0\), pour \(x\lt y\) dans \(I\) le TAF donne \(c\in]x,y[\) avec \(f(y)-f(x)=f'(c)(y-x)\ge0\). Si \(f'>0\), la même égalité donne \(f(y)-f(x)>0\) : \(f\) est strictement croissante.
+
+\textbf{(4) Fonction constante.} Si \(f\) est constante, tous les taux d\textquotesingle accroissement sont nuls, donc \(f'=0\). Réciproquement, si \(f'=0\) alors \(f'\ge0\) et \(-f'\ge0\), donc \(f\) est croissante et décroissante : elle est constante. ∎
 
 \end{boxpf}
 
@@ -149,7 +175,13 @@ Monotonie : « ⇒ » le taux d\textquotesingle accroissement est positif ; « �
 
 \textbf{Preuve.}
 
-Le TAF donne \(\frac{f(x)-f(a)}{x-a}=f'(c_x)\) avec \(c_x\) entre \(a\) et \(x\), donc \(c_x\to a\) et \(f'(c_x)\to\ell\). ∎
+\textbf{Hypothèses.} \(f\) est continue sur l\textquotesingle intervalle \(I\), dérivable sur \(I\setminus\{a\}\), et \(f'(x)\to\ell\in\mathbb R\) quand \(x\to a\).
+
+(1) \textbf{TAF sur un petit segment.} Pour \(x\in I\), \(x\ne a\), \(f\) est continue sur le segment d\textquotesingle extrémités \(a\) et \(x\) et dérivable à l\textquotesingle intérieur : il existe \(c_x\) strictement compris entre \(a\) et \(x\) tel que \(\frac{f(x)-f(a)}{x-a}=f'(c_x)\).
+
+(2) \textbf{Passage à la limite.} \(|c_x-a|\lt |x-a|\), donc \(c_x\to a\) quand \(x\to a\), avec \(c_x\ne a\). Par composition des limites, \(f'(c_x)\to\ell\).
+
+(3) \textbf{Conclusion.} Le taux d\textquotesingle accroissement \(\frac{f(x)-f(a)}{x-a}\) tend vers \(\ell\) : \(f\) est dérivable en \(a\) et \(f'(a)=\ell\). ∎
 
 \end{boxpf}
 
@@ -170,9 +202,17 @@ Le TAF donne \(\frac{f(x)-f(a)}{x-a}=f'(c_x)\) avec \(c_x\) entre \(a\) et \(x\)
 
 \begin{boxpf}
 
-\textbf{Preuve de « \(f'\) croissante \(\Rightarrow\) au-dessus des tangentes ».}
+\textbf{Preuve.}
 
-Pour \(x>a\), le TAF donne \(f(x)-f(a)=f'(c)(x-a)\) avec \(c\in]a,x[\) et \(f'(c)\ge f'(a)\) ; donc \(f(x)\ge f(a)+f'(a)(x-a)\). Pour \(x\lt a\) : \(f(a)-f(x)=f'(c)(a-x)\) avec \(c\lt a\), \(f'(c)\le f'(a)\), d\textquotesingle où \(f(x)\ge f(a)+f'(a)(x-a)\). ∎
+\textbf{Plan.} On établit le cycle : (A) \(f\) convexe \(\Rightarrow\) (B) \(f'\) croissante \(\Rightarrow\) (C) \(f\) au-dessus de ses tangentes \(\Rightarrow\) (A) ; puis l\textquotesingle équivalence avec \(f''\ge0\).
+
+(A)\(\Rightarrow\)(B). \textbf{Lemme des pentes.} Soient \(x\lt y\lt z\) dans \(I\) ; \(y=\lambda x+(1-\lambda)z\) avec \(\lambda=\frac{z-y}{z-x}\in]0,1[\). La convexité donne \(f(y)\le\lambda f(x)+(1-\lambda)f(z)\). D\textquotesingle une part \(f(y)-f(x)\le(1-\lambda)\big(f(z)-f(x)\big)\) avec \(1-\lambda=\frac{y-x}{z-x}\), soit \(\tau(x,y)\le\tau(x,z)\) où \(\tau(u,v)=\frac{f(v)-f(u)}{v-u}\). D\textquotesingle autre part \(f(z)-f(y)\ge\lambda\big(f(z)-f(x)\big)\), soit \(\tau(y,z)\ge\tau(x,z)\). Ainsi \(\tau(x,y)\le\tau(x,z)\le\tau(y,z)\). Pour \(a\lt b\) dans \(I\) et \(a\lt x\lt b\) : \(\tau(a,x)\le\tau(a,b)\le\tau(x,b)\). En faisant \(x\to a^+\) puis \(x\to b^-\) : \(f'(a)\le\tau(a,b)\le f'(b)\). Donc \(f'\) est croissante.
+
+(B)\(\Rightarrow\)(C). \textbf{Tangentes.} Pour \(x>a\), le TAF donne \(c\in]a,x[\) avec \(f(x)-f(a)=f'(c)(x-a)\), et \(f'(c)\ge f'(a)\) car \(f'\) est croissante et \(c>a\) : \(f(x)\ge f(a)+f'(a)(x-a)\). Pour \(x\lt a\) : \(f(a)-f(x)=f'(c)(a-x)\) avec \(c\in]x,a[\) et \(f'(c)\le f'(a)\), donc \(f(a)-f(x)\le f'(a)(a-x)\), soit encore \(f(x)\ge f(a)+f'(a)(x-a)\).
+
+(C)\(\Rightarrow\)(A). Soient \(x,y\in I\), \(\lambda\in[0,1]\) et \(m=\lambda x+(1-\lambda)y\). Par (C) en \(m\) : \(f(x)\ge f(m)+f'(m)(x-m)\) et \(f(y)\ge f(m)+f'(m)(y-m)\). En multipliant par \(\lambda\ge0\) et \(1-\lambda\ge0\) et en additionnant : \(\lambda f(x)+(1-\lambda)f(y)\ge f(m)+f'(m)\big(\lambda x+(1-\lambda)y-m\big)=f(m)\).
+
+\textbf{Deuxième dérivée.} Si \(f\) est deux fois dérivable, \(f'\) est croissante si et seulement si \(f''\ge0\) (Corollaire 8 appliqué à \(f'\)) ; d\textquotesingle où « convexe \(\iff f''\ge0\) ». ∎
 
 \end{boxpf}
 

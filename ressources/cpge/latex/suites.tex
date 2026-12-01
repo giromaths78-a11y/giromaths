@@ -62,13 +62,15 @@
 
 \textbf{Preuve.}
 
-(i) Si \(\ell\ne\ell'\) sont deux limites, soit \(\varepsilon=\frac{|\ell-\ell'|}3\) : à partir d\textquotesingle un rang, \(|u_n-\ell|\le\varepsilon\) et \(|u_n-\ell'|\le\varepsilon\), donc \(|\ell-\ell'|\le2\varepsilon\lt |\ell-\ell'|\) : contradiction.
+\textbf{Définition.} \(u_n\to\ell\) signifie : \(\forall\varepsilon>0,\ \exists N,\ \forall n\ge N,\ |u_n-\ell|\le\varepsilon\).
 
-(ii) Avec \(\varepsilon=1\), \(|u_n|\le|\ell|+1\) pour \(n\ge N\) ; on prend \(\max(|u_0|,\dots,|u_{N-1}|,|\ell|+1)\).
+(i) \textbf{Unicité.} Supposons \(u_n\to\ell\) et \(u_n\to\ell'\) avec \(\ell\ne\ell'\). Posons \(\varepsilon=\frac{|\ell-\ell'|}3>0\). À partir d\textquotesingle un rang, \(|u_n-\ell|\le\varepsilon\) et \(|u_n-\ell'|\le\varepsilon\), donc \(|\ell-\ell'|\le|\ell-u_n|+|u_n-\ell'|\le2\varepsilon\lt |\ell-\ell'|\) : contradiction.
 
-(iii) Produit : \(u_nv_n-\ell\ell'=(u_n-\ell)v_n+\ell(v_n-\ell')\) ; \((v_n)\) est bornée par \(M\), donc \(|u_nv_n-\ell\ell'|\le M|u_n-\ell|+|\ell||v_n-\ell'|\to0\).
+(ii) \textbf{Bornitude.} Avec \(\varepsilon=1\), il existe \(N\) tel que \(|u_n|\le|\ell|+1\) pour \(n\ge N\). Alors \(|u_n|\le\max\big(|u_0|,\dots,|u_{N-1}|,|\ell|+1\big)\) pour tout \(n\).
 
-(iv) Avec \(\varepsilon=\frac\ell2\) : \(u_n\ge\frac\ell2>0\) à partir d\textquotesingle un rang. ∎
+(iii) \textbf{Somme.} Pour \(\varepsilon>0\), on prend \(N\) tel que \(|u_n-\ell|\le\frac\varepsilon2\) et \(|v_n-\ell'|\le\frac\varepsilon2\) pour \(n\ge N\) ; alors \(|(u_n+v_n)-(\ell+\ell')|\le\varepsilon\). \textbf{Produit.} \(u_nv_n-\ell\ell'=(u_n-\ell)v_n+\ell(v_n-\ell')\). Par (ii), \(|v_n|\le M\) pour tout \(n\). Donc \(|u_nv_n-\ell\ell'|\le M|u_n-\ell|+|\ell||v_n-\ell'|\), somme de deux termes qui tendent vers \(0\) : pour \(\varepsilon>0\) on choisit \(N\) tel que \(|u_n-\ell|\le\frac\varepsilon{2(M+1)}\) et \(|v_n-\ell'|\le\frac\varepsilon{2(|\ell|+1)}\) pour \(n\ge N\), ce qui donne \(|u_nv_n-\ell\ell'|\le\varepsilon\).
+
+(iv) \textbf{Signe.} Si \(\ell>0\), avec \(\varepsilon=\frac\ell2>0\) on a \(|u_n-\ell|\le\frac\ell2\) à partir d\textquotesingle un rang, donc \(u_n\ge\frac\ell2>0\). ∎
 
 \end{boxpf}
 
@@ -82,9 +84,9 @@
 
 \textbf{Preuve.}
 
-(i) \(v_n-u_n\ge0\) converge vers \(\ell'-\ell\) ; si \(\ell'-\ell\lt 0\), la Proposition 2 (iv) donne \(v_n-u_n\lt 0\) à partir d\textquotesingle un rang, absurde.
+(i) \textbf{Passage à la limite dans une inégalité.} Supposons \(u_n\le v_n\) pour \(n\ge N_0\), \(u_n\to\ell\), \(v_n\to\ell'\). Posons \(w_n=v_n-u_n\) : \(w_n\ge0\) pour \(n\ge N_0\) et \(w_n\to\ell'-\ell\) (Proposition 2 (iii)). Si l\textquotesingle on avait \(\ell'-\ell\lt 0\), alors \(-w_n\to\ell-\ell'>0\) et la Proposition 2 (iv) donnerait \(-w_n>0\), c\textquotesingle est-à-dire \(w_n\lt 0\), à partir d\textquotesingle un rang : contradiction. Donc \(\ell\le\ell'\).
 
-(ii) Pour \(\varepsilon>0\), à partir d\textquotesingle un rang \(\ell-\varepsilon\le u_n\le v_n\le w_n\le\ell+\varepsilon\). ∎
+(ii) \textbf{Gendarmes.} Supposons \(u_n\le v_n\le w_n\) à partir d\textquotesingle un rang, \(u_n\to\ell\) et \(w_n\to\ell\). Soit \(\varepsilon>0\) ; à partir d\textquotesingle un rang, \(\ell-\varepsilon\le u_n\) et \(w_n\le\ell+\varepsilon\), donc \(\ell-\varepsilon\le u_n\le v_n\le w_n\le\ell+\varepsilon\), c\textquotesingle est-à-dire \(|v_n-\ell|\le\varepsilon\). ∎
 
 \end{boxpf}
 
@@ -107,9 +109,11 @@
 
 \textbf{Preuve.}
 
-Par la propriété de la borne supérieure, \(M=\sup u_n\) existe.
+\textbf{Cas croissante majorée.} L\textquotesingle ensemble \(\{u_n\}\) est non vide et majoré : il a une borne supérieure \(M\) (propriété de la borne supérieure de \(\mathbb R\)). Soit \(\varepsilon>0\). Le réel \(M-\varepsilon\) n\textquotesingle est pas un majorant, donc il existe \(N\) avec \(u_N>M-\varepsilon\). Pour \(n\ge N\), par croissance et définition de \(M\) : \(M-\varepsilon\lt u_N\le u_n\le M\), donc \(|u_n-M|\lt \varepsilon\) : \(u_n\to M\).
 
-Pour \(\varepsilon>0\), \(M-\varepsilon\) n\textquotesingle est pas un majorant : il existe \(N\) avec \(u_N>M-\varepsilon\) ; pour \(n\ge N\), \(M-\varepsilon\lt u_N\le u_n\le M\). Si la suite n\textquotesingle est pas majorée, pour tout \(A\) un \(u_N\ge A\) et la croissance donne \(u_n\ge A\) pour \(n\ge N\). ∎
+\textbf{Cas croissante non majorée.} Pour tout \(A\), il existe \(N\) avec \(u_N\ge A\) ; par croissance \(u_n\ge u_N\ge A\) pour \(n\ge N\) : \(u_n\to+\infty\).
+
+\textbf{Cas décroissante.} On applique ce qui précède à \((-u_n)\). ∎
 
 \end{boxpf}
 
@@ -123,7 +127,13 @@ Pour \(\varepsilon>0\), \(M-\varepsilon\) n\textquotesingle est pas un majorant 
 
 \textbf{Preuve.}
 
-\(v_n-u_n\) est décroissante de limite \(0\) donc \(\ge0\) : \(u_n\le v_n\). Alors \(u_n\le v_n\le v_0\) : \((u_n)\) croissante majorée converge vers \(\ell\) ; de même \((v_n)\) décroissante minorée par \(u_0\) converge vers \(\ell'\) ; \(\ell'-\ell=\lim(v_n-u_n)=0\). Enfin \(u_n\le\ell\) (croissante) et \(\ell\le v_n\) (décroissante). ∎
+\textbf{Hypothèses.} \((u_n)\) croissante, \((v_n)\) décroissante, \(v_n-u_n\to0\).
+
+(1) \textbf{\(u_n\le v_n\).} La suite \(w_n=v_n-u_n\) est décroissante (somme d\textquotesingle une décroissante et de l\textquotesingle opposée d\textquotesingle une croissante) et tend vers \(0\). Si \(w_N\lt 0\) pour un \(N\), alors \(w_n\le w_N\lt 0\) pour \(n\ge N\) et la limite serait \(\le w_N\lt 0\) : absurde. Donc \(w_n\ge0\) pour tout \(n\).
+
+(2) \textbf{Convergence de chacune.} \(u_n\le v_n\le v_0\) : \((u_n)\) est croissante et majorée, elle converge vers \(\ell=\sup u_n\). De même \(v_n\ge u_n\ge u_0\) : \((v_n)\) est décroissante et minorée, elle converge vers \(\ell'=\inf v_n\).
+
+(3) \textbf{Même limite et encadrement.} \(\ell'-\ell=\lim(v_n-u_n)=0\). Comme \(\ell=\sup u_n\), \(u_n\le\ell\) ; comme \(\ell=\ell'=\inf v_n\), \(\ell\le v_n\). ∎
 
 \end{boxpf}
 
@@ -143,13 +153,13 @@ Pour \(\varepsilon>0\), \(M-\varepsilon\) n\textquotesingle est pas un majorant 
 
 \textbf{Preuve.}
 
-\emph{Lemme :} toute suite réelle admet une suite extraite monotone.
+\textbf{Lemme.} Toute suite réelle \((u_n)\) possède une suite extraite monotone. On appelle \emph{pic} un indice \(n\) tel que \(u_m\le u_n\) pour tout \(m>n\).
 
-Appelons \emph{pic} un indice \(n\) tel que \(u_n\ge u_m\) pour tout \(m>n\). S\textquotesingle il y a une infinité de pics \(n_0\lt n_1\lt \dots\), alors \(u_{n_0}\ge u_{n_1}\ge\dots\) est extraite décroissante.
+(1) \textbf{Infinité de pics.} Soient \(n_0\lt n_1\lt n_2\lt \dots\) les pics. Comme \(n_k\) est un pic et \(n_{k+1}>n_k\), \(u_{n_{k+1}}\le u_{n_k}\) : \((u_{n_k})\) est une suite extraite décroissante.
 
-Sinon, il existe \(n_0\) au-delà duquel aucun indice n\textquotesingle est un pic : pour tout \(n>n_0\) il existe \(m>n\) avec \(u_m>u_n\) ; on construit ainsi une suite extraite strictement croissante.
+(2) \textbf{Nombre fini de pics.} Il existe \(n_0\) plus grand que tous les pics. Aucun \(n>n_0\) n\textquotesingle est un pic : pour tout \(n>n_0\), il existe \(m>n\) avec \(u_m>u_n\). On pose \(m_0=n_0+1\), puis \(m_{k+1}>m_k\) tel que \(u_{m_{k+1}}>u_{m_k}\) : on obtient une suite extraite strictement croissante.
 
-Si de plus \((u_n)\) est bornée, l\textquotesingle extraite monotone est bornée donc converge (Théorème 4). ∎
+(3) \textbf{Théorème.} Si \((u_n)\) est bornée, l\textquotesingle extraite monotone obtenue est bornée, donc converge d\textquotesingle après le Théorème 4 (convergence monotone). ∎
 
 \end{boxpf}
 
@@ -163,7 +173,9 @@ Si de plus \((u_n)\) est bornée, l\textquotesingle extraite monotone est borné
 
 \textbf{Preuve.}
 
-« ⇒ » est clair. « ⇐ » : pour \(\varepsilon>0\) il existe \(N_1,N_2\) avec \(|u_{2n}-\ell|\le\varepsilon\) pour \(n\ge N_1\) et \(|u_{2n+1}-\ell|\le\varepsilon\) pour \(n\ge N_2\) ; pour \(m\ge2\max(N_1,N_2)+1\), \(|u_m-\ell|\le\varepsilon\). ∎
+(1) \textbf{Toute extraite converge vers \(\ell\).} Supposons \(u_n\to\ell\) et soit \(\varphi:\mathbb N\to\mathbb N\) strictement croissante ; alors \(\varphi(n)\ge n\) (récurrence). Pour \(\varepsilon>0\), soit \(N\) tel que \(|u_m-\ell|\le\varepsilon\) pour \(m\ge N\) ; pour \(n\ge N\), \(\varphi(n)\ge n\ge N\), donc \(|u_{\varphi(n)}-\ell|\le\varepsilon\). En particulier \((u_{2n})\) et \((u_{2n+1})\) convergent vers \(\ell\).
+
+(2) \textbf{Réciproque.} Supposons \(u_{2n}\to\ell\) et \(u_{2n+1}\to\ell\). Pour \(\varepsilon>0\), il existe \(N_1\) avec \(|u_{2n}-\ell|\le\varepsilon\) pour \(n\ge N_1\), et \(N_2\) avec \(|u_{2n+1}-\ell|\le\varepsilon\) pour \(n\ge N_2\). Soit \(N=2\max(N_1,N_2)+1\) et \(m\ge N\). Si \(m=2n\), alors \(n\ge\max(N_1,N_2)+1>N_1\) ; si \(m=2n+1\), alors \(n\ge\max(N_1,N_2)\ge N_2\). Dans les deux cas \(|u_m-\ell|\le\varepsilon\). ∎
 
 \end{boxpf}
 
@@ -186,7 +198,13 @@ Si de plus \((u_n)\) est bornée, l\textquotesingle extraite monotone est borné
 
 \textbf{Preuve.}
 
-\(r=ar+b\), donc \(u_{n+1}-r=a(u_n-r)\) : \((u_n-r)\) est géométrique de raison \(a\). ∎
+\textbf{Hypothèses.} \(u_{n+1}=au_n+b\) avec \(a\ne1\) ; \(r=\frac b{1-a}\) est bien défini.
+
+(1) \textbf{Point fixe.} \(r(1-a)=b\), donc \(r=ar+b\).
+
+(2) \textbf{Suite géométrique.} En retranchant : \(u_{n+1}-r=(au_n+b)-(ar+b)=a(u_n-r)\). Par récurrence immédiate, \(u_n-r=a^n(u_0-r)\) pour tout \(n\).
+
+(3) \textbf{Conclusion.} \(u_n=a^n(u_0-r)+r\). ∎
 
 \end{boxpf}
 
@@ -201,7 +219,15 @@ Si de plus \((u_n)\) est bornée, l\textquotesingle extraite monotone est borné
 
 \textbf{Preuve.}
 
-Une solution est déterminée par \((u_0,u_1)\) : l\textquotesingle ensemble des solutions est de dimension \(2\). On vérifie que chaque suite proposée est solution : \(r_i^n\) vérifie \(r^{n+2}=ar^{n+1}+br^n\) ; pour \(\Delta=0\), \(n r_0^n\) convient car \(r_0=\frac a2\) annule \(r^2-ar-b\) et sa dérivée \(2r-a\) ; dans le cas complexe on prend parties réelle et imaginaire de \(r^n\). Enfin l\textquotesingle application \((\lambda,\mu)\mapsto(u_0,u_1)\) est bijective (déterminant \(r_2-r_1\ne0\), \(r_0\ne0\), \(\rho\sin\theta\ne0\)). ∎
+\textbf{Cadre.} \(a,b\) réels, \(b\ne0\). L\textquotesingle ensemble \(S\) des suites (réelles) vérifiant \(u_{n+2}=au_{n+1}+bu_n\) est un espace vectoriel, et \(\Phi:S\to\mathbb R^2\), \(u\mapsto(u_0,u_1)\) est une bijection linéaire (la récurrence détermine la suite à partir de ses deux premiers termes, et toute donnée initiale se prolonge). Pour montrer que \(S\) est décrit par une famille \(\big(\lambda x_n+\mu y_n\big)\), il suffit donc de vérifier : (a) \((x_n)\) et \((y_n)\) sont dans \(S\) ; (b) l\textquotesingle application \((\lambda,\mu)\mapsto(u_0,u_1)\) est bijective. Alors toute solution a les mêmes premiers termes qu\textquotesingle une unique combinaison, donc est égale à cette combinaison.
+
+(1) \textbf{\(\Delta>0\) (racines réelles \(r_1\ne r_2\)).} (a) \(r^{n+2}=r^n\cdot r^2=r^n(ar+b)=ar^{n+1}+br^n\) pour \(r=r_1,r_2\). (b) \((\lambda,\mu)\mapsto(\lambda+\mu,\lambda r_1+\mu r_2)\) a pour déterminant \(r_2-r_1\ne0\).
+
+(2) \textbf{\(\Delta=0\) (racine double \(r_0=\frac a2\)).} \(r_0\ne0\) car \(r_0=0\) donnerait \(b=r_0^2-ar_0=0\). (a) \(r_0^n\in S\) comme en (1). Pour \(u_n=nr_0^n\) : \(u_{n+2}-au_{n+1}-bu_n=r_0^n\big[n(r_0^2-ar_0-b)+2r_0^2-ar_0\big]=r_0^n\cdot r_0(2r_0-a)=0\). (b) \((\lambda,\mu)\mapsto(\lambda,(\lambda+\mu)r_0)\) a pour déterminant \(r_0\ne0\).
+
+(3) \textbf{\(\Delta\lt 0\) (racines complexes conjuguées \(\rho e^{\pm i\theta}\), \(\rho>0\), \(\sin\theta\ne0\)).} (a) Comme en (1), la suite complexe \((\rho e^{i\theta})^n=\rho^ne^{in\theta}\) vérifie la récurrence ; \(a,b\) étant réels, sa partie réelle \(\rho^n\cos n\theta\) et sa partie imaginaire \(\rho^n\sin n\theta\) la vérifient aussi. (b) \((\lambda,\mu)\mapsto(\lambda,\rho(\lambda\cos\theta+\mu\sin\theta))\) a pour déterminant \(\rho\sin\theta\ne0\).
+
+(4) \textbf{Constantes.} D\textquotesingle après (b), \(\lambda,\mu\) sont déterminés de façon unique par \(u_0\) et \(u_1\). ∎
 
 \end{boxpf}
 
@@ -220,9 +246,15 @@ Une solution est déterminée par \((u_0,u_1)\) : l\textquotesingle ensemble des
 
 \begin{boxpf}
 
-\textbf{Preuve de \(q^n/n!\to0\).}
+\textbf{Preuve.}
 
-Pour \(w_n=\frac{q^n}{n!}\), \(\frac{w_{n+1}}{w_n}=\frac q{n+1}\to0\) : à partir de \(N\), ce rapport est \(\le\frac12\), donc \(0\le w_n\le w_N2^{-(n-N)}\to0\). ∎
+(1) \textbf{\(\frac{(\ln n)^a}{n^b}\to0\).} \(\frac{(\ln n)^a}{n^b}=\Big(\frac{\ln n}{n^{b/a}}\Big)^a\) ; d\textquotesingle après la limite de fonctions \(\frac{\ln x}{x^\alpha}\to0\) (avec \(\alpha=\frac ba>0\)), le quotient entre parenthèses tend vers \(0\), donc aussi sa puissance \(a\).
+
+(2) \textbf{\(\frac{n^b}{q^n}\to0\).} Posons \(c=\ln q>0\) : \(\frac{n^b}{q^n}=n^be^{-cn}=c^{-b}x^be^{-x}\) avec \(x=cn\to+\infty\), qui tend vers \(0\) par la limite \(x^be^{-x}\to0\).
+
+(3) \textbf{\(\frac{q^n}{n!}\to0\).} Pour \(w_n=\frac{q^n}{n!}>0\), \(\frac{w_{n+1}}{w_n}=\frac q{n+1}\to0\) : il existe \(N\) avec \(\frac{w_{n+1}}{w_n}\le\frac12\) pour \(n\ge N\). Par récurrence, \(0\le w_n\le w_N2^{-(n-N)}\) pour \(n\ge N\), et le majorant tend vers \(0\) : gendarmes.
+
+(4) \textbf{\(\frac{n!}{n^n}\to0\).} \(\frac{n!}{n^n}=\frac1n\prod_{k=2}^n\frac kn\) et chaque facteur \(\frac kn\le1\) ; donc \(0\le\frac{n!}{n^n}\le\frac1n\to0\). ∎
 
 \end{boxpf}
 
@@ -239,7 +271,13 @@ Pour \(w_n=\frac{q^n}{n!}\), \(\frac{w_{n+1}}{w_n}=\frac q{n+1}\to0\) : à parti
 
 \textbf{Preuve.}
 
-\(I\) fermé donne \(\ell\in I\) ; la continuité donne \(f(u_n)\to f(\ell)\), et \(f(u_n)=u_{n+1}\to\ell\) ; unicité de la limite. ∎
+\textbf{Hypothèses.} \(f(I)\subset I\), \(I\) intervalle fermé, \(u_0\in I\), \(u_{n+1}=f(u_n)\) et \(u_n\to\ell\) ; \(f\) est continue sur \(I\).
+
+(1) \textbf{La suite reste dans \(I\).} Par récurrence : \(u_0\in I\) et, si \(u_n\in I\), \(u_{n+1}=f(u_n)\in f(I)\subset I\).
+
+(2) \textbf{\(\ell\in I\).} Les \(u_n\) sont dans l\textquotesingle intervalle fermé \(I\) ; par passage à la limite dans les inégalités larges (bornes de \(I\)), \(\ell\in I\).
+
+(3) \textbf{\(f(\ell)=\ell\).} \(f\) est continue en \(\ell\), donc \(f(u_n)\to f(\ell)\) (caractérisation séquentielle). Or \(f(u_n)=u_{n+1}\to\ell\) (suite extraite). Par unicité de la limite, \(f(\ell)=\ell\). ∎
 
 \end{boxpf}
 
@@ -275,7 +313,13 @@ Pour \(w_n=\frac{q^n}{n!}\), \(\frac{w_{n+1}}{w_n}=\frac q{n+1}\to0\) : à parti
 
 \textbf{Preuve.}
 
-Soit \(\varepsilon>0\) et \(N\) tel que \(|u_k-\ell|\le\varepsilon\) pour \(k\ge N\). Alors \(\Big|\frac1n\sum_{k=1}^n(u_k-\ell)\Big|\le\frac1n\sum_{k\lt N}|u_k-\ell|+\frac{n-N+1}n\varepsilon\le\frac Cn+\varepsilon\), avec \(C=\sum_{k\lt N}|u_k-\ell|\) ; pour \(n\ge C/\varepsilon\) cela est \(\le2\varepsilon\). Pour la conséquence, on applique le résultat à \(v_k=u_k-u_{k-1}\) : \(\frac1n\sum_{k=1}^nv_k=\frac{u_n-u_0}n\). ∎
+\textbf{Hypothèses.} \(u_n\to\ell\) ; on note \(\sigma_n=\frac1n\sum_{k=1}^nu_k\), de sorte que \(\sigma_n-\ell=\frac1n\sum_{k=1}^n(u_k-\ell)\).
+
+(1) \textbf{Découpage.} Soit \(\varepsilon>0\) et \(N\) tel que \(|u_k-\ell|\le\varepsilon\) pour \(k\ge N\). Posons \(C=\sum_{k=1}^{N-1}|u_k-\ell|\) (fixe). Pour \(n\ge N\) : \(|\sigma_n-\ell|\le\frac1n\sum_{k\lt N}|u_k-\ell|+\frac1n\sum_{k=N}^n|u_k-\ell|\le\frac Cn+\frac{n-N+1}n\varepsilon\le\frac Cn+\varepsilon\).
+
+(2) \textbf{Conclusion.} Pour \(n\ge\max(N,C/\varepsilon)\), \(|\sigma_n-\ell|\le2\varepsilon\) : \(\sigma_n\to\ell\).
+
+(3) \textbf{Conséquence.} Si \(u_{n+1}-u_n\to\ell\), on pose \(v_k=u_k-u_{k-1}\) (\(k\ge1\)), de limite \(\ell\). Par (2) appliqué à \((v_k)\) : \(\frac1n\sum_{k=1}^nv_k=\frac{u_n-u_0}n\to\ell\) (télescopage). Comme \(\frac{u_0}n\to0\), on obtient \(\frac{u_n}n\to\ell\). ∎
 
 \end{boxpf}
 
