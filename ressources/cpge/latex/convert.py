@@ -3,7 +3,7 @@
 Usage : python3 convert.py [id ...]  (sources .tex gardées ; PDF copiés dans ressources/cpge/pdf/)"""
 import os, re, subprocess, sys, shutil, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, SRC); import prepa, prepa_patch
+sys.path.insert(0, SRC); import prepa
 PDF = os.path.join(SRC, 'ressources', 'cpge', 'pdf'); os.makedirs(PDF, exist_ok=True)
 mathlt = lambda h: re.sub(r'\$\$.*?\$\$|\$[^$]*\$', lambda m: m.group(0).replace('<', '\\lt '), h, flags=re.S)
 def nettoie(h):
