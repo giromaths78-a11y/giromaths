@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polynômes · CPGE · GiroMaths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=cf299910">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="visibilite.js"></script>
+</head>
+<body class="lvl pc" style="--accent:#991b1b;--accent-light:#fde8e8">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></a>
+    <nav class="main-nav"><a href="6eme.html" style="--c:#2563eb">6<sup>ème</sup></a><a href="5eme.html" style="--c:#0d9488">5<sup>ème</sup></a><a href="4eme.html" style="--c:#ea580c">4<sup>ème</sup></a><a href="3eme.html" style="--c:#c026d3">3<sup>ème</sup></a><a href="brevet.html" style="--c:#1e293b">Brevet</a><a href="vers-lycee.html" style="--c:#334155">Lycée</a><a href="prepa-cpge.html" style="--c:#991b1b">CPGE</a><span class="sep"></span><a href="concours.html" class="ic" title="Concours" aria-label="Concours" style="--c:#4f46e5"><em>🏆</em><span class="tip">Concours</span></a><a href="podcasts.html" class="ic" title="Podcasts/Vidéos" aria-label="Podcasts/Vidéos" style="--c:#e11d48"><em>🎧</em><span class="tip">Podcasts/Vidéos</span></a><a href="culture.html" class="ic" title="Culture" aria-label="Culture" style="--c:#0891b2"><em>🎬</em><span class="tip">Culture</span></a><a href="enigmes.html" class="ic" title="Énigmes" aria-label="Énigmes" style="--c:#7c3aed"><em>🧩</em><span class="tip">Énigmes</span></a><a href="tableur.html" class="ic" title="Tableur" aria-label="Tableur" style="--c:#0f766e"><em>📊</em><span class="tip">Tableur</span></a><a href="scratch.html" class="ic" title="Scratch" aria-label="Scratch" style="--c:#4d7c0f"><em>🐱</em><span class="tip">Scratch</span></a><span class="sep adm"></span><a href="admin.html" class="ic" title="Admin" aria-label="Admin" style="--c:#475569"><em>⚙️</em><span class="tip">Admin</span></a></nav>
+  </div>
+</header>
+<main>
+<style>
+.vl-tab{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002}.vl-tab th,.vl-tab td{padding:12px 14px;text-align:left;border-bottom:1px solid #e2e8f0;vertical-align:middle}.vl-tab th{background:#991b1b;color:#fff}.vl-logo{display:flex;gap:14px;align-items:center}.vl-logo img{border-radius:8px;flex:none;width:150px;height:100px;object-fit:contain}.vl-logo>div{min-width:0}.vl-tab small{opacity:.75}.vl-tab .vl-btn{background:#991b1b;color:#fff;display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;white-space:nowrap}.vl-tab .vl-btn2{background:#991b1b}@media(max-width:640px){.vl-tab thead{display:none}.vl-tab,.vl-tab tbody{display:block}.vl-tab tr{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid #e2e8f0}.vl-tab td{padding:0;border:0;flex:1 1 40%}.vl-tab td.vl-logo{flex:1 1 100%;flex-direction:column;align-items:flex-start;gap:10px}.vl-logo img{width:auto;max-width:100%;height:80px}.vl-tab td .vl-btn{display:block;text-align:center}}
+.vl-btn{font:inherit;font-weight:700;border:0;cursor:pointer}.vl-tab .vl-btn{box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.pc-page{max-width:900px}
+.th,.df,.gl,.att,.cex,.exm,.meth,.cr-intro{border-radius:10px;padding:10px 14px;margin:14px 0;line-height:1.6}
+.df{background:#fff;border:2px solid #991b1b}.th{background:#fde8e8;border-left:5px solid #991b1b}.gl{background:#fef9c3;border-left:5px solid #b45309}
+.att{background:#fff1f2;border-left:5px solid #e11d48}.cex{background:#f1f5f9;border-left:5px solid #475569}.exm{background:#f0fdf4;border-left:5px solid #16a34a}.meth{background:#eff6ff;border-left:5px solid #2563eb}.cr-intro{background:#fff;border:2px dashed #991b1b}
+.pf{margin:6px 0 14px 8px;padding:6px 12px;border-left:3px solid #d1d5db;line-height:1.65}.pf>summary{cursor:pointer;font-weight:700;color:#991b1b}
+.cr-pieges{width:100%;border-collapse:collapse;background:#fff;margin:8px 0}.cr-pieges th,.cr-pieges td{border:1px solid #e11d48;padding:6px 10px;text-align:left;vertical-align:top}.cr-pieges th{background:#e11d48;color:#fff}.cr-pieges td:first-child{background:#fff1f2}.cr-list li{margin:4px 0}.cr-toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cr-toc a{border:2px solid #991b1b;border-radius:999px;padding:3px 12px;text-decoration:none;color:#991b1b;font-weight:600;font-size:.9rem}
+.pc-page h4{color:#991b1b;margin:18px 0 6px}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+@media print{.cr-toc,.pc-noprint{display:none}.pf{break-inside:avoid}}
+
+.pc-tab{width:100%;border-collapse:collapse;margin:8px 0 26px}
+.pc-tab th{text-align:left;font-size:.85rem;color:#62677f;padding:6px 10px;border-bottom:2px solid #e7e5df}
+.pc-tab td{padding:12px 10px;border-bottom:1px solid #e7e5df;vertical-align:middle}
+.pc-tab td small{display:block;color:#62677f;margin-top:2px}
+.pc-btn{display:inline-block;font:700 .98rem var(--font-head,inherit);padding:9px 18px;border-radius:12px;background:#991b1b;color:#fff;text-decoration:none;white-space:nowrap}
+.pc-btn.alt{background:#fff;color:#991b1b;border:2px solid #991b1b}
+.pc-card{border:2px solid #151831;border-radius:14px;box-shadow:4px 4px 0 #991b1b;background:#fff;padding:14px 18px;margin:16px 0}
+.pc-cours{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin:8px 0}.pc-cours h4{margin:10px 0 4px;color:#991b1b}.pc-cours table{border-collapse:collapse}.pc-cours th,.pc-cours td{border:1px solid #991b1b;padding:2px 8px;text-align:center}@media print{.pc-cours>*{display:block}}
+.pc-st{color:#b45309;letter-spacing:1px;font-weight:700}
+.pc-th{margin:30px 0 8px;padding-bottom:4px;border-bottom:3px solid #991b1b;color:#991b1b}
+.pc-ex{border:2px solid #151831;border-radius:14px;background:#fff;padding:12px 18px 14px;margin:14px 0}
+.pc-ex h3{margin:0 0 6px;font-size:1.05rem}.pc-ex h3>span:first-child{display:inline-block;background:#991b1b;color:#fff;border-radius:8px;padding:0 9px;margin-right:8px}
+.pc-ex details{margin-top:8px}.pc-ex summary{cursor:pointer;font-weight:700;color:#991b1b}
+.pc-ex details>div{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin-top:6px;line-height:1.55}
+.pc-q{border-bottom:1px solid #e7e5df;padding:12px 0}.pc-q .pc-n{font-weight:700;color:#991b1b}
+.pc-rep{display:inline-block;background:#dcfce7;color:#14532d;font-weight:700;border-radius:8px;padding:1px 10px}
+.pc-sol{background:#fde8e8;border-left:4px solid #991b1b;border-radius:8px;padding:8px 12px;margin-top:6px;line-height:1.55}
+.pc-q ol{margin:6px 0 6px 0;padding-left:1.4em}.pc-q li.ok{color:#14532d;font-weight:700}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.1;font-size:.85em}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.mat{display:inline-grid;gap:2px 14px;padding:2px 10px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:8px;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.25;font-size:.9em}.mat i{font-style:normal}
+.pc-filtre{background:#fff;border:2px solid #151831;border-radius:14px;padding:10px 16px;margin:14px 0}
+.pc-filtre p{margin:8px 0 4px}.pc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pc-chip{font:600 .9rem inherit;padding:5px 12px;border-radius:999px;border:2px solid #991b1b;background:#fff;color:#991b1b;cursor:pointer}
+.pc-chip.on{background:#991b1b;color:#fff}.pc-cnt{font-weight:700;color:#62677f}
+.pc-meta{margin:0 0 6px;color:#62677f;font-size:.88rem}.pc-bd{font-style:normal;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;background:#e7e5df;color:#23263d}.pc-bd.conc{background:#991b1b;color:#fff}
+.pc-ex[hidden]{display:none}.pc-bd.an{background:#fde8e8;color:#991b1b}
+@media print{.site-header,.site-footer,.level-hero,.pc-noprint{display:none!important}}
+</style><section class="level-hero small seq-hero"><div class="wrap seq-hero-grid"><div class="seq-hero-title has-ico"><span class="hero-ico" aria-hidden="true"><svg class="seq-ico" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true" focusable="false"><text x="32" y="43" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor" font-family="inherit">P(X)</text></svg></span><p class="crumbs"><a href="index.html">Accueil</a> / <a href="prepa-cpge.html">CPGE</a> / Chapitre 4</p><p class="seq-kicker">Chapitre 04 · 1re année</p><h1>Polynômes</h1></div><div class="objectives"><b>Au programme de ce chapitre</b><div><ul class="contenus"><li>Degré et division euclidienne</li><li>Racines et multiplicité</li><li>Scindés, Viète, Lagrange</li></ul></div></div></div></section><div class="wrap seq-page"><nav class="toc"><a href="#cours">📘 Cours</a><a href="#methodes">🧭 Méthodes</a><a href="#exercices">✏️ Exercices</a><a href="#pieges">⚠ Pièges</a><a href="#entrainement">🎯 S'entraîner</a></nav><div class="res-grid"><section class="res res-prof" id="cours"><div class="res-head"><span class="res-icon">📘</span><div><h2>Cours</h2><p>Définitions, théorèmes et preuves (repliées).</p></div></div><ul class="res-list"><li><a href="prepa-cours-poly.html"><span>Le cours complet</span><span class="kind">Page</span></a></li><li><a href="prepa-cours-poly.html#p1"><span>Degré et division euclidienne</span><span class="kind">Lire</span></a></li><li><a href="prepa-cours-poly.html#p2"><span>Racines et multiplicité</span><span class="kind">Lire</span></a></li><li><a href="prepa-cours-poly.html#p3"><span>Scindés, Viète, Lagrange</span><span class="kind">Lire</span></a></li></ul></section><section class="res res-eleve" id="methodes"><div class="res-head"><span class="res-icon">🧭</span><div><h2>Méthodes</h2><p>Comment s'y prendre : étapes, exemples chiffrés, tableau « Quelle méthode choisir ? ».</p></div></div><ul class="res-list"><li><a href="prepa-cours-poly.html#p9"><span>Les méthodes types (étapes, exemple chiffré, « À éviter »)</span><span class="kind">Lire</span></a></li></ul></section><section class="res res-exercices" id="exercices"><div class="res-head"><span class="res-icon">✏️</span><div><h2>Exercices</h2><p>Exercices types corrigés et série niveau grandes prépas.</p></div></div><ul class="res-list"><li><a href="prepa-cours-poly.html#p4"><span>Exercices corrigés et série niveau grandes prépas ★★★</span><span class="kind">Lire</span></a></li><li><a href="prepa-cours-poly.html#p6"><span>Checklist de colle : démonstrations à savoir refaire</span><span class="kind">Lire</span></a></li></ul></section><section class="res res-videos" id="pieges"><div class="res-head"><span class="res-icon">⚠</span><div><h2>Pièges</h2><p>Les erreurs classiques à connaître avant la colle.</p></div></div><ul class="res-list"><li><a href="prepa-cours-poly.html#pp"><span>Tableau « Faux / Correct »</span><span class="kind">Lire</span></a></li></ul></section><section class="res res-outils" id="entrainement"><div class="res-head"><span class="res-icon">🎯</span><div><h2>S'entraîner</h2><p>Automatismes et khôlles de la rubrique.</p></div></div><ul class="res-list"><li><a href="ressources/calcul-mental/index.html?niveau=prepa"><span>Calcul mental CPGE</span><span class="kind">Interactif</span></a></li><li><a href="ressources/calcul-mental/index.html?niveau=prepa&quiz=1"><span>Quiz d'automatismes</span><span class="kind">Interactif</span></a></li><li><a href="prepa-kholles.html"><span>Khôlles (filtre par chapitre)</span><span class="kind">Page</span></a></li></ul></section></div><p class="back"><a href="prepa-cpge.html">← Tous les chapitres de CPGE</a></p></div>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span class="logo small"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></span><span>Cours de mathématiques de la 6ème à la 3ème</span><p class="copyright">© 2026 Stéphane GIROLD - Professeur Certifié de Mathématiques - Collège Claude DEBUSSY - ST. GERMAIN-EN-LAYE. Tous droits réservés.</p></div></footer>
+</body>
+</html>
