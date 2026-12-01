@@ -69,9 +69,7 @@ Pour \(q\ne1\) : \(\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}\), et plus généraleme
 
 (4) \textbf{Somme géométrique.} \((1-q)\sum_{k=0}^nq^k=\sum_{k=0}^nq^k-\sum_{k=1}^{n+1}q^k=1-q^{n+1}\) (les termes \(q^1,\dots,q^n\) se détruisent). Comme \(1-q\ne0\), on divise : \(\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}\).
 
-(5) \textbf{Factorisation de \(a^n-b^n\)} (\(a,b\) complexes, \(n\ge1\)). \((a-b)\sum_{k=0}^{n-1}a^kb^{n-1-k}=\sum_{k=0}^{n-1}a^{k+1}b^{n-1-k}-\sum_{k=0}^{n-1}a^kb^{n-k}=\sum_{j=1}^{n}a^jb^{n-j}-\sum_{k=0}^{n-1}a^kb^{n-k}=a^n-b^n\) : les termes d\textquotesingle indice \(1,\dots,n-1\) se détruisent, il reste \(a^n\) et \(-b^n\). Aucune hypothèse \(b\ne0\) n\textquotesingle est nécessaire.
-
-∎
+(5) \textbf{Factorisation de \(a^n-b^n\)} (\(a,b\) complexes, \(n\ge1\)). \((a-b)\sum_{k=0}^{n-1}a^kb^{n-1-k}=\sum_{k=0}^{n-1}a^{k+1}b^{n-1-k}-\sum_{k=0}^{n-1}a^kb^{n-k}=\sum_{j=1}^{n}a^jb^{n-j}-\sum_{k=0}^{n-1}a^kb^{n-k}=a^n-b^n\) : les termes d\textquotesingle indice \(1,\dots,n-1\) se détruisent, il reste \(a^n\) et \(-b^n\). Aucune hypothèse \(b\ne0\) n\textquotesingle est nécessaire. ∎
 
 \end{boxpf}
 
@@ -109,9 +107,7 @@ Pour \(q\ne1\) : \(\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}\), et plus généraleme
 
 (iii) \textbf{Identités.} Pour \(1\le k\le n\) : \(k\binom nk=\frac{n!}{(k-1)!(n-k)!}=n\frac{(n-1)!}{(k-1)!\,((n-1)-(k-1))!}=n\binom{n-1}{k-1}\). En prenant \(a=b=1\) dans (ii) : \(\sum_k\binom nk=2^n\). En prenant \(a=-1\), \(b=1\) : \(\sum_k(-1)^k\binom nk=(1-1)^n=0\) si \(n\ge1\). Enfin \(\sum_{k=0}^nk\binom nk=n\sum_{k=1}^n\binom{n-1}{k-1}=n\sum_{j=0}^{n-1}\binom{n-1}j=n2^{n-1}\) (le terme \(k=0\) est nul, puis \(j=k-1\) et \(a=b=1\) au rang \(n-1\)).
 
-(iv) \textbf{Vandermonde.} Dans l\textquotesingle anneau commutatif \(\mathbb R[x]\), \((1+x)^m(1+x)^n=(1+x)^{m+n}\). Par (ii), \((1+x)^m=\sum_k\binom mkx^k\) et \((1+x)^n=\sum_l\binom nlx^l\) ; le coefficient de \(x^r\) dans le produit est donc \(\sum_{k+l=r}\binom mk\binom nl=\sum_k\binom mk\binom n{r-k}\) (avec la convention de nullité). Il est aussi égal au coefficient de \(x^r\) de \((1+x)^{m+n}\), c\textquotesingle est-à-dire \(\binom{m+n}r\), car deux polynômes égaux ont les mêmes coefficients.
-
-∎
+(iv) \textbf{Vandermonde.} Dans l\textquotesingle anneau commutatif \(\mathbb R[x]\), \((1+x)^m(1+x)^n=(1+x)^{m+n}\). Par (ii), \((1+x)^m=\sum_k\binom mkx^k\) et \((1+x)^n=\sum_l\binom nlx^l\) ; le coefficient de \(x^r\) dans le produit est donc \(\sum_{k+l=r}\binom mk\binom nl=\sum_k\binom mk\binom n{r-k}\) (avec la convention de nullité). Il est aussi égal au coefficient de \(x^r\) de \((1+x)^{m+n}\), c\textquotesingle est-à-dire \(\binom{m+n}r\), car deux polynômes égaux ont les mêmes coefficients. ∎
 
 \end{boxpf}
 
@@ -140,9 +136,7 @@ Pour \(q\ne1\) : \(\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}\), et plus généraleme
 
 (2) \textbf{Hérédité.} Supposons \(\mathcal P(n)\) pour un \(n\in\mathbb N\). Comme \(1+x\ge0\), on peut multiplier l\textquotesingle inégalité \((1+x)^n\ge1+nx\) par \(1+x\) sans la changer de sens : \((1+x)^{n+1}\ge(1+nx)(1+x)=1+(n+1)x+nx^2\). Or \(nx^2\ge0\), donc \((1+x)^{n+1}\ge1+(n+1)x\) : c\textquotesingle est \(\mathcal P(n+1)\).
 
-\textbf{Conclusion.} \(\mathcal P(n)\) est vraie pour tout \(n\in\mathbb N\).
-
-∎
+\textbf{Conclusion.} \(\mathcal P(n)\) est vraie pour tout \(n\in\mathbb N\). ∎
 
 \end{boxpf}
 
@@ -171,9 +165,7 @@ Pour \(q\ne1\) : \(\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}\), et plus généraleme
 
 (2) \textbf{Cas \(A>0\) : l\textquotesingle inégalité.} Pour tout réel \(x\), \(P(x)=\sum_k(a_kx+b_k)^2=Ax^2+2Bx+C\ge0\), comme somme de carrés. Un trinôme du second degré (\(A\ne0\)) toujours positif ou nul a un discriminant \(\Delta=4B^2-4AC\le0\) : sinon il aurait deux racines réelles distinctes et prendrait des valeurs strictement négatives entre elles. Donc \(B^2\le AC\).
 
-(3) \textbf{Cas d\textquotesingle égalité (\(A>0\)).} \(B^2=AC\iff\Delta=0\iff P\) admet une racine réelle \(x_0\) (si \(\Delta=0\), \(x_0=-B/A\) est racine ; réciproquement une racine réelle impose \(\Delta\ge0\), donc \(\Delta=0\) d\textquotesingle après (2)). Or \(P(x_0)=0\iff\sum_k(a_kx_0+b_k)^2=0\iff a_kx_0+b_k=0\) pour tout \(k\) (une somme de carrés est nulle si et seulement si chaque terme l\textquotesingle est). Cela signifie que les deux familles sont proportionnelles (\(\lambda=x_0\), \(\mu=1\)). Réciproquement, des familles proportionnelles avec \(A>0\) imposent \(\mu\ne0\) et se ramènent à cette forme.
-
-∎
+(3) \textbf{Cas d\textquotesingle égalité (\(A>0\)).} \(B^2=AC\iff\Delta=0\iff P\) admet une racine réelle \(x_0\) (si \(\Delta=0\), \(x_0=-B/A\) est racine ; réciproquement une racine réelle impose \(\Delta\ge0\), donc \(\Delta=0\) d\textquotesingle après (2)). Or \(P(x_0)=0\iff\sum_k(a_kx_0+b_k)^2=0\iff a_kx_0+b_k=0\) pour tout \(k\) (une somme de carrés est nulle si et seulement si chaque terme l\textquotesingle est). Cela signifie que les deux familles sont proportionnelles (\(\lambda=x_0\), \(\mu=1\)). Réciproquement, des familles proportionnelles avec \(A>0\) imposent \(\mu\ne0\) et se ramènent à cette forme. ∎
 
 \end{boxpf}
 
@@ -195,9 +187,7 @@ Pour \(q\ne1\) : \(\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}\), et plus généraleme
 
 (3) \textbf{Retour à \(m\) et \(g\).} La fonction \(\exp\) est croissante, donc \(m\ge g\), avec égalité si et seulement si l\textquotesingle égalité a lieu dans Jensen, c\textquotesingle est-à-dire si et seulement si tous les \(x_k\) sont égaux.
 
-(4) \textbf{Cas \(n=2\), preuve directe.} \((\sqrt x-\sqrt y)^2=x+y-2\sqrt{xy}\ge0\), donc \(\sqrt{xy}\le\frac{x+y}2\), avec égalité si et seulement si \(\sqrt x=\sqrt y\), soit \(x=y\).
-
-∎
+(4) \textbf{Cas \(n=2\), preuve directe.} \((\sqrt x-\sqrt y)^2=x+y-2\sqrt{xy}\ge0\), donc \(\sqrt{xy}\le\frac{x+y}2\), avec égalité si et seulement si \(\sqrt x=\sqrt y\), soit \(x=y\). ∎
 
 \end{boxpf}
 
