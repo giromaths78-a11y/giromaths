@@ -55,11 +55,13 @@ Pour \(f\) continue sur \([a,b]\) (ou continue par morceaux), \(\int_a^bf\) est 
 
 \begin{boxpf}
 
-\textbf{Preuve de (iv) et (v).}
+\textbf{Preuve.}
 
-(iv) \(-|f|\le f\le|f|\) puis croissance.
+\textbf{Hypothèses.} \(f,g\) continues sur \([a,b]\), \(a\lt b\) (si \(a=b\) tout est nul). On utilise la linéarité, Chasles et la croissance de l\textquotesingle intégrale (conséquence de (iii)).
 
-(v) Si \(f(x_0)>0\) avec \(a\lt x_0\lt b\), par continuité \(f\ge\frac{f(x_0)}2\) sur un petit intervalle \([x_0-\eta,x_0+\eta]\) ; alors \(\int_a^bf\ge2\eta\frac{f(x_0)}2>0\) (positivité sur le reste), contradiction. ∎
+(iv) \textbf{Majorations.} De \(-|f|\le f\le|f|\) on tire, par croissance, \(-\int_a^b|f|\le\int_a^bf\le\int_a^b|f|\), soit \(\big|\int_a^bf\big|\le\int_a^b|f|\). De plus \(|f|\) est continue sur un segment, donc bornée par \(S=\sup|f|\) ; par croissance, \(\int_a^b|f|\le\int_a^bS\,dt=(b-a)S\).
+
+(v) \textbf{Fonction positive d\textquotesingle intégrale nulle.} Soit \(f\ge0\) continue avec \(\int_a^bf=0\). Supposons par l\textquotesingle absurde \(f(x_0)>0\) pour un \(x_0\in[a,b]\). Par continuité en \(x_0\), il existe \(\eta>0\) tel que \(f\ge\frac{f(x_0)}2\) sur \(J=[x_0-\eta,x_0+\eta]\cap[a,b]\), intervalle de longueur \(\ell>0\) (car \(a\lt b\)). Par Chasles, \(\int_a^bf=\int_{[a,b]\setminus J}f+\int_Jf\) ; la première partie est \(\ge0\) (positivité sur chaque morceau) et \(\int_Jf\ge\frac{f(x_0)}2\ell>0\). Donc \(\int_a^bf>0\) : contradiction. Ainsi \(f=0\) sur \([a,b]\). ∎
 
 \end{boxpf}
 
@@ -73,7 +75,13 @@ Pour \(f\) continue sur \([a,b]\) (ou continue par morceaux), \(\int_a^bf\) est 
 
 \textbf{Preuve.}
 
-\(\frac{F(x+h)-F(x)}h-f(x)=\frac1h\int_x^{x+h}\big(f(t)-f(x)\big)dt\) ; par continuité, \(|f(t)-f(x)|\le\varepsilon\) pour \(|h|\) petit et \(t\) entre \(x\) et \(x+h\), donc le terme est \(\le\varepsilon\). Deux primitives diffèrent d\textquotesingle une constante (dérivée nulle). ∎
+\textbf{Hypothèses.} \(f\) continue sur l\textquotesingle intervalle \(I\), \(a\in I\), \(F(x)=\int_a^xf(t)\,dt\).
+
+(1) \textbf{\(F'=f\).} Soit \(x\in I\) et \(h\ne0\) avec \(x+h\in I\). Par Chasles et car \(\int_x^{x+h}f(x)\,dt=hf(x)\) : \(\frac{F(x+h)-F(x)}h-f(x)=\frac1h\int_x^{x+h}\big(f(t)-f(x)\big)dt\). Soit \(\varepsilon>0\) ; la continuité de \(f\) en \(x\) fournit \(\eta>0\) tel que \(|t-x|\le\eta\Rightarrow|f(t)-f(x)|\le\varepsilon\). Si \(|h|\le\eta\), tous les \(t\) entre \(x\) et \(x+h\) vérifient cette inégalité, donc le membre de droite est majoré en valeur absolue par \(\frac1{|h|}\cdot|h|\varepsilon=\varepsilon\). Ainsi \(F\) est dérivable en \(x\) et \(F'(x)=f(x)\).
+
+(2) \textbf{Unicité.} Si \(G\) et \(H\) sont deux primitives de \(f\) sur \(I\), \((G-H)'=0\) sur l\textquotesingle intervalle \(I\), donc \(G-H\) est constante. \(F\) est donc l\textquotesingle unique primitive nulle en \(a\) (car \(F(a)=0\)).
+
+(3) \textbf{Calcul d\textquotesingle intégrales.} Si \(G\) est une primitive quelconque, \(G=F+C\), donc \(G(b)-G(a)=F(b)-F(a)=\int_a^bf-0\). ∎
 
 \end{boxpf}
 
@@ -102,7 +110,13 @@ Pour \(f\) continue sur \([a,b]\) (ou continue par morceaux), \(\int_a^bf\) est 
 
 \textbf{Preuve.}
 
-IPP : \((uv)'=u'v+uv'\) puis on intègre entre \(a\) et \(b\). Changement de variable : si \(F\) est une primitive de \(f\), \((F\circ\varphi)'=f(\varphi)\varphi'\), donc le membre de gauche vaut \(F(\varphi(b))-F(\varphi(a))\). ∎
+\textbf{Hypothèses.} \(\varphi\) de classe \(C^1\) sur \([a,b]\), \(f\) continue sur \(\varphi([a,b])\) ; cet ensemble est un segment (image d\textquotesingle un segment par une fonction continue), noté \(K\).
+
+(1) \textbf{Une primitive.} Par le théorème fondamental, \(f\) admet sur l\textquotesingle intervalle \(K\) une primitive \(F\) (de classe \(C^1\)).
+
+(2) \textbf{Dérivée de la composée.} \(F\circ\varphi\) est dérivable sur \([a,b]\) et \((F\circ\varphi)'=F'(\varphi)\,\varphi'=f(\varphi)\varphi'\), fonction continue.
+
+(3) \textbf{Calcul.} Par le théorème fondamental appliqué à la primitive \(F\circ\varphi\) : \(\int_a^bf(\varphi(t))\varphi'(t)\,dt=F(\varphi(b))-F(\varphi(a))\). Et, appliqué à \(F\) sur \(K\) : \(\int_{\varphi(a)}^{\varphi(b)}f(u)\,du=F(\varphi(b))-F(\varphi(a))\) (y compris si \(\varphi(b)\lt \varphi(a)\)). Les deux membres sont égaux. ∎
 
 \end{boxpf}
 
@@ -129,9 +143,15 @@ IPP : \((uv)'=u'v+uv'\) puis on intègre entre \(a\) et \(b\). Changement de var
 
 \begin{boxpf}
 
-\textbf{Preuve (cas \(C^1\)).}
+\textbf{Preuve.}
 
-Avec \(x_k=a+k\frac{b-a}n\), \(\int_a^bf=\sum_k\int_{x_{k-1}}^{x_k}f\) et \(\big|\int_{x_{k-1}}^{x_k}(f(t)-f(x_k))dt\big|\le\int_{x_{k-1}}^{x_k}M(x_k-t)dt=\frac M2\big(\frac{b-a}n\big)^2\) (IAF). On somme \(n\) termes : \(\frac{M(b-a)^2}{2n}\). ∎
+\textbf{Notations.} \(\delta=\frac{b-a}n\), \(x_k=a+k\delta\), de sorte que \(S_n=\delta\sum_{k=1}^nf(x_k)=\sum_{k=1}^n\int_{x_{k-1}}^{x_k}f(x_k)\,dt\) et, par Chasles, \(\int_a^bf=\sum_{k=1}^n\int_{x_{k-1}}^{x_k}f(t)\,dt\). Donc \(S_n-\int_a^bf=\sum_{k=1}^n\int_{x_{k-1}}^{x_k}\big(f(x_k)-f(t)\big)dt\).
+
+(1) \textbf{Cas \(f\) continue.} \(f\) est continue sur un segment, donc uniformément continue (théorème de Heine) : pour \(\varepsilon>0\) il existe \(\eta>0\) tel que \(|s-t|\le\eta\Rightarrow|f(s)-f(t)|\le\varepsilon\). Si \(\delta\le\eta\), chaque \(\big|\int_{x_{k-1}}^{x_k}(f(x_k)-f(t))\,dt\big|\le\varepsilon\delta\), donc \(\big|S_n-\int_a^bf\big|\le n\varepsilon\delta=\varepsilon(b-a)\) pour \(n\) assez grand : \(S_n\to\int_a^bf\).
+
+(2) \textbf{Cas \(C^1\), \(|f'|\le M\).} Pour \(t\in[x_{k-1},x_k]\), l\textquotesingle inégalité des accroissements finis donne \(|f(x_k)-f(t)|\le M(x_k-t)\). Donc \(\big|\int_{x_{k-1}}^{x_k}(f(x_k)-f(t))\,dt\big|\le M\int_{x_{k-1}}^{x_k}(x_k-t)\,dt=\frac{M\delta^2}2\).
+
+(3) \textbf{Somme des \(n\) termes.} \(\big|S_n-\int_a^bf\big|\le n\frac{M\delta^2}2=\frac{M(b-a)^2}{2n}\). ∎
 
 \end{boxpf}
 

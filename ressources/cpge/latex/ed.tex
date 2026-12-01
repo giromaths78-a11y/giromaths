@@ -61,7 +61,19 @@
 
 \textbf{Preuve.}
 
-Multiplions \((E)\) par \(e^{A}\) (jamais nul) : \(y'+ay=b\iff(ye^{A})'=be^{A}\) (car \((ye^A)'=(y'+ay)e^A\)). Donc \(ye^A=\int be^A+C\) : \(y=e^{-A}\big(C+\int be^A\big)\). Avec \(b=0\) on obtient (i). Si \(y_p\) est solution, \(y-y_p\) vérifie \((H)\) et réciproquement, d\textquotesingle où (ii). Pour (iii) : \(y(x_0)=y_0\) fixe la constante \(C=e^{A(x_0)}\big(y_0-y_p(x_0)\big)\) de façon unique. ∎
+\textbf{Cadre.} \(I\) intervalle de \(\mathbb R\) ; \(a,b:I\to\mathbb K\) continues ; \((E)\ :\ y'+ay=b\) et \((H)\ :\ y'+ay=0\), d\textquotesingle inconnue \(y\) dérivable sur \(I\). Comme \(a\) est continue sur l\textquotesingle intervalle \(I\), elle y admet une primitive \(A\).
+
+(1) \textbf{Une identité.} Pour \(y\) dérivable, \((ye^{A})'=y'e^{A}+yA'e^{A}=(y'+ay)e^{A}\), car \(A'=a\) (dérivée d\textquotesingle un produit et d\textquotesingle une composée).
+
+(2) \textbf{Ramener à une primitive.} \(e^{A}\) ne s\textquotesingle annule jamais ; donc, d\textquotesingle après (1), \(y\) vérifie \((E)\) \(\iff\) \((ye^{A})'=be^{A}\).
+
+(3) \textbf{Existence et forme des solutions de \((E)\).} \(be^{A}\) est continue sur \(I\) ; elle admet donc une primitive \(G\). Deux primitives d\textquotesingle une même fonction sur un \emph{intervalle} diffèrent d\textquotesingle une constante. Ainsi \((ye^{A})'=be^{A}\iff ye^{A}=G+C\) avec \(C\in\mathbb K\), c\textquotesingle est-à-dire \(y=e^{-A}(G+C)\). Les solutions de \((E)\) existent donc et sont exactement ces fonctions.
+
+(i) \textbf{Cas \(b=0\).} On peut prendre \(G=0\) : les solutions de \((H)\) sont les \(y=Ce^{-A}\), \(C\in\mathbb K\).
+
+(ii) \textbf{Structure.} Soit \(y_p\) une solution de \((E)\). Par linéarité de la dérivation, \(y\) résout \((E)\) \(\iff\) \((y-y_p)'+a(y-y_p)=b-b=0\) \(\iff\) \(y-y_p\) résout \((H)\) \(\iff\) \(y=y_p+Ce^{-A}\) d\textquotesingle après (i).
+
+(iii) \textbf{Cauchy.} Soit \(x_0\in I\), \(y_0\in\mathbb K\). D\textquotesingle après (ii), \(y(x_0)=y_p(x_0)+Ce^{-A(x_0)}\) ; l\textquotesingle équation \(y(x_0)=y_0\) équivaut à \(C=(y_0-y_p(x_0))\,e^{A(x_0)}\), valeur unique. Il y a donc une et une seule solution de \((E)\) avec \(y(x_0)=y_0\). ∎
 
 \end{boxpf}
 
@@ -106,7 +118,24 @@ avec \(\lambda,\mu\in\mathbb K\) \textbf{quelconques}. \textbf{Cauchy} : pour \(
 
 \textbf{Preuve.}
 
-Sur \(\mathbb C\), \(\chi=(r-r_1)(r-r_2)\) et \(y''+ay'+by=0\iff z'-r_1z=0\) avec \(z=y'-r_2y\) (on développe : \(z'-r_1z=y''-(r_1+r_2)y'+r_1r_2y\)). Ainsi \(z=Ce^{r_1x}\) et \(y'-r_2y=Ce^{r_1x}\). Si \(r_1\ne r_2\) : une solution particulière est \(\frac C{r_1-r_2}e^{r_1x}\), donc \(y=\frac C{r_1-r_2}e^{r_1x}+\mu e^{r_2x}\). Si \(r_1=r_2=r\) : \((ye^{-rx})'=C\), d\textquotesingle où \(y=(Cx+\mu)e^{rx}\). Cas réel avec \(\Delta\lt 0\) : les solutions réelles sont les parties réelles des solutions complexes \(\lambda_1e^{(\alpha+i\beta)x}+\mu_1e^{(\alpha-i\beta)x}\), c\textquotesingle est-à-dire \(e^{\alpha x}(\lambda\cos\beta x+\mu\sin\beta x)\) (avec \(\lambda=\lambda_1+\mu_1\), \(\mu=i(\lambda_1-\mu_1)\), réels si \(\mu_1=\bar\lambda_1\)). Cauchy : le système \(y(x_0)=y_0\), \(y'(x_0)=y_1\) en \((\lambda,\mu)\) est de déterminant non nul (\(e^{(r_1+r_2)x_0}(r_2-r_1)\) dans le premier cas, \(e^{2rx_0}\) dans le deuxième, \(\beta e^{2\alpha x_0}\) dans le troisième). ∎
+\textbf{Cadre.} \(a,b\in\mathbb K\) constants, \(\chi(r)=r^2+ar+b\), \((H_2)\ :\ y''+ay'+by=0\) pour \(y:\mathbb R\to\mathbb K\) deux fois dérivable. Une fonction à valeurs réelles est aussi à valeurs complexes ; on étudie d\textquotesingle abord les solutions complexes.
+
+(1) \textbf{Factorisation.} Sur \(\mathbb C\), \(\chi\) est scindé : \(\chi=(r-r_1)(r-r_2)\), avec \(r_1+r_2=-a\) et \(r_1r_2=b\). Posons \(z=y'-r_2y\). Alors \(z'-r_1z=y''-(r_1+r_2)y'+r_1r_2y=y''+ay'+by\). Donc \(y\) résout \((H_2)\) \(\iff\) \(z'=r_1z\).
+
+(2) \textbf{Première intégration.} D\textquotesingle après le théorème 2 (avec \(a=-r_1\) constant, \(b=0\)), \(z'=r_1z\iff z=Ce^{r_1x}\), \(C\in\mathbb C\). Donc \(y\) résout \((H_2)\) \(\iff\) il existe \(C\in\mathbb C\) tel que \(y'-r_2y=Ce^{r_1x}\).
+
+(3) \textbf{Cas \(r_1\ne r_2\).} La fonction \(\frac C{r_1-r_2}e^{r_1x}\) est solution particulière de \(y'-r_2y=Ce^{r_1x}\) (sa dérivée vaut \(\frac{r_1C}{r_1-r_2}e^{r_1x}\), et \(\frac{r_1C}{r_1-r_2}-\frac{r_2C}{r_1-r_2}=C\)). Par le théorème 2(ii), \(y=\frac C{r_1-r_2}e^{r_1x}+\mu e^{r_2x}\), \(\mu\in\mathbb C\). Comme \(C\) décrit \(\mathbb C\), \(\lambda=\frac C{r_1-r_2}\) aussi : les solutions sont exactement les \(\lambda e^{r_1x}+\mu e^{r_2x}\), \((\lambda,\mu)\in\mathbb C^2\) quelconque.
+
+(4) \textbf{Cas \(r_1=r_2=r\).} \(y'-ry=Ce^{rx}\iff(ye^{-rx})'=C\iff ye^{-rx}=Cx+\mu\) (deux primitives sur un intervalle diffèrent d\textquotesingle une constante). Les solutions sont donc les \((\lambda+\mu x)e^{rx}\), \((\lambda,\mu)\in\mathbb C^2\) quelconque (avec \(\lambda=\mu'\), \(\mu=C\)).
+
+(5) \textbf{Cas réel, \(\Delta\lt 0\).} Ici \(a,b\in\mathbb R\) et \(r_{1,2}=\alpha\pm i\beta\) avec \(\beta\ne0\) réel. D\textquotesingle après (3), une solution complexe est \(y=e^{\alpha x}(\lambda_1e^{i\beta x}+\mu_1e^{-i\beta x})=e^{\alpha x}(\lambda\cos\beta x+\mu\sin\beta x)\) avec \(\lambda=\lambda_1+\mu_1\) et \(\mu=i(\lambda_1-\mu_1)\) (formules d\textquotesingle Euler) ; réciproquement toute telle fonction, avec \((\lambda,\mu)\in\mathbb C^2\), est solution (prendre \(\lambda_1=\frac{\lambda-i\mu}2\), \(\mu_1=\frac{\lambda+i\mu}2\)). Si \(y\) est de plus à valeurs réelles : \(y(0)=\lambda\) est réel, et \(y'(0)=\alpha\lambda+\beta\mu\) est réel, donc \(\mu=\frac{y'(0)-\alpha\lambda}{\beta}\) est réel. Réciproquement, avec \(\lambda,\mu\) réels, la fonction est réelle. Les solutions réelles sont donc exactement les \(e^{\alpha x}(\lambda\cos\beta x+\mu\sin\beta x)\) avec \(\lambda,\mu\in\mathbb R\).
+
+(6) \textbf{Problème de Cauchy.} Dans chacun des trois cas, les solutions sont paramétrées par \((\lambda,\mu)\in\mathbb K^2\) et \((y(x_0),y'(x_0))\) s\textquotesingle écrit comme une application linéaire de \((\lambda,\mu)\), de déterminant :\\
+cas 1 : \(\begin{vmatrix}e^{r_1x_0}&e^{r_2x_0}\\ r_1e^{r_1x_0}&r_2e^{r_2x_0}\end{vmatrix}=(r_2-r_1)e^{(r_1+r_2)x_0}\ne0\) ;\\
+cas 2 : \(\begin{vmatrix}e^{rx_0}&x_0e^{rx_0}\\ re^{rx_0}&(1+rx_0)e^{rx_0}\end{vmatrix}=e^{2rx_0}\ne0\) ;\\
+cas 3 : avec \(c=\cos\beta x_0\), \(s=\sin\beta x_0\), \(y'(x)=e^{\alpha x}\big((\alpha\lambda+\beta\mu)\cos\beta x+(\alpha\mu-\beta\lambda)\sin\beta x\big)\) et le déterminant vaut \(e^{2\alpha x_0}\big(c(\alpha s+\beta c)-s(\alpha c-\beta s)\big)=\beta e^{2\alpha x_0}\ne0\).
+
+\textbf{Conclusion.} Le système est de Cramer : pour tout \((y_0,y_1)\in\mathbb K^2\) il existe un unique \((\lambda,\mu)\in\mathbb K^2\) (réel dans le cas 3 réel, car la matrice et le second membre sont réels), d\textquotesingle où une unique solution telle que \(y(x_0)=y_0\), \(y'(x_0)=y_1\). ∎
 
 \end{boxpf}
 
@@ -129,9 +158,15 @@ Sur \(\mathbb C\), \(\chi=(r-r_1)(r-r_2)\) et \(y''+ay'+by=0\iff z'-r_1z=0\) ave
 
 \textbf{Preuve.}
 
-L\textquotesingle opérateur \(L:y\mapsto y''+ay'+by\) est linéaire : \(L(y)=f\) et \(L(y_p)=f\) donnent \(L(y-y_p)=0\) et réciproquement ; la superposition est la linéarité.
+\textbf{Cadre.} \(a,b\in\mathbb K\), \(f\) continue, \(L(y)=y''+ay'+by\) pour \(y\) deux fois dérivable, et \((E_2)\ :\ L(y)=f\).
 
-Si \(a,b\) sont réels, \(L(\operatorname{Re}y)=\operatorname{Re}L(y)\). ∎
+(1) \textbf{Linéarité de \(L\).} La dérivation est linéaire, donc \(L(y_1+y_2)=L(y_1)+L(y_2)\) et \(L(cy)=cL(y)\) pour \(c\in\mathbb K\).
+
+(2) \textbf{Structure.} Soit \(y_p\) avec \(L(y_p)=f\). Alors \(L(y)=f\iff L(y)-L(y_p)=0\iff L(y-y_p)=0\) par (1) : \(y\) est solution de \((E_2)\) si et seulement si \(y-y_p\) est solution de \((H_2)\), soit \(y=y_p+y_h\).
+
+(3) \textbf{Superposition.} Si \(L(y_1)=f_1\) et \(L(y_2)=f_2\), alors \(L(y_1+y_2)=f_1+f_2\) par (1).
+
+(4) \textbf{Partie réelle et imaginaire.} Supposons \(a,b\in\mathbb R\) et \(L(y_c)=e^{i\omega x}\) avec \(y_c\) à valeurs complexes. La dérivation commute avec \(\operatorname{Re}\) : \((\operatorname{Re}y_c)'=\operatorname{Re}(y_c')\), \((\operatorname{Re}y_c)''=\operatorname{Re}(y_c'')\). Comme \(a,b\) sont réels, \(\operatorname{Re}(ay_c'+by_c)=a\operatorname{Re}y_c'+b\operatorname{Re}y_c\). Donc \(L(\operatorname{Re}y_c)=\operatorname{Re}L(y_c)=\operatorname{Re}e^{i\omega x}=\cos\omega x\). Même raisonnement avec \(\operatorname{Im}\) : \(L(\operatorname{Im}y_c)=\sin\omega x\). ∎
 
 \end{boxpf}
 
@@ -145,7 +180,19 @@ Si \(a,b\) sont réels, \(L(\operatorname{Re}y)=\operatorname{Re}L(y)\). ∎
 
 \textbf{Preuve.}
 
-Pour \(y=e^{\lambda x}Q\), \(L(y)=e^{\lambda x}\big(Q''+(2\lambda+a)Q'+\chi(\lambda)Q\big)\). Si \(\chi(\lambda)\ne0\) (\(m=0\)), l\textquotesingle application \(Q\mapsto Q''+(2\lambda+a)Q'+\chi(\lambda)Q\) est \textbf{triangulaire de diagonale \(\chi(\lambda)\ne0\)} sur \(\mathbb K_d[X]\), donc bijective : on trouve \(Q\) avec \(\deg Q=d\). Si \(\chi(\lambda)=0\) et \(\chi'(\lambda)=2\lambda+a\ne0\) (\(m=1\)) : on cherche \(Q\) avec \(Q'=R\) ; l\textquotesingle équation devient \(R'+(2\lambda+a)R=P\), bijective sur \(\mathbb K_d[X]\) (diagonale \(2\lambda+a\ne0\)), donc \(Q\) de degré \(d+1\). Si \(\chi(\lambda)=\chi'(\lambda)=0\) (\(m=2\)) : \(Q''=P\) et \(Q\) est une double primitive de degré \(d+2\). ∎
+\textbf{Cadre.} \(a,b,\lambda\in\mathbb K\), \(\chi(r)=r^2+ar+b\), \(P\in\mathbb K[X]\) de degré \(d\), \(f(x)=e^{\lambda x}P(x)\), \(L(y)=y''+ay'+by\). La multiplicité \(m\) de \(\lambda\) comme racine de \(\chi\) (de degré \(2\)) vaut : \(0\) si \(\chi(\lambda)\ne0\) ; \(1\) si \(\chi(\lambda)=0\) et \(\chi'(\lambda)\ne0\) ; \(2\) si \(\chi(\lambda)=\chi'(\lambda)=0\). Remarque : \(\chi'(\lambda)=2\lambda+a\).
+
+(1) \textbf{Calcul de \(L(e^{\lambda x}Q)\).} Pour \(y=e^{\lambda x}Q\) avec \(Q\) polynôme : \(y'=e^{\lambda x}(Q'+\lambda Q)\) et \(y''=e^{\lambda x}(Q''+2\lambda Q'+\lambda^2Q)\). Donc \(L(y)=e^{\lambda x}\,\Phi(Q)\) avec \(\Phi(Q)=Q''+\chi'(\lambda)Q'+\chi(\lambda)Q\) (car \(\lambda^2+a\lambda+b=\chi(\lambda)\) et \(2\lambda+a=\chi'(\lambda)\)). Il suffit donc de trouver \(Q\) avec \(\Phi(Q)=P\).
+
+(2) \textbf{Lemme.} Soit \(\gamma\in\mathbb K\), \(\gamma\ne0\), et \(\Psi(Q)=Q'+\gamma Q\) ou \(\Psi(Q)=Q''+\delta Q'+\gamma Q\) (\(\delta\in\mathbb K\)). Alors pour tout \(d\), \(\Psi\) est une bijection de \(\mathbb K_d[X]\) dans lui-même. En effet, si \(Q\) est de degré \(k\le d\) et de coefficient dominant \(c\neq0\), les dérivées sont de degré \(\lt k\), donc \(\Psi(Q)\) est de degré \(k\) et de coefficient dominant \(\gamma c\ne0\). Ainsi \(\Psi(Q)\ne0\) si \(Q\ne0\) : \(\Psi\) est injective ; c\textquotesingle est un endomorphisme de l\textquotesingle espace de dimension finie \(\mathbb K_d[X]\), donc bijectif. De plus \(\deg\Psi(Q)=\deg Q\).
+
+(3) \textbf{Cas \(m=0\).} \(\chi(\lambda)\ne0\) : le lemme avec \(\gamma=\chi(\lambda)\) fournit \(Q\) avec \(\Phi(Q)=P\) et \(\deg Q=\deg P=d\).
+
+(4) \textbf{Cas \(m=1\).} \(\chi(\lambda)=0\) et \(\chi'(\lambda)\ne0\) : \(\Phi(Q)=Q''+\chi'(\lambda)Q'=R'+\chi'(\lambda)R\) avec \(R=Q'\). Le lemme (\(\gamma=\chi'(\lambda)\)) donne \(R\) de degré \(d\) avec \(R'+\chi'(\lambda)R=P\). Soit \(Q\) la primitive de \(R\) nulle en \(0\) : \(\deg Q=d+1\), \(Q(0)=0\), et \(\Phi(Q)=P\).
+
+(5) \textbf{Cas \(m=2\).} \(\chi(\lambda)=\chi'(\lambda)=0\) : \(\Phi(Q)=Q''\). Soit \(Q\) la double primitive de \(P\) de valuation \(\ge2\) (\(Q(0)=Q'(0)=0\)) : \(\Phi(Q)=P\) et \(\deg Q=d+2\).
+
+\textbf{Conclusion.} Dans les trois cas, \(y_p=e^{\lambda x}Q\) vérifie \(L(y_p)=e^{\lambda x}P=f\), avec \(\deg Q=d+m\) et \(Q=X^mR\), \(\deg R=d\) (en (3), \(m=0\) ; en (4) et (5), \(Q\) s\textquotesingle annule en \(0\) avec ses \(m-1\) premières dérivées). ∎
 
 \end{boxpf}
 
