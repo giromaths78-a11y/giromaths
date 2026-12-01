@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\small\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Dérivation}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Nombre dérivé, opérations, Leibniz, Rolle, accroissements finis, monotonie, convexité, Darboux. Preuves, méthodes, pièges, exercices niveau grandes prépas.}}
@@ -61,7 +61,11 @@
 
 \textbf{Preuve.}
 
-(i) \(f(x)-f(a)=\tau(x)(x-a)\to f'(a)\cdot0=0\). (ii) Produit : \(\frac{f(x)g(x)-f(a)g(a)}{x-a}=\frac{f(x)-f(a)}{x-a}g(x)+f(a)\frac{g(x)-g(a)}{x-a}\to f'(a)g(a)+f(a)g'(a)\) car \(g\) est continue en \(a\). Composée : avec \(f(a+h)=f(a)+f'(a)h+h\varepsilon(h)\) et le même développement pour \(g\) en \(f(a)\), on obtient \(g(f(a+h))=g(f(a))+g'(f(a))f'(a)h+h\,o(1)\). (iii) On dérive \(f^{-1}\circ f=\mathrm{id}\) (si \(f^{-1}\) est dérivable) : \((f^{-1})'(f(a))f'(a)=1\). ∎
+(i) \(f(x)-f(a)=\tau(x)(x-a)\to f'(a)\cdot0=0\).
+
+(ii) Produit : \(\frac{f(x)g(x)-f(a)g(a)}{x-a}=\frac{f(x)-f(a)}{x-a}g(x)+f(a)\frac{g(x)-g(a)}{x-a}\to f'(a)g(a)+f(a)g'(a)\) car \(g\) est continue en \(a\). Composée : avec \(f(a+h)=f(a)+f'(a)h+h\varepsilon(h)\) et le même développement pour \(g\) en \(f(a)\), on obtient \(g(f(a+h))=g(f(a))+g'(f(a))f'(a)h+h\,o(1)\).
+
+(iii) On dérive \(f^{-1}\circ f=\mathrm{id}\) (si \(f^{-1}\) est dérivable) : \((f^{-1})'(f(a))f'(a)=1\). ∎
 
 \end{boxpf}
 

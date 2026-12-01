@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\small\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Suites réelles}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Convergence, monotonie, suites adjacentes, Bolzano-Weierstrass, récurrences linéaires, suites u(n+1)=f(u(n)), Cesàro, comparaison. Preuves, pièges, exercices niveau grandes prépas.}}
@@ -64,7 +64,11 @@
 
 (i) Si \(\ell\ne\ell'\) sont deux limites, soit \(\varepsilon=\frac{|\ell-\ell'|}3\) : à partir d\textquotesingle un rang, \(|u_n-\ell|\le\varepsilon\) et \(|u_n-\ell'|\le\varepsilon\), donc \(|\ell-\ell'|\le2\varepsilon\lt |\ell-\ell'|\) : contradiction.
 
-(ii) Avec \(\varepsilon=1\), \(|u_n|\le|\ell|+1\) pour \(n\ge N\) ; on prend \(\max(|u_0|,\dots,|u_{N-1}|,|\ell|+1)\). (iii) Produit : \(u_nv_n-\ell\ell'=(u_n-\ell)v_n+\ell(v_n-\ell')\) ; \((v_n)\) est bornée par \(M\), donc \(|u_nv_n-\ell\ell'|\le M|u_n-\ell|+|\ell||v_n-\ell'|\to0\). (iv) Avec \(\varepsilon=\frac\ell2\) : \(u_n\ge\frac\ell2>0\) à partir d\textquotesingle un rang. ∎
+(ii) Avec \(\varepsilon=1\), \(|u_n|\le|\ell|+1\) pour \(n\ge N\) ; on prend \(\max(|u_0|,\dots,|u_{N-1}|,|\ell|+1)\).
+
+(iii) Produit : \(u_nv_n-\ell\ell'=(u_n-\ell)v_n+\ell(v_n-\ell')\) ; \((v_n)\) est bornée par \(M\), donc \(|u_nv_n-\ell\ell'|\le M|u_n-\ell|+|\ell||v_n-\ell'|\to0\).
+
+(iv) Avec \(\varepsilon=\frac\ell2\) : \(u_n\ge\frac\ell2>0\) à partir d\textquotesingle un rang. ∎
 
 \end{boxpf}
 

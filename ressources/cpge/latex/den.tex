@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\small\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Dénombrement}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Cardinaux, listes, arrangements, combinaisons, double comptage, Vandermonde, formule du crible, dérangements, surjections, étoiles et barres. Preuves, 10 méthodes, pièges, exercices niveau grandes prépas.}}
@@ -55,7 +55,9 @@
 
 \textbf{Preuve.}
 
-(i) \(A\cup B\) est la réunion disjointe de \(A\setminus B\), \(A\cap B\), \(B\setminus A\) ; donc \(|A\cup B|=(|A|-|A\cap B|)+|A\cap B|+(|B|-|A\cap B|)\). (ii) \(A\times B=\bigsqcup_{a\in A}\{a\}\times B\) : \(|A|\) blocs de \(|B|\) éléments.
+(i) \(A\cup B\) est la réunion disjointe de \(A\setminus B\), \(A\cap B\), \(B\setminus A\) ; donc \(|A\cup B|=(|A|-|A\cap B|)+|A\cap B|+(|B|-|A\cap B|)\).
+
+(ii) \(A\times B=\bigsqcup_{a\in A}\{a\}\times B\) : \(|A|\) blocs de \(|B|\) éléments.
 
 (iii) définition du cardinal.
 
@@ -76,7 +78,9 @@
 
 \textbf{Preuve.}
 
-(i) Chaque coordonnée a \(n\) choix indépendants ; une application \(F\to E\) est une \(p\)-liste (images des éléments de \(F\)) ; une partie de \(E\) est codée par sa fonction indicatrice, application \(E\to\{0,1\}\) : \(2^n\). (ii) Le premier élément a \(n\) choix, le deuxième \(n-1\), etc.
+(i) Chaque coordonnée a \(n\) choix indépendants ; une application \(F\to E\) est une \(p\)-liste (images des éléments de \(F\)) ; une partie de \(E\) est codée par sa fonction indicatrice, application \(E\to\{0,1\}\) : \(2^n\).
+
+(ii) Le premier élément a \(n\) choix, le deuxième \(n-1\), etc.
 
 (iii) Chaque partie à \(p\) éléments donne exactement \(p!\) arrangements (on les ordonne) ; l\textquotesingle application « arrangement \(\mapsto\) ensemble sous-jacent » est \(p!\)-à-\(1\) : \(A_n^p=p!\binom np\). ∎
 
@@ -103,9 +107,15 @@
 
 (i) Passer au complémentaire d\textquotesingle une partie.
 
-(ii) Parties à \(p\) éléments de \(\{1,\dots,n\}\) : celles qui ne contiennent pas \(n\) (\(\binom{n-1}p\)) et celles qui le contiennent (\(\binom{n-1}{p-1}\)). (iii) On choisit une partie de \(p\) éléments puis un « capitaine » dedans : \(p\binom np\) ; ou d\textquotesingle abord le capitaine (\(n\)) puis les \(p-1\) autres : \(n\binom{n-1}{p-1}\). (iv) Dans le développement de \(\prod_{i=1}^n(a+b)\), on choisit le facteur \(a\) dans \(k\) des \(n\) parenthèses : \(\binom nk\) façons.
+(ii) Parties à \(p\) éléments de \(\{1,\dots,n\}\) : celles qui ne contiennent pas \(n\) (\(\binom{n-1}p\)) et celles qui le contiennent (\(\binom{n-1}{p-1}\)).
 
-(v) Une partie à \(p\) éléments d\textquotesingle un ensemble \(M\sqcup N\) (\(|M|=m\), \(|N|=n\)) contient \(k\) éléments de \(M\) et \(p-k\) de \(N\) ; on somme sur \(k\). (vi) Parties à \(p+1\) éléments de \(\{1,\dots,n+1\}\) classées selon leur plus grand élément \(k+1\) : les \(p\) autres sont dans \(\{1,\dots,k\}\), soit \(\binom kp\). ∎
+(iii) On choisit une partie de \(p\) éléments puis un « capitaine » dedans : \(p\binom np\) ; ou d\textquotesingle abord le capitaine (\(n\)) puis les \(p-1\) autres : \(n\binom{n-1}{p-1}\).
+
+(iv) Dans le développement de \(\prod_{i=1}^n(a+b)\), on choisit le facteur \(a\) dans \(k\) des \(n\) parenthèses : \(\binom nk\) façons.
+
+(v) Une partie à \(p\) éléments d\textquotesingle un ensemble \(M\sqcup N\) (\(|M|=m\), \(|N|=n\)) contient \(k\) éléments de \(M\) et \(p-k\) de \(N\) ; on somme sur \(k\).
+
+(vi) Parties à \(p+1\) éléments de \(\{1,\dots,n+1\}\) classées selon leur plus grand élément \(k+1\) : les \(p\) autres sont dans \(\{1,\dots,k\}\), soit \(\binom kp\). ∎
 
 \end{boxpf}
 
@@ -142,7 +152,9 @@ Sur un ensemble ambiant fini \(\Omega\supset\bigcup A_i\) : \(\mathbf 1_{\bigcup
 
 \textbf{Preuve.}
 
-(i) Soit \(A_i\) l\textquotesingle ensemble des permutations fixant \(i\) : \(|A_{i_1}\cap\dots\cap A_{i_k}|=(n-k)!\). Par le crible, le nombre de permutations ayant au moins un point fixe est \(\sum_{k\ge1}(-1)^{k-1}\binom nk(n-k)!\) ; on retranche à \(n!\). (ii) \(A_j\) : applications qui « manquent » la valeur \(j\) ; \(|A_{j_1}\cap\dots\cap A_{j_k}|=(p-k)^n\) ; on retranche à \(p^n\) de la même façon. ∎
+(i) Soit \(A_i\) l\textquotesingle ensemble des permutations fixant \(i\) : \(|A_{i_1}\cap\dots\cap A_{i_k}|=(n-k)!\). Par le crible, le nombre de permutations ayant au moins un point fixe est \(\sum_{k\ge1}(-1)^{k-1}\binom nk(n-k)!\) ; on retranche à \(n!\).
+
+(ii) \(A_j\) : applications qui « manquent » la valeur \(j\) ; \(|A_{j_1}\cap\dots\cap A_{j_k}|=(p-k)^n\) ; on retranche à \(p^n\) de la même façon. ∎
 
 \end{boxpf}
 

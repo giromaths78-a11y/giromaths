@@ -64,7 +64,7 @@ CSS = """
 .pc-meta{margin:0 0 6px;color:#62677f;font-size:.88rem}.pc-bd{font-style:normal;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;background:#e7e5df;color:#23263d}.pc-bd.conc{background:#991b1b;color:#fff}
 .pc-ex[hidden]{display:none}.pc-bd.an{background:#fde8e8;color:#991b1b}
 @media print{.site-header,.site-footer,.level-hero,.pc-noprint{display:none!important}}
-.pf{font-size:1rem}.pf>p{margin:.8em 0}.pf>summary{margin-bottom:.4em}
+.pf{font-size:.9rem}.pf>p{margin:.8em 0}.pf>summary{margin-bottom:.4em}
 """
 
 
@@ -85,6 +85,7 @@ def aere_preuves(h):
         mats = []
         txt = re.sub(r'\$\$.*?\$\$|\$[^$]*\$', lambda k: mats.append(k.group(0)) or f"\x00{len(mats)-1}\x00", m.group(2), flags=re.S)
         txt = re.sub(r'(\b\w+)\. (?=[A-ZÉÈÀÂÎÔÇ(])', lambda k: k.group(0) if k.group(1) in ABR else k.group(1) + ".</p><p>", txt)
+        txt = re.sub(r'([.;:]) (?=\((?:i{1,3}|iv|v|vi{1,3}|ix|x|\d{1,2}|[a-e])\) )', r'\1</p><p>', txt)  # une ligne entre (i), (ii), (1), (2)…
         txt = re.sub(r'\x00(\d+)\x00', lambda k: mats[int(k.group(1))], txt)
         return m.group(1) + "<p>" + txt + "</p>"
     return re.sub(r'(<details class="pf"><summary>.*?</summary>)(.*?)(?=</details>)', un, h, flags=re.S)

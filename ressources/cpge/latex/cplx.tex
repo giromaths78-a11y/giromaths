@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\small\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Nombres complexes et trigonométrie}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Corps $\mathbb C$, module, argument, exponentielle, racines de l'unité, équations, géométrie. Démonstrations des résultats clés, pièges et contre-exemples.}}
@@ -176,9 +176,13 @@ On développe : \(|z+w|^2=(z+w)(\bar z+\bar w)=|z|^2+|w|^2+2\operatorname{Re}(z\
 
 \textbf{Preuve.}
 
-(i) \(\cos^2+\sin^2=1\). (ii) \(e^{i\theta}e^{i\theta'}=(\cos\theta\cos\theta'-\sin\theta\sin\theta')+i(\sin\theta\cos\theta'+\cos\theta\sin\theta')=\cos(\theta+\theta')+i\sin(\theta+\theta')\) par les formules d\textquotesingle addition.
+(i) \(\cos^2+\sin^2=1\).
 
-(iii) \(\cos(-\theta)=\cos\theta\), \(\sin(-\theta)=-\sin\theta\) ; et \(e^{i\theta}e^{-i\theta}=e^{0}=1\). (iv) \(e^{i\theta}=e^{i\theta'}\iff\cos\theta=\cos\theta'\) et \(\sin\theta=\sin\theta'\iff\theta\equiv\theta'\ [2\pi]\). ∎
+(ii) \(e^{i\theta}e^{i\theta'}=(\cos\theta\cos\theta'-\sin\theta\sin\theta')+i(\sin\theta\cos\theta'+\cos\theta\sin\theta')=\cos(\theta+\theta')+i\sin(\theta+\theta')\) par les formules d\textquotesingle addition.
+
+(iii) \(\cos(-\theta)=\cos\theta\), \(\sin(-\theta)=-\sin\theta\) ; et \(e^{i\theta}e^{-i\theta}=e^{0}=1\).
+
+(iv) \(e^{i\theta}=e^{i\theta'}\iff\cos\theta=\cos\theta'\) et \(\sin\theta=\sin\theta'\iff\theta\equiv\theta'\ [2\pi]\). ∎
 
 \end{boxpf}
 
@@ -458,7 +462,15 @@ Avec \(\omega=e^{2i\pi/n}\), on a \(\dfrac{z^n-1}{z-1}=1+z+\dots+z^{n-1}=\prod_{
 
 \textbf{Preuve.}
 
-(i) \(e^{x+x'}e^{i(y+y')}=e^xe^{x'}e^{iy}e^{iy'}\) (exp réelle et Proposition 8). (ii) lecture de l\textquotesingle écriture trigonométrique \(e^x e^{iy}\), \(e^x>0\). (iii) \(e^z=e^w\iff e^{z-w}=1\iff e^{x}=1\) et \(e^{iy}=1\) où \(z-w=x+iy\), soit \(x=0\) et \(y\in2\pi\mathbb Z\). (iv) Écrire \(a=|a|e^{i\arg a}\) et appliquer (ii)--(iii). (v) \(e^{\lambda t}=e^{\alpha t}\cos\beta t+ie^{\alpha t}\sin\beta t\) ; on dérive parties réelle et imaginaire : \(e^{\alpha t}(\alpha\cos\beta t-\beta\sin\beta t)+ie^{\alpha t}(\alpha\sin\beta t+\beta\cos\beta t)=(\alpha+i\beta)e^{\alpha t}(\cos\beta t+i\sin\beta t)\). ∎
+(i) \(e^{x+x'}e^{i(y+y')}=e^xe^{x'}e^{iy}e^{iy'}\) (exp réelle et Proposition 8).
+
+(ii) lecture de l\textquotesingle écriture trigonométrique \(e^x e^{iy}\), \(e^x>0\).
+
+(iii) \(e^z=e^w\iff e^{z-w}=1\iff e^{x}=1\) et \(e^{iy}=1\) où \(z-w=x+iy\), soit \(x=0\) et \(y\in2\pi\mathbb Z\).
+
+(iv) Écrire \(a=|a|e^{i\arg a}\) et appliquer (ii)--(iii).
+
+(v) \(e^{\lambda t}=e^{\alpha t}\cos\beta t+ie^{\alpha t}\sin\beta t\) ; on dérive parties réelle et imaginaire : \(e^{\alpha t}(\alpha\cos\beta t-\beta\sin\beta t)+ie^{\alpha t}(\alpha\sin\beta t+\beta\cos\beta t)=(\alpha+i\beta)e^{\alpha t}(\cos\beta t+i\sin\beta t)\). ∎
 
 \end{boxpf}
 
@@ -489,7 +501,11 @@ On identifie le plan muni d\textquotesingle un repère orthonormé direct au cor
 
 \textbf{Preuve.}
 
-(i) \(|b-a|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\). (ii) \(\frac{c-a}{b-a}=\frac{|c-a|e^{i\alpha}}{|b-a|e^{i\beta}}\) où \(\alpha,\beta\) sont les arguments des vecteurs \(\overrightarrow{AC},\overrightarrow{AB}\) ; sa forme trigonométrique est \(\frac{AC}{AB}e^{i(\alpha-\beta)}\). (iii) découle de (ii) : un argument \(\equiv0\ [\pi]\) (alignés) ou \(\equiv\frac\pi2\ [\pi]\) (perpendiculaires), Proposition 10.
+(i) \(|b-a|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\).
+
+(ii) \(\frac{c-a}{b-a}=\frac{|c-a|e^{i\alpha}}{|b-a|e^{i\beta}}\) où \(\alpha,\beta\) sont les arguments des vecteurs \(\overrightarrow{AC},\overrightarrow{AB}\) ; sa forme trigonométrique est \(\frac{AC}{AB}e^{i(\alpha-\beta)}\).
+
+(iii) découle de (ii) : un argument \(\equiv0\ [\pi]\) (alignés) ou \(\equiv\frac\pi2\ [\pi]\) (perpendiculaires), Proposition 10.
 
 (iv) découle de (i). ∎
 

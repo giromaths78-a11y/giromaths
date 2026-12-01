@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\small\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Probabilités sur un univers fini}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Espace probabilisé fini, conditionnement, formules des probabilités composées et totales, Bayes, indépendance, variables aléatoires, espérance, variance, lois usuelles, Markov et Tchebychev. Preuves, 10 méthodes, pièges, exercices niveau grandes prépas.}}
@@ -61,7 +61,15 @@
 
 \textbf{Preuve.}
 
-(i) \(1=P(A\cup\overline A)=P(A)+P(\overline A)\). (ii) \(P(B)=P(A)+P(B\setminus A)\ge P(A)\). (iii) \(A\cup B=A\sqcup(B\setminus A)\) et \(B=(B\setminus A)\sqcup(A\cap B)\) : \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\). (iv) récurrence avec (iii) ; le crible est le Théorème du chapitre « Dénombrement » appliqué aux probabilités (l\textquotesingle additivité fait passer les cardinaux aux probabilités). (v) \(A=\bigsqcup(A\cap B_i)\). ∎
+(i) \(1=P(A\cup\overline A)=P(A)+P(\overline A)\).
+
+(ii) \(P(B)=P(A)+P(B\setminus A)\ge P(A)\).
+
+(iii) \(A\cup B=A\sqcup(B\setminus A)\) et \(B=(B\setminus A)\sqcup(A\cap B)\) : \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\).
+
+(iv) récurrence avec (iii) ; le crible est le Théorème du chapitre « Dénombrement » appliqué aux probabilités (l\textquotesingle additivité fait passer les cardinaux aux probabilités).
+
+(v) \(A=\bigsqcup(A\cap B_i)\). ∎
 
 \end{boxpf}
 
@@ -92,7 +100,9 @@
 
 (i) Récurrence : \(P(A_1\cap\dots\cap A_n)=P(A_n|A_1\cap\dots\cap A_{n-1})P(A_1\cap\dots\cap A_{n-1})\) par définition.
 
-(ii) \(P(A)=\sum_iP(A\cap B_i)=\sum_iP(A|B_i)P(B_i)\) (Proposition 2 (v)). (iii) \(P(B_j|A)=\frac{P(A\cap B_j)}{P(A)}\) avec \(P(A\cap B_j)=P(A|B_j)P(B_j)\) et \(P(A)\) donné par (ii). ∎
+(ii) \(P(A)=\sum_iP(A\cap B_i)=\sum_iP(A|B_i)P(B_i)\) (Proposition 2 (v)).
+
+(iii) \(P(B_j|A)=\frac{P(A\cap B_j)}{P(A)}\) avec \(P(A\cap B_j)=P(A|B_j)P(B_j)\) et \(P(A)\) donné par (ii). ∎
 
 \end{boxpf}
 
@@ -143,7 +153,11 @@ Alors \(P(A\cap B)=\frac14=P(A)P(B)\), de même pour les autres paires, mais \(P
 
 (i) \(E(X+Y)=\sum_\omega(X+Y)(\omega)p_\omega\) ; linéarité de la somme.
 
-(ii) On regroupe les \(\omega\) selon la valeur de \(X\). (iii) \(V(X)=E(X^2-2E(X)X+E(X)^2)=E(X^2)-E(X)^2\) ; \(V(aX+b)=E(a^2(X-E(X))^2)\). (iv) \(E(XY)=\sum_{x,y}xyP(X=x)P(Y=y)=E(X)E(Y)\). Avec Koenig-Huygens : \(V(X+Y)=E(X^2)+2E(XY)+E(Y^2)-(E(X)+E(Y))^2=V(X)+V(Y)+2\big(E(XY)-E(X)E(Y)\big)=V(X)+V(Y)\). ∎
+(ii) On regroupe les \(\omega\) selon la valeur de \(X\).
+
+(iii) \(V(X)=E(X^2-2E(X)X+E(X)^2)=E(X^2)-E(X)^2\) ; \(V(aX+b)=E(a^2(X-E(X))^2)\).
+
+(iv) \(E(XY)=\sum_{x,y}xyP(X=x)P(Y=y)=E(X)E(Y)\). Avec Koenig-Huygens : \(V(X+Y)=E(X^2)+2E(XY)+E(Y^2)-(E(X)+E(Y))^2=V(X)+V(Y)+2\big(E(XY)-E(X)E(Y)\big)=V(X)+V(Y)\). ∎
 
 \end{boxpf}
 
