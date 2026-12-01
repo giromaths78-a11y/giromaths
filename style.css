@@ -871,7 +871,3 @@ body.qz-is-full{overflow:hidden}
 .hero h1 .hi{display:block;font-size:.42em;font-weight:500;letter-spacing:0;margin-bottom:2px}
 .hero h1 .grad{font-size:1.3em}
 .lead.tagline{font-size:.95rem;font-style:italic}
-/* Logo Scratch */
-.main-nav a.ic .sc-logo{height:1.45rem;width:auto;display:block}
-.level-sym .sc-logo{height:4.4rem;width:auto;opacity:.35}
-.sc-logo-h{height:1.2em;width:auto;vertical-align:-.2em;margin-right:.15em}
