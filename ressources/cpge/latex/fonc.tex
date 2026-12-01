@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Fonctions usuelles}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{ln, exp, puissances, fonctions hyperboliques, arcsin, arccos, arctan : domaines, dérivées, identités, équations. Preuves, pièges, exercices niveau grandes prépas.}}
@@ -53,7 +53,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve de \(\ln(ab)=\ln a+\ln b\).} Fixons \(a\) ; \(g(x)=\ln(ax)-\ln x\) a pour dérivée \(\frac{a}{ax}-\frac1x=0\) : constante, égale à \(g(1)=\ln a\). ∎
+\textbf{Preuve de \(\ln(ab)=\ln a+\ln b\).}
+
+Fixons \(a\) ; \(g(x)=\ln(ax)-\ln x\) a pour dérivée \(\frac{a}{ax}-\frac1x=0\) : constante, égale à \(g(1)=\ln a\). ∎
 
 \end{boxpf}
 
@@ -80,7 +82,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} (i) \(\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}4=\frac{4}{4}=1\). (ii) dérivation directe, et \(\tanh'=\frac{\cosh^2-\sinh^2}{\cosh^2}\). (iii) développement de \(\frac{e^{a+b}+e^{-a-b}}2\) en \(\frac14\big[(e^a+e^{-a})(e^b+e^{-b})+(e^a-e^{-a})(e^b-e^{-b})\big]\). (iv) \(\sinh\) est continue, strictement croissante de \(-\infty\) à \(+\infty\). Résolution de \(\sinh y=x\) : en posant \(t=e^y>0\), \(t^2-2xt-1=0\), de racines \(x\pm\sqrt{x^2+1}\) dont seule \(x+\sqrt{x^2+1}>0\) convient. ∎
+\textbf{Preuve.}
+
+(i) \(\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}4=\frac{4}{4}=1\). (ii) dérivation directe, et \(\tanh'=\frac{\cosh^2-\sinh^2}{\cosh^2}\). (iii) développement de \(\frac{e^{a+b}+e^{-a-b}}2\) en \(\frac14\big[(e^a+e^{-a})(e^b+e^{-b})+(e^a-e^{-a})(e^b-e^{-b})\big]\). (iv) \(\sinh\) est continue, strictement croissante de \(-\infty\) à \(+\infty\). Résolution de \(\sinh y=x\) : en posant \(t=e^y>0\), \(t^2-2xt-1=0\), de racines \(x\pm\sqrt{x^2+1}\) dont seule \(x+\sqrt{x^2+1}>0\) convient. ∎
 
 \end{boxpf}
 
@@ -107,7 +111,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} (i) \(\sin(\arcsin x)=x\) ; en dérivant, \(\cos(\arcsin x)\cdot\arcsin'x=1\), et \(\cos(\arcsin x)=\sqrt{1-x^2}>0\) car \(\arcsin x\in]-\frac\pi2,\frac\pi2[\) ; pour \(\arctan\), \(\tan'=1+\tan^2\). (ii) La dérivée de \(\arcsin+\arccos\) est nulle sur \(]-1,1[\), la somme est constante, égale à \(\frac\pi2\) en \(0\) (et par continuité en \(\pm1\)). (iii) La dérivée de \(\arctan x+\arctan\frac1x\) est \(\frac1{1+x^2}-\frac1{x^2}\cdot\frac1{1+1/x^2}=0\) sur chaque intervalle \(]0,+\infty[\) et \(]-\infty,0[\) ; les constantes valent \(2\arctan1=\frac\pi2\) en \(1\), et \(-\frac\pi2\) en \(-1\). (iv) Pour \(x\in[\frac\pi2,\frac{3\pi}2]\), \(\sin x=\sin(\pi-x)\) avec \(\pi-x\in[-\frac\pi2,\frac\pi2]\). ∎
+\textbf{Preuve.}
+
+(i) \(\sin(\arcsin x)=x\) ; en dérivant, \(\cos(\arcsin x)\cdot\arcsin'x=1\), et \(\cos(\arcsin x)=\sqrt{1-x^2}>0\) car \(\arcsin x\in]-\frac\pi2,\frac\pi2[\) ; pour \(\arctan\), \(\tan'=1+\tan^2\). (ii) La dérivée de \(\arcsin+\arccos\) est nulle sur \(]-1,1[\), la somme est constante, égale à \(\frac\pi2\) en \(0\) (et par continuité en \(\pm1\)). (iii) La dérivée de \(\arctan x+\arctan\frac1x\) est \(\frac1{1+x^2}-\frac1{x^2}\cdot\frac1{1+1/x^2}=0\) sur chaque intervalle \(]0,+\infty[\) et \(]-\infty,0[\) ; les constantes valent \(2\arctan1=\frac\pi2\) en \(1\), et \(-\frac\pi2\) en \(-1\). (iv) Pour \(x\in[\frac\pi2,\frac{3\pi}2]\), \(\sin x=\sin(\pi-x)\) avec \(\pi-x\in[-\frac\pi2,\frac\pi2]\). ∎
 
 \end{boxpf}
 
@@ -119,7 +125,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} Posons \(a=\arctan x\), \(b=\arctan y\). Alors \(\cos(a+b)=\cos a\cos b\,(1-\tan a\tan b)=\cos a\cos b\,(1-xy)>0\) ; comme \(a+b\in]-\pi,\pi[\), on a \(a+b\in]-\frac\pi2,\frac\pi2[\), où \(\tan\) est injective ; or \(\tan(a+b)=\frac{x+y}{1-xy}\). ∎
+\textbf{Preuve.}
+
+Posons \(a=\arctan x\), \(b=\arctan y\). Alors \(\cos(a+b)=\cos a\cos b\,(1-\tan a\tan b)=\cos a\cos b\,(1-xy)>0\) ; comme \(a+b\in]-\pi,\pi[\), on a \(a+b\in]-\frac\pi2,\frac\pi2[\), où \(\tan\) est injective ; or \(\tan(a+b)=\frac{x+y}{1-xy}\). ∎
 
 \end{boxpf}
 
@@ -345,27 +353,23 @@ une puissance variable \(u^v\) & \(e^{v\ln u}\) (Méthode 8) \\
 
 \begin{boxex}
 
-\hypertarget{uxe9quation-avec-arctan}{%
-\subsection{1Équation avec arctan}\label{uxe9quation-avec-arctan}}
+\hypertarget{exercice-1.-uxe9quation-avec-arctan}{%
+\subsection{Exercice 1. Équation avec arctan}\label{exercice-1.-uxe9quation-avec-arctan}}
 
 Résoudre \(\arctan x+\arctan2x=\frac\pi4\).
 
-Solution
-
-Si \(x\lt 0\) la somme est \(\lt 0\) : pas de solution. Pour \(x>0\) avec \(2x^2\lt 1\) la Proposition 6 donne \(\frac{3x}{1-2x^2}=1\), soit \(2x^2+3x-1=0\), \(x=\frac{-3\pm\sqrt{17}}4\) ; seule \(x=\frac{-3+\sqrt{17}}4\approx0{,}28>0\) convient, et \(2x^2\approx0{,}16\lt 1\) ✓. Pour \(2x^2\ge1\), \(\arctan x+\arctan2x\ge\arctan0{,}7+\arctan1{,}4>\frac\pi4\) : pas de solution. Contrôle : \(\arctan0{,}2808+\arctan0{,}5616=0{,}7854\) ✓.
+\textbf{Solution.} Si \(x\lt 0\) la somme est \(\lt 0\) : pas de solution. Pour \(x>0\) avec \(2x^2\lt 1\) la Proposition 6 donne \(\frac{3x}{1-2x^2}=1\), soit \(2x^2+3x-1=0\), \(x=\frac{-3\pm\sqrt{17}}4\) ; seule \(x=\frac{-3+\sqrt{17}}4\approx0{,}28>0\) convient, et \(2x^2\approx0{,}16\lt 1\) ✓. Pour \(2x^2\ge1\), \(\arctan x+\arctan2x\ge\arctan0{,}7+\arctan1{,}4>\frac\pi4\) : pas de solution. Contrôle : \(\arctan0{,}2808+\arctan0{,}5616=0{,}7854\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{uxe9quation-avec-ch}{%
-\subsection{2Équation avec ch}\label{uxe9quation-avec-ch}}
+\hypertarget{exercice-2.-uxe9quation-avec-ch}{%
+\subsection{Exercice 2. Équation avec ch}\label{exercice-2.-uxe9quation-avec-ch}}
 
 Résoudre \(2\cosh x+3\sinh x=4\).
 
-Solution
-
-Avec \(t=e^x\) : \((t+t^{-1})+\frac32(t-t^{-1})=4\), soit \(\frac52t-\frac12t^{-1}=4\), \(5t^2-8t-1=0\), \(t=\frac{4\pm\sqrt{21}}5\) ; seule \(t=\frac{4+\sqrt{21}}5>0\) convient : \(x=\ln\frac{4+\sqrt{21}}5\) ✓ (\(\approx0{,}167\)).
+\textbf{Solution.} Avec \(t=e^x\) : \((t+t^{-1})+\frac32(t-t^{-1})=4\), soit \(\frac52t-\frac12t^{-1}=4\), \(5t^2-8t-1=0\), \(t=\frac{4\pm\sqrt{21}}5\) ; seule \(t=\frac{4+\sqrt{21}}5>0\) convient : \(x=\ln\frac{4+\sqrt{21}}5\) ✓ (\(\approx0{,}167\)).
 
 \end{boxex}
 
@@ -374,27 +378,23 @@ Avec \(t=e^x\) : \((t+t^{-1})+\frac32(t-t^{-1})=4\), soit \(\frac52t-\frac12t^{-
 
 \begin{boxex}
 
-\hypertarget{formule-de-machin}{%
-\subsection{3Formule de Machin}\label{formule-de-machin}}
+\hypertarget{exercice-3.-formule-de-machin}{%
+\subsection{Exercice 3. Formule de Machin}\label{exercice-3.-formule-de-machin}}
 
 Montrer \(4\arctan\frac15-\arctan\frac1{239}=\frac\pi4\).
 
-Solution
-
-Proposition 6 : \(2\arctan\frac15=\arctan\frac{2/5}{1-1/25}=\arctan\frac5{12}\), puis \(2\arctan\frac5{12}=\arctan\frac{5/6}{1-25/144}=\arctan\frac{120}{119}\). Pour la différence on applique la Proposition 6 à \(x=\frac{120}{119}\) et \(y=-\frac1{239}\) (\(xy\lt 0\lt 1\)) : \(\frac{x+y}{1-xy}=\frac{\frac{120}{119}-\frac1{239}}{1+\frac{120}{119\cdot239}}=\frac{28561}{28561}=1\), donc la différence vaut \(\arctan1=\frac\pi4\) ✓. (Formule historique pour calculer \(\pi\).)
+\textbf{Solution.} Proposition 6 : \(2\arctan\frac15=\arctan\frac{2/5}{1-1/25}=\arctan\frac5{12}\), puis \(2\arctan\frac5{12}=\arctan\frac{5/6}{1-25/144}=\arctan\frac{120}{119}\). Pour la différence on applique la Proposition 6 à \(x=\frac{120}{119}\) et \(y=-\frac1{239}\) (\(xy\lt 0\lt 1\)) : \(\frac{x+y}{1-xy}=\frac{\frac{120}{119}-\frac1{239}}{1+\frac{120}{119\cdot239}}=\frac{28561}{28561}=1\), donc la différence vaut \(\arctan1=\frac\pi4\) ✓. (Formule historique pour calculer \(\pi\).)
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{angle-moitiuxe9-et-arccos}{%
-\subsection{4Angle moitié et arccos}\label{angle-moitiuxe9-et-arccos}}
+\hypertarget{exercice-4.-angle-moitiuxe9-et-arccos}{%
+\subsection{Exercice 4. Angle moitié et arccos}\label{exercice-4.-angle-moitiuxe9-et-arccos}}
 
 Montrer que \(\arctan\sqrt{\frac{1-x}{1+x}}=\frac12\arccos x\) pour \(x\in]-1,1]\).
 
-Solution
-
-Avec \(x=\cos\theta\), \(\theta\in[0,\pi[\) : \(\frac{1-x}{1+x}=\tan^2\frac\theta2\) et \(\tan\frac\theta2\ge0\) avec \(\frac\theta2\in[0,\frac\pi2[\), donc \(f(x)=\frac\theta2=\frac12\arccos x\) ✓. Contrôle : \(x=0\) : \(\arctan1=\frac\pi4=\frac12\cdot\frac\pi2\) ✓ ; \(x=\frac12\) : \(\arctan\frac1{\sqrt3}=\frac\pi6=\frac12\cdot\frac\pi3\) ✓.
+\textbf{Solution.} Avec \(x=\cos\theta\), \(\theta\in[0,\pi[\) : \(\frac{1-x}{1+x}=\tan^2\frac\theta2\) et \(\tan\frac\theta2\ge0\) avec \(\frac\theta2\in[0,\frac\pi2[\), donc \(f(x)=\frac\theta2=\frac12\arccos x\) ✓. Contrôle : \(x=0\) : \(\arctan1=\frac\pi4=\frac12\cdot\frac\pi2\) ✓ ; \(x=\frac12\) : \(\arctan\frac1{\sqrt3}=\frac\pi6=\frac12\cdot\frac\pi3\) ✓.
 
 \end{boxex}
 

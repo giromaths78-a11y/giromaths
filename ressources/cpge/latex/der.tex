@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Dérivation}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Nombre dérivé, opérations, Leibniz, Rolle, accroissements finis, monotonie, convexité, Darboux. Preuves, méthodes, pièges, exercices niveau grandes prépas.}}
@@ -59,7 +59,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} (i) \(f(x)-f(a)=\tau(x)(x-a)\to f'(a)\cdot0=0\). (ii) Produit : \(\frac{f(x)g(x)-f(a)g(a)}{x-a}=\frac{f(x)-f(a)}{x-a}g(x)+f(a)\frac{g(x)-g(a)}{x-a}\to f'(a)g(a)+f(a)g'(a)\) car \(g\) est continue en \(a\). Composée : avec \(f(a+h)=f(a)+f'(a)h+h\varepsilon(h)\) et le même développement pour \(g\) en \(f(a)\), on obtient \(g(f(a+h))=g(f(a))+g'(f(a))f'(a)h+h\,o(1)\). (iii) On dérive \(f^{-1}\circ f=\mathrm{id}\) (si \(f^{-1}\) est dérivable) : \((f^{-1})'(f(a))f'(a)=1\). ∎
+\textbf{Preuve.}
+
+(i) \(f(x)-f(a)=\tau(x)(x-a)\to f'(a)\cdot0=0\). (ii) Produit : \(\frac{f(x)g(x)-f(a)g(a)}{x-a}=\frac{f(x)-f(a)}{x-a}g(x)+f(a)\frac{g(x)-g(a)}{x-a}\to f'(a)g(a)+f(a)g'(a)\) car \(g\) est continue en \(a\). Composée : avec \(f(a+h)=f(a)+f'(a)h+h\varepsilon(h)\) et le même développement pour \(g\) en \(f(a)\), on obtient \(g(f(a+h))=g(f(a))+g'(f(a))f'(a)h+h\,o(1)\). (iii) On dérive \(f^{-1}\circ f=\mathrm{id}\) (si \(f^{-1}\) est dérivable) : \((f^{-1})'(f(a))f'(a)=1\). ∎
 
 \end{boxpf}
 
@@ -71,7 +73,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} Récurrence, exactement comme le binôme : on dérive la somme, on change d\textquotesingle indice et on applique Pascal \(\binom nk+\binom n{k-1}=\binom{n+1}k\). ∎
+\textbf{Preuve.}
+
+Récurrence, exactement comme le binôme : on dérive la somme, on change d\textquotesingle indice et on applique Pascal \(\binom nk+\binom n{k-1}=\binom{n+1}k\). ∎
 
 \end{boxpf}
 
@@ -92,7 +96,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} Si \(a\) est un maximum local, \(\tau(x)\ge0\) pour \(x\lt a\) proche et \(\tau(x)\le0\) pour \(x>a\) ; les limites à gauche et à droite sont égales à \(f'(a)\), donc \(f'(a)\ge0\) et \(f'(a)\le0\). ∎
+\textbf{Preuve.}
+
+Si \(a\) est un maximum local, \(\tau(x)\ge0\) pour \(x\lt a\) proche et \(\tau(x)\le0\) pour \(x>a\) ; les limites à gauche et à droite sont égales à \(f'(a)\), donc \(f'(a)\ge0\) et \(f'(a)\le0\). ∎
 
 \end{boxpf}
 
@@ -104,7 +110,11 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} \(f\) atteint son maximum \(M\) et son minimum \(m\) sur \([a,b]\) (Théorème des bornes). Si \(M=m\), \(f\) est constante. Sinon l\textquotesingle un des deux est différent de \(f(a)=f(b)\) et est atteint en un point intérieur \(c\), où \(f'(c)=0\) (Proposition 4). ∎
+\textbf{Preuve.}
+
+\(f\) atteint son maximum \(M\) et son minimum \(m\) sur \([a,b]\) (Théorème des bornes). Si \(M=m\), \(f\) est constante.
+
+Sinon l\textquotesingle un des deux est différent de \(f(a)=f(b)\) et est atteint en un point intérieur \(c\), où \(f'(c)=0\) (Proposition 4). ∎
 
 \end{boxpf}
 
@@ -117,7 +127,11 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} Poser \(g(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a)\) : \(g(a)=g(b)=0\), Rolle donne \(c\) avec \(g'(c)=0\). IAF : conséquence immédiate. Monotonie : « ⇒ » le taux d\textquotesingle accroissement est positif ; « ⇐ » par le TAF, \(f(y)-f(x)=f'(c)(y-x)\ge0\). ∎
+\textbf{Preuve.}
+
+Poser \(g(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a)\) : \(g(a)=g(b)=0\), Rolle donne \(c\) avec \(g'(c)=0\). IAF : conséquence immédiate.
+
+Monotonie : « ⇒ » le taux d\textquotesingle accroissement est positif ; « ⇐ » par le TAF, \(f(y)-f(x)=f'(c)(y-x)\ge0\). ∎
 
 \end{boxpf}
 
@@ -129,7 +143,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} Le TAF donne \(\frac{f(x)-f(a)}{x-a}=f'(c_x)\) avec \(c_x\) entre \(a\) et \(x\), donc \(c_x\to a\) et \(f'(c_x)\to\ell\). ∎
+\textbf{Preuve.}
+
+Le TAF donne \(\frac{f(x)-f(a)}{x-a}=f'(c_x)\) avec \(c_x\) entre \(a\) et \(x\), donc \(c_x\to a\) et \(f'(c_x)\to\ell\). ∎
 
 \end{boxpf}
 
@@ -150,7 +166,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve de « \(f'\) croissante \(\Rightarrow\) au-dessus des tangentes ».} Pour \(x>a\), le TAF donne \(f(x)-f(a)=f'(c)(x-a)\) avec \(c\in]a,x[\) et \(f'(c)\ge f'(a)\) ; donc \(f(x)\ge f(a)+f'(a)(x-a)\). Pour \(x\lt a\) : \(f(a)-f(x)=f'(c)(a-x)\) avec \(c\lt a\), \(f'(c)\le f'(a)\), d\textquotesingle où \(f(x)\ge f(a)+f'(a)(x-a)\). ∎
+\textbf{Preuve de « \(f'\) croissante \(\Rightarrow\) au-dessus des tangentes ».}
+
+Pour \(x>a\), le TAF donne \(f(x)-f(a)=f'(c)(x-a)\) avec \(c\in]a,x[\) et \(f'(c)\ge f'(a)\) ; donc \(f(x)\ge f(a)+f'(a)(x-a)\). Pour \(x\lt a\) : \(f(a)-f(x)=f'(c)(a-x)\) avec \(c\lt a\), \(f'(c)\le f'(a)\), d\textquotesingle où \(f(x)\ge f(a)+f'(a)(x-a)\). ∎
 
 \end{boxpf}
 
@@ -309,27 +327,23 @@
 
 \begin{boxex}
 
-\hypertarget{unicituxe9-dune-racine}{%
-\subsection{1Unicité d\textquotesingle une racine}\label{unicituxe9-dune-racine}}
+\hypertarget{exercice-1.-unicituxe9-dune-racine}{%
+\subsection{Exercice 1. Unicité d\textquotesingle une racine}\label{exercice-1.-unicituxe9-dune-racine}}
 
 Montrer que \(x^3+x-1=0\) a une seule racine réelle.
 
-Solution
-
-\(f'(x)=3x^2+1>0\) : \(f\) est strictement croissante et continue, de limites \(\mp\infty\) : une seule racine (TVI + monotonie). Contrôle : \(f(0)=-1\), \(f(1)=1\), racine \(\approx0{,}682\) ✓. (Par Rolle : deux racines imposeraient \(f'\) nulle quelque part.)
+\textbf{Solution.} \(f'(x)=3x^2+1>0\) : \(f\) est strictement croissante et continue, de limites \(\mp\infty\) : une seule racine (TVI + monotonie). Contrôle : \(f(0)=-1\), \(f(1)=1\), racine \(\approx0{,}682\) ✓. (Par Rolle : deux racines imposeraient \(f'\) nulle quelque part.)
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{encadrement-par-le-taf}{%
-\subsection{2Encadrement par le TAF}\label{encadrement-par-le-taf}}
+\hypertarget{exercice-2.-encadrement-par-le-taf}{%
+\subsection{Exercice 2. Encadrement par le TAF}\label{exercice-2.-encadrement-par-le-taf}}
 
 Pour \(x>0\), montrer \(\frac x{1+x}\lt \ln(1+x)\lt x\).
 
-Solution
-
-TAF pour \(\ln\) sur \([1,1+x]\) : \(\ln(1+x)-\ln1=\frac x c\) avec \(c\in]1,1+x[\), donc \(\frac x{1+x}\lt \frac xc\lt x\) ✓. Contrôle \(x=1\) : \(0{,}5\lt 0{,}693\lt 1\) ✓.
+\textbf{Solution.} TAF pour \(\ln\) sur \([1,1+x]\) : \(\ln(1+x)-\ln1=\frac x c\) avec \(c\in]1,1+x[\), donc \(\frac x{1+x}\lt \frac xc\lt x\) ✓. Contrôle \(x=1\) : \(0{,}5\lt 0{,}693\lt 1\) ✓.
 
 \end{boxex}
 
@@ -338,40 +352,34 @@ TAF pour \(\ln\) sur \([1,1+x]\) : \(\ln(1+x)-\ln1=\frac x c\) avec \(c\in]1,1+x
 
 \begin{boxex}
 
-\hypertarget{thuxe9oruxe8me-de-darboux}{%
-\subsection{3Théorème de Darboux}\label{thuxe9oruxe8me-de-darboux}}
+\hypertarget{exercice-3.-thuxe9oruxe8me-de-darboux}{%
+\subsection{Exercice 3. Théorème de Darboux}\label{exercice-3.-thuxe9oruxe8me-de-darboux}}
 
 Si \(f\) est dérivable sur \([a,b]\) et \(f'(a)\lt y\lt f'(b)\), montrer qu\textquotesingle il existe \(c\in]a,b[\) avec \(f'(c)=y\).
 
-Solution
-
-\(g(x)=f(x)-yx\) est dérivable avec \(g'(a)\lt 0\lt g'(b)\). \(g\) atteint son minimum sur \([a,b]\) ; il n\textquotesingle est pas en \(a\) (car \(g'(a)\lt 0\) : \(g\) décroît juste après \(a\)) ni en \(b\) (car \(g'(b)>0\) : \(g\) est plus petite juste avant \(b\)). Le minimum est donc en un point intérieur \(c\) avec \(g'(c)=0\), c\textquotesingle est-à-dire \(f'(c)=y\) ✓. Une dérivée vérifie donc le TVI sans être continue.
+\textbf{Solution.} \(g(x)=f(x)-yx\) est dérivable avec \(g'(a)\lt 0\lt g'(b)\). \(g\) atteint son minimum sur \([a,b]\) ; il n\textquotesingle est pas en \(a\) (car \(g'(a)\lt 0\) : \(g\) décroît juste après \(a\)) ni en \(b\) (car \(g'(b)>0\) : \(g\) est plus petite juste avant \(b\)). Le minimum est donc en un point intérieur \(c\) avec \(g'(c)=0\), c\textquotesingle est-à-dire \(f'(c)=y\) ✓. Une dérivée vérifie donc le TVI sans être continue.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{uxe9quation-fonctionnelle-exponentielle}{%
-\subsection{4Équation fonctionnelle exponentielle}\label{uxe9quation-fonctionnelle-exponentielle}}
+\hypertarget{exercice-4.-uxe9quation-fonctionnelle-exponentielle}{%
+\subsection{Exercice 4. Équation fonctionnelle exponentielle}\label{exercice-4.-uxe9quation-fonctionnelle-exponentielle}}
 
 Soit \(f:\mathbb R\to\mathbb R\) dérivable, non nulle, avec \(f(x+y)=f(x)f(y)\). Montrer que \(f(x)=e^{kx}\) avec \(k=f'(0)\).
 
-Solution
-
-\(f(0)=f(0)^2\) et \(f\not\equiv0\) donnent \(f(0)=1\). En dérivant par rapport à \(y\) en \(y=0\) : \(f'(x)=f(x)f'(0)=kf(x)\). Alors \(\big(f(x)e^{-kx}\big)'=(f'-kf)e^{-kx}=0\) : \(fe^{-k\cdot}\) est constante égale à \(f(0)=1\) ✓.
+\textbf{Solution.} \(f(0)=f(0)^2\) et \(f\not\equiv0\) donnent \(f(0)=1\). En dérivant par rapport à \(y\) en \(y=0\) : \(f'(x)=f(x)f'(0)=kf(x)\). Alors \(\big(f(x)e^{-kx}\big)'=(f'-kf)e^{-kx}=0\) : \(fe^{-k\cdot}\) est constante égale à \(f(0)=1\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{rolle-sur-mathbb-r}{%
-\subsection{\texorpdfstring{5Rolle sur \(\mathbb R\)}{5Rolle sur \textbackslash mathbb R}}\label{rolle-sur-mathbb-r}}
+\hypertarget{exercice-5.-rolle-sur-mathbb-r}{%
+\subsection{\texorpdfstring{Exercice 5. Rolle sur \(\mathbb R\)}{Exercice 5. Rolle sur \textbackslash mathbb R}}\label{exercice-5.-rolle-sur-mathbb-r}}
 
 Soit \(f:\mathbb R\to\mathbb R\) dérivable avec \(f(x)\to0\) en \(+\infty\) et en \(-\infty\). Montrer que \(f'\) s\textquotesingle annule.
 
-Solution
-
-Si \(f\equiv0\) c\textquotesingle est clair. Sinon soit \(x_0\) avec \(f(x_0)\ne0\), par exemple \(f(x_0)>0\). Il existe \(A\) tel que \(f(x)\lt \frac{f(x_0)}2\) pour \(|x|\ge A\) ; sur \([-A,A]\) (qui contient \(x_0\)), \(f\) atteint son maximum, qui est \(\ge f(x_0)>\frac{f(x_0)}2\) : il est atteint en un point intérieur (car en \(\pm A\), \(f\lt \frac{f(x_0)}2\)), où \(f'=0\) ✓.
+\textbf{Solution.} Si \(f\equiv0\) c\textquotesingle est clair. Sinon soit \(x_0\) avec \(f(x_0)\ne0\), par exemple \(f(x_0)>0\). Il existe \(A\) tel que \(f(x)\lt \frac{f(x_0)}2\) pour \(|x|\ge A\) ; sur \([-A,A]\) (qui contient \(x_0\)), \(f\) atteint son maximum, qui est \(\ge f(x_0)>\frac{f(x_0)}2\) : il est atteint en un point intérieur (car en \(\pm A\), \(f\lt \frac{f(x_0)}2\)), où \(f'=0\) ✓.
 
 \end{boxex}
 

@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Nombres complexes et trigonométrie}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Corps $\mathbb C$, module, argument, exponentielle, racines de l'unité, équations, géométrie. Démonstrations des résultats clés, pièges et contre-exemples.}}
@@ -69,7 +69,11 @@ L\textquotesingle unicité de l\textquotesingle écriture donne : \(z=z'\iff \op
 
 \begin{boxpf}
 
-\textbf{Preuve.} Supposons un tel ordre. Dans un ordre total compatible, un carré est positif : si \(x\ge0\) alors \(x^2\ge0\) ; si \(x\le0\) alors \(-x\ge0\) et \(x^2=(-x)^2\ge0\). Donc \(1=1^2\ge0\), et \(1\ne0\) donne \(1>0\), d\textquotesingle où \(-1\lt 0\). Or \(i^2=-1\) est un carré donc \(-1\ge0\) : contradiction. ∎
+\textbf{Preuve.}
+
+Supposons un tel ordre.
+
+Dans un ordre total compatible, un carré est positif : si \(x\ge0\) alors \(x^2\ge0\) ; si \(x\le0\) alors \(-x\ge0\) et \(x^2=(-x)^2\ge0\). Donc \(1=1^2\ge0\), et \(1\ne0\) donne \(1>0\), d\textquotesingle où \(-1\lt 0\). Or \(i^2=-1\) est un carré donc \(-1\ge0\) : contradiction. ∎
 
 \end{boxpf}
 
@@ -95,7 +99,9 @@ L\textquotesingle unicité de l\textquotesingle écriture donne : \(z=z'\iff \op
 
 \begin{boxpf}
 
-\textbf{Preuve.} Pour le produit : avec \(z=a+ib\), \(w=c+id\), \(zw=(ac-bd)+i(ad+bc)\) donc \(\overline{zw}=(ac-bd)-i(ad+bc)\), et \(\bar z\bar w=(a-ib)(c-id)=ac-bd-i(ad+bc)\). La somme est immédiate ; la puissance suit par récurrence ; l\textquotesingle inverse : \(\overline{z}\;\overline{1/z}=\overline{z\cdot 1/z}=\bar1=1\). Enfin \(z\bar z=(a+ib)(a-ib)=a^2+b^2=|z|^2\). ∎
+\textbf{Preuve.}
+
+Pour le produit : avec \(z=a+ib\), \(w=c+id\), \(zw=(ac-bd)+i(ad+bc)\) donc \(\overline{zw}=(ac-bd)-i(ad+bc)\), et \(\bar z\bar w=(a-ib)(c-id)=ac-bd-i(ad+bc)\). La somme est immédiate ; la puissance suit par récurrence ; l\textquotesingle inverse : \(\overline{z}\;\overline{1/z}=\overline{z\cdot 1/z}=\bar1=1\). Enfin \(z\bar z=(a+ib)(a-ib)=a^2+b^2=|z|^2\). ∎
 
 \end{boxpf}
 
@@ -108,7 +114,9 @@ Inverse : pour \(z\ne0\), \(\dfrac1z=\dfrac{\bar z}{|z|^2}\).
 
 \begin{boxpf}
 
-\textbf{Preuve.} \(|zw|^2=zw\,\overline{zw}=z\bar z\,w\bar w=|z|^2|w|^2\), et on prend la racine (modules positifs). Pour l\textquotesingle inverse : \(z\cdot\dfrac{\bar z}{|z|^2}=1\). Pour l\textquotesingle encadrement : \(|a|\le\sqrt{a^2+b^2}\) car \(b^2\ge0\), et \((|a|+|b|)^2=a^2+b^2+2|ab|\ge a^2+b^2\). ∎
+\textbf{Preuve.}
+
+\(|zw|^2=zw\,\overline{zw}=z\bar z\,w\bar w=|z|^2|w|^2\), et on prend la racine (modules positifs). Pour l\textquotesingle inverse : \(z\cdot\dfrac{\bar z}{|z|^2}=1\). Pour l\textquotesingle encadrement : \(|a|\le\sqrt{a^2+b^2}\) car \(b^2\ge0\), et \((|a|+|b|)^2=a^2+b^2+2|ab|\ge a^2+b^2\). ∎
 
 \end{boxpf}
 
@@ -121,7 +129,9 @@ Conséquence : \(\big||z|-|w|\big|\le|z-w|\).
 
 \begin{boxpf}
 
-\textbf{Preuve.} On développe : \(|z+w|^2=(z+w)(\bar z+\bar w)=|z|^2+|w|^2+2\operatorname{Re}(z\bar w)\), car \(z\bar w+\bar z w=2\operatorname{Re}(z\bar w)\). Or \(\operatorname{Re}(u)\le|u|\) pour tout \(u\) et \(|z\bar w|=|z||w|\), donc \(|z+w|^2\le(|z|+|w|)^2\) ; on conclut par croissance de la racine carrée.\\
+\textbf{Preuve.}
+
+On développe : \(|z+w|^2=(z+w)(\bar z+\bar w)=|z|^2+|w|^2+2\operatorname{Re}(z\bar w)\), car \(z\bar w+\bar z w=2\operatorname{Re}(z\bar w)\). Or \(\operatorname{Re}(u)\le|u|\) pour tout \(u\) et \(|z\bar w|=|z||w|\), donc \(|z+w|^2\le(|z|+|w|)^2\) ; on conclut par croissance de la racine carrée.\\
 \emph{Égalité.} Elle a lieu si et seulement si \(\operatorname{Re}(z\bar w)=|z\bar w|\), c\textquotesingle est-à-dire \(z\bar w\in\mathbb R_+\) (un complexe vérifie \(\operatorname{Re}u=|u|\) si et seulement si \(u\) est réel positif). Si \(z\ne0\), posons \(z\bar w=t\ge0\) ; alors \(\bar w=t/z=t\bar z/|z|^2\), donc \(w=\lambda z\) avec \(\lambda=t/|z|^2\ge0\). Réciproquement \(w=\lambda z\), \(\lambda\ge0\), donne \(|z+w|=(1+\lambda)|z|=|z|+|w|\).\\
 \emph{Conséquence.} \(|z|=|(z-w)+w|\le|z-w|+|w|\) donne \(|z|-|w|\le|z-w|\) ; en échangeant les rôles, \(|w|-|z|\le|z-w|\). ∎
 
@@ -141,7 +151,9 @@ Conséquence : \(\big||z|-|w|\big|\le|z-w|\).
 
 \begin{boxpf}
 
-\textbf{Preuve.} \(|z\pm w|^2=|z|^2+|w|^2\pm2\operatorname{Re}(z\bar w)\) ; on additionne. ∎
+\textbf{Preuve.}
+
+\(|z\pm w|^2=|z|^2+|w|^2\pm2\operatorname{Re}(z\bar w)\) ; on additionne. ∎
 
 \end{boxpf}
 
@@ -162,7 +174,11 @@ Conséquence : \(\big||z|-|w|\big|\le|z-w|\).
 
 \begin{boxpf}
 
-\textbf{Preuve.} (i) \(\cos^2+\sin^2=1\). (ii) \(e^{i\theta}e^{i\theta'}=(\cos\theta\cos\theta'-\sin\theta\sin\theta')+i(\sin\theta\cos\theta'+\cos\theta\sin\theta')=\cos(\theta+\theta')+i\sin(\theta+\theta')\) par les formules d\textquotesingle addition. (iii) \(\cos(-\theta)=\cos\theta\), \(\sin(-\theta)=-\sin\theta\) ; et \(e^{i\theta}e^{-i\theta}=e^{0}=1\). (iv) \(e^{i\theta}=e^{i\theta'}\iff\cos\theta=\cos\theta'\) et \(\sin\theta=\sin\theta'\iff\theta\equiv\theta'\ [2\pi]\). ∎
+\textbf{Preuve.}
+
+(i) \(\cos^2+\sin^2=1\). (ii) \(e^{i\theta}e^{i\theta'}=(\cos\theta\cos\theta'-\sin\theta\sin\theta')+i(\sin\theta\cos\theta'+\cos\theta\sin\theta')=\cos(\theta+\theta')+i\sin(\theta+\theta')\) par les formules d\textquotesingle addition.
+
+(iii) \(\cos(-\theta)=\cos\theta\), \(\sin(-\theta)=-\sin\theta\) ; et \(e^{i\theta}e^{-i\theta}=e^{0}=1\). (iv) \(e^{i\theta}=e^{i\theta'}\iff\cos\theta=\cos\theta'\) et \(\sin\theta=\sin\theta'\iff\theta\equiv\theta'\ [2\pi]\). ∎
 
 \end{boxpf}
 
@@ -174,7 +190,9 @@ Conséquence : \(\big||z|-|w|\big|\le|z-w|\).
 
 \begin{boxpf}
 
-\textbf{Preuve.} Posons \(u=z/|z|=a+ib\) ; alors \(a^2+b^2=1\), donc \(a\in[-1,1]\). Soit \(\theta_0=\arccos a\in[0,\pi]\) : \(\sin\theta_0=\sqrt{1-a^2}=|b|\). Si \(b\ge0\) on prend \(\theta=\theta_0\), sinon \(\theta=-\theta_0\) : alors \(\cos\theta=a\) et \(\sin\theta=b\), donc \(u=e^{i\theta}\) et \(z=|z|e^{i\theta}\). Unicité de \(\rho\) : \(|z|=\rho|e^{i\theta}|=\rho\). Unicité de \(\theta\) modulo \(2\pi\) : Proposition 8 (iv). ∎
+\textbf{Preuve.}
+
+Posons \(u=z/|z|=a+ib\) ; alors \(a^2+b^2=1\), donc \(a\in[-1,1]\). Soit \(\theta_0=\arccos a\in[0,\pi]\) : \(\sin\theta_0=\sqrt{1-a^2}=|b|\). Si \(b\ge0\) on prend \(\theta=\theta_0\), sinon \(\theta=-\theta_0\) : alors \(\cos\theta=a\) et \(\sin\theta=b\), donc \(u=e^{i\theta}\) et \(z=|z|e^{i\theta}\). Unicité de \(\rho\) : \(|z|=\rho|e^{i\theta}|=\rho\). Unicité de \(\theta\) modulo \(2\pi\) : Proposition 8 (iv). ∎
 
 \end{boxpf}
 
@@ -187,7 +205,9 @@ Conséquence : \(\big||z|-|w|\big|\le|z-w|\).
 
 \begin{boxpf}
 
-\textbf{Preuve.} Si \(z=\rho e^{i\theta}\) et \(w=\rho'e^{i\theta'}\), alors \(zw=\rho\rho'e^{i(\theta+\theta')}\) avec \(\rho\rho'>0\) : c\textquotesingle est l\textquotesingle écriture trigonométrique de \(zw\). De même pour l\textquotesingle inverse et le conjugué ; la puissance suit par récurrence (puis par inverse si \(n\lt 0\)). ∎
+\textbf{Preuve.}
+
+Si \(z=\rho e^{i\theta}\) et \(w=\rho'e^{i\theta'}\), alors \(zw=\rho\rho'e^{i(\theta+\theta')}\) avec \(\rho\rho'>0\) : c\textquotesingle est l\textquotesingle écriture trigonométrique de \(zw\). De même pour l\textquotesingle inverse et le conjugué ; la puissance suit par récurrence (puis par inverse si \(n\lt 0\)). ∎
 
 \end{boxpf}
 
@@ -209,7 +229,9 @@ Conséquence : \(\big||z|-|w|\big|\le|z-w|\).
 
 \begin{boxpf}
 
-\textbf{Preuve.} Euler : Proposition 4 appliquée à \(z=e^{i\theta}\), dont le conjugué est \(e^{-i\theta}\). Moivre : \((e^{i\theta})^n=e^{in\theta}\) par la Proposition 8 (ii) et récurrence (et \(e^{-i\theta}=1/e^{i\theta}\) pour \(n\lt 0\)). ∎
+\textbf{Preuve.}
+
+Euler : Proposition 4 appliquée à \(z=e^{i\theta}\), dont le conjugué est \(e^{-i\theta}\). Moivre : \((e^{i\theta})^n=e^{in\theta}\) par la Proposition 8 (ii) et récurrence (et \(e^{-i\theta}=1/e^{i\theta}\) pour \(n\lt 0\)). ∎
 
 \end{boxpf}
 
@@ -247,7 +269,11 @@ Les parties réelles donnent \(\cos a+\cos b=2\cos\frac{a+b}2\cos\frac{a-b}2\).
 
 \begin{boxpf}
 
-\textbf{Preuve.} \(e^{ia}+e^{ib}=e^{i\frac{a+b}2}\big(e^{i\frac{a-b}2}+e^{-i\frac{a-b}2}\big)\) et Euler ; de même avec la différence. On prend la partie réelle de la première identité. ∎
+\textbf{Preuve.}
+
+\(e^{ia}+e^{ib}=e^{i\frac{a+b}2}\big(e^{i\frac{a-b}2}+e^{-i\frac{a-b}2}\big)\) et Euler ; de même avec la différence.
+
+On prend la partie réelle de la première identité. ∎
 
 \end{boxpf}
 
@@ -268,7 +294,9 @@ Les parties réelles donnent \(\cos a+\cos b=2\cos\frac{a+b}2\cos\frac{a-b}2\).
 
 \begin{boxpf}
 
-\textbf{Preuve.} \(a\cos\theta+b\sin\theta=\operatorname{Re}\big((a-ib)e^{i\theta}\big)=\operatorname{Re}\big(re^{-i\varphi}e^{i\theta}\big)=r\cos(\theta-\varphi)\). ∎
+\textbf{Preuve.}
+
+\(a\cos\theta+b\sin\theta=\operatorname{Re}\big((a-ib)e^{i\theta}\big)=\operatorname{Re}\big(re^{-i\varphi}e^{i\theta}\big)=r\cos(\theta-\varphi)\). ∎
 
 \end{boxpf}
 
@@ -293,7 +321,11 @@ Binôme : pour tout \(\theta\), \(\displaystyle\sum_{k=0}^{n}\binom nk\cos k\the
 
 \begin{boxpf}
 
-\textbf{Preuve.} Comme \(e^{i\theta}\ne1\), somme géométrique : \(\sum_{k=0}^ne^{ik\theta}=\dfrac{1-e^{i(n+1)\theta}}{1-e^{i\theta}}=\dfrac{-2i\sin\frac{(n+1)\theta}2\,e^{i(n+1)\theta/2}}{-2i\sin\frac\theta2\,e^{i\theta/2}}\) (Proposition 11), d\textquotesingle où la première formule ; les parties réelle et imaginaire donnent les deux autres. Pour le binôme : \(\sum_k\binom nke^{ik\theta}=(1+e^{i\theta})^n=\big(2\cos\frac\theta2\big)^ne^{in\theta/2}\) (identité valable pour tout \(\theta\)) ; on prend la partie réelle. ∎
+\textbf{Preuve.}
+
+Comme \(e^{i\theta}\ne1\), somme géométrique : \(\sum_{k=0}^ne^{ik\theta}=\dfrac{1-e^{i(n+1)\theta}}{1-e^{i\theta}}=\dfrac{-2i\sin\frac{(n+1)\theta}2\,e^{i(n+1)\theta/2}}{-2i\sin\frac\theta2\,e^{i\theta/2}}\) (Proposition 11), d\textquotesingle où la première formule ; les parties réelle et imaginaire donnent les deux autres.
+
+Pour le binôme : \(\sum_k\binom nke^{ik\theta}=(1+e^{i\theta})^n=\big(2\cos\frac\theta2\big)^ne^{in\theta/2}\) (identité valable pour tout \(\theta\)) ; on prend la partie réelle. ∎
 
 \end{boxpf}
 
@@ -316,7 +348,9 @@ Pour \(a=0\), la seule solution est \(0\).
 
 \begin{boxpf}
 
-\textbf{Preuve.} Une solution est non nulle ; écrivons-la \(z=\rho e^{i\varphi}\). Alors \(z^n=\rho^ne^{in\varphi}=re^{i\theta}\iff\rho^n=r\) et \(n\varphi\equiv\theta\ [2\pi]\) (unicité de l\textquotesingle écriture trigonométrique) \(\iff\rho=r^{1/n}\) et \(\varphi\equiv\frac\theta n+\frac{2k\pi}n\ [2\pi]\) pour un \(k\in\mathbb Z\). Deux valeurs \(k,k'\) donnent le même complexe si et seulement si \(\frac{2(k-k')\pi}n\in2\pi\mathbb Z\), i.e. \(k\equiv k'\ [n]\) : il y a donc exactement \(n\) solutions, indexées par \(k=0,\dots,n-1\). ∎
+\textbf{Preuve.}
+
+Une solution est non nulle ; écrivons-la \(z=\rho e^{i\varphi}\). Alors \(z^n=\rho^ne^{in\varphi}=re^{i\theta}\iff\rho^n=r\) et \(n\varphi\equiv\theta\ [2\pi]\) (unicité de l\textquotesingle écriture trigonométrique) \(\iff\rho=r^{1/n}\) et \(\varphi\equiv\frac\theta n+\frac{2k\pi}n\ [2\pi]\) pour un \(k\in\mathbb Z\). Deux valeurs \(k,k'\) donnent le même complexe si et seulement si \(\frac{2(k-k')\pi}n\in2\pi\mathbb Z\), i.e. \(k\equiv k'\ [n]\) : il y a donc exactement \(n\) solutions, indexées par \(k=0,\dots,n-1\). ∎
 
 \end{boxpf}
 
@@ -332,7 +366,9 @@ De plus \(\prod_{k=0}^{n-1}\omega^k=(-1)^{n-1}\), et \(z^n-1=\prod_{k=0}^{n-1}(z
 
 \begin{boxpf}
 
-\textbf{Preuve.} Si \(n\mid j\), chaque terme vaut \(1\). Sinon \(\omega^j\ne1\) (car \(\frac{2\pi j}n\notin2\pi\mathbb Z\)) et \(\sum_k(\omega^j)^k=\frac{1-\omega^{jn}}{1-\omega^j}=0\) car \(\omega^{jn}=1\). Produit : \(\omega^{0+1+\dots+(n-1)}=\omega^{n(n-1)/2}=e^{i\pi(n-1)}=(-1)^{n-1}\). Factorisation : les \(n\) nombres \(\omega^k\) sont des racines distinctes de \(z^n-1\), polynôme unitaire de degré \(n\) ; un polynôme divisible par les \(n\) facteurs distincts \((z-\omega^k)\) est divisible par leur produit, de même degré et unitaire, d\textquotesingle où l\textquotesingle égalité (c\textquotesingle est le théorème « racines ⇒ factorisation » du chapitre Polynômes). ∎
+\textbf{Preuve.}
+
+Si \(n\mid j\), chaque terme vaut \(1\). Sinon \(\omega^j\ne1\) (car \(\frac{2\pi j}n\notin2\pi\mathbb Z\)) et \(\sum_k(\omega^j)^k=\frac{1-\omega^{jn}}{1-\omega^j}=0\) car \(\omega^{jn}=1\). Produit : \(\omega^{0+1+\dots+(n-1)}=\omega^{n(n-1)/2}=e^{i\pi(n-1)}=(-1)^{n-1}\). Factorisation : les \(n\) nombres \(\omega^k\) sont des racines distinctes de \(z^n-1\), polynôme unitaire de degré \(n\) ; un polynôme divisible par les \(n\) facteurs distincts \((z-\omega^k)\) est divisible par leur produit, de même degré et unitaire, d\textquotesingle où l\textquotesingle égalité (c\textquotesingle est le théorème « racines ⇒ factorisation » du chapitre Polynômes). ∎
 
 \end{boxpf}
 
@@ -361,7 +397,11 @@ Les deux premières donnent \(x^2,y^2\) ; la troisième fixe le signe relatif de
 
 \begin{boxpf}
 
-\textbf{Preuve.} Mise sous forme canonique : \(az^2+bz+c=a\Big[\big(z+\tfrac b{2a}\big)^2-\tfrac{\Delta}{4a^2}\Big]=a\Big(z+\tfrac b{2a}-\tfrac\delta{2a}\Big)\Big(z+\tfrac b{2a}+\tfrac\delta{2a}\Big)\) (différence de carrés) ; un produit est nul si et seulement si l\textquotesingle un des facteurs l\textquotesingle est. La somme et le produit se lisent sur la factorisation \(a(z-z_1)(z-z_2)\) en identifiant les coefficients. ∎
+\textbf{Preuve.}
+
+Mise sous forme canonique : \(az^2+bz+c=a\Big[\big(z+\tfrac b{2a}\big)^2-\tfrac{\Delta}{4a^2}\Big]=a\Big(z+\tfrac b{2a}-\tfrac\delta{2a}\Big)\Big(z+\tfrac b{2a}+\tfrac\delta{2a}\Big)\) (différence de carrés) ; un produit est nul si et seulement si l\textquotesingle un des facteurs l\textquotesingle est.
+
+La somme et le produit se lisent sur la factorisation \(a(z-z_1)(z-z_2)\) en identifiant les coefficients. ∎
 
 \end{boxpf}
 
@@ -390,7 +430,9 @@ Les deux premières donnent \(x^2,y^2\) ; la troisième fixe le signe relatif de
 
 \begin{boxpf}
 
-\textbf{Preuve.} Avec \(\omega=e^{2i\pi/n}\), on a \(\dfrac{z^n-1}{z-1}=1+z+\dots+z^{n-1}=\prod_{k=1}^{n-1}(z-\omega^k)\) ; en \(z=1\) : \(\prod_{k=1}^{n-1}(1-\omega^k)=n\). Or, par la Proposition 11, \(|1-\omega^k|=\big|2\sin\frac{k\pi}n\big|=2\sin\frac{k\pi}n\) (positif pour \(1\le k\le n-1\)). En passant au module : \(2^{n-1}\prod\sin\frac{k\pi}n=n\). ∎ \emph{Contrôle :} \(n=3\) : \(\sin\frac\pi3\sin\frac{2\pi}3=\frac34=\frac3{2^2}\) ✓ ; \(n=4\) : \(\frac{\sqrt2}2\cdot1\cdot\frac{\sqrt2}2=\frac12=\frac4{2^3}\) ✓.
+\textbf{Preuve.}
+
+Avec \(\omega=e^{2i\pi/n}\), on a \(\dfrac{z^n-1}{z-1}=1+z+\dots+z^{n-1}=\prod_{k=1}^{n-1}(z-\omega^k)\) ; en \(z=1\) : \(\prod_{k=1}^{n-1}(1-\omega^k)=n\). Or, par la Proposition 11, \(|1-\omega^k|=\big|2\sin\frac{k\pi}n\big|=2\sin\frac{k\pi}n\) (positif pour \(1\le k\le n-1\)). En passant au module : \(2^{n-1}\prod\sin\frac{k\pi}n=n\). ∎ \emph{Contrôle :} \(n=3\) : \(\sin\frac\pi3\sin\frac{2\pi}3=\frac34=\frac3{2^2}\) ✓ ; \(n=4\) : \(\frac{\sqrt2}2\cdot1\cdot\frac{\sqrt2}2=\frac12=\frac4{2^3}\) ✓.
 
 \end{boxpf}
 
@@ -414,7 +456,9 @@ Les deux premières donnent \(x^2,y^2\) ; la troisième fixe le signe relatif de
 
 \begin{boxpf}
 
-\textbf{Preuve.} (i) \(e^{x+x'}e^{i(y+y')}=e^xe^{x'}e^{iy}e^{iy'}\) (exp réelle et Proposition 8). (ii) lecture de l\textquotesingle écriture trigonométrique \(e^x e^{iy}\), \(e^x>0\). (iii) \(e^z=e^w\iff e^{z-w}=1\iff e^{x}=1\) et \(e^{iy}=1\) où \(z-w=x+iy\), soit \(x=0\) et \(y\in2\pi\mathbb Z\). (iv) Écrire \(a=|a|e^{i\arg a}\) et appliquer (ii)--(iii). (v) \(e^{\lambda t}=e^{\alpha t}\cos\beta t+ie^{\alpha t}\sin\beta t\) ; on dérive parties réelle et imaginaire : \(e^{\alpha t}(\alpha\cos\beta t-\beta\sin\beta t)+ie^{\alpha t}(\alpha\sin\beta t+\beta\cos\beta t)=(\alpha+i\beta)e^{\alpha t}(\cos\beta t+i\sin\beta t)\). ∎
+\textbf{Preuve.}
+
+(i) \(e^{x+x'}e^{i(y+y')}=e^xe^{x'}e^{iy}e^{iy'}\) (exp réelle et Proposition 8). (ii) lecture de l\textquotesingle écriture trigonométrique \(e^x e^{iy}\), \(e^x>0\). (iii) \(e^z=e^w\iff e^{z-w}=1\iff e^{x}=1\) et \(e^{iy}=1\) où \(z-w=x+iy\), soit \(x=0\) et \(y\in2\pi\mathbb Z\). (iv) Écrire \(a=|a|e^{i\arg a}\) et appliquer (ii)--(iii). (v) \(e^{\lambda t}=e^{\alpha t}\cos\beta t+ie^{\alpha t}\sin\beta t\) ; on dérive parties réelle et imaginaire : \(e^{\alpha t}(\alpha\cos\beta t-\beta\sin\beta t)+ie^{\alpha t}(\alpha\sin\beta t+\beta\cos\beta t)=(\alpha+i\beta)e^{\alpha t}(\cos\beta t+i\sin\beta t)\). ∎
 
 \end{boxpf}
 
@@ -443,7 +487,11 @@ On identifie le plan muni d\textquotesingle un repère orthonormé direct au cor
 
 \begin{boxpf}
 
-\textbf{Preuve.} (i) \(|b-a|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\). (ii) \(\frac{c-a}{b-a}=\frac{|c-a|e^{i\alpha}}{|b-a|e^{i\beta}}\) où \(\alpha,\beta\) sont les arguments des vecteurs \(\overrightarrow{AC},\overrightarrow{AB}\) ; sa forme trigonométrique est \(\frac{AC}{AB}e^{i(\alpha-\beta)}\). (iii) découle de (ii) : un argument \(\equiv0\ [\pi]\) (alignés) ou \(\equiv\frac\pi2\ [\pi]\) (perpendiculaires), Proposition 10. (iv) découle de (i). ∎
+\textbf{Preuve.}
+
+(i) \(|b-a|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\). (ii) \(\frac{c-a}{b-a}=\frac{|c-a|e^{i\alpha}}{|b-a|e^{i\beta}}\) où \(\alpha,\beta\) sont les arguments des vecteurs \(\overrightarrow{AC},\overrightarrow{AB}\) ; sa forme trigonométrique est \(\frac{AC}{AB}e^{i(\alpha-\beta)}\). (iii) découle de (ii) : un argument \(\equiv0\ [\pi]\) (alignés) ou \(\equiv\frac\pi2\ [\pi]\) (perpendiculaires), Proposition 10.
+
+(iv) découle de (i). ∎
 
 \end{boxpf}
 
@@ -455,7 +503,9 @@ On identifie le plan muni d\textquotesingle un repère orthonormé direct au cor
 
 \begin{boxpf}
 
-\textbf{Preuve.} \(|f(z)-f(z')|=|\alpha||z-z'|\). Point fixe : \(\omega=\alpha\omega+\beta\iff\omega=\frac\beta{1-\alpha}\) ; alors \(f(z)-\omega=\alpha z+\beta-(\alpha\omega+\beta)=\alpha(z-\omega)\). ∎
+\textbf{Preuve.}
+
+\(|f(z)-f(z')|=|\alpha||z-z'|\). Point fixe : \(\omega=\alpha\omega+\beta\iff\omega=\frac\beta{1-\alpha}\) ; alors \(f(z)-\omega=\alpha z+\beta-(\alpha\omega+\beta)=\alpha(z-\omega)\). ∎
 
 \end{boxpf}
 
@@ -473,7 +523,9 @@ On identifie le plan muni d\textquotesingle un repère orthonormé direct au cor
 
 \begin{boxpf}
 
-\textbf{Preuve.} \(ABC\) équilatéral direct \(\iff c\) est l\textquotesingle image de \(B\) par la rotation de centre \(A\) et d\textquotesingle angle \(\frac\pi3\), c\textquotesingle est-à-dire \(c-a=e^{i\pi/3}(b-a)\). Or \(e^{i\pi/3}=-j^2\) (car \(j^2=e^{4i\pi/3}=e^{i\pi}e^{i\pi/3}\)). Donc \(c=a-j^2(b-a)=(1+j^2)a-j^2b=-ja-j^2b\) (car \(1+j+j^2=0\)). Multiplions par \(j^2\) : \(j^2c=-j^3a-j^4b=-a-jb\) car \(j^3=1\) ; c\textquotesingle est exactement \(a+jb+j^2c=0\). Les calculs sont réversibles (on divise par \(j^2\ne0\)). ∎
+\textbf{Preuve.}
+
+\(ABC\) équilatéral direct \(\iff c\) est l\textquotesingle image de \(B\) par la rotation de centre \(A\) et d\textquotesingle angle \(\frac\pi3\), c\textquotesingle est-à-dire \(c-a=e^{i\pi/3}(b-a)\). Or \(e^{i\pi/3}=-j^2\) (car \(j^2=e^{4i\pi/3}=e^{i\pi}e^{i\pi/3}\)). Donc \(c=a-j^2(b-a)=(1+j^2)a-j^2b=-ja-j^2b\) (car \(1+j+j^2=0\)). Multiplions par \(j^2\) : \(j^2c=-j^3a-j^4b=-a-jb\) car \(j^3=1\) ; c\textquotesingle est exactement \(a+jb+j^2c=0\). Les calculs sont réversibles (on divise par \(j^2\ne0\)). ∎
 
 \end{boxpf}
 
@@ -721,66 +773,56 @@ un lieu, un alignement, un angle droit & quotient \(\frac{c-a}{b-a}\) (Méthode 
 
 \begin{boxex}
 
-\hypertarget{racines-et-factorisation}{%
-\subsection{1Racines et factorisation}\label{racines-et-factorisation}}
+\hypertarget{exercice-1.-racines-et-factorisation}{%
+\subsection{Exercice 1. Racines et factorisation}\label{exercice-1.-racines-et-factorisation}}
 
 Résoudre dans \(\mathbb C\) : \(z^2-2z+5=0\) puis \(z^3=-8\).
 
-Solution
-
-\(\Delta=4-20=-16=(4i)^2\), donc \(z=\frac{2\pm4i}2=1\pm2i\) ; contrôle : somme \(2\), produit \(1+4=5\) ✓. Pour \(z^3=-8=8e^{i\pi}\) : \(z=2e^{i(\pi+2k\pi)/3}\), soit \(2e^{i\pi/3}=1+i\sqrt3\), \(\ 2e^{i\pi}=-2\), \(\ 2e^{i5\pi/3}=1-i\sqrt3\). Contrôle : \(z^3+8=(z+2)(z^2-2z+4)\) et \(z^2-2z+4\) a pour racines \(1\pm i\sqrt3\) ✓.
+\textbf{Solution.} \(\Delta=4-20=-16=(4i)^2\), donc \(z=\frac{2\pm4i}2=1\pm2i\) ; contrôle : somme \(2\), produit \(1+4=5\) ✓. Pour \(z^3=-8=8e^{i\pi}\) : \(z=2e^{i(\pi+2k\pi)/3}\), soit \(2e^{i\pi/3}=1+i\sqrt3\), \(\ 2e^{i\pi}=-2\), \(\ 2e^{i5\pi/3}=1-i\sqrt3\). Contrôle : \(z^3+8=(z+2)(z^2-2z+4)\) et \(z^2-2z+4\) a pour racines \(1\pm i\sqrt3\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{disque-unituxe9-et-quotient}{%
-\subsection{2Disque unité et quotient ★★}\label{disque-unituxe9-et-quotient}}
+\hypertarget{exercice-2.-disque-unituxe9-et-quotient}{%
+\subsection{Exercice 2. Disque unité et quotient ★★}\label{exercice-2.-disque-unituxe9-et-quotient}}
 
 Soient \(z,w\in\mathbb C\) avec \(|z|\lt 1\) et \(|w|\lt 1\). Montrer que \(|1-\bar zw|^2-|w-z|^2=(1-|z|^2)(1-|w|^2)\) et en déduire \(\left|\dfrac{w-z}{1-\bar zw}\right|\lt 1\).
 
-Solution
-
-\(|1-\bar zw|^2=1-2\operatorname{Re}(\bar zw)+|z|^2|w|^2\) et \(|w-z|^2=|w|^2+|z|^2-2\operatorname{Re}(w\bar z)\) ; la différence est \(1+|z|^2|w|^2-|z|^2-|w|^2=(1-|z|^2)(1-|w|^2)>0\). Donc \(|w-z|\lt |1-\bar zw|\) (en particulier \(1-\bar zw\ne0\)) et le quotient est de module \(\lt 1\). Contrôle : \(z=\frac12\), \(w=\frac i2\) : \(1-\bar zw=1-\frac i4\), \(|\cdot|^2=\frac{17}{16}\) ; \(|w-z|^2=\frac12\) ; différence \(\frac{9}{16}=\frac34\cdot\frac34\) ✓.
+\textbf{Solution.} \(|1-\bar zw|^2=1-2\operatorname{Re}(\bar zw)+|z|^2|w|^2\) et \(|w-z|^2=|w|^2+|z|^2-2\operatorname{Re}(w\bar z)\) ; la différence est \(1+|z|^2|w|^2-|z|^2-|w|^2=(1-|z|^2)(1-|w|^2)>0\). Donc \(|w-z|\lt |1-\bar zw|\) (en particulier \(1-\bar zw\ne0\)) et le quotient est de module \(\lt 1\). Contrôle : \(z=\frac12\), \(w=\frac i2\) : \(1-\bar zw=1-\frac i4\), \(|\cdot|^2=\frac{17}{16}\) ; \(|w-z|^2=\frac12\) ; différence \(\frac{9}{16}=\frac34\cdot\frac34\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{linuxe9arisation-et-intuxe9grale}{%
-\subsection{3Linéarisation et intégrale}\label{linuxe9arisation-et-intuxe9grale}}
+\hypertarget{exercice-3.-linuxe9arisation-et-intuxe9grale}{%
+\subsection{Exercice 3. Linéarisation et intégrale}\label{exercice-3.-linuxe9arisation-et-intuxe9grale}}
 
 Calculer \(\displaystyle\int_0^{\pi}\cos^3 t\,dt\) en linéarisant.
 
-Solution
-
-Exemple 1 : \(\cos^3t=\frac{\cos3t+3\cos t}4\). Primitive : \(\frac{\sin3t}{12}+\frac{3\sin t}4\), qui vaut \(0\) en \(0\) et en \(\pi\) : l\textquotesingle intégrale est \(0\) ✓ (par symétrie \(t\mapsto\pi-t\), \(\cos^3\) change de signe : cohérent).
+\textbf{Solution.} Exemple 1 : \(\cos^3t=\frac{\cos3t+3\cos t}4\). Primitive : \(\frac{\sin3t}{12}+\frac{3\sin t}4\), qui vaut \(0\) en \(0\) et en \(\pi\) : l\textquotesingle intégrale est \(0\) ✓ (par symétrie \(t\mapsto\pi-t\), \(\cos^3\) change de signe : cohérent).
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{somme-dun-cours-de-concours}{%
-\subsection{4Somme d\textquotesingle un cours de concours}\label{somme-dun-cours-de-concours}}
+\hypertarget{exercice-4.-somme-dun-cours-de-concours}{%
+\subsection{Exercice 4. Somme d\textquotesingle un cours de concours}\label{exercice-4.-somme-dun-cours-de-concours}}
 
 Pour \(\theta\notin2\pi\mathbb Z\), calculer \(S=\sum_{k=0}^{n}\sin\big((2k+1)\theta\big)\). ★★
 
-Solution
-
-\(S=\operatorname{Im}\Big(e^{i\theta}\sum_{k=0}^ne^{2ik\theta}\Big)\). Si \(\theta\notin\pi\mathbb Z\), la Proposition 13 appliquée à l\textquotesingle angle \(2\theta\) donne \(\sum_ke^{2ik\theta}=\frac{\sin((n+1)\theta)}{\sin\theta}e^{in\theta}\), donc \(S=\dfrac{\sin((n+1)\theta)}{\sin\theta}\sin((n+1)\theta)=\dfrac{\sin^2((n+1)\theta)}{\sin\theta}\). Contrôle : \(n=1\), \(\theta=\frac\pi2\) : \(\sin\frac\pi2+\sin\frac{3\pi}2=0\) ; formule : \(\sin^2\pi/1=0\) ✓. Si \(\theta\in\pi\mathbb Z\setminus2\pi\mathbb Z\) (soit \(\theta\equiv\pi\ [2\pi]\)), tous les \(\sin((2k+1)\theta)\) sont nuls et \(S=0\).
+\textbf{Solution.} \(S=\operatorname{Im}\Big(e^{i\theta}\sum_{k=0}^ne^{2ik\theta}\Big)\). Si \(\theta\notin\pi\mathbb Z\), la Proposition 13 appliquée à l\textquotesingle angle \(2\theta\) donne \(\sum_ke^{2ik\theta}=\frac{\sin((n+1)\theta)}{\sin\theta}e^{in\theta}\), donc \(S=\dfrac{\sin((n+1)\theta)}{\sin\theta}\sin((n+1)\theta)=\dfrac{\sin^2((n+1)\theta)}{\sin\theta}\). Contrôle : \(n=1\), \(\theta=\frac\pi2\) : \(\sin\frac\pi2+\sin\frac{3\pi}2=0\) ; formule : \(\sin^2\pi/1=0\) ✓. Si \(\theta\in\pi\mathbb Z\setminus2\pi\mathbb Z\) (soit \(\theta\equiv\pi\ [2\pi]\)), tous les \(\sin((2k+1)\theta)\) sont nuls et \(S=0\).
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{somme-de-carruxe9s-de-distances}{%
-\subsection{5Somme de carrés de distances}\label{somme-de-carruxe9s-de-distances}}
+\hypertarget{exercice-5.-somme-de-carruxe9s-de-distances}{%
+\subsection{Exercice 5. Somme de carrés de distances}\label{exercice-5.-somme-de-carruxe9s-de-distances}}
 
 Soit \(n\ge3\) et \(A_k\) d\textquotesingle affixe \(\omega^k\), \(\omega=e^{2i\pi/n}\). Calculer \(\sum_{k=0}^{n-1}A_0A_k^2\). ★★
 
-Solution
-
-\(A_0A_k^2=|\omega^k-1|^2=(\omega^k-1)(\omega^{-k}-1)=2-\omega^k-\omega^{-k}\). Comme \(n\ge2\), \(\sum\omega^k=0\) et \(\sum\omega^{-k}=\overline{\sum\omega^k}=0\) : la somme vaut \(2n\). Contrôle : \(n=4\) (carré inscrit dans le cercle unité) : \(0+2+4+2=8=2\cdot4\) ✓.
+\textbf{Solution.} \(A_0A_k^2=|\omega^k-1|^2=(\omega^k-1)(\omega^{-k}-1)=2-\omega^k-\omega^{-k}\). Comme \(n\ge2\), \(\sum\omega^k=0\) et \(\sum\omega^{-k}=\overline{\sum\omega^k}=0\) : la somme vaut \(2n\). Contrôle : \(n=4\) (carré inscrit dans le cercle unité) : \(0+2+4+2=8=2\cdot4\) ✓.
 
 \end{boxex}
 
@@ -789,66 +831,56 @@ Solution
 
 \begin{boxex}
 
-\hypertarget{valeur-exacte-de-cosfrac2pi5}{%
-\subsection{\texorpdfstring{6Valeur exacte de \(\cos\frac{2\pi}5\)}{6Valeur exacte de \textbackslash cos\textbackslash frac\{2\textbackslash pi\}5}}\label{valeur-exacte-de-cosfrac2pi5}}
+\hypertarget{exercice-6.-valeur-exacte-de-cosfrac2pi5}{%
+\subsection{\texorpdfstring{Exercice 6. Valeur exacte de \(\cos\frac{2\pi}5\)}{Exercice 6. Valeur exacte de \textbackslash cos\textbackslash frac\{2\textbackslash pi\}5}}\label{exercice-6.-valeur-exacte-de-cosfrac2pi5}}
 
 Montrer que \(\cos\frac{2\pi}5=\frac{\sqrt5-1}4\).
 
-Solution
-
-Soit \(\omega=e^{2i\pi/5}\) ; \(1+\omega+\omega^2+\omega^3+\omega^4=0\) (Prop. 15). On divise par \(\omega^2\) : \(\omega^{-2}+\omega^{-1}+1+\omega+\omega^2=0\), soit \(1+2\cos\frac{2\pi}5+2\cos\frac{4\pi}5=0\). Avec \(c=\cos\frac{2\pi}5\) et \(\cos\frac{4\pi}5=2c^2-1\) : \(4c^2+2c-1=0\), de racines \(\frac{-1\pm\sqrt5}4\). Comme \(c>0\) (\(\frac{2\pi}5\lt \frac\pi2\)), \(c=\frac{\sqrt5-1}4\) ✓ (≈ 0,309).
+\textbf{Solution.} Soit \(\omega=e^{2i\pi/5}\) ; \(1+\omega+\omega^2+\omega^3+\omega^4=0\) (Prop. 15). On divise par \(\omega^2\) : \(\omega^{-2}+\omega^{-1}+1+\omega+\omega^2=0\), soit \(1+2\cos\frac{2\pi}5+2\cos\frac{4\pi}5=0\). Avec \(c=\cos\frac{2\pi}5\) et \(\cos\frac{4\pi}5=2c^2-1\) : \(4c^2+2c-1=0\), de racines \(\frac{-1\pm\sqrt5}4\). Comme \(c>0\) (\(\frac{2\pi}5\lt \frac\pi2\)), \(c=\frac{\sqrt5-1}4\) ✓ (≈ 0,309).
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{somme-des-inverses}{%
-\subsection{7Somme des inverses}\label{somme-des-inverses}}
+\hypertarget{exercice-7.-somme-des-inverses}{%
+\subsection{Exercice 7. Somme des inverses}\label{exercice-7.-somme-des-inverses}}
 
 Pour \(n\ge1\) et \(z\notin\mathbb U_n\), montrer \(\displaystyle\sum_{k=0}^{n-1}\frac1{z-\omega^k}=\frac{nz^{n-1}}{z^n-1}\) ; en déduire \(\displaystyle\sum_{k=0}^{n-1}\frac1{2-\omega^k}=\frac{n\,2^{n-1}}{2^n-1}\).
 
-Solution
-
-Avec \(P=z^n-1=\prod_k(z-\omega^k)\), la dérivée d\textquotesingle un produit donne \(P'=\sum_k\prod_{j\ne k}(z-\omega^j)\), donc \(\frac{P'}P=\sum_k\frac1{z-\omega^k}\) (pour \(P(z)\ne0\)) ; or \(P'=nz^{n-1}\). En \(z=2\) : \(\frac{n2^{n-1}}{2^n-1}\). Contrôle : \(n=3\) : \(\frac{3\cdot4}{7}\) ; direct : somme \(=\frac{12}7\) ✓ (calculée numériquement).
+\textbf{Solution.} Avec \(P=z^n-1=\prod_k(z-\omega^k)\), la dérivée d\textquotesingle un produit donne \(P'=\sum_k\prod_{j\ne k}(z-\omega^j)\), donc \(\frac{P'}P=\sum_k\frac1{z-\omega^k}\) (pour \(P(z)\ne0\)) ; or \(P'=nz^{n-1}\). En \(z=2\) : \(\frac{n2^{n-1}}{2^n-1}\). Contrôle : \(n=3\) : \(\frac{3\cdot4}{7}\) ; direct : somme \(=\frac{12}7\) ✓ (calculée numériquement).
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{filtre-de-racines-de-lunituxe9}{%
-\subsection{8Filtre de racines de l\textquotesingle unité}\label{filtre-de-racines-de-lunituxe9}}
+\hypertarget{exercice-8.-filtre-de-racines-de-lunituxe9}{%
+\subsection{Exercice 8. Filtre de racines de l\textquotesingle unité}\label{exercice-8.-filtre-de-racines-de-lunituxe9}}
 
 Montrer que \(\displaystyle\sum_{0\le3k\le n}\binom n{3k}=\frac{2^n+2\cos\frac{n\pi}3}3\).
 
-Solution
-
-Avec \(j=e^{2i\pi/3}\), \(\sum_{m=0}^2(1+j^m)^n=\sum_k\binom nk\sum_{m=0}^2j^{mk}=3\sum_{3\mid k}\binom nk\) (Prop. 15). Or \(1+1=2\), \(1+j=-j^2=e^{i\pi/3}\), \(1+j^2=e^{-i\pi/3}\) : le membre de gauche vaut \(2^n+2\cos\frac{n\pi}3\). Contrôle : \(n=6\) : \(1+20+1=22=\frac{64+2}3\) ✓ ; \(n=7\) : \(1+35+7=43=\frac{128+1}3\) ✓.
+\textbf{Solution.} Avec \(j=e^{2i\pi/3}\), \(\sum_{m=0}^2(1+j^m)^n=\sum_k\binom nk\sum_{m=0}^2j^{mk}=3\sum_{3\mid k}\binom nk\) (Prop. 15). Or \(1+1=2\), \(1+j=-j^2=e^{i\pi/3}\), \(1+j^2=e^{-i\pi/3}\) : le membre de gauche vaut \(2^n+2\cos\frac{n\pi}3\). Contrôle : \(n=6\) : \(1+20+1=22=\frac{64+2}3\) ✓ ; \(n=7\) : \(1+35+7=43=\frac{128+1}3\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{transformation-de-cayley}{%
-\subsection{9Transformation de Cayley}\label{transformation-de-cayley}}
+\hypertarget{exercice-9.-transformation-de-cayley}{%
+\subsection{Exercice 9. Transformation de Cayley}\label{exercice-9.-transformation-de-cayley}}
 
 Déterminer l\textquotesingle ensemble des \(z\ne-1\) tels que \(\frac{z-1}{z+1}\in i\mathbb R\). Puis, pour \(z\in\mathbb U\setminus\{1\}\), calculer \(\operatorname{Re}\frac1{1-z}\).
 
-Solution
-
-\(\operatorname{Re}\big(\frac{z-1}{z+1}\big)\) a le signe de \(\operatorname{Re}\big((z-1)(\bar z+1)\big)\) (on multiplie par \(|z+1|^2>0\)) ; \((z-1)(\bar z+1)=|z|^2-1+(z-\bar z)\) avec \(z-\bar z\in i\mathbb R\), donc la partie réelle est \(|z|^2-1\). L\textquotesingle ensemble cherché est le cercle unité privé de \(-1\). Pour \(z\in\mathbb U\setminus\{1\}\) : \(\frac1{1-z}=\frac{1-\bar z}{|1-z|^2}\), \(|1-z|^2=2-2\operatorname{Re}z\), donc \(\operatorname{Re}\frac1{1-z}=\frac{1-\operatorname{Re}z}{2-2\operatorname{Re}z}=\frac12\) : les images des points du cercle sont sur la droite \(\operatorname{Re}=\frac12\) ✓.
+\textbf{Solution.} \(\operatorname{Re}\big(\frac{z-1}{z+1}\big)\) a le signe de \(\operatorname{Re}\big((z-1)(\bar z+1)\big)\) (on multiplie par \(|z+1|^2>0\)) ; \((z-1)(\bar z+1)=|z|^2-1+(z-\bar z)\) avec \(z-\bar z\in i\mathbb R\), donc la partie réelle est \(|z|^2-1\). L\textquotesingle ensemble cherché est le cercle unité privé de \(-1\). Pour \(z\in\mathbb U\setminus\{1\}\) : \(\frac1{1-z}=\frac{1-\bar z}{|1-z|^2}\), \(|1-z|^2=2-2\operatorname{Re}z\), donc \(\operatorname{Re}\frac1{1-z}=\frac{1-\operatorname{Re}z}{2-2\operatorname{Re}z}=\frac12\) : les images des points du cercle sont sur la droite \(\operatorname{Re}=\frac12\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{une-uxe9quation-uxe0-racines-imaginaires-pures}{%
-\subsection{10Une équation à racines imaginaires pures}\label{une-uxe9quation-uxe0-racines-imaginaires-pures}}
+\hypertarget{exercice-10.-une-uxe9quation-uxe0-racines-imaginaires-pures}{%
+\subsection{Exercice 10. Une équation à racines imaginaires pures}\label{exercice-10.-une-uxe9quation-uxe0-racines-imaginaires-pures}}
 
 Résoudre \((z+1)^n=(z-1)^n\) dans \(\mathbb C\) (\(n\ge2\)).
 
-Solution
-
-\(z=1\) n\textquotesingle est pas solution ; on pose \(u=\frac{z+1}{z-1}\), l\textquotesingle équation devient \(u^n=1\), \(u=\omega^k\) avec \(u\ne1\) (car \(u=1\) est impossible : \(z+1=z-1\)), soit \(k=1,\dots,n-1\). Alors \(z=\frac{u+1}{u-1}\) ; avec \(u=e^{i\alpha}\), \(\alpha=\frac{2k\pi}n\) : \(z=\frac{2\cos\frac\alpha2\,e^{i\alpha/2}}{2i\sin\frac\alpha2\,e^{i\alpha/2}}=-i\cot\frac{k\pi}n\). Il y a \(n-1\) solutions, toutes imaginaires pures, ce qui est cohérent avec le degré \(n-1\) du polynôme \((z+1)^n-(z-1)^n\) (coefficient dominant \(2n\)). Contrôle numérique pour \(n=5\) ✓.
+\textbf{Solution.} \(z=1\) n\textquotesingle est pas solution ; on pose \(u=\frac{z+1}{z-1}\), l\textquotesingle équation devient \(u^n=1\), \(u=\omega^k\) avec \(u\ne1\) (car \(u=1\) est impossible : \(z+1=z-1\)), soit \(k=1,\dots,n-1\). Alors \(z=\frac{u+1}{u-1}\) ; avec \(u=e^{i\alpha}\), \(\alpha=\frac{2k\pi}n\) : \(z=\frac{2\cos\frac\alpha2\,e^{i\alpha/2}}{2i\sin\frac\alpha2\,e^{i\alpha/2}}=-i\cot\frac{k\pi}n\). Il y a \(n-1\) solutions, toutes imaginaires pures, ce qui est cohérent avec le degré \(n-1\) du polynôme \((z+1)^n-(z-1)^n\) (coefficient dominant \(2n\)). Contrôle numérique pour \(n=5\) ✓.
 
 \end{boxex}
 

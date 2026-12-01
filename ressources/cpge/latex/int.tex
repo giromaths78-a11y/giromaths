@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Intégration}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Intégrale de Riemann, théorème fondamental, intégration par parties, changement de variable, sommes de Riemann, Wallis, Cauchy-Schwarz. Preuves, méthodes, pièges, exercices niveau grandes prépas.}}
@@ -55,7 +55,11 @@ Pour \(f\) continue sur \([a,b]\) (ou continue par morceaux), \(\int_a^bf\) est 
 
 \begin{boxpf}
 
-\textbf{Preuve de (iv) et (v).} (iv) \(-|f|\le f\le|f|\) puis croissance. (v) Si \(f(x_0)>0\) avec \(a\lt x_0\lt b\), par continuité \(f\ge\frac{f(x_0)}2\) sur un petit intervalle \([x_0-\eta,x_0+\eta]\) ; alors \(\int_a^bf\ge2\eta\frac{f(x_0)}2>0\) (positivité sur le reste), contradiction. ∎
+\textbf{Preuve de (iv) et (v).}
+
+(iv) \(-|f|\le f\le|f|\) puis croissance.
+
+(v) Si \(f(x_0)>0\) avec \(a\lt x_0\lt b\), par continuité \(f\ge\frac{f(x_0)}2\) sur un petit intervalle \([x_0-\eta,x_0+\eta]\) ; alors \(\int_a^bf\ge2\eta\frac{f(x_0)}2>0\) (positivité sur le reste), contradiction. ∎
 
 \end{boxpf}
 
@@ -67,7 +71,9 @@ Pour \(f\) continue sur \([a,b]\) (ou continue par morceaux), \(\int_a^bf\) est 
 
 \begin{boxpf}
 
-\textbf{Preuve.} \(\frac{F(x+h)-F(x)}h-f(x)=\frac1h\int_x^{x+h}\big(f(t)-f(x)\big)dt\) ; par continuité, \(|f(t)-f(x)|\le\varepsilon\) pour \(|h|\) petit et \(t\) entre \(x\) et \(x+h\), donc le terme est \(\le\varepsilon\). Deux primitives diffèrent d\textquotesingle une constante (dérivée nulle). ∎
+\textbf{Preuve.}
+
+\(\frac{F(x+h)-F(x)}h-f(x)=\frac1h\int_x^{x+h}\big(f(t)-f(x)\big)dt\) ; par continuité, \(|f(t)-f(x)|\le\varepsilon\) pour \(|h|\) petit et \(t\) entre \(x\) et \(x+h\), donc le terme est \(\le\varepsilon\). Deux primitives diffèrent d\textquotesingle une constante (dérivée nulle). ∎
 
 \end{boxpf}
 
@@ -94,7 +100,9 @@ Pour \(f\) continue sur \([a,b]\) (ou continue par morceaux), \(\int_a^bf\) est 
 
 \begin{boxpf}
 
-\textbf{Preuve.} IPP : \((uv)'=u'v+uv'\) puis on intègre entre \(a\) et \(b\). Changement de variable : si \(F\) est une primitive de \(f\), \((F\circ\varphi)'=f(\varphi)\varphi'\), donc le membre de gauche vaut \(F(\varphi(b))-F(\varphi(a))\). ∎
+\textbf{Preuve.}
+
+IPP : \((uv)'=u'v+uv'\) puis on intègre entre \(a\) et \(b\). Changement de variable : si \(F\) est une primitive de \(f\), \((F\circ\varphi)'=f(\varphi)\varphi'\), donc le membre de gauche vaut \(F(\varphi(b))-F(\varphi(a))\). ∎
 
 \end{boxpf}
 
@@ -121,7 +129,9 @@ Pour \(f\) continue sur \([a,b]\) (ou continue par morceaux), \(\int_a^bf\) est 
 
 \begin{boxpf}
 
-\textbf{Preuve (cas \(C^1\)).} Avec \(x_k=a+k\frac{b-a}n\), \(\int_a^bf=\sum_k\int_{x_{k-1}}^{x_k}f\) et \(\big|\int_{x_{k-1}}^{x_k}(f(t)-f(x_k))dt\big|\le\int_{x_{k-1}}^{x_k}M(x_k-t)dt=\frac M2\big(\frac{b-a}n\big)^2\) (IAF). On somme \(n\) termes : \(\frac{M(b-a)^2}{2n}\). ∎
+\textbf{Preuve (cas \(C^1\)).}
+
+Avec \(x_k=a+k\frac{b-a}n\), \(\int_a^bf=\sum_k\int_{x_{k-1}}^{x_k}f\) et \(\big|\int_{x_{k-1}}^{x_k}(f(t)-f(x_k))dt\big|\le\int_{x_{k-1}}^{x_k}M(x_k-t)dt=\frac M2\big(\frac{b-a}n\big)^2\) (IAF). On somme \(n\) termes : \(\frac{M(b-a)^2}{2n}\). ∎
 
 \end{boxpf}
 
@@ -292,27 +302,23 @@ Pour \(f\) continue sur \([a,b]\) (ou continue par morceaux), \(\int_a^bf\) est 
 
 \begin{boxex}
 
-\hypertarget{intuxe9gration-par-parties-ruxe9puxe9tuxe9e}{%
-\subsection{1Intégration par parties répétée}\label{intuxe9gration-par-parties-ruxe9puxe9tuxe9e}}
+\hypertarget{exercice-1.-intuxe9gration-par-parties-ruxe9puxe9tuxe9e}{%
+\subsection{Exercice 1. Intégration par parties répétée}\label{exercice-1.-intuxe9gration-par-parties-ruxe9puxe9tuxe9e}}
 
 Calculer \(\int_0^{\pi}t^2\cos t\,dt\).
 
-Solution
-
-Une IPP : \([t^2\sin t]_0^\pi-2\int_0^\pi t\sin t\,dt=-2\int_0^\pi t\sin t\,dt\). Seconde IPP : \(\int_0^\pi t\sin t\,dt=[-t\cos t]_0^\pi+\int_0^\pi\cos t\,dt=\pi\). Résultat : \(-2\pi\) ✓.
+\textbf{Solution.} Une IPP : \([t^2\sin t]_0^\pi-2\int_0^\pi t\sin t\,dt=-2\int_0^\pi t\sin t\,dt\). Seconde IPP : \(\int_0^\pi t\sin t\,dt=[-t\cos t]_0^\pi+\int_0^\pi\cos t\,dt=\pi\). Résultat : \(-2\pi\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{duxe9rivuxe9e-dune-intuxe9grale-uxe0-bornes-variables}{%
-\subsection{2Dérivée d\textquotesingle une intégrale à bornes variables}\label{duxe9rivuxe9e-dune-intuxe9grale-uxe0-bornes-variables}}
+\hypertarget{exercice-2.-duxe9rivuxe9e-dune-intuxe9grale-uxe0-bornes-variables}{%
+\subsection{Exercice 2. Dérivée d\textquotesingle une intégrale à bornes variables}\label{exercice-2.-duxe9rivuxe9e-dune-intuxe9grale-uxe0-bornes-variables}}
 
 Soit \(\Phi(x)=\int_x^{2x}\frac{dt}{1+t^4}\). Calculer \(\Phi'\).
 
-Solution
-
-Avec \(F\) primitive de \(\frac1{1+t^4}\) : \(\Phi(x)=F(2x)-F(x)\), d\textquotesingle où \(\Phi'(x)=\frac2{1+16x^4}-\frac1{1+x^4}\) ✓.
+\textbf{Solution.} Avec \(F\) primitive de \(\frac1{1+t^4}\) : \(\Phi(x)=F(2x)-F(x)\), d\textquotesingle où \(\Phi'(x)=\frac2{1+16x^4}-\frac1{1+x^4}\) ✓.
 
 \end{boxex}
 
@@ -321,40 +327,34 @@ Avec \(F\) primitive de \(\frac1{1+t^4}\) : \(\Phi(x)=F(2x)-F(x)\), d\textquotes
 
 \begin{boxex}
 
-\hypertarget{intuxe9grales-de-wallis}{%
-\subsection{3Intégrales de Wallis}\label{intuxe9grales-de-wallis}}
+\hypertarget{exercice-3.-intuxe9grales-de-wallis}{%
+\subsection{Exercice 3. Intégrales de Wallis}\label{exercice-3.-intuxe9grales-de-wallis}}
 
 Soit \(W_n=\int_0^{\pi/2}\sin^nt\,dt\). Montrer \(W_{n+2}=\frac{n+1}{n+2}W_n\), puis \(W_nW_{n+1}=\frac\pi{2(n+1)}\), puis \(W_n\sim\sqrt{\frac\pi{2n}}\).
 
-Solution
-
-IPP : \(W_{n+2}=\int\sin^{n+1}t\sin t\,dt=[-\sin^{n+1}t\cos t]_0^{\pi/2}+(n+1)\int\sin^nt\cos^2t\,dt=(n+1)(W_n-W_{n+2})\), d\textquotesingle où \(W_{n+2}=\frac{n+1}{n+2}W_n\). Alors \((n+2)W_{n+2}W_{n+1}=(n+1)W_{n+1}W_n\) : la suite \((n+1)W_nW_{n+1}\) est constante, égale à \(W_0W_1=\frac\pi2\). Comme \((W_n)\) décroît (\(\sin^{n+1}\le\sin^n\)) et \(W_{n+2}\sim W_n\), on a \(W_n^2\sim W_nW_{n+1}=\frac\pi{2(n+1)}\) ✓. Contrôle : \(W_5W_6=\frac8{15}\cdot\frac{5\pi}{32}=\frac\pi{12}\) ✓.
+\textbf{Solution.} IPP : \(W_{n+2}=\int\sin^{n+1}t\sin t\,dt=[-\sin^{n+1}t\cos t]_0^{\pi/2}+(n+1)\int\sin^nt\cos^2t\,dt=(n+1)(W_n-W_{n+2})\), d\textquotesingle où \(W_{n+2}=\frac{n+1}{n+2}W_n\). Alors \((n+2)W_{n+2}W_{n+1}=(n+1)W_{n+1}W_n\) : la suite \((n+1)W_nW_{n+1}\) est constante, égale à \(W_0W_1=\frac\pi2\). Comme \((W_n)\) décroît (\(\sin^{n+1}\le\sin^n\)) et \(W_{n+2}\sim W_n\), on a \(W_n^2\sim W_nW_{n+1}=\frac\pi{2(n+1)}\) ✓. Contrôle : \(W_5W_6=\frac8{15}\cdot\frac{5\pi}{32}=\frac\pi{12}\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{cauchy-schwarz-intuxe9gral}{%
-\subsection{4Cauchy-Schwarz intégral}\label{cauchy-schwarz-intuxe9gral}}
+\hypertarget{exercice-4.-cauchy-schwarz-intuxe9gral}{%
+\subsection{Exercice 4. Cauchy-Schwarz intégral}\label{exercice-4.-cauchy-schwarz-intuxe9gral}}
 
 Pour \(f,g\) continues sur \([a,b]\) : \(\big(\int fg\big)^2\le\int f^2\int g^2\). En déduire \(\big(\int_0^1\sqrt{t}\,dt\big)^2\le\frac12\).
 
-Solution
-
-Si \(\int f^2=0\), \(f=0\) (Proposition 1 (v)) et l\textquotesingle inégalité est triviale. Sinon \(\int(xf+g)^2=Ax^2+2Bx+C\ge0\) pour tout \(x\) avec \(A=\int f^2>0\) : le discriminant est \(\le0\), soit \(B^2\le AC\). Avec \(f=1\), \(g=\sqrt t\) : \(\big(\int\sqrt t\big)^2\le\int1\cdot\int t=\frac12\) ; en fait \(\int\sqrt t=\frac23\) et \(\frac49\le\frac12\) ✓.
+\textbf{Solution.} Si \(\int f^2=0\), \(f=0\) (Proposition 1 (v)) et l\textquotesingle inégalité est triviale. Sinon \(\int(xf+g)^2=Ax^2+2Bx+C\ge0\) pour tout \(x\) avec \(A=\int f^2>0\) : le discriminant est \(\le0\), soit \(B^2\le AC\). Avec \(f=1\), \(g=\sqrt t\) : \(\big(\int\sqrt t\big)^2\le\int1\cdot\int t=\frac12\) ; en fait \(\int\sqrt t=\frac23\) et \(\frac49\le\frac12\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{une-intuxe9grale-de-euler}{%
-\subsection{5Une intégrale de Euler}\label{une-intuxe9grale-de-euler}}
+\hypertarget{exercice-5.-une-intuxe9grale-de-euler}{%
+\subsection{Exercice 5. Une intégrale de Euler}\label{exercice-5.-une-intuxe9grale-de-euler}}
 
 Montrer \(\int_0^{\pi/2}\ln(\sin t)\,dt=-\frac\pi2\ln2\) (l\textquotesingle intégrale converge car \(\ln\sin t\sim\ln t\) en \(0\)).
 
-Solution
-
-Soit \(I=\int_0^{\pi/2}\ln\sin t\,dt\). Le changement \(t\to\frac\pi2-t\) donne \(I=\int\ln\cos t\), donc \(2I=\int\ln(\sin t\cos t)=\int\ln\frac{\sin2t}2=-\frac\pi2\ln2+\int_0^{\pi/2}\ln\sin2t\,dt\). Avec \(u=2t\) : \(\int_0^{\pi/2}\ln\sin2t\,dt=\frac12\int_0^\pi\ln\sin u\,du=\frac12\cdot2I=I\) (symétrie de \(\sin\) autour de \(\frac\pi2\)). Donc \(2I=-\frac\pi2\ln2+I\), soit \(I=-\frac\pi2\ln2\) ✓ (\(\approx-1{,}0888\)).
+\textbf{Solution.} Soit \(I=\int_0^{\pi/2}\ln\sin t\,dt\). Le changement \(t\to\frac\pi2-t\) donne \(I=\int\ln\cos t\), donc \(2I=\int\ln(\sin t\cos t)=\int\ln\frac{\sin2t}2=-\frac\pi2\ln2+\int_0^{\pi/2}\ln\sin2t\,dt\). Avec \(u=2t\) : \(\int_0^{\pi/2}\ln\sin2t\,dt=\frac12\int_0^\pi\ln\sin u\,du=\frac12\cdot2I=I\) (symétrie de \(\sin\) autour de \(\frac\pi2\)). Donc \(2I=-\frac\pi2\ln2+I\), soit \(I=-\frac\pi2\ln2\) ✓ (\(\approx-1{,}0888\)).
 
 \end{boxex}
 

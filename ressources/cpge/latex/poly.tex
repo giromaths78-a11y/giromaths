@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Polynômes}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Division euclidienne, racines et multiplicité, relations coefficients-racines, interpolation de Lagrange, polynômes de Tchebychev. Preuves, pièges, exercices niveau grandes prépas.}}
@@ -55,7 +55,11 @@ Pour \(P=\sum a_kX^k\ne0\), \(\deg P=\max\{k:a_k\ne0\}\) et \(\deg0=-\infty\). A
 
 \begin{boxpf}
 
-\textbf{Preuve.} \emph{Unicité.} Si \(BQ+R=BQ'+R'\), alors \(B(Q-Q')=R'-R\) de degré \(\lt \deg B\) ; si \(Q\ne Q'\) le membre de gauche serait de degré \(\ge\deg B\) : donc \(Q=Q'\) puis \(R=R'\). \emph{Existence} par récurrence forte sur \(\deg A\) : si \(\deg A\lt \deg B\), \((0,A)\) convient. Sinon, soit \(\alpha X^m\) et \(\beta X^d\) les termes dominants de \(A\) et \(B\) (\(m\ge d\)) ; \(A_1=A-\frac\alpha\beta X^{m-d}B\) est de degré \(\lt m\), d\textquotesingle où \(A_1=BQ_1+R\), puis \(A=B\big(Q_1+\frac\alpha\beta X^{m-d}\big)+R\). ∎
+\textbf{Preuve.}
+
+\emph{Unicité.} Si \(BQ+R=BQ'+R'\), alors \(B(Q-Q')=R'-R\) de degré \(\lt \deg B\) ; si \(Q\ne Q'\) le membre de gauche serait de degré \(\ge\deg B\) : donc \(Q=Q'\) puis \(R=R'\). \emph{Existence} par récurrence forte sur \(\deg A\) : si \(\deg A\lt \deg B\), \((0,A)\) convient.
+
+Sinon, soit \(\alpha X^m\) et \(\beta X^d\) les termes dominants de \(A\) et \(B\) (\(m\ge d\)) ; \(A_1=A-\frac\alpha\beta X^{m-d}B\) est de degré \(\lt m\), d\textquotesingle où \(A_1=BQ_1+R\), puis \(A=B\big(Q_1+\frac\alpha\beta X^{m-d}\big)+R\). ∎
 
 \end{boxpf}
 
@@ -70,7 +74,11 @@ Pour \(P=\sum a_kX^k\ne0\), \(\deg P=\max\{k:a_k\ne0\}\) et \(\deg0=-\infty\). A
 
 \begin{boxpf}
 
-\textbf{Preuve.} (i) \(P=(X-a)Q+r\) avec \(r\) constant ; en évaluant en \(a\) : \(r=P(a)\). (ii) Récurrence sur \(n\) : si \(a_1\) est racine, \(P=(X-a_1)Q\) avec \(\deg Q=n-1\) ; une autre racine \(a\ne a_1\) annule \(Q\) (car \(a-a_1\ne0\)) ; \(Q\) a au plus \(n-1\) racines. (iii) conséquence de (ii). ∎
+\textbf{Preuve.}
+
+(i) \(P=(X-a)Q+r\) avec \(r\) constant ; en évaluant en \(a\) : \(r=P(a)\). (ii) Récurrence sur \(n\) : si \(a_1\) est racine, \(P=(X-a_1)Q\) avec \(\deg Q=n-1\) ; une autre racine \(a\ne a_1\) annule \(Q\) (car \(a-a_1\ne0\)) ; \(Q\) a au plus \(n-1\) racines.
+
+(iii) conséquence de (ii). ∎
 
 \end{boxpf}
 
@@ -88,7 +96,11 @@ Pour \(P=\sum a_kX^k\ne0\), \(\deg P=\max\{k:a_k\ne0\}\) et \(\deg0=-\infty\). A
 
 \begin{boxpf}
 
-\textbf{Preuve.} Taylor : \(X^n=((X-a)+a)^n=\sum_k\binom nka^{n-k}(X-a)^k\) par le binôme, et le coefficient de \((X-a)^k\) est \(\frac{(X^n)^{(k)}(a)}{k!}=\binom nka^{n-k}\) ; on conclut par linéarité. Alors \((X-a)^m\mid P\) si et seulement si les coefficients \(\frac{P^{(k)}(a)}{k!}\) sont nuls pour \(k\lt m\), et le premier coefficient non nul est celui d\textquotesingle indice \(m\). ∎
+\textbf{Preuve.}
+
+Taylor : \(X^n=((X-a)+a)^n=\sum_k\binom nka^{n-k}(X-a)^k\) par le binôme, et le coefficient de \((X-a)^k\) est \(\frac{(X^n)^{(k)}(a)}{k!}=\binom nka^{n-k}\) ; on conclut par linéarité.
+
+Alors \((X-a)^m\mid P\) si et seulement si les coefficients \(\frac{P^{(k)}(a)}{k!}\) sont nuls pour \(k\lt m\), et le premier coefficient non nul est celui d\textquotesingle indice \(m\). ∎
 
 \end{boxpf}
 
@@ -115,7 +127,9 @@ Pour \(P=\sum a_kX^k\ne0\), \(\deg P=\max\{k:a_k\ne0\}\) et \(\deg0=-\infty\). A
 
 \begin{boxpf}
 
-\textbf{Preuve.} On développe \(\prod(X-x_i)\) : le coefficient de \(X^{n-k}\) s\textquotesingle obtient en choisissant \(-x_i\) dans \(k\) facteurs et \(X\) dans les autres : \((-1)^k\sigma_k\). ∎
+\textbf{Preuve.}
+
+On développe \(\prod(X-x_i)\) : le coefficient de \(X^{n-k}\) s\textquotesingle obtient en choisissant \(-x_i\) dans \(k\) facteurs et \(X\) dans les autres : \((-1)^k\sigma_k\). ∎
 
 \end{boxpf}
 
@@ -127,7 +141,11 @@ Pour \(P=\sum a_kX^k\ne0\), \(\deg P=\max\{k:a_k\ne0\}\) et \(\deg0=-\infty\). A
 
 \begin{boxpf}
 
-\textbf{Preuve.} \(L_i(x_k)=\delta_{ik}\) donc \(P=\sum y_iL_i\) convient. Si \(P,Q\) conviennent, \(P-Q\) de degré \(\le n\) a \(n+1\) racines : il est nul (Proposition 2). ∎
+\textbf{Preuve.}
+
+\(L_i(x_k)=\delta_{ik}\) donc \(P=\sum y_iL_i\) convient.
+
+Si \(P,Q\) conviennent, \(P-Q\) de degré \(\le n\) a \(n+1\) racines : il est nul (Proposition 2). ∎
 
 \end{boxpf}
 
@@ -350,27 +368,23 @@ une fraction \(\frac PQ\) à intégrer ou sommer & éléments simples (Méthode 
 
 \begin{boxex}
 
-\hypertarget{reste-dune-division}{%
-\subsection{1Reste d\textquotesingle une division}\label{reste-dune-division}}
+\hypertarget{exercice-1.-reste-dune-division}{%
+\subsection{Exercice 1. Reste d\textquotesingle une division}\label{exercice-1.-reste-dune-division}}
 
 Déterminer le reste de \(X^n\) dans la division par \((X-1)(X-2)\).
 
-Solution
-
-Le reste est \(R=aX+b\) ; en évaluant \(X^n=(X-1)(X-2)Q+R\) en \(1\) et \(2\) : \(a+b=1\) et \(2a+b=2^n\), d\textquotesingle où \(R=(2^n-1)X+2-2^n\) ✓ (contrôle \(n=2\) : \(X^2=(X-1)(X-2)+3X-2\)).
+\textbf{Solution.} Le reste est \(R=aX+b\) ; en évaluant \(X^n=(X-1)(X-2)Q+R\) en \(1\) et \(2\) : \(a+b=1\) et \(2a+b=2^n\), d\textquotesingle où \(R=(2^n-1)X+2-2^n\) ✓ (contrôle \(n=2\) : \(X^2=(X-1)(X-2)+3X-2\)).
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{sommes-de-carruxe9s-de-racines}{%
-\subsection{2Sommes de carrés de racines}\label{sommes-de-carruxe9s-de-racines}}
+\hypertarget{exercice-2.-sommes-de-carruxe9s-de-racines}{%
+\subsection{Exercice 2. Sommes de carrés de racines}\label{exercice-2.-sommes-de-carruxe9s-de-racines}}
 
 Soit \(x_1,x_2,x_3\) les racines de \(X^3-6X^2+11X-6\). Calculer \(\sum x_i^2\).
 
-Solution
-
-Viète : \(\sigma_1=6\), \(\sigma_2=11\). Donc \(\sum x_i^2=\sigma_1^2-2\sigma_2=36-22=14\) ✓ (les racines sont \(1,2,3\) : \(1+4+9=14\)).
+\textbf{Solution.} Viète : \(\sigma_1=6\), \(\sigma_2=11\). Donc \(\sum x_i^2=\sigma_1^2-2\sigma_2=36-22=14\) ✓ (les racines sont \(1,2,3\) : \(1+4+9=14\)).
 
 \end{boxex}
 
@@ -379,40 +393,34 @@ Viète : \(\sigma_1=6\), \(\sigma_2=11\). Donc \(\sum x_i^2=\sigma_1^2-2\sigma_2
 
 \begin{boxex}
 
-\hypertarget{polynuxf4mes-de-tchebychev}{%
-\subsection{3Polynômes de Tchebychev}\label{polynuxf4mes-de-tchebychev}}
+\hypertarget{exercice-3.-polynuxf4mes-de-tchebychev}{%
+\subsection{Exercice 3. Polynômes de Tchebychev}\label{exercice-3.-polynuxf4mes-de-tchebychev}}
 
 Soit \(T_0=1\), \(T_1=X\), \(T_{n+1}=2XT_n-T_{n-1}\). Montrer \(T_n(\cos\theta)=\cos n\theta\), que \(T_n\) est de degré \(n\) de coefficient dominant \(2^{n-1}\) (\(n\ge1\)) et que ses racines sont \(\cos\frac{(2k+1)\pi}{2n}\), \(0\le k\lt n\).
 
-Solution
-
-\(\cos(n+1)\theta+\cos(n-1)\theta=2\cos\theta\cos n\theta\) donne la récurrence, d\textquotesingle où \(T_n(\cos\theta)=\cos n\theta\) par récurrence double. Degré et coefficient dominant : \(2X\cdot2^{n-1}X^n=2^nX^{n+1}\). Les \(n\) nombres \(\cos\frac{(2k+1)\pi}{2n}\) (angles distincts dans \(]0,\pi[\), où \(\cos\) est injectif) annulent \(T_n\) car \(\cos\frac{(2k+1)\pi}2=0\) ; avec \(\deg T_n=n\), ce sont toutes les racines ✓. Contrôle : \(T_4=8X^4-8X^2+1\).
+\textbf{Solution.} \(\cos(n+1)\theta+\cos(n-1)\theta=2\cos\theta\cos n\theta\) donne la récurrence, d\textquotesingle où \(T_n(\cos\theta)=\cos n\theta\) par récurrence double. Degré et coefficient dominant : \(2X\cdot2^{n-1}X^n=2^nX^{n+1}\). Les \(n\) nombres \(\cos\frac{(2k+1)\pi}{2n}\) (angles distincts dans \(]0,\pi[\), où \(\cos\) est injectif) annulent \(T_n\) car \(\cos\frac{(2k+1)\pi}2=0\) ; avec \(\deg T_n=n\), ce sont toutes les racines ✓. Contrôle : \(T_4=8X^4-8X^2+1\).
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{duxe9rivuxe9e-dun-polynuxf4me-uxe0-racines-ruxe9elles}{%
-\subsection{4Dérivée d\textquotesingle un polynôme à racines réelles}\label{duxe9rivuxe9e-dun-polynuxf4me-uxe0-racines-ruxe9elles}}
+\hypertarget{exercice-4.-duxe9rivuxe9e-dun-polynuxf4me-uxe0-racines-ruxe9elles}{%
+\subsection{Exercice 4. Dérivée d\textquotesingle un polynôme à racines réelles}\label{exercice-4.-duxe9rivuxe9e-dun-polynuxf4me-uxe0-racines-ruxe9elles}}
 
 Si \(P\in\mathbb R[X]\) de degré \(n\ge2\) a toutes ses racines réelles (comptées avec multiplicité), montrer qu\textquotesingle il en est de même de \(P'\).
 
-Solution
-
-Soit \(x_1\lt \dots\lt x_k\) les racines distinctes, de multiplicités \(m_i\) avec \(\sum m_i=n\). Chaque \(x_i\) est racine de \(P'\) de multiplicité \(m_i-1\) (Théorème 4). De plus, le théorème de Rolle donne une racine de \(P'\) dans chaque \(]x_i,x_{i+1}[\) : \(k-1\) racines supplémentaires, distinctes des précédentes. Au total \(\sum(m_i-1)+(k-1)=n-1=\deg P'\) : toutes les racines de \(P'\) sont réelles ✓. Contrôle : \(P=(X-1)^2(X+2)\), \(P'=3X^2-3=3(X-1)(X+1)\), racines \(1\) (double de \(P\)) et \(-1\in]-2,1[\) ✓.
+\textbf{Solution.} Soit \(x_1\lt \dots\lt x_k\) les racines distinctes, de multiplicités \(m_i\) avec \(\sum m_i=n\). Chaque \(x_i\) est racine de \(P'\) de multiplicité \(m_i-1\) (Théorème 4). De plus, le théorème de Rolle donne une racine de \(P'\) dans chaque \(]x_i,x_{i+1}[\) : \(k-1\) racines supplémentaires, distinctes des précédentes. Au total \(\sum(m_i-1)+(k-1)=n-1=\deg P'\) : toutes les racines de \(P'\) sont réelles ✓. Contrôle : \(P=(X-1)^2(X+2)\), \(P'=3X^2-3=3(X-1)(X+1)\), racines \(1\) (double de \(P\)) et \(-1\in]-2,1[\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{factorisation-sur-mathbb-r}{%
-\subsection{\texorpdfstring{5Factorisation sur \(\mathbb R\)}{5Factorisation sur \textbackslash mathbb R}}\label{factorisation-sur-mathbb-r}}
+\hypertarget{exercice-5.-factorisation-sur-mathbb-r}{%
+\subsection{\texorpdfstring{Exercice 5. Factorisation sur \(\mathbb R\)}{Exercice 5. Factorisation sur \textbackslash mathbb R}}\label{exercice-5.-factorisation-sur-mathbb-r}}
 
 Factoriser \(X^4+1\) dans \(\mathbb R[X]\).
 
-Solution
-
-\(X^4+1=(X^2+1)^2-2X^2=(X^2-\sqrt2X+1)(X^2+\sqrt2X+1)\) ✓ ; les discriminants valent \(2-4=-2\lt 0\) : facteurs irréductibles. Dans \(\mathbb C\), les racines sont \(e^{i(2k+1)\pi/4}\).
+\textbf{Solution.} \(X^4+1=(X^2+1)^2-2X^2=(X^2-\sqrt2X+1)(X^2+\sqrt2X+1)\) ✓ ; les discriminants valent \(2-4=-2\lt 0\) : facteurs irréductibles. Dans \(\mathbb C\), les racines sont \(e^{i(2k+1)\pi/4}\).
 
 \end{boxex}
 

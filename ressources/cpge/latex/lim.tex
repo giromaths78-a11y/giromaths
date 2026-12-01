@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Limites et continuité}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Limites de fonctions, caractérisation séquentielle, continuité, théorème des valeurs intermédiaires, image d'un segment, méthodes de calcul. Preuves, pièges, exercices niveau grandes prépas.}}
@@ -61,7 +61,9 @@ Soit \(f\) définie sur \(I\) et \(a\in I\) ou extrémité de \(I\) (éventuelle
 
 \begin{boxpf}
 
-\textbf{Preuve.} « ⇒ » : pour \(\varepsilon>0\), on prend \(\eta\) de la définition, puis \(N\) tel que \(|x_n-a|\le\eta\) pour \(n\ge N\). « ⇐ » par contraposée : si la définition est fausse, il existe \(\varepsilon>0\) tel que pour tout \(n\) il y a \(x_n\) avec \(|x_n-a|\le\frac1n\) et \(|f(x_n)-\ell|>\varepsilon\) ; alors \(x_n\to a\) mais \(f(x_n)\not\to\ell\). Les conséquences se déduisent des résultats sur les suites. ∎
+\textbf{Preuve.}
+
+« ⇒ » : pour \(\varepsilon>0\), on prend \(\eta\) de la définition, puis \(N\) tel que \(|x_n-a|\le\eta\) pour \(n\ge N\). « ⇐ » par contraposée : si la définition est fausse, il existe \(\varepsilon>0\) tel que pour tout \(n\) il y a \(x_n\) avec \(|x_n-a|\le\frac1n\) et \(|f(x_n)-\ell|>\varepsilon\) ; alors \(x_n\to a\) mais \(f(x_n)\not\to\ell\). Les conséquences se déduisent des résultats sur les suites. ∎
 
 \end{boxpf}
 
@@ -111,7 +113,9 @@ La continuité est stable par somme, produit, quotient (dénominateur non nul), 
 
 \begin{boxpf}
 
-\textbf{Preuve (dichotomie).} Quitte à remplacer \(f\) par \(f-y\) ou \(y-f\), on suppose \(a\lt b\), \(f(a)\le0\le f(b)\). Posons \(a_0=a\), \(b_0=b\) et, à chaque étape, \(m=\frac{a_n+b_n}2\) : si \(f(m)\le0\), \(a_{n+1}=m\), \(b_{n+1}=b_n\) ; sinon \(a_{n+1}=a_n\), \(b_{n+1}=m\). Les suites \((a_n)\) croissante et \((b_n)\) décroissante sont adjacentes (\(b_n-a_n=\frac{b-a}{2^n}\)), de limite commune \(c\) ; \(f(a_n)\le0\le f(b_n)\) et la continuité en \(c\) donnent \(f(c)\le0\le f(c)\) par passage à la limite, donc \(f(c)=0\). ∎
+\textbf{Preuve (dichotomie).}
+
+Quitte à remplacer \(f\) par \(f-y\) ou \(y-f\), on suppose \(a\lt b\), \(f(a)\le0\le f(b)\). Posons \(a_0=a\), \(b_0=b\) et, à chaque étape, \(m=\frac{a_n+b_n}2\) : si \(f(m)\le0\), \(a_{n+1}=m\), \(b_{n+1}=b_n\) ; sinon \(a_{n+1}=a_n\), \(b_{n+1}=m\). Les suites \((a_n)\) croissante et \((b_n)\) décroissante sont adjacentes (\(b_n-a_n=\frac{b-a}{2^n}\)), de limite commune \(c\) ; \(f(a_n)\le0\le f(b_n)\) et la continuité en \(c\) donnent \(f(c)\le0\le f(c)\) par passage à la limite, donc \(f(c)=0\). ∎
 
 \end{boxpf}
 
@@ -123,7 +127,9 @@ La continuité est stable par somme, produit, quotient (dénominateur non nul), 
 
 \begin{boxpf}
 
-\textbf{Preuve.} \emph{Bornée :} sinon il existe \(x_n\) avec \(|f(x_n)|\ge n\) ; par Bolzano-Weierstrass une extraite \(x_{\varphi(n)}\to c\in[a,b]\), et la continuité donne \(f(x_{\varphi(n)})\to f(c)\), ce qui contredit \(|f(x_{\varphi(n)})|\ge\varphi(n)\to\infty\). \emph{Atteint :} soit \(M=\sup f\) ; il existe \(x_n\) avec \(f(x_n)\to M\) ; une extraite converge vers \(c\in[a,b]\) et \(f(c)=M\). De même pour \(\inf\). ∎
+\textbf{Preuve.}
+
+\emph{Bornée :} sinon il existe \(x_n\) avec \(|f(x_n)|\ge n\) ; par Bolzano-Weierstrass une extraite \(x_{\varphi(n)}\to c\in[a,b]\), et la continuité donne \(f(x_{\varphi(n)})\to f(c)\), ce qui contredit \(|f(x_{\varphi(n)})|\ge\varphi(n)\to\infty\). \emph{Atteint :} soit \(M=\sup f\) ; il existe \(x_n\) avec \(f(x_n)\to M\) ; une extraite converge vers \(c\in[a,b]\) et \(f(c)=M\). De même pour \(\inf\). ∎
 
 \end{boxpf}
 
@@ -280,27 +286,23 @@ La continuité est stable par somme, produit, quotient (dénominateur non nul), 
 
 \begin{boxex}
 
-\hypertarget{limites}{%
-\subsection{1Limites}\label{limites}}
+\hypertarget{exercice-1.-limites}{%
+\subsection{Exercice 1. Limites}\label{exercice-1.-limites}}
 
 Calculer \(\lim_{x\to0}\frac{1-\cos x}{x^2}\) et \(\lim_{x\to+\infty}\big(\sqrt{x^2+x}-x\big)\).
 
-Solution
-
-\(1-\cos x=2\sin^2\frac x2\), donc \(\frac{1-\cos x}{x^2}=\frac12\Big(\frac{\sin(x/2)}{x/2}\Big)^2\to\frac12\). Ensuite \(\sqrt{x^2+x}-x=\frac x{\sqrt{x^2+x}+x}=\frac1{\sqrt{1+1/x}+1}\to\frac12\) ✓.
+\textbf{Solution.} \(1-\cos x=2\sin^2\frac x2\), donc \(\frac{1-\cos x}{x^2}=\frac12\Big(\frac{\sin(x/2)}{x/2}\Big)^2\to\frac12\). Ensuite \(\sqrt{x^2+x}-x=\frac x{\sqrt{x^2+x}+x}=\frac1{\sqrt{1+1/x}+1}\to\frac12\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{existence-dune-solution}{%
-\subsection{2Existence d\textquotesingle une solution}\label{existence-dune-solution}}
+\hypertarget{exercice-2.-existence-dune-solution}{%
+\subsection{Exercice 2. Existence d\textquotesingle une solution}\label{exercice-2.-existence-dune-solution}}
 
 Montrer que \(\cos x=x\) a une unique solution dans \([0,1]\).
 
-Solution
-
-\(g(x)=\cos x-x\) est continue, \(g(0)=1>0\), \(g(1)=\cos1-1\lt 0\) : le TVI donne une racine ; \(g'(x)=-\sin x-1\lt 0\) sur \([0,1]\) (\(\sin x\ge0\)) : \(g\) strictement décroissante, la racine est unique (\(\approx0{,}739\)) ✓.
+\textbf{Solution.} \(g(x)=\cos x-x\) est continue, \(g(0)=1>0\), \(g(1)=\cos1-1\lt 0\) : le TVI donne une racine ; \(g'(x)=-\sin x-1\lt 0\) sur \([0,1]\) (\(\sin x\ge0\)) : \(g\) strictement décroissante, la racine est unique (\(\approx0{,}739\)) ✓.
 
 \end{boxex}
 
@@ -309,40 +311,34 @@ Solution
 
 \begin{boxex}
 
-\hypertarget{point-fixe}{%
-\subsection{3Point fixe}\label{point-fixe}}
+\hypertarget{exercice-3.-point-fixe}{%
+\subsection{Exercice 3. Point fixe}\label{exercice-3.-point-fixe}}
 
 Soit \(f:[0,1]\to[0,1]\) continue. Montrer que \(f\) a un point fixe.
 
-Solution
-
-\(g(x)=f(x)-x\) est continue, \(g(0)=f(0)\ge0\) et \(g(1)=f(1)-1\le0\) : par le TVI, \(g\) s\textquotesingle annule ✓.
+\textbf{Solution.} \(g(x)=f(x)-x\) est continue, \(g(0)=f(0)\ge0\) et \(g(1)=f(1)-1\le0\) : par le TVI, \(g\) s\textquotesingle annule ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{corde-universelle}{%
-\subsection{4Corde universelle}\label{corde-universelle}}
+\hypertarget{exercice-4.-corde-universelle}{%
+\subsection{Exercice 4. Corde universelle}\label{exercice-4.-corde-universelle}}
 
 Soit \(f:[0,1]\to\mathbb R\) continue avec \(f(0)=f(1)\). Montrer qu\textquotesingle il existe \(x\in[0,\frac12]\) tel que \(f(x+\frac12)=f(x)\).
 
-Solution
-
-\(g(x)=f(x+\frac12)-f(x)\) est continue sur \([0,\frac12]\) ; \(g(0)=f(\frac12)-f(0)\) et \(g(\frac12)=f(1)-f(\frac12)=f(0)-f(\frac12)=-g(0)\) : \(g(0)\) et \(g(\frac12)\) sont de signes opposés, et le TVI donne un zéro ✓.
+\textbf{Solution.} \(g(x)=f(x+\frac12)-f(x)\) est continue sur \([0,\frac12]\) ; \(g(0)=f(\frac12)-f(0)\) et \(g(\frac12)=f(1)-f(\frac12)=f(0)-f(\frac12)=-g(0)\) : \(g(0)\) et \(g(\frac12)\) sont de signes opposés, et le TVI donne un zéro ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{uxe9quation-fonctionnelle-de-cauchy}{%
-\subsection{5Équation fonctionnelle de Cauchy}\label{uxe9quation-fonctionnelle-de-cauchy}}
+\hypertarget{exercice-5.-uxe9quation-fonctionnelle-de-cauchy}{%
+\subsection{Exercice 5. Équation fonctionnelle de Cauchy}\label{exercice-5.-uxe9quation-fonctionnelle-de-cauchy}}
 
 Soit \(f:\mathbb R\to\mathbb R\) continue avec \(f(x+y)=f(x)+f(y)\). Montrer que \(f(x)=xf(1)\).
 
-Solution
-
-\(f(0)=2f(0)\) donc \(f(0)=0\) ; par récurrence \(f(nx)=nf(x)\) pour \(n\in\mathbb N\), et \(f(-x)=-f(x)\) : cela vaut pour \(n\in\mathbb Z\). Pour \(x=\frac pq\) : \(qf(\frac pq)=f(p)=pf(1)\), donc \(f(\frac pq)=\frac pq f(1)\). Pour \(x\in\mathbb R\), on prend des rationnels \(r_n\to x\) ; la continuité donne \(f(x)=\lim f(r_n)=\lim r_nf(1)=xf(1)\) ✓.
+\textbf{Solution.} \(f(0)=2f(0)\) donc \(f(0)=0\) ; par récurrence \(f(nx)=nf(x)\) pour \(n\in\mathbb N\), et \(f(-x)=-f(x)\) : cela vaut pour \(n\in\mathbb Z\). Pour \(x=\frac pq\) : \(qf(\frac pq)=f(p)=pf(1)\), donc \(f(\frac pq)=\frac pq f(1)\). Pour \(x\in\mathbb R\), on prend des rationnels \(r_n\to x\) ; la continuité donne \(f(x)=\lim f(r_n)=\lim r_nf(1)=xf(1)\) ✓.
 
 \end{boxex}
 

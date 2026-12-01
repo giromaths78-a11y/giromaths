@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Équations différentielles linéaires}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Ordre 1 (variation de la constante), ordre 2 à coefficients constants, second membres exponentielle-polynôme et trigonométriques, Cauchy, recollement. Preuves, 10 méthodes, pièges, exercices niveau grandes prépas.}}
@@ -59,7 +59,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} Multiplions \((E)\) par \(e^{A}\) (jamais nul) : \(y'+ay=b\iff(ye^{A})'=be^{A}\) (car \((ye^A)'=(y'+ay)e^A\)). Donc \(ye^A=\int be^A+C\) : \(y=e^{-A}\big(C+\int be^A\big)\). Avec \(b=0\) on obtient (i). Si \(y_p\) est solution, \(y-y_p\) vérifie \((H)\) et réciproquement, d\textquotesingle où (ii). Pour (iii) : \(y(x_0)=y_0\) fixe la constante \(C=e^{A(x_0)}\big(y_0-y_p(x_0)\big)\) de façon unique. ∎
+\textbf{Preuve.}
+
+Multiplions \((E)\) par \(e^{A}\) (jamais nul) : \(y'+ay=b\iff(ye^{A})'=be^{A}\) (car \((ye^A)'=(y'+ay)e^A\)). Donc \(ye^A=\int be^A+C\) : \(y=e^{-A}\big(C+\int be^A\big)\). Avec \(b=0\) on obtient (i). Si \(y_p\) est solution, \(y-y_p\) vérifie \((H)\) et réciproquement, d\textquotesingle où (ii). Pour (iii) : \(y(x_0)=y_0\) fixe la constante \(C=e^{A(x_0)}\big(y_0-y_p(x_0)\big)\) de façon unique. ∎
 
 \end{boxpf}
 
@@ -102,7 +104,9 @@ avec \(\lambda,\mu\in\mathbb K\) \textbf{quelconques}. \textbf{Cauchy} : pour \(
 
 \begin{boxpf}
 
-\textbf{Preuve.} Sur \(\mathbb C\), \(\chi=(r-r_1)(r-r_2)\) et \(y''+ay'+by=0\iff z'-r_1z=0\) avec \(z=y'-r_2y\) (on développe : \(z'-r_1z=y''-(r_1+r_2)y'+r_1r_2y\)). Ainsi \(z=Ce^{r_1x}\) et \(y'-r_2y=Ce^{r_1x}\). Si \(r_1\ne r_2\) : une solution particulière est \(\frac C{r_1-r_2}e^{r_1x}\), donc \(y=\frac C{r_1-r_2}e^{r_1x}+\mu e^{r_2x}\). Si \(r_1=r_2=r\) : \((ye^{-rx})'=C\), d\textquotesingle où \(y=(Cx+\mu)e^{rx}\). Cas réel avec \(\Delta\lt 0\) : les solutions réelles sont les parties réelles des solutions complexes \(\lambda_1e^{(\alpha+i\beta)x}+\mu_1e^{(\alpha-i\beta)x}\), c\textquotesingle est-à-dire \(e^{\alpha x}(\lambda\cos\beta x+\mu\sin\beta x)\) (avec \(\lambda=\lambda_1+\mu_1\), \(\mu=i(\lambda_1-\mu_1)\), réels si \(\mu_1=\bar\lambda_1\)). Cauchy : le système \(y(x_0)=y_0\), \(y'(x_0)=y_1\) en \((\lambda,\mu)\) est de déterminant non nul (\(e^{(r_1+r_2)x_0}(r_2-r_1)\) dans le premier cas, \(e^{2rx_0}\) dans le deuxième, \(\beta e^{2\alpha x_0}\) dans le troisième). ∎
+\textbf{Preuve.}
+
+Sur \(\mathbb C\), \(\chi=(r-r_1)(r-r_2)\) et \(y''+ay'+by=0\iff z'-r_1z=0\) avec \(z=y'-r_2y\) (on développe : \(z'-r_1z=y''-(r_1+r_2)y'+r_1r_2y\)). Ainsi \(z=Ce^{r_1x}\) et \(y'-r_2y=Ce^{r_1x}\). Si \(r_1\ne r_2\) : une solution particulière est \(\frac C{r_1-r_2}e^{r_1x}\), donc \(y=\frac C{r_1-r_2}e^{r_1x}+\mu e^{r_2x}\). Si \(r_1=r_2=r\) : \((ye^{-rx})'=C\), d\textquotesingle où \(y=(Cx+\mu)e^{rx}\). Cas réel avec \(\Delta\lt 0\) : les solutions réelles sont les parties réelles des solutions complexes \(\lambda_1e^{(\alpha+i\beta)x}+\mu_1e^{(\alpha-i\beta)x}\), c\textquotesingle est-à-dire \(e^{\alpha x}(\lambda\cos\beta x+\mu\sin\beta x)\) (avec \(\lambda=\lambda_1+\mu_1\), \(\mu=i(\lambda_1-\mu_1)\), réels si \(\mu_1=\bar\lambda_1\)). Cauchy : le système \(y(x_0)=y_0\), \(y'(x_0)=y_1\) en \((\lambda,\mu)\) est de déterminant non nul (\(e^{(r_1+r_2)x_0}(r_2-r_1)\) dans le premier cas, \(e^{2rx_0}\) dans le deuxième, \(\beta e^{2\alpha x_0}\) dans le troisième). ∎
 
 \end{boxpf}
 
@@ -123,7 +127,11 @@ avec \(\lambda,\mu\in\mathbb K\) \textbf{quelconques}. \textbf{Cauchy} : pour \(
 
 \begin{boxpf}
 
-\textbf{Preuve.} L\textquotesingle opérateur \(L:y\mapsto y''+ay'+by\) est linéaire : \(L(y)=f\) et \(L(y_p)=f\) donnent \(L(y-y_p)=0\) et réciproquement ; la superposition est la linéarité. Si \(a,b\) sont réels, \(L(\operatorname{Re}y)=\operatorname{Re}L(y)\). ∎
+\textbf{Preuve.}
+
+L\textquotesingle opérateur \(L:y\mapsto y''+ay'+by\) est linéaire : \(L(y)=f\) et \(L(y_p)=f\) donnent \(L(y-y_p)=0\) et réciproquement ; la superposition est la linéarité.
+
+Si \(a,b\) sont réels, \(L(\operatorname{Re}y)=\operatorname{Re}L(y)\). ∎
 
 \end{boxpf}
 
@@ -135,7 +143,9 @@ avec \(\lambda,\mu\in\mathbb K\) \textbf{quelconques}. \textbf{Cauchy} : pour \(
 
 \begin{boxpf}
 
-\textbf{Preuve.} Pour \(y=e^{\lambda x}Q\), \(L(y)=e^{\lambda x}\big(Q''+(2\lambda+a)Q'+\chi(\lambda)Q\big)\). Si \(\chi(\lambda)\ne0\) (\(m=0\)), l\textquotesingle application \(Q\mapsto Q''+(2\lambda+a)Q'+\chi(\lambda)Q\) est \textbf{triangulaire de diagonale \(\chi(\lambda)\ne0\)} sur \(\mathbb K_d[X]\), donc bijective : on trouve \(Q\) avec \(\deg Q=d\). Si \(\chi(\lambda)=0\) et \(\chi'(\lambda)=2\lambda+a\ne0\) (\(m=1\)) : on cherche \(Q\) avec \(Q'=R\) ; l\textquotesingle équation devient \(R'+(2\lambda+a)R=P\), bijective sur \(\mathbb K_d[X]\) (diagonale \(2\lambda+a\ne0\)), donc \(Q\) de degré \(d+1\). Si \(\chi(\lambda)=\chi'(\lambda)=0\) (\(m=2\)) : \(Q''=P\) et \(Q\) est une double primitive de degré \(d+2\). ∎
+\textbf{Preuve.}
+
+Pour \(y=e^{\lambda x}Q\), \(L(y)=e^{\lambda x}\big(Q''+(2\lambda+a)Q'+\chi(\lambda)Q\big)\). Si \(\chi(\lambda)\ne0\) (\(m=0\)), l\textquotesingle application \(Q\mapsto Q''+(2\lambda+a)Q'+\chi(\lambda)Q\) est \textbf{triangulaire de diagonale \(\chi(\lambda)\ne0\)} sur \(\mathbb K_d[X]\), donc bijective : on trouve \(Q\) avec \(\deg Q=d\). Si \(\chi(\lambda)=0\) et \(\chi'(\lambda)=2\lambda+a\ne0\) (\(m=1\)) : on cherche \(Q\) avec \(Q'=R\) ; l\textquotesingle équation devient \(R'+(2\lambda+a)R=P\), bijective sur \(\mathbb K_d[X]\) (diagonale \(2\lambda+a\ne0\)), donc \(Q\) de degré \(d+1\). Si \(\chi(\lambda)=\chi'(\lambda)=0\) (\(m=2\)) : \(Q''=P\) et \(Q\) est une double primitive de degré \(d+2\). ∎
 
 \end{boxpf}
 
@@ -375,53 +385,45 @@ coefficient qui s\textquotesingle annule en \(0\) & recollement (Méthode 7) \\
 
 \begin{boxex}
 
-\hypertarget{variation-de-la-constante-avec-frac11x2}{%
-\subsection{\texorpdfstring{1Variation de la constante avec \(\frac1{1+x^2}\)}{1Variation de la constante avec \textbackslash frac1\{1+x\^{}2\}}}\label{variation-de-la-constante-avec-frac11x2}}
+\hypertarget{exercice-1.-variation-de-la-constante-avec-frac11x2}{%
+\subsection{\texorpdfstring{Exercice 1. Variation de la constante avec \(\frac1{1+x^2}\)}{Exercice 1. Variation de la constante avec \textbackslash frac1\{1+x\^{}2\}}}\label{exercice-1.-variation-de-la-constante-avec-frac11x2}}
 
 Résoudre \(y'+xy=x\) sur \(\mathbb R\).
 
-Solution
-
-\(y=1\) est solution particulière (évidente), \(y_h=e^{-x^2/2}\) : \(y=1+Ce^{-x^2/2}\). Contrôle : \(y'+xy=-Cxe^{-x^2/2}+x+Cxe^{-x^2/2}=x\) ✓.
+\textbf{Solution.} \(y=1\) est solution particulière (évidente), \(y_h=e^{-x^2/2}\) : \(y=1+Ce^{-x^2/2}\). Contrôle : \(y'+xy=-Cxe^{-x^2/2}+x+Cxe^{-x^2/2}=x\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{ruxe9sonance-dordre-1}{%
-\subsection{2Résonance d\textquotesingle ordre 1}\label{ruxe9sonance-dordre-1}}
+\hypertarget{exercice-2.-ruxe9sonance-dordre-1}{%
+\subsection{Exercice 2. Résonance d\textquotesingle ordre 1}\label{exercice-2.-ruxe9sonance-dordre-1}}
 
 Résoudre \(y'-y=xe^x\).
 
-Solution
-
-\(\lambda=1\) racine de \(r-1\), \(m=1\) et \(d=1\) : \(y_p=x(ax+b)e^x\) ; ici \(y_p=\frac{x^2}2e^x\) convient car \(y_p'-y_p=\big(x+\frac{x^2}2-\frac{x^2}2\big)e^x=xe^x\) ✓. Solutions \(y=\big(\frac{x^2}2+C\big)e^x\).
+\textbf{Solution.} \(\lambda=1\) racine de \(r-1\), \(m=1\) et \(d=1\) : \(y_p=x(ax+b)e^x\) ; ici \(y_p=\frac{x^2}2e^x\) convient car \(y_p'-y_p=\big(x+\frac{x^2}2-\frac{x^2}2\big)e^x=xe^x\) ✓. Solutions \(y=\big(\frac{x^2}2+C\big)e^x\).
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{ruxe9sonance-et-amplitude-croissante}{%
-\subsection{3Résonance et amplitude croissante}\label{ruxe9sonance-et-amplitude-croissante}}
+\hypertarget{exercice-3.-ruxe9sonance-et-amplitude-croissante}{%
+\subsection{Exercice 3. Résonance et amplitude croissante}\label{exercice-3.-ruxe9sonance-et-amplitude-croissante}}
 
 Résoudre \(y''+4y=\cos2x\) et montrer qu\textquotesingle aucune solution n\textquotesingle est bornée.
 
-Solution
-
-\(\chi=r^2+4\), \(\pm2i\) racines : résonance. \(y_c=\frac{xe^{2ix}}{\chi'(2i)}=\frac{xe^{2ix}}{4i}\), \(y_p=\operatorname{Re}y_c=\frac x4\sin2x\). Solutions \(\lambda\cos2x+\mu\sin2x+\frac x4\sin2x\). En \(x_k=\frac\pi4+k\pi\) : \(\cos2x_k=0\), \(\sin2x_k=1\), donc \(y(x_k)=\mu+\frac{x_k}4\to+\infty\) : aucune solution n\textquotesingle est bornée. Contrôle de \(y_p\) : \(y_p''+4y_p=\cos2x\) ✓ (sympy).
+\textbf{Solution.} \(\chi=r^2+4\), \(\pm2i\) racines : résonance. \(y_c=\frac{xe^{2ix}}{\chi'(2i)}=\frac{xe^{2ix}}{4i}\), \(y_p=\operatorname{Re}y_c=\frac x4\sin2x\). Solutions \(\lambda\cos2x+\mu\sin2x+\frac x4\sin2x\). En \(x_k=\frac\pi4+k\pi\) : \(\cos2x_k=0\), \(\sin2x_k=1\), donc \(y(x_k)=\mu+\frac{x_k}4\to+\infty\) : aucune solution n\textquotesingle est bornée. Contrôle de \(y_p\) : \(y_p''+4y_p=\cos2x\) ✓ (sympy).
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{uxe9quation-intuxe9grale}{%
-\subsection{4Équation intégrale ★★}\label{uxe9quation-intuxe9grale}}
+\hypertarget{exercice-4.-uxe9quation-intuxe9grale}{%
+\subsection{Exercice 4. Équation intégrale ★★}\label{exercice-4.-uxe9quation-intuxe9grale}}
 
 Trouver les fonctions continues \(f\) telles que \(f(x)=1+\int_0^x(x-t)f(t)\,dt\).
 
-Solution
-
-Méthode 10 : \(f\) est de classe \(\mathcal C^2\) avec \(f''=f\), \(f(0)=1\), \(f'(0)=0\), donc \(f=\cosh\). Réciproque : \(\int_0^x(x-t)\cosh t\,dt=\big[(x-t)\sinh t\big]_0^x+\int_0^x\sinh t\,dt=\cosh x-1\) ✓.
+\textbf{Solution.} Méthode 10 : \(f\) est de classe \(\mathcal C^2\) avec \(f''=f\), \(f(0)=1\), \(f'(0)=0\), donc \(f=\cosh\). Réciproque : \(\int_0^x(x-t)\cosh t\,dt=\big[(x-t)\sinh t\big]_0^x+\int_0^x\sinh t\,dt=\cosh x-1\) ✓.
 
 \end{boxex}
 
@@ -430,40 +432,34 @@ Méthode 10 : \(f\) est de classe \(\mathcal C^2\) avec \(f''=f\), \(f(0)=1\), \
 
 \begin{boxex}
 
-\hypertarget{limite-des-solutions}{%
-\subsection{5Limite des solutions}\label{limite-des-solutions}}
+\hypertarget{exercice-5.-limite-des-solutions}{%
+\subsection{Exercice 5. Limite des solutions}\label{exercice-5.-limite-des-solutions}}
 
 Soit \(a>0\) et \(b\) continue sur \([0,+\infty[\) avec \(b(x)\to\ell\). Montrer que toute solution de \(y'+ay=b\) tend vers \(\frac\ell a\) en \(+\infty\).
 
-Solution
-
-\(y(x)=e^{-ax}\big(y(0)+\int_0^xe^{at}b(t)\,dt\big)\). Soit \(\varepsilon>0\) et \(T\) tel que \(|b(t)-\ell|\le\varepsilon\) pour \(t\ge T\). Alors pour \(x\ge T\) : \(y(x)-\frac\ell a=e^{-ax}\Big(y(0)-\frac\ell a+\int_0^Te^{at}(b(t)-\ell)\,dt\Big)+\int_T^xae^{-a(x-t)}\frac{b(t)-\ell}a\,dt\). Le premier terme tend vers \(0\) (constante \(\times e^{-ax}\)) et le second est majoré par \(\frac\varepsilon a\int_T^xae^{-a(x-t)}dt\le\frac\varepsilon a\). Donc \(\limsup|y-\frac\ell a|\le\frac\varepsilon a\) pour tout \(\varepsilon\) ✓. Contrôle numérique : \(b=1+\frac1{1+t}\), \(a=1\), \(y(0)=0\) : \(y(30)\approx1{,}03\to1\) ✓.
+\textbf{Solution.} \(y(x)=e^{-ax}\big(y(0)+\int_0^xe^{at}b(t)\,dt\big)\). Soit \(\varepsilon>0\) et \(T\) tel que \(|b(t)-\ell|\le\varepsilon\) pour \(t\ge T\). Alors pour \(x\ge T\) : \(y(x)-\frac\ell a=e^{-ax}\Big(y(0)-\frac\ell a+\int_0^Te^{at}(b(t)-\ell)\,dt\Big)+\int_T^xae^{-a(x-t)}\frac{b(t)-\ell}a\,dt\). Le premier terme tend vers \(0\) (constante \(\times e^{-ax}\)) et le second est majoré par \(\frac\varepsilon a\int_T^xae^{-a(x-t)}dt\le\frac\varepsilon a\). Donc \(\limsup|y-\frac\ell a|\le\frac\varepsilon a\) pour tout \(\varepsilon\) ✓. Contrôle numérique : \(b=1+\frac1{1+t}\), \(a=1\), \(y(0)=0\) : \(y(30)\approx1{,}03\to1\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{ruxe9sonance-complexe}{%
-\subsection{6Résonance complexe}\label{ruxe9sonance-complexe}}
+\hypertarget{exercice-6.-ruxe9sonance-complexe}{%
+\subsection{Exercice 6. Résonance complexe}\label{exercice-6.-ruxe9sonance-complexe}}
 
 Résoudre \(y''-2y'+5y=e^x\cos2x\).
 
-Solution
-
-\(\chi=r^2-2r+5\) a pour racines \(1\pm2i\). Le second membre est \(\operatorname{Re}\,e^{(1+2i)x}\) ; \(\lambda=1+2i\) est racine simple, \(\chi'(\lambda)=2\lambda-2=4i\). Donc \(y_c=\frac{xe^{(1+2i)x}}{4i}\) et \(y_p=\operatorname{Re}y_c=\frac x4e^x\sin2x\). Solutions : \(e^x\big(\lambda\cos2x+\mu\sin2x+\frac x4\sin2x\big)\). Contrôle : sympy confirme \(L(y_p)=e^x\cos2x\) ✓.
+\textbf{Solution.} \(\chi=r^2-2r+5\) a pour racines \(1\pm2i\). Le second membre est \(\operatorname{Re}\,e^{(1+2i)x}\) ; \(\lambda=1+2i\) est racine simple, \(\chi'(\lambda)=2\lambda-2=4i\). Donc \(y_c=\frac{xe^{(1+2i)x}}{4i}\) et \(y_p=\operatorname{Re}y_c=\frac x4e^x\sin2x\). Solutions : \(e^x\big(\lambda\cos2x+\mu\sin2x+\frac x4\sin2x\big)\). Contrôle : sympy confirme \(L(y_p)=e^x\cos2x\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{un-recollement-non-trivial}{%
-\subsection{7Un recollement non trivial}\label{un-recollement-non-trivial}}
+\hypertarget{exercice-7.-un-recollement-non-trivial}{%
+\subsection{Exercice 7. Un recollement non trivial}\label{exercice-7.-un-recollement-non-trivial}}
 
 Déterminer les fonctions \(y\) de classe \(\mathcal C^1\) sur \(\mathbb R\) telles que \(x^2y'=y\).
 
-Solution
-
-Sur \(]0,+\infty[\) : \(y'=\frac y{x^2}\), \(y=Ae^{-1/x}\). Sur \(]-\infty,0[\) : \(y=Be^{-1/x}\). Continuité en \(0\) : quand \(x\to0^-\), \(-\frac1x\to+\infty\) donc \(e^{-1/x}\to+\infty\) : il faut \(B=0\) ; quand \(x\to0^+\), \(e^{-1/x}\to0\) et \(y(0)=0\). Dérivabilité en \(0^+\) : \(\frac{Ae^{-1/x}}x\to0\) ; en \(0^-\) : dérivée nulle ; l\textquotesingle équation en \(0\) donne \(0=0\). Les solutions sont donc \(y=Ae^{-1/x}\) pour \(x>0\) et \(y=0\) pour \(x\le0\) (\(A\in\mathbb R\)) : dimension \(1\) sur \(\mathbb R\) alors qu\textquotesingle il y a deux constantes en dehors de \(0\). Elles sont de classe \(\mathcal C^1\) : \(y'(x)=\frac{A}{x^2}e^{-1/x}\to0\) en \(0^+\) ✓.
+\textbf{Solution.} Sur \(]0,+\infty[\) : \(y'=\frac y{x^2}\), \(y=Ae^{-1/x}\). Sur \(]-\infty,0[\) : \(y=Be^{-1/x}\). Continuité en \(0\) : quand \(x\to0^-\), \(-\frac1x\to+\infty\) donc \(e^{-1/x}\to+\infty\) : il faut \(B=0\) ; quand \(x\to0^+\), \(e^{-1/x}\to0\) et \(y(0)=0\). Dérivabilité en \(0^+\) : \(\frac{Ae^{-1/x}}x\to0\) ; en \(0^-\) : dérivée nulle ; l\textquotesingle équation en \(0\) donne \(0=0\). Les solutions sont donc \(y=Ae^{-1/x}\) pour \(x>0\) et \(y=0\) pour \(x\le0\) (\(A\in\mathbb R\)) : dimension \(1\) sur \(\mathbb R\) alors qu\textquotesingle il y a deux constantes en dehors de \(0\). Elles sont de classe \(\mathcal C^1\) : \(y'(x)=\frac{A}{x^2}e^{-1/x}\to0\) en \(0^+\) ✓.
 
 \end{boxex}
 

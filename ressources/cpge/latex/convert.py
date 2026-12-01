@@ -3,11 +3,13 @@
 Usage : python3 convert.py [id ...]  (sources .tex gardées ; PDF copiés dans ressources/cpge/pdf/)"""
 import os, re, subprocess, sys, shutil, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, SRC); import prepa
+sys.path.insert(0, SRC); import prepa, prepa_patch
 PDF = os.path.join(SRC, 'ressources', 'cpge', 'pdf'); os.makedirs(PDF, exist_ok=True)
 mathlt = lambda h: re.sub(r'\$\$.*?\$\$|\$[^$]*\$', lambda m: m.group(0).replace('<', '\\lt '), h, flags=re.S)
 def nettoie(h):
     h = mathlt(h)
+    h = re.sub(r'<h3><span>(\d+)</span>', r'<h3>Exercice \1. ', h)
+    h = re.sub(r'<details><summary>Solution</summary><div>(.*?)</div></details>', r'<p><b>Solution.</b> \1</p>', h, flags=re.S)
     h = re.sub(r'<details class="pf"><summary>(.*?)</summary>', r'<div class="pf"><b>\1.</b> ', h)
     return h.replace('</details>', '</div>')
 def tex(m):
