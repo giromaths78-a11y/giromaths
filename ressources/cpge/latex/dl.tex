@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Développements limités et équivalents}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Négligeabilité, équivalents, Taylor-Young, DL usuels, opérations, applications (limites, tangente, asymptotes). Preuves, 10 méthodes, pièges, exercices niveau grandes prépas.}}
@@ -59,7 +59,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} (ii) \(\frac{fh}{gk}=\frac fg\cdot\frac hk\to1\) et de même pour le quotient ; \(\big(\frac fg\big)^\alpha\to1\) par continuité de \(t\mapsto t^\alpha\) en \(1\). (iii) \(f=\frac fg\cdot g\to1\cdot\ell\). (v) \(\frac{f+g}g=\frac fg+1\to1\). ∎
+\textbf{Preuve.}
+
+(ii) \(\frac{fh}{gk}=\frac fg\cdot\frac hk\to1\) et de même pour le quotient ; \(\big(\frac fg\big)^\alpha\to1\) par continuité de \(t\mapsto t^\alpha\) en \(1\). (iii) \(f=\frac fg\cdot g\to1\cdot\ell\). (v) \(\frac{f+g}g=\frac fg+1\to1\). ∎
 
 \end{boxpf}
 
@@ -86,7 +88,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} Soit \(\varepsilon>0\) : pour \(|x|\le\eta\), \(|\varphi'(t)|\le\varepsilon|t|^{n-1}\le\varepsilon|x|^{n-1}\) sur \([0,x]\). L\textquotesingle inégalité des accroissements finis donne \(|\varphi(x)|\le\varepsilon|x|^{n-1}\cdot|x|=\varepsilon|x|^n\). ∎
+\textbf{Preuve.}
+
+Soit \(\varepsilon>0\) : pour \(|x|\le\eta\), \(|\varphi'(t)|\le\varepsilon|t|^{n-1}\le\varepsilon|x|^{n-1}\) sur \([0,x]\). L\textquotesingle inégalité des accroissements finis donne \(|\varphi(x)|\le\varepsilon|x|^{n-1}\cdot|x|=\varepsilon|x|^n\). ∎
 
 \end{boxpf}
 
@@ -98,7 +102,11 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} Récurrence sur \(n\). Pour \(n=1\) c\textquotesingle est la définition du nombre dérivé. Soit \(n\ge2\) ; si c\textquotesingle est vrai à l\textquotesingle ordre \(n-1\) pour toute fonction \(n-1\) fois dérivable en \(0\), on l\textquotesingle applique à \(f'\) (dérivable au voisinage de \(0\)) : \(f'(x)=\sum_{k=0}^{n-1}\frac{f^{(k+1)}(0)}{k!}x^k+o(x^{n-1})\). Posons \(\varphi(x)=f(x)-\sum_{k=0}^n\frac{f^{(k)}(0)}{k!}x^k\) ; on a \(\varphi(0)=0\) et \(\varphi'(x)=f'(x)-\sum_{k=0}^{n-1}\frac{f^{(k+1)}(0)}{k!}x^k=o(x^{n-1})\). Le Lemme 3 donne \(\varphi=o(x^n)\). Unicité : soit \(c_k=a_k-b_k\) ; si \(c_m\) est le premier coefficient non nul, \(\sum_{k\ge m}c_kx^k=o(x^n)\) implique en divisant par \(x^m\) et en faisant \(x\to0\) que \(c_m=0\), contradiction. ∎
+\textbf{Preuve.}
+
+Récurrence sur \(n\). Pour \(n=1\) c\textquotesingle est la définition du nombre dérivé.
+
+Soit \(n\ge2\) ; si c\textquotesingle est vrai à l\textquotesingle ordre \(n-1\) pour toute fonction \(n-1\) fois dérivable en \(0\), on l\textquotesingle applique à \(f'\) (dérivable au voisinage de \(0\)) : \(f'(x)=\sum_{k=0}^{n-1}\frac{f^{(k+1)}(0)}{k!}x^k+o(x^{n-1})\). Posons \(\varphi(x)=f(x)-\sum_{k=0}^n\frac{f^{(k)}(0)}{k!}x^k\) ; on a \(\varphi(0)=0\) et \(\varphi'(x)=f'(x)-\sum_{k=0}^{n-1}\frac{f^{(k+1)}(0)}{k!}x^k=o(x^{n-1})\). Le Lemme 3 donne \(\varphi=o(x^n)\). Unicité : soit \(c_k=a_k-b_k\) ; si \(c_m\) est le premier coefficient non nul, \(\sum_{k\ge m}c_kx^k=o(x^n)\) implique en divisant par \(x^m\) et en faisant \(x\to0\) que \(c_m=0\), contradiction. ∎
 
 \end{boxpf}
 
@@ -129,7 +137,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve (esquisse exigible).} Pour \(e^x,\sin,\cos,\operatorname{ch},\operatorname{sh}\) : Taylor-Young, car les dérivées successives en \(0\) sont connues (\(e^x\) : toutes \(1\) ; \(\sin^{(k)}(0)=\sin\frac{k\pi}2\)). Pour \((1+x)^\alpha\) : \(f^{(k)}(0)=\alpha(\alpha-1)\cdots(\alpha-k+1)\). Pour \(\frac1{1-x}\) : \(\frac1{1-x}=\sum_{k\le n}x^k+\frac{x^{n+1}}{1-x}\) et le reste est \(o(x^n)\). Pour \(\ln(1+x)\) et \(\arctan\) : on \textbf{intègre} le DL de la dérivée (\(\frac1{1+x}\), \(\frac1{1+x^2}\)), ce qui est licite car une primitive d\textquotesingle un \(o(x^n)\) est un \(o(x^{n+1})\) (Lemme 3). ∎
+\textbf{Preuve (esquisse exigible).}
+
+Pour \(e^x,\sin,\cos,\operatorname{ch},\operatorname{sh}\) : Taylor-Young, car les dérivées successives en \(0\) sont connues (\(e^x\) : toutes \(1\) ; \(\sin^{(k)}(0)=\sin\frac{k\pi}2\)). Pour \((1+x)^\alpha\) : \(f^{(k)}(0)=\alpha(\alpha-1)\cdots(\alpha-k+1)\). Pour \(\frac1{1-x}\) : \(\frac1{1-x}=\sum_{k\le n}x^k+\frac{x^{n+1}}{1-x}\) et le reste est \(o(x^n)\). Pour \(\ln(1+x)\) et \(\arctan\) : on \textbf{intègre} le DL de la dérivée (\(\frac1{1+x}\), \(\frac1{1+x^2}\)), ce qui est licite car une primitive d\textquotesingle un \(o(x^n)\) est un \(o(x^{n+1})\) (Lemme 3). ∎
 
 \end{boxpf}
 
@@ -141,7 +151,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} (ii) Le produit de deux DL donne un polynôme de degré \(2n\) ; les termes de degré \(>n\) sont des \(o(x^n)\), les restes aussi (\(o(x^n)\cdot O(1)\)). (iii) Écrire \(f(u)=\sum a_ku^k+o(u^n)\) avec \(u=O(x)\) car \(u(0)=0\) : \(u^k=O(x^k)\) et \(o(u^n)=o(x^n)\). (iv) Composition avec \(t\mapsto\frac1{1+t}\). ∎
+\textbf{Preuve.}
+
+(ii) Le produit de deux DL donne un polynôme de degré \(2n\) ; les termes de degré \(>n\) sont des \(o(x^n)\), les restes aussi (\(o(x^n)\cdot O(1)\)). (iii) Écrire \(f(u)=\sum a_ku^k+o(u^n)\) avec \(u=O(x)\) car \(u(0)=0\) : \(u^k=O(x^k)\) et \(o(u^n)=o(x^n)\). (iv) Composition avec \(t\mapsto\frac1{1+t}\). ∎
 
 \end{boxpf}
 
@@ -400,66 +412,56 @@ coefficients inconnus d\textquotesingle un DL & unicité et identification (Mét
 
 \begin{boxex}
 
-\hypertarget{limite-avec-exponentielle-et-cosinus}{%
-\subsection{1Limite avec exponentielle et cosinus}\label{limite-avec-exponentielle-et-cosinus}}
+\hypertarget{exercice-1.-limite-avec-exponentielle-et-cosinus}{%
+\subsection{Exercice 1. Limite avec exponentielle et cosinus}\label{exercice-1.-limite-avec-exponentielle-et-cosinus}}
 
 Calculer \(\displaystyle\lim_{x\to0}\frac{e^x-\cos x-x}{x^2}\).
 
-Solution
-
-\(e^x-\cos x-x=\big(1+x+\frac{x^2}2\big)-\big(1-\frac{x^2}2\big)-x+o(x^2)=x^2+o(x^2)\), donc la limite est \(1\). Contrôle : \(x=0{,}01\) : \(\frac{e^{0,01}-\cos0{,}01-0{,}01}{10^{-4}}\approx1{,}0017\) (écart d\textquotesingle ordre \(x\)) ✓.
+\textbf{Solution.} \(e^x-\cos x-x=\big(1+x+\frac{x^2}2\big)-\big(1-\frac{x^2}2\big)-x+o(x^2)=x^2+o(x^2)\), donc la limite est \(1\). Contrôle : \(x=0{,}01\) : \(\frac{e^{0,01}-\cos0{,}01-0{,}01}{10^{-4}}\approx1{,}0017\) (écart d\textquotesingle ordre \(x\)) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{diffuxe9rence-de-deux-infinis-en-0}{%
-\subsection{\texorpdfstring{2Différence de deux infinis en \(0\)}{2Différence de deux infinis en 0}}\label{diffuxe9rence-de-deux-infinis-en-0}}
+\hypertarget{exercice-2.-diffuxe9rence-de-deux-infinis-en-0}{%
+\subsection{\texorpdfstring{Exercice 2. Différence de deux infinis en \(0\)}{Exercice 2. Différence de deux infinis en 0}}\label{exercice-2.-diffuxe9rence-de-deux-infinis-en-0}}
 
 Calculer \(\displaystyle\lim_{x\to0}\Big(\frac1{x^2}-\frac1{\sin^2x}\Big)\).
 
-Solution
-
-\(\sin^2x=x^2\big(1-\frac{x^2}6+o(x^2)\big)^2=x^2\big(1-\frac{x^2}3+o(x^2)\big)\), donc \(\frac1{\sin^2x}=\frac1{x^2}\big(1+\frac{x^2}3+o(x^2)\big)=\frac1{x^2}+\frac13+o(1)\) et la limite est \(-\frac13\). Contrôle : \(x=0{,}1\) : \(100-\frac1{\sin^20{,}1}=100-100{,}3340=-0{,}3340\) ✓.
+\textbf{Solution.} \(\sin^2x=x^2\big(1-\frac{x^2}6+o(x^2)\big)^2=x^2\big(1-\frac{x^2}3+o(x^2)\big)\), donc \(\frac1{\sin^2x}=\frac1{x^2}\big(1+\frac{x^2}3+o(x^2)\big)=\frac1{x^2}+\frac13+o(1)\) et la limite est \(-\frac13\). Contrôle : \(x=0{,}1\) : \(100-\frac1{\sin^20{,}1}=100-100{,}3340=-0{,}3340\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{asymptote-avec-logarithme}{%
-\subsection{3Asymptote avec logarithme}\label{asymptote-avec-logarithme}}
+\hypertarget{exercice-3.-asymptote-avec-logarithme}{%
+\subsection{Exercice 3. Asymptote avec logarithme}\label{exercice-3.-asymptote-avec-logarithme}}
 
 Étudier \(f(x)=x^2\ln\big(1+\frac1x\big)-x\) en \(+\infty\).
 
-Solution
-
-\(\ln\big(1+\frac1x\big)=\frac1x-\frac1{2x^2}+\frac1{3x^3}+o\big(\frac1{x^3}\big)\), donc \(f(x)=-\frac12+\frac1{3x}+o\big(\frac1x\big)\) : asymptote horizontale \(y=-\frac12\), courbe au-dessus. Contrôle : \(x=100\) : \(f(100)=-0{,}49669\) et \(-\frac12+\frac1{300}=-0{,}49667\) ✓.
+\textbf{Solution.} \(\ln\big(1+\frac1x\big)=\frac1x-\frac1{2x^2}+\frac1{3x^3}+o\big(\frac1{x^3}\big)\), donc \(f(x)=-\frac12+\frac1{3x}+o\big(\frac1x\big)\) : asymptote horizontale \(y=-\frac12\), courbe au-dessus. Contrôle : \(x=100\) : \(f(100)=-0{,}49669\) et \(-\frac12+\frac1{300}=-0{,}49667\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{une-limite-de-suite-en-frac1sqrt-n}{%
-\subsection{\texorpdfstring{4Une limite de suite en \(\frac1{\sqrt n}\) ★★}{4Une limite de suite en \textbackslash frac1\{\textbackslash sqrt n\} ★★}}\label{une-limite-de-suite-en-frac1sqrt-n}}
+\hypertarget{exercice-4.-une-limite-de-suite-en-frac1sqrt-n}{%
+\subsection{\texorpdfstring{Exercice 4. Une limite de suite en \(\frac1{\sqrt n}\) ★★}{Exercice 4. Une limite de suite en \textbackslash frac1\{\textbackslash sqrt n\} ★★}}\label{exercice-4.-une-limite-de-suite-en-frac1sqrt-n}}
 
 Calculer \(\displaystyle\lim_{n\to\infty}\Big(\cos\frac1{\sqrt n}\Big)^n\).
 
-Solution
-
-\(n\ln\cos\frac1{\sqrt n}=n\big(-\frac1{2n}-\frac1{12n^2}+o\big(\frac1{n^2}\big)\big)=-\frac12-\frac1{12n}+o\big(\frac1n\big)\to-\frac12\) (DL de \(\ln\cos\) de la Méthode 4 avec \(x=n^{-1/2}\)). La limite est \(e^{-1/2}\approx0{,}6065\). Contrôle : \(n=10^4\) : \((\cos0{,}01)^{10000}=0{,}60653\) ✓.
+\textbf{Solution.} \(n\ln\cos\frac1{\sqrt n}=n\big(-\frac1{2n}-\frac1{12n^2}+o\big(\frac1{n^2}\big)\big)=-\frac12-\frac1{12n}+o\big(\frac1n\big)\to-\frac12\) (DL de \(\ln\cos\) de la Méthode 4 avec \(x=n^{-1/2}\)). La limite est \(e^{-1/2}\approx0{,}6065\). Contrôle : \(n=10^4\) : \((\cos0{,}01)^{10000}=0{,}60653\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{duxe9veloppement-de-1frac1nn}{%
-\subsection{\texorpdfstring{5Développement de \((1+\frac1n)^n\) ★★}{5Développement de (1+\textbackslash frac1n)\^{}n ★★}}\label{duxe9veloppement-de-1frac1nn}}
+\hypertarget{exercice-5.-duxe9veloppement-de-1frac1nn}{%
+\subsection{\texorpdfstring{Exercice 5. Développement de \((1+\frac1n)^n\) ★★}{Exercice 5. Développement de (1+\textbackslash frac1n)\^{}n ★★}}\label{exercice-5.-duxe9veloppement-de-1frac1nn}}
 
 Montrer que \(\big(1+\frac1n\big)^n=e-\frac e{2n}+\frac{11e}{24n^2}+o\big(\frac1{n^2}\big)\).
 
-Solution
-
-Méthode 9 : \(n\ln\big(1+\frac1n\big)=1-\frac1{2n}+\frac1{3n^2}+o\big(\frac1{n^2}\big)\) ; on pose \(v=-\frac1{2n}+\frac1{3n^2}\) et \(e^v=1+v+\frac{v^2}2+o\big(\frac1{n^2}\big)=1-\frac1{2n}+\big(\frac13+\frac18\big)\frac1{n^2}\), et \(\frac13+\frac18=\frac{11}{24}\) ✓. Contrôle numérique pour \(n=100\) ✓.
+\textbf{Solution.} Méthode 9 : \(n\ln\big(1+\frac1n\big)=1-\frac1{2n}+\frac1{3n^2}+o\big(\frac1{n^2}\big)\) ; on pose \(v=-\frac1{2n}+\frac1{3n^2}\) et \(e^v=1+v+\frac{v^2}2+o\big(\frac1{n^2}\big)=1-\frac1{2n}+\big(\frac13+\frac18\big)\frac1{n^2}\), et \(\frac13+\frac18=\frac{11}{24}\) ✓. Contrôle numérique pour \(n=100\) ✓.
 
 \end{boxex}
 
@@ -468,40 +470,34 @@ Méthode 9 : \(n\ln\big(1+\frac1n\big)=1-\frac1{2n}+\frac1{3n^2}+o\big(\frac1{n^
 
 \begin{boxex}
 
-\hypertarget{un-uxe9quivalent-uxe0-partir-dune-relation}{%
-\subsection{6Un équivalent à partir d\textquotesingle une relation}\label{un-uxe9quivalent-uxe0-partir-dune-relation}}
+\hypertarget{exercice-6.-un-uxe9quivalent-uxe0-partir-dune-relation}{%
+\subsection{Exercice 6. Un équivalent à partir d\textquotesingle une relation}\label{exercice-6.-un-uxe9quivalent-uxe0-partir-dune-relation}}
 
 Soit \(f:\mathbb R\to\mathbb R\) de classe \(\mathcal C^2\) avec \(f(0)=0\), \(f'(0)=1\). On pose \(u_n=\sum_{k=1}^nf\big(\frac1{n+k}\big)\). Montrer que \(u_n\to\ln2\).
 
-Solution
-
-\(f(t)=t+t\,\varepsilon(t)\) avec \(\varepsilon(t)\to0\). Alors \(u_n=\sum_{k=1}^n\frac1{n+k}+\sum_{k=1}^n\frac{\varepsilon(1/(n+k))}{n+k}\). La première somme vaut \(H_{2n}-H_n\to\ln2\). Pour la seconde : \(\big|\sum\big|\le\max_{k}\big|\varepsilon\big(\frac1{n+k}\big)\big|\cdot\sum\frac1{n+k}\le\sup_{|t|\le1/n}|\varepsilon(t)|\cdot1\to0\) (car \(\sum_{k=1}^n\frac1{n+k}\le1\)). Donc \(u_n\to\ln2\) ✓. Contrôle avec \(f=\sin\), \(n=1000\) : \(u_n=0{,}6929\) et \(\ln2=0{,}6931\) ✓.
+\textbf{Solution.} \(f(t)=t+t\,\varepsilon(t)\) avec \(\varepsilon(t)\to0\). Alors \(u_n=\sum_{k=1}^n\frac1{n+k}+\sum_{k=1}^n\frac{\varepsilon(1/(n+k))}{n+k}\). La première somme vaut \(H_{2n}-H_n\to\ln2\). Pour la seconde : \(\big|\sum\big|\le\max_{k}\big|\varepsilon\big(\frac1{n+k}\big)\big|\cdot\sum\frac1{n+k}\le\sup_{|t|\le1/n}|\varepsilon(t)|\cdot1\to0\) (car \(\sum_{k=1}^n\frac1{n+k}\le1\)). Donc \(u_n\to\ln2\) ✓. Contrôle avec \(f=\sin\), \(n=1000\) : \(u_n=0{,}6929\) et \(\ln2=0{,}6931\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{valeur-de-arctan-en-suxe9rie}{%
-\subsection{\texorpdfstring{7Valeur de \(\arctan\) en série}{7Valeur de \textbackslash arctan en série}}\label{valeur-de-arctan-en-suxe9rie}}
+\hypertarget{exercice-7.-valeur-de-arctan-en-suxe9rie}{%
+\subsection{\texorpdfstring{Exercice 7. Valeur de \(\arctan\) en série}{Exercice 7. Valeur de \textbackslash arctan en série}}\label{exercice-7.-valeur-de-arctan-en-suxe9rie}}
 
 Montrer que \(\lim_{x\to0}\dfrac{\arctan x-\sin x}{x^3}\) existe et la calculer, puis comparer les positions des courbes en \(0\).
 
-Solution
-
-\(\arctan x=x-\frac{x^3}3+o(x^4)\), \(\sin x=x-\frac{x^3}6+o(x^4)\), d\textquotesingle où \(\arctan x-\sin x=-\frac{x^3}6+o(x^3)\) et la limite est \(-\frac16\). Les deux courbes ont la même tangente \(y=x\) ; elles se coupent en \(0\) et \(\arctan\) est au-dessous de \(\sin\) pour \(x>0\), au-dessus pour \(x\lt 0\) (signe de \(-\frac{x^3}6\)) ✓. Contrôle : \(x=0{,}1\) : \(\arctan0{,}1=0{,}0996687\), \(\sin0{,}1=0{,}0998334\), différence \(-1{,}648\cdot10^{-4}\approx-\frac{10^{-3}}6=-1{,}667\cdot10^{-4}\) ✓.
+\textbf{Solution.} \(\arctan x=x-\frac{x^3}3+o(x^4)\), \(\sin x=x-\frac{x^3}6+o(x^4)\), d\textquotesingle où \(\arctan x-\sin x=-\frac{x^3}6+o(x^3)\) et la limite est \(-\frac16\). Les deux courbes ont la même tangente \(y=x\) ; elles se coupent en \(0\) et \(\arctan\) est au-dessous de \(\sin\) pour \(x>0\), au-dessus pour \(x\lt 0\) (signe de \(-\frac{x^3}6\)) ✓. Contrôle : \(x=0{,}1\) : \(\arctan0{,}1=0{,}0996687\), \(\sin0{,}1=0{,}0998334\), différence \(-1{,}648\cdot10^{-4}\approx-\frac{10^{-3}}6=-1{,}667\cdot10^{-4}\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{uxe9quation-implicite-et-duxe9veloppement}{%
-\subsection{8Équation implicite et développement}\label{uxe9quation-implicite-et-duxe9veloppement}}
+\hypertarget{exercice-8.-uxe9quation-implicite-et-duxe9veloppement}{%
+\subsection{Exercice 8. Équation implicite et développement}\label{exercice-8.-uxe9quation-implicite-et-duxe9veloppement}}
 
 Pour \(n\ge1\) on note \(x_n\) l\textquotesingle unique solution dans \([0,1]\) de \(x^n+x=1\) (Suites, Méthode 8). On admet \(x_n\to1\) ; montrer que \(x_n=1-\dfrac{\ln n}n+o\big(\frac{\ln n}n\big)\).
 
-Solution
-
-Posons \(y_n=1-x_n\to0^+\). L\textquotesingle équation s\textquotesingle écrit \((1-y_n)^n=y_n\), soit \(n\ln(1-y_n)=\ln y_n\). Comme \(\ln(1-y_n)\sim-y_n\) : \(-ny_n(1+o(1))=\ln y_n\), donc \(y_n\to0\) avec \(\ln y_n\to-\infty\) et \(ny_n=-\ln y_n\,(1+o(1))\). Alors \(\ln n+\ln y_n=\ln(-\ln y_n)+o(1)\), soit \(\ln y_n=-\ln n+\ln\ln\frac1{y_n}+o(1)\). Comme \(\ln\ln\frac1{y_n}=o(\ln\frac1{y_n})\), on en tire \(\ln\frac1{y_n}\sim\ln n\) puis \(y_n=\frac{\ln\frac1{y_n}}n(1+o(1))\sim\frac{\ln n}n\) ✓. Contrôle : \(n=1000\) : \(1-x_n\approx0{,}00524\), à comparer à \(\frac{\ln n-\ln\ln n}n\approx0{,}0050\) ; la convergence vers \(\frac{\ln n}n=0{,}0069\) est lente (erreur relative en \(\frac{\ln\ln n}{\ln n}\)) ✓.
+\textbf{Solution.} Posons \(y_n=1-x_n\to0^+\). L\textquotesingle équation s\textquotesingle écrit \((1-y_n)^n=y_n\), soit \(n\ln(1-y_n)=\ln y_n\). Comme \(\ln(1-y_n)\sim-y_n\) : \(-ny_n(1+o(1))=\ln y_n\), donc \(y_n\to0\) avec \(\ln y_n\to-\infty\) et \(ny_n=-\ln y_n\,(1+o(1))\). Alors \(\ln n+\ln y_n=\ln(-\ln y_n)+o(1)\), soit \(\ln y_n=-\ln n+\ln\ln\frac1{y_n}+o(1)\). Comme \(\ln\ln\frac1{y_n}=o(\ln\frac1{y_n})\), on en tire \(\ln\frac1{y_n}\sim\ln n\) puis \(y_n=\frac{\ln\frac1{y_n}}n(1+o(1))\sim\frac{\ln n}n\) ✓. Contrôle : \(n=1000\) : \(1-x_n\approx0{,}00524\), à comparer à \(\frac{\ln n-\ln\ln n}n\approx0{,}0050\) ; la convergence vers \(\frac{\ln n}n=0{,}0069\) est lente (erreur relative en \(\frac{\ln\ln n}{\ln n}\)) ✓.
 
 \end{boxex}
 

@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Probabilités sur un univers fini}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Espace probabilisé fini, conditionnement, formules des probabilités composées et totales, Bayes, indépendance, variables aléatoires, espérance, variance, lois usuelles, Markov et Tchebychev. Preuves, 10 méthodes, pièges, exercices niveau grandes prépas.}}
@@ -59,7 +59,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} (i) \(1=P(A\cup\overline A)=P(A)+P(\overline A)\). (ii) \(P(B)=P(A)+P(B\setminus A)\ge P(A)\). (iii) \(A\cup B=A\sqcup(B\setminus A)\) et \(B=(B\setminus A)\sqcup(A\cap B)\) : \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\). (iv) récurrence avec (iii) ; le crible est le Théorème du chapitre « Dénombrement » appliqué aux probabilités (l\textquotesingle additivité fait passer les cardinaux aux probabilités). (v) \(A=\bigsqcup(A\cap B_i)\). ∎
+\textbf{Preuve.}
+
+(i) \(1=P(A\cup\overline A)=P(A)+P(\overline A)\). (ii) \(P(B)=P(A)+P(B\setminus A)\ge P(A)\). (iii) \(A\cup B=A\sqcup(B\setminus A)\) et \(B=(B\setminus A)\sqcup(A\cap B)\) : \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\). (iv) récurrence avec (iii) ; le crible est le Théorème du chapitre « Dénombrement » appliqué aux probabilités (l\textquotesingle additivité fait passer les cardinaux aux probabilités). (v) \(A=\bigsqcup(A\cap B_i)\). ∎
 
 \end{boxpf}
 
@@ -86,7 +88,11 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} (i) Récurrence : \(P(A_1\cap\dots\cap A_n)=P(A_n|A_1\cap\dots\cap A_{n-1})P(A_1\cap\dots\cap A_{n-1})\) par définition. (ii) \(P(A)=\sum_iP(A\cap B_i)=\sum_iP(A|B_i)P(B_i)\) (Proposition 2 (v)). (iii) \(P(B_j|A)=\frac{P(A\cap B_j)}{P(A)}\) avec \(P(A\cap B_j)=P(A|B_j)P(B_j)\) et \(P(A)\) donné par (ii). ∎
+\textbf{Preuve.}
+
+(i) Récurrence : \(P(A_1\cap\dots\cap A_n)=P(A_n|A_1\cap\dots\cap A_{n-1})P(A_1\cap\dots\cap A_{n-1})\) par définition.
+
+(ii) \(P(A)=\sum_iP(A\cap B_i)=\sum_iP(A|B_i)P(B_i)\) (Proposition 2 (v)). (iii) \(P(B_j|A)=\frac{P(A\cap B_j)}{P(A)}\) avec \(P(A\cap B_j)=P(A|B_j)P(B_j)\) et \(P(A)\) donné par (ii). ∎
 
 \end{boxpf}
 
@@ -98,7 +104,15 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} \(P(A\cap\overline B)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)P(\overline B)\) ; on échange les rôles pour les autres. L\textquotesingle équivalence avec \(P(A|B)=P(A)\) est la définition. Contre-exemple : deux pièces équilibrées ; \(A\) : pile au premier lancer, \(B\) : pile au deuxième, \(C\) : les deux résultats sont identiques. Alors \(P(A\cap B)=\frac14=P(A)P(B)\), de même pour les autres paires, mais \(P(A\cap B\cap C)=\frac14\ne\frac18\). ∎
+\textbf{Preuve.}
+
+\(P(A\cap\overline B)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)P(\overline B)\) ; on échange les rôles pour les autres.
+
+L\textquotesingle équivalence avec \(P(A|B)=P(A)\) est la définition.
+
+Contre-exemple : deux pièces équilibrées ; \(A\) : pile au premier lancer, \(B\) : pile au deuxième, \(C\) : les deux résultats sont identiques.
+
+Alors \(P(A\cap B)=\frac14=P(A)P(B)\), de même pour les autres paires, mais \(P(A\cap B\cap C)=\frac14\ne\frac18\). ∎
 
 \end{boxpf}
 
@@ -125,7 +139,11 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} (i) \(E(X+Y)=\sum_\omega(X+Y)(\omega)p_\omega\) ; linéarité de la somme. (ii) On regroupe les \(\omega\) selon la valeur de \(X\). (iii) \(V(X)=E(X^2-2E(X)X+E(X)^2)=E(X^2)-E(X)^2\) ; \(V(aX+b)=E(a^2(X-E(X))^2)\). (iv) \(E(XY)=\sum_{x,y}xyP(X=x)P(Y=y)=E(X)E(Y)\). Avec Koenig-Huygens : \(V(X+Y)=E(X^2)+2E(XY)+E(Y^2)-(E(X)+E(Y))^2=V(X)+V(Y)+2\big(E(XY)-E(X)E(Y)\big)=V(X)+V(Y)\). ∎
+\textbf{Preuve.}
+
+(i) \(E(X+Y)=\sum_\omega(X+Y)(\omega)p_\omega\) ; linéarité de la somme.
+
+(ii) On regroupe les \(\omega\) selon la valeur de \(X\). (iii) \(V(X)=E(X^2-2E(X)X+E(X)^2)=E(X^2)-E(X)^2\) ; \(V(aX+b)=E(a^2(X-E(X))^2)\). (iv) \(E(XY)=\sum_{x,y}xyP(X=x)P(Y=y)=E(X)E(Y)\). Avec Koenig-Huygens : \(V(X+Y)=E(X^2)+2E(XY)+E(Y^2)-(E(X)+E(Y))^2=V(X)+V(Y)+2\big(E(XY)-E(X)E(Y)\big)=V(X)+V(Y)\). ∎
 
 \end{boxpf}
 
@@ -137,7 +155,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve (binomiale).} \(X=X_1+\dots+X_n\) avec \(X_i\sim\mathcal B(p)\) indépendantes : \(E=np\) par linéarité, \(V=np(1-p)\) par (iv). Vérification directe de l\textquotesingle espérance : \(\sum_kk\binom nkp^kq^{n-k}=n\sum_k\binom{n-1}{k-1}p^kq^{n-k}=np(p+q)^{n-1}=np\) (formule du capitaine). ∎
+\textbf{Preuve (binomiale).}
+
+\(X=X_1+\dots+X_n\) avec \(X_i\sim\mathcal B(p)\) indépendantes : \(E=np\) par linéarité, \(V=np(1-p)\) par (iv). Vérification directe de l\textquotesingle espérance : \(\sum_kk\binom nkp^kq^{n-k}=n\sum_k\binom{n-1}{k-1}p^kq^{n-k}=np(p+q)^{n-1}=np\) (formule du capitaine). ∎
 
 \end{boxpf}
 
@@ -149,7 +169,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} Markov : \(E(X)\ge E(a\mathbf 1_{X\ge a})=aP(X\ge a)\) car \(X\ge a\mathbf 1_{X\ge a}\). Tchebychev : appliquer Markov à \((X-E(X))^2\) avec \(a=\varepsilon^2\) : \(P(|X-E(X)|\ge\varepsilon)=P((X-E(X))^2\ge\varepsilon^2)\le\frac{V(X)}{\varepsilon^2}\). ∎
+\textbf{Preuve.}
+
+Markov : \(E(X)\ge E(a\mathbf 1_{X\ge a})=aP(X\ge a)\) car \(X\ge a\mathbf 1_{X\ge a}\). Tchebychev : appliquer Markov à \((X-E(X))^2\) avec \(a=\varepsilon^2\) : \(P(|X-E(X)|\ge\varepsilon)=P((X-E(X))^2\ge\varepsilon^2)\le\frac{V(X)}{\varepsilon^2}\). ∎
 
 \end{boxpf}
 
@@ -378,40 +400,34 @@ majorer un écart à la moyenne & Markov, Tchebychev (Méthode 10) \\
 
 \begin{boxex}
 
-\hypertarget{loi-du-maximum-de-deux-duxe9s}{%
-\subsection{1Loi du maximum de deux dés}\label{loi-du-maximum-de-deux-duxe9s}}
+\hypertarget{exercice-1.-loi-du-maximum-de-deux-duxe9s}{%
+\subsection{Exercice 1. Loi du maximum de deux dés}\label{exercice-1.-loi-du-maximum-de-deux-duxe9s}}
 
 Donner la loi, l\textquotesingle espérance et la variance de \(M=\max(D_1,D_2)\).
 
-Solution
-
-\(P(M\le k)=\frac{k^2}{36}\) donc \(P(M=k)=\frac{k^2-(k-1)^2}{36}=\frac{2k-1}{36}\). \(E(M)=\frac{161}{36}\) ; \(E(M^2)=\frac{\sum k^2(2k-1)}{36}=\frac{2\cdot441-91}{36}=\frac{791}{36}\) et \(V(M)=\frac{791}{36}-\big(\frac{161}{36}\big)^2=\frac{28476-25921}{1296}=\frac{2555}{1296}\approx1{,}97\). Contrôle par énumération des \(36\) couples ✓.
+\textbf{Solution.} \(P(M\le k)=\frac{k^2}{36}\) donc \(P(M=k)=\frac{k^2-(k-1)^2}{36}=\frac{2k-1}{36}\). \(E(M)=\frac{161}{36}\) ; \(E(M^2)=\frac{\sum k^2(2k-1)}{36}=\frac{2\cdot441-91}{36}=\frac{791}{36}\) et \(V(M)=\frac{791}{36}-\big(\frac{161}{36}\big)^2=\frac{28476-25921}{1296}=\frac{2555}{1296}\approx1{,}97\). Contrôle par énumération des \(36\) couples ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{bayes-avec-des-urnes}{%
-\subsection{2Bayes avec des urnes}\label{bayes-avec-des-urnes}}
+\hypertarget{exercice-2.-bayes-avec-des-urnes}{%
+\subsection{Exercice 2. Bayes avec des urnes}\label{exercice-2.-bayes-avec-des-urnes}}
 
 On choisit une urne au hasard (\(U_1\) : \(3\) R \(2\) B ; \(U_2\) : \(1\) R \(4\) B), on tire une boule : elle est rouge. Quelle est la probabilité qu\textquotesingle elle provienne de \(U_1\) ?
 
-Solution
-
-\(P(R)=\frac25\) (probabilités totales) et \(P(U_1|R)=\frac{P(R|U_1)P(U_1)}{P(R)}=\frac{\frac35\cdot\frac12}{\frac25}=\frac34\). Contrôle : \(P(U_2|R)=\frac{\frac15\cdot\frac12}{\frac25}=\frac14\) et \(\frac34+\frac14=1\) ✓.
+\textbf{Solution.} \(P(R)=\frac25\) (probabilités totales) et \(P(U_1|R)=\frac{P(R|U_1)P(U_1)}{P(R)}=\frac{\frac35\cdot\frac12}{\frac25}=\frac34\). Contrôle : \(P(U_2|R)=\frac{\frac15\cdot\frac12}{\frac25}=\frac14\) et \(\frac34+\frac14=1\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{monty-hall}{%
-\subsection{3Monty Hall ★★}\label{monty-hall}}
+\hypertarget{exercice-3.-monty-hall}{%
+\subsection{Exercice 3. Monty Hall ★★}\label{exercice-3.-monty-hall}}
 
 Un candidat choisit une porte parmi \(3\) (une voiture, deux chèvres) ; l\textquotesingle animateur, qui sait où est la voiture, ouvre une autre porte cachant une chèvre et propose de changer. Quelle stratégie est la meilleure ?
 
-Solution
-
-Si le candidat \textbf{ne change pas}, il gagne ssi son choix initial était la voiture : \(\frac13\). S\textquotesingle il \textbf{change} : il gagne ssi son choix initial était une chèvre (alors l\textquotesingle animateur est forcé d\textquotesingle ouvrir l\textquotesingle autre chèvre, et la porte restante cache la voiture) : \(\frac23\). Contrôle : énumération des \(9\) couples (voiture, choix) : changer gagne dans \(6\) cas ✓.
+\textbf{Solution.} Si le candidat \textbf{ne change pas}, il gagne ssi son choix initial était la voiture : \(\frac13\). S\textquotesingle il \textbf{change} : il gagne ssi son choix initial était une chèvre (alors l\textquotesingle animateur est forcé d\textquotesingle ouvrir l\textquotesingle autre chèvre, et la porte restante cache la voiture) : \(\frac23\). Contrôle : énumération des \(9\) couples (voiture, choix) : changer gagne dans \(6\) cas ✓.
 
 \end{boxex}
 
@@ -420,53 +436,45 @@ Si le candidat \textbf{ne change pas}, il gagne ssi son choix initial était la 
 
 \begin{boxex}
 
-\hypertarget{collectionneur-de-coupons}{%
-\subsection{4Collectionneur de coupons}\label{collectionneur-de-coupons}}
+\hypertarget{exercice-4.-collectionneur-de-coupons}{%
+\subsection{Exercice 4. Collectionneur de coupons}\label{exercice-4.-collectionneur-de-coupons}}
 
 Un paquet contient \(n\) vignettes différentes ; on en tire une au hasard (avec remise) à chaque fois. Soit \(T\) le nombre de tirages pour les obtenir toutes. Montrer que \(E(T)=n\sum_{k=1}^n\frac1k\).
 
-Solution
-
-\(T=T_1+\dots+T_n\) où \(T_k\) est le nombre de tirages nécessaires pour passer de \(k-1\) à \(k\) vignettes distinctes. Quand on a \(k-1\) vignettes, un tirage donne une nouvelle vignette avec probabilité \(p_k=\frac{n-k+1}n\) ; \(T_k\) suit une loi géométrique de paramètre \(p_k\) (indépendante des autres), d\textquotesingle espérance \(\frac1{p_k}=\frac n{n-k+1}\). Donc \(E(T)=\sum_{k=1}^n\frac n{n-k+1}=n\sum_{j=1}^n\frac1j\). Contrôle : \(n=6\) : \(6\cdot\frac{49}{20}=14{,}7\) ✓ ; \(n=2\) : \(2\cdot\frac32=3\) (tirages) ✓.
+\textbf{Solution.} \(T=T_1+\dots+T_n\) où \(T_k\) est le nombre de tirages nécessaires pour passer de \(k-1\) à \(k\) vignettes distinctes. Quand on a \(k-1\) vignettes, un tirage donne une nouvelle vignette avec probabilité \(p_k=\frac{n-k+1}n\) ; \(T_k\) suit une loi géométrique de paramètre \(p_k\) (indépendante des autres), d\textquotesingle espérance \(\frac1{p_k}=\frac n{n-k+1}\). Donc \(E(T)=\sum_{k=1}^n\frac n{n-k+1}=n\sum_{j=1}^n\frac1j\). Contrôle : \(n=6\) : \(6\cdot\frac{49}{20}=14{,}7\) ✓ ; \(n=2\) : \(2\cdot\frac32=3\) (tirages) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{variance-du-nombre-de-points-fixes}{%
-\subsection{5Variance du nombre de points fixes}\label{variance-du-nombre-de-points-fixes}}
+\hypertarget{exercice-5.-variance-du-nombre-de-points-fixes}{%
+\subsection{Exercice 5. Variance du nombre de points fixes}\label{exercice-5.-variance-du-nombre-de-points-fixes}}
 
 Soit \(X\) le nombre de points fixes d\textquotesingle une permutation uniforme de \(\{1,\dots,n\}\) (\(n\ge2\)). Montrer que \(E(X)=V(X)=1\).
 
-Solution
-
-\(X=\sum_i\mathbf 1_{A_i}\), \(A_i=\{\sigma(i)=i\}\) : \(P(A_i)=\frac1n\), \(P(A_i\cap A_j)=\frac{(n-2)!}{n!}=\frac1{n(n-1)}\) pour \(i\ne j\). \(E(X)=1\) ; \(E(X^2)=\sum_iP(A_i)+\sum_{i\ne j}P(A_i\cap A_j)=1+n(n-1)\cdot\frac1{n(n-1)}=2\) ; \(V=2-1=1\) ✓. Contrôle : énumération des \(24\) permutations pour \(n=4\) : \(E(X)=1\) et \(E(X^2)=2\) ✓.
+\textbf{Solution.} \(X=\sum_i\mathbf 1_{A_i}\), \(A_i=\{\sigma(i)=i\}\) : \(P(A_i)=\frac1n\), \(P(A_i\cap A_j)=\frac{(n-2)!}{n!}=\frac1{n(n-1)}\) pour \(i\ne j\). \(E(X)=1\) ; \(E(X^2)=\sum_iP(A_i)+\sum_{i\ne j}P(A_i\cap A_j)=1+n(n-1)\cdot\frac1{n(n-1)}=2\) ; \(V=2-1=1\) ✓. Contrôle : énumération des \(24\) permutations pour \(n=4\) : \(E(X)=1\) et \(E(X^2)=2\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{somme-de-deux-binomiales}{%
-\subsection{6Somme de deux binomiales}\label{somme-de-deux-binomiales}}
+\hypertarget{exercice-6.-somme-de-deux-binomiales}{%
+\subsection{Exercice 6. Somme de deux binomiales}\label{exercice-6.-somme-de-deux-binomiales}}
 
 Soient \(X\sim\mathcal B(m,p)\) et \(Y\sim\mathcal B(n,p)\) indépendantes. Montrer que \(X+Y\sim\mathcal B(m+n,p)\).
 
-Solution
-
-\(P(X+Y=k)=\sum_{i}P(X=i)P(Y=k-i)=\sum_i\binom mi\binom n{k-i}p^kq^{m+n-k}=\binom{m+n}kp^kq^{m+n-k}\) par Vandermonde (chapitre « Dénombrement »). Contrôle : \(m=3\), \(n=4\), \(p=0{,}3\) : \(P(X+Y=2)=0{,}3177\) des deux côtés ✓.
+\textbf{Solution.} \(P(X+Y=k)=\sum_{i}P(X=i)P(Y=k-i)=\sum_i\binom mi\binom n{k-i}p^kq^{m+n-k}=\binom{m+n}kp^kq^{m+n-k}\) par Vandermonde (chapitre « Dénombrement »). Contrôle : \(m=3\), \(n=4\), \(p=0{,}3\) : \(P(X+Y=2)=0{,}3177\) des deux côtés ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{probluxe8me-des-chapeaux}{%
-\subsection{7Problème des chapeaux}\label{probluxe8me-des-chapeaux}}
+\hypertarget{exercice-7.-probluxe8me-des-chapeaux}{%
+\subsection{Exercice 7. Problème des chapeaux}\label{exercice-7.-probluxe8me-des-chapeaux}}
 
 \(n\) personnes déposent leur chapeau et en reprennent un au hasard. Quelle est la probabilité que personne ne retrouve le sien ? Limite ?
 
-Solution
-
-C\textquotesingle est \(\frac{D_n}{n!}=\sum_{k=0}^n\frac{(-1)^k}{k!}\) (dérangements, crible), qui tend vers \(e^{-1}\approx0{,}3679\). Contrôle : \(n=4\) : \(\frac9{24}=\frac38=0{,}375\) ; \(n=5\) : \(\frac{44}{120}=0{,}3667\) ✓.
+\textbf{Solution.} C\textquotesingle est \(\frac{D_n}{n!}=\sum_{k=0}^n\frac{(-1)^k}{k!}\) (dérangements, crible), qui tend vers \(e^{-1}\approx0{,}3679\). Contrôle : \(n=4\) : \(\frac9{24}=\frac38=0{,}375\) ; \(n=5\) : \(\frac{44}{120}=0{,}3667\) ✓.
 
 \end{boxex}
 

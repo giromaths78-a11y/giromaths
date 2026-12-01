@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Arithmétique dans ℤ}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Division euclidienne, pgcd, Bézout, Gauss, nombres premiers, congruences, petit théorème de Fermat, Wilson. Preuves, pièges, exercices niveau grandes prépas.}}
@@ -53,7 +53,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} \emph{Existence.} L\textquotesingle ensemble \(\{a-bk:k\in\mathbb Z\}\cap\mathbb N\) est non vide (prendre \(k=-|a|\)) ; il a un plus petit élément \(r=a-bq\). Si \(r\ge b\), alors \(r-b=a-b(q+1)\in\mathbb N\) serait plus petit : donc \(r\lt b\). \emph{Unicité.} Si \(bq+r=bq'+r'\), alors \(b(q-q')=r'-r\in]-b,b[\) est un multiple de \(b\) strictement compris entre \(-b\) et \(b\) : il est nul. ∎
+\textbf{Preuve.}
+
+\emph{Existence.} L\textquotesingle ensemble \(\{a-bk:k\in\mathbb Z\}\cap\mathbb N\) est non vide (prendre \(k=-|a|\)) ; il a un plus petit élément \(r=a-bq\). Si \(r\ge b\), alors \(r-b=a-b(q+1)\in\mathbb N\) serait plus petit : donc \(r\lt b\). \emph{Unicité.} Si \(bq+r=bq'+r'\), alors \(b(q-q')=r'-r\in]-b,b[\) est un multiple de \(b\) strictement compris entre \(-b\) et \(b\) : il est nul. ∎
 
 \end{boxpf}
 
@@ -80,7 +82,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} L\textquotesingle ensemble \(E=\{au+bv\}\cap\mathbb N^*\) est non vide ; soit \(m\) son plus petit élément, \(m=au_0+bv_0\). La division de \(a\) par \(m\) : \(a=mq+r\), avec \(r=a-mq=a(1-qu_0)+b(-qv_0)\in\{au+bv\}\) et \(0\le r\lt m\) ; par minimalité \(r=0\) : \(m\mid a\), de même \(m\mid b\). Donc \(m\le d\) ; et \(d\mid a,b\) donne \(d\mid m\) donc \(d\le m\) : \(m=d\). ∎
+\textbf{Preuve.}
+
+L\textquotesingle ensemble \(E=\{au+bv\}\cap\mathbb N^*\) est non vide ; soit \(m\) son plus petit élément, \(m=au_0+bv_0\). La division de \(a\) par \(m\) : \(a=mq+r\), avec \(r=a-mq=a(1-qu_0)+b(-qv_0)\in\{au+bv\}\) et \(0\le r\lt m\) ; par minimalité \(r=0\) : \(m\mid a\), de même \(m\mid b\). Donc \(m\le d\) ; et \(d\mid a,b\) donne \(d\mid m\) donc \(d\le m\) : \(m=d\). ∎
 
 \end{boxpf}
 
@@ -92,7 +96,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} Bézout : \(au+bv=1\), donc \(c=acu+bcv\) ; \(a\) divise \(acu\) et \(bc\), donc \(c\). Pour le corollaire : si \(p\nmid b\) alors \(p\wedge b=1\) (les seuls diviseurs positifs de \(p\) sont \(1\) et \(p\)). ∎
+\textbf{Preuve.}
+
+Bézout : \(au+bv=1\), donc \(c=acu+bcv\) ; \(a\) divise \(acu\) et \(bc\), donc \(c\). Pour le corollaire : si \(p\nmid b\) alors \(p\wedge b=1\) (les seuls diviseurs positifs de \(p\) sont \(1\) et \(p\)). ∎
 
 \end{boxpf}
 
@@ -113,7 +119,11 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} (i) \emph{Existence} par récurrence forte : si \(n\) est premier, c\textquotesingle est fini ; sinon \(n=ab\) avec \(1\lt a,b\lt n\), on décompose \(a\) et \(b\). \emph{Unicité} : si \(p_1\cdots p_r=q_1\cdots q_s\), \(p_1\) divise le produit des \(q_j\) ; par le lemme d\textquotesingle Euclide, \(p_1=q_j\) pour un \(j\) ; on simplifie et on recommence. (ii) Si \(p_1,\dots,p_k\) étaient tous les premiers, \(N=p_1\cdots p_k+1\ge2\) aurait un diviseur premier \(p_i\), qui diviserait \(N-p_1\cdots p_k=1\) : absurde. ∎
+\textbf{Preuve.}
+
+(i) \emph{Existence} par récurrence forte : si \(n\) est premier, c\textquotesingle est fini ; sinon \(n=ab\) avec \(1\lt a,b\lt n\), on décompose \(a\) et \(b\). \emph{Unicité} : si \(p_1\cdots p_r=q_1\cdots q_s\), \(p_1\) divise le produit des \(q_j\) ; par le lemme d\textquotesingle Euclide, \(p_1=q_j\) pour un \(j\) ; on simplifie et on recommence.
+
+(ii) Si \(p_1,\dots,p_k\) étaient tous les premiers, \(N=p_1\cdots p_k+1\ge2\) aurait un diviseur premier \(p_i\), qui diviserait \(N-p_1\cdots p_k=1\) : absurde. ∎
 
 \end{boxpf}
 
@@ -140,7 +150,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} Pour \(1\le k\le p-1\), \(\binom pk=\frac{p!}{k!(p-k)!}\) est divisible par \(p\) (car \(p\) divise le numérateur et est premier avec \(k!(p-k)!\), Gauss). Le binôme donne \((a+1)^p\equiv a^p+1\ [p]\). Récurrence sur \(a\ge0\) : \((a+1)^p\equiv a^p+1\equiv a+1\) ; le cas \(a\lt 0\) s\textquotesingle en déduit (congruence modulo \(p\)). Si \(p\nmid a\), on simplifie par \(a\) (premier avec \(p\)). ∎
+\textbf{Preuve.}
+
+Pour \(1\le k\le p-1\), \(\binom pk=\frac{p!}{k!(p-k)!}\) est divisible par \(p\) (car \(p\) divise le numérateur et est premier avec \(k!(p-k)!\), Gauss). Le binôme donne \((a+1)^p\equiv a^p+1\ [p]\). Récurrence sur \(a\ge0\) : \((a+1)^p\equiv a^p+1\equiv a+1\) ; le cas \(a\lt 0\) s\textquotesingle en déduit (congruence modulo \(p\)). Si \(p\nmid a\), on simplifie par \(a\) (premier avec \(p\)). ∎
 
 \end{boxpf}
 
@@ -152,7 +164,9 @@
 
 \begin{boxpf}
 
-\textbf{Preuve.} \(p=2\) : \(1\equiv-1\). Pour \(p\ge3\), chaque \(a\in\{1,\dots,p-1\}\) a un inverse unique \(a'\) dans ce même ensemble modulo \(p\) (Bézout) ; \(a=a'\) équivaut à \(p\mid a^2-1=(a-1)(a+1)\), donc \(a=1\) ou \(a=p-1\). Les autres éléments se regroupent en paires \(\{a,a'\}\) de produit \(\equiv1\) : \((p-1)!\equiv1\cdot(p-1)\equiv-1\). ∎
+\textbf{Preuve.}
+
+\(p=2\) : \(1\equiv-1\). Pour \(p\ge3\), chaque \(a\in\{1,\dots,p-1\}\) a un inverse unique \(a'\) dans ce même ensemble modulo \(p\) (Bézout) ; \(a=a'\) équivaut à \(p\mid a^2-1=(a-1)(a+1)\), donc \(a=1\) ou \(a=p-1\). Les autres éléments se regroupent en paires \(\{a,a'\}\) de produit \(\equiv1\) : \((p-1)!\equiv1\cdot(p-1)\equiv-1\). ∎
 
 \end{boxpf}
 
@@ -377,27 +391,23 @@ plusieurs congruences simultanées & lemme chinois pas à pas (Méthode 6) \\
 
 \begin{boxex}
 
-\hypertarget{divisibilituxe9-par-30}{%
-\subsection{1Divisibilité par 30}\label{divisibilituxe9-par-30}}
+\hypertarget{exercice-1.-divisibilituxe9-par-30}{%
+\subsection{Exercice 1. Divisibilité par 30}\label{exercice-1.-divisibilituxe9-par-30}}
 
 Montrer que \(30\mid n^5-n\) pour tout \(n\in\mathbb Z\).
 
-Solution
-
-\(n^5-n=n(n-1)(n+1)(n^2+1)\) : trois entiers consécutifs donnent la divisibilité par \(2\) et par \(3\) ; Fermat avec \(p=5\) donne \(5\mid n^5-n\). Comme \(2,3,5\) sont deux à deux premiers entre eux, \(30\mid n^5-n\) (Gauss) ✓ (contrôle \(n=2\) : \(30\)).
+\textbf{Solution.} \(n^5-n=n(n-1)(n+1)(n^2+1)\) : trois entiers consécutifs donnent la divisibilité par \(2\) et par \(3\) ; Fermat avec \(p=5\) donne \(5\mid n^5-n\). Comme \(2,3,5\) sont deux à deux premiers entre eux, \(30\mid n^5-n\) (Gauss) ✓ (contrôle \(n=2\) : \(30\)).
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{carruxe9s-modulo-4}{%
-\subsection{2Carrés modulo 4}\label{carruxe9s-modulo-4}}
+\hypertarget{exercice-2.-carruxe9s-modulo-4}{%
+\subsection{Exercice 2. Carrés modulo 4}\label{exercice-2.-carruxe9s-modulo-4}}
 
 Montrer qu\textquotesingle aucun entier de la forme \(4k+3\) n\textquotesingle est somme de deux carrés.
 
-Solution
-
-Un carré est \(\equiv0\) ou \(1\ [4]\) (\(n\) pair : \(0\) ; \(n\) impair : \((2m+1)^2=4m(m+1)+1\)). Une somme de deux carrés est donc \(\equiv0,1,2\ [4]\), jamais \(3\) ✓.
+\textbf{Solution.} Un carré est \(\equiv0\) ou \(1\ [4]\) (\(n\) pair : \(0\) ; \(n\) impair : \((2m+1)^2=4m(m+1)+1\)). Une somme de deux carrés est donc \(\equiv0,1,2\ [4]\), jamais \(3\) ✓.
 
 \end{boxex}
 
@@ -406,27 +416,23 @@ Un carré est \(\equiv0\) ou \(1\ [4]\) (\(n\) pair : \(0\) ; \(n\) impair : \((
 
 \begin{boxex}
 
-\hypertarget{pgcd-de-nombres-de-mersenne}{%
-\subsection{3Pgcd de nombres de Mersenne}\label{pgcd-de-nombres-de-mersenne}}
+\hypertarget{exercice-3.-pgcd-de-nombres-de-mersenne}{%
+\subsection{Exercice 3. Pgcd de nombres de Mersenne}\label{exercice-3.-pgcd-de-nombres-de-mersenne}}
 
 Montrer \(\gcd(2^a-1,2^b-1)=2^{\gcd(a,b)}-1\).
 
-Solution
-
-Si \(a=bq+r\), comme \(2^b\equiv1\ [2^b-1]\) on a \(2^a=2^r(2^b)^q\equiv2^r\ [2^b-1]\), donc \(2^a-1\equiv2^r-1\) et \(\gcd(2^a-1,2^b-1)=\gcd(2^b-1,2^r-1)\). L\textquotesingle algorithme d\textquotesingle Euclide sur les exposants \((a,b)\to(b,r)\to\dots\to(g,0)\) avec \(g=\gcd(a,b)\) conduit à \(\gcd(2^g-1,2^0-1)=\gcd(2^g-1,0)=2^g-1\) ✓. Contrôle : \(\gcd(2^{12}-1,2^{18}-1)=63=2^6-1\) ✓.
+\textbf{Solution.} Si \(a=bq+r\), comme \(2^b\equiv1\ [2^b-1]\) on a \(2^a=2^r(2^b)^q\equiv2^r\ [2^b-1]\), donc \(2^a-1\equiv2^r-1\) et \(\gcd(2^a-1,2^b-1)=\gcd(2^b-1,2^r-1)\). L\textquotesingle algorithme d\textquotesingle Euclide sur les exposants \((a,b)\to(b,r)\to\dots\to(g,0)\) avec \(g=\gcd(a,b)\) conduit à \(\gcd(2^g-1,2^0-1)=\gcd(2^g-1,0)=2^g-1\) ✓. Contrôle : \(\gcd(2^{12}-1,2^{18}-1)=63=2^6-1\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{diviseurs-premiers-de-n21}{%
-\subsection{\texorpdfstring{4Diviseurs premiers de \(n^2+1\)}{4Diviseurs premiers de n\^{}2+1}}\label{diviseurs-premiers-de-n21}}
+\hypertarget{exercice-4.-diviseurs-premiers-de-n21}{%
+\subsection{\texorpdfstring{Exercice 4. Diviseurs premiers de \(n^2+1\)}{Exercice 4. Diviseurs premiers de n\^{}2+1}}\label{exercice-4.-diviseurs-premiers-de-n21}}
 
 Montrer que tout nombre premier impair \(p\) divisant \(n^2+1\) vérifie \(p\equiv1\ [4]\).
 
-Solution
-
-\(n^2\equiv-1\ [p]\) donc \(p\nmid n\) et, avec \(p=2m+1\), \(n^{p-1}=(n^2)^m\equiv(-1)^m\). Fermat donne \(n^{p-1}\equiv1\) : \((-1)^m\equiv1\ [p]\), donc \(m\) est pair (car \(-1\not\equiv1\) pour \(p\) impair), c\textquotesingle est-à-dire \(p=2m+1\equiv1\ [4]\) ✓. Contrôle : \(n=4\) : \(17=4\cdot4+1\) ; \(n=6\) : \(37=4\cdot9+1\).
+\textbf{Solution.} \(n^2\equiv-1\ [p]\) donc \(p\nmid n\) et, avec \(p=2m+1\), \(n^{p-1}=(n^2)^m\equiv(-1)^m\). Fermat donne \(n^{p-1}\equiv1\) : \((-1)^m\equiv1\ [p]\), donc \(m\) est pair (car \(-1\not\equiv1\) pour \(p\) impair), c\textquotesingle est-à-dire \(p=2m+1\equiv1\ [4]\) ✓. Contrôle : \(n=4\) : \(17=4\cdot4+1\) ; \(n=6\) : \(37=4\cdot9+1\).
 
 \end{boxex}
 

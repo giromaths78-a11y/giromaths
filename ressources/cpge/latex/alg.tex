@@ -30,7 +30,7 @@
 \newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
 \newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
-\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\newenvironment{boxpf}{\begin{quote}\setlength{\parskip}{6pt}}{\end{quote}}
 \begin{document}
 \begin{center}{\Large\bfseries\color{cpge} Calculs algébriques et inégalités}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
 {\small\textit{Sommes et produits, télescopage, binôme, récurrence, inégalités classiques (Bernoulli, Cauchy-Schwarz, arithmético-géométrique). Preuves, pièges, exercices niveau grandes prépas.}}
@@ -57,7 +57,9 @@ Pour \(q\ne1\) : \(\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}\), et plus généraleme
 
 \begin{boxpf}
 
-\textbf{Preuve.} (1) On écrit \(S=\sum k\) dans les deux sens : \(2S=\sum_{k=1}^n\big(k+(n+1-k)\big)=n(n+1)\). (2) Télescopage de \((k+1)^3-k^3=3k^2+3k+1\) pour \(k=0..n\) : \((n+1)^3=3\sum k^2+3\frac{n(n+1)}2+(n+1)\), d\textquotesingle où \(\sum k^2=\frac{(n+1)}3\big((n+1)^2-\frac{3n}2-1\big)=\frac{n(n+1)(2n+1)}6\). (3) Par récurrence : \(\big(\frac{n(n+1)}2\big)^2+(n+1)^3=(n+1)^2\frac{n^2+4n+4}4=\big(\frac{(n+1)(n+2)}2\big)^2\). (4) \((1-q)\sum_{k=0}^nq^k=\sum q^k-\sum q^{k+1}=1-q^{n+1}\) (télescopage) ; on obtient \(a^n-b^n\) en posant \(q=a/b\) ou en développant. ∎
+\textbf{Preuve.}
+
+(1) On écrit \(S=\sum k\) dans les deux sens : \(2S=\sum_{k=1}^n\big(k+(n+1-k)\big)=n(n+1)\). (2) Télescopage de \((k+1)^3-k^3=3k^2+3k+1\) pour \(k=0..n\) : \((n+1)^3=3\sum k^2+3\frac{n(n+1)}2+(n+1)\), d\textquotesingle où \(\sum k^2=\frac{(n+1)}3\big((n+1)^2-\frac{3n}2-1\big)=\frac{n(n+1)(2n+1)}6\). (3) Par récurrence : \(\big(\frac{n(n+1)}2\big)^2+(n+1)^3=(n+1)^2\frac{n^2+4n+4}4=\big(\frac{(n+1)(n+2)}2\big)^2\). (4) \((1-q)\sum_{k=0}^nq^k=\sum q^k-\sum q^{k+1}=1-q^{n+1}\) (télescopage) ; on obtient \(a^n-b^n\) en posant \(q=a/b\) ou en développant. ∎
 
 \end{boxpf}
 
@@ -85,7 +87,13 @@ Pour \(q\ne1\) : \(\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}\), et plus généraleme
 
 \begin{boxpf}
 
-\textbf{Preuve.} (i) On réduit au même dénominateur : \(\binom n k+\binom n{k+1}=\frac{n!}{(k+1)!(n-k)!}\big((k+1)+(n-k)\big)=\binom{n+1}{k+1}\). (ii) Récurrence : \((a+b)^{n+1}=(a+b)\sum_k\binom nka^kb^{n-k}=\sum_k\binom nka^{k+1}b^{n-k}+\sum_k\binom nka^kb^{n+1-k}\) ; on change d\textquotesingle indice dans la première somme (\(k\to k-1\)) et on regroupe avec Pascal. (iii) Première formule : on simplifie les factorielles. Pour \(a=b=1\) puis \(a=1,b=-1\) dans (ii). Pour la dernière : \(\sum k\binom nk=n\sum_{k\ge1}\binom{n-1}{k-1}=n2^{n-1}\). (iv) Le coefficient de \(x^r\) dans \((1+x)^m(1+x)^n=(1+x)^{m+n}\) vaut \(\binom{m+n}r\) d\textquotesingle une part, \(\sum_k\binom mk\binom n{r-k}\) d\textquotesingle autre part. ∎
+\textbf{Preuve.}
+
+(i) On réduit au même dénominateur : \(\binom n k+\binom n{k+1}=\frac{n!}{(k+1)!(n-k)!}\big((k+1)+(n-k)\big)=\binom{n+1}{k+1}\). (ii) Récurrence : \((a+b)^{n+1}=(a+b)\sum_k\binom nka^kb^{n-k}=\sum_k\binom nka^{k+1}b^{n-k}+\sum_k\binom nka^kb^{n+1-k}\) ; on change d\textquotesingle indice dans la première somme (\(k\to k-1\)) et on regroupe avec Pascal.
+
+(iii) Première formule : on simplifie les factorielles.
+
+Pour \(a=b=1\) puis \(a=1,b=-1\) dans (ii). Pour la dernière : \(\sum k\binom nk=n\sum_{k\ge1}\binom{n-1}{k-1}=n2^{n-1}\). (iv) Le coefficient de \(x^r\) dans \((1+x)^m(1+x)^n=(1+x)^{m+n}\) vaut \(\binom{m+n}r\) d\textquotesingle une part, \(\sum_k\binom mk\binom n{r-k}\) d\textquotesingle autre part. ∎
 
 \end{boxpf}
 
@@ -106,7 +114,9 @@ Pour \(q\ne1\) : \(\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}\), et plus généraleme
 
 \begin{boxpf}
 
-\textbf{Preuve.} \(n=0\) : \(1\ge1\). Si \((1+x)^n\ge1+nx\), comme \(1+x\ge0\) : \((1+x)^{n+1}\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x\). ∎
+\textbf{Preuve.}
+
+\(n=0\) : \(1\ge1\). Si \((1+x)^n\ge1+nx\), comme \(1+x\ge0\) : \((1+x)^{n+1}\ge(1+nx)(1+x)=1+(n+1)x+nx^2\ge1+(n+1)x\). ∎
 
 \end{boxpf}
 
@@ -127,7 +137,11 @@ Pour \(q\ne1\) : \(\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}\), et plus généraleme
 
 \begin{boxpf}
 
-\textbf{Preuve.} Si tous les \(a_k\) sont nuls, l\textquotesingle inégalité est triviale. Sinon \(P(x)=\sum(a_kx+b_k)^2=Ax^2+2Bx+C\ge0\) pour tout \(x\) avec \(A=\sum a_k^2>0\), \(B=\sum a_kb_k\), \(C=\sum b_k^2\) ; le discriminant \(4B^2-4AC\) est donc \(\le0\) : \(B^2\le AC\). Égalité si et seulement si \(P\) s\textquotesingle annule en un \(x_0\), i.e. \(b_k=-x_0a_k\) pour tout \(k\). ∎
+\textbf{Preuve.}
+
+Si tous les \(a_k\) sont nuls, l\textquotesingle inégalité est triviale.
+
+Sinon \(P(x)=\sum(a_kx+b_k)^2=Ax^2+2Bx+C\ge0\) pour tout \(x\) avec \(A=\sum a_k^2>0\), \(B=\sum a_kb_k\), \(C=\sum b_k^2\) ; le discriminant \(4B^2-4AC\) est donc \(\le0\) : \(B^2\le AC\). Égalité si et seulement si \(P\) s\textquotesingle annule en un \(x_0\), i.e. \(b_k=-x_0a_k\) pour tout \(k\). ∎
 
 \end{boxpf}
 
@@ -139,7 +153,11 @@ Pour \(q\ne1\) : \(\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}\), et plus généraleme
 
 \begin{boxpf}
 
-\textbf{Preuve.} \(\ln\) est strictement concave (sa dérivée seconde \(-1/x^2\) est négative) : l\textquotesingle inégalité de Jensen donne \(\ln\big(\frac1n\sum x_k\big)\ge\frac1n\sum\ln x_k=\ln\sqrt[n]{\prod x_k}\) ; on compose avec \(\exp\) croissante. L\textquotesingle égalité exige que tous les \(x_k\) soient égaux (stricte concavité). ∎
+\textbf{Preuve.}
+
+\(\ln\) est strictement concave (sa dérivée seconde \(-1/x^2\) est négative) : l\textquotesingle inégalité de Jensen donne \(\ln\big(\frac1n\sum x_k\big)\ge\frac1n\sum\ln x_k=\ln\sqrt[n]{\prod x_k}\) ; on compose avec \(\exp\) croissante.
+
+L\textquotesingle égalité exige que tous les \(x_k\) soient égaux (stricte concavité). ∎
 
 \end{boxpf}
 
@@ -361,27 +379,23 @@ des valeurs absolues, une partie entière & élever au carré / cas (Méthode 6)
 
 \begin{boxex}
 
-\hypertarget{somme-uxe0-terme-guxe9nuxe9ral-rationnel}{%
-\subsection{1Somme à terme général rationnel}\label{somme-uxe0-terme-guxe9nuxe9ral-rationnel}}
+\hypertarget{exercice-1.-somme-uxe0-terme-guxe9nuxe9ral-rationnel}{%
+\subsection{Exercice 1. Somme à terme général rationnel}\label{exercice-1.-somme-uxe0-terme-guxe9nuxe9ral-rationnel}}
 
 Calculer \(\sum_{k=1}^n\frac1{k(k+2)}\).
 
-Solution
-
-\(\frac1{k(k+2)}=\frac12\big(\frac1k-\frac1{k+2}\big)\) ; télescopage à pas \(2\) : \(\frac12\big(1+\frac12-\frac1{n+1}-\frac1{n+2}\big)\). Contrôle \(n=2\) : \(\frac13+\frac18=\frac{11}{24}\) et \(\frac12\big(\frac32-\frac13-\frac14\big)=\frac12\cdot\frac{11}{12}\) ✓.
+\textbf{Solution.} \(\frac1{k(k+2)}=\frac12\big(\frac1k-\frac1{k+2}\big)\) ; télescopage à pas \(2\) : \(\frac12\big(1+\frac12-\frac1{n+1}-\frac1{n+2}\big)\). Contrôle \(n=2\) : \(\frac13+\frac18=\frac{11}{24}\) et \(\frac12\big(\frac32-\frac13-\frac14\big)=\frac12\cdot\frac{11}{12}\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{majoration-par-ruxe9currence}{%
-\subsection{2Majoration par récurrence}\label{majoration-par-ruxe9currence}}
+\hypertarget{exercice-2.-majoration-par-ruxe9currence}{%
+\subsection{Exercice 2. Majoration par récurrence}\label{exercice-2.-majoration-par-ruxe9currence}}
 
 Montrer \(\sum_{k=1}^n\frac1{k^2}\le2-\frac1n\) pour \(n\ge1\).
 
-Solution
-
-\(n=1\) : \(1\le1\). Hérédité : il suffit de montrer \(\frac1{(n+1)^2}\le\frac1n-\frac1{n+1}=\frac1{n(n+1)}\), vrai car \(n(n+1)\le(n+1)^2\) ✓.
+\textbf{Solution.} \(n=1\) : \(1\le1\). Hérédité : il suffit de montrer \(\frac1{(n+1)^2}\le\frac1n-\frac1{n+1}=\frac1{n(n+1)}\), vrai car \(n(n+1)\le(n+1)^2\) ✓.
 
 \end{boxex}
 
@@ -390,27 +404,23 @@ Solution
 
 \begin{boxex}
 
-\hypertarget{somme-des-carruxe9s-de-binomiaux}{%
-\subsection{3Somme des carrés de binomiaux}\label{somme-des-carruxe9s-de-binomiaux}}
+\hypertarget{exercice-3.-somme-des-carruxe9s-de-binomiaux}{%
+\subsection{Exercice 3. Somme des carrés de binomiaux}\label{exercice-3.-somme-des-carruxe9s-de-binomiaux}}
 
 Montrer \(\sum_{k=0}^n\binom nk^2=\binom{2n}n\) et \(\sum_{k=0}^n\frac1{k+1}\binom nk=\frac{2^{n+1}-1}{n+1}\).
 
-Solution
-
-Vandermonde avec \(m=r=n\) et \(\binom n{n-k}=\binom nk\) : \(\sum\binom nk^2=\binom{2n}n\). Pour la seconde : \(\frac1{k+1}\binom nk=\frac1{n+1}\binom{n+1}{k+1}\) (simplification des factorielles) ; en sommant, \(\frac1{n+1}\sum_{j=1}^{n+1}\binom{n+1}j=\frac{2^{n+1}-1}{n+1}\) ✓. Contrôle \(n=3\) : \(20=\binom63\) ; \(1+\frac32+1+\frac14=\frac{15}4=\frac{15}4\) ✓.
+\textbf{Solution.} Vandermonde avec \(m=r=n\) et \(\binom n{n-k}=\binom nk\) : \(\sum\binom nk^2=\binom{2n}n\). Pour la seconde : \(\frac1{k+1}\binom nk=\frac1{n+1}\binom{n+1}{k+1}\) (simplification des factorielles) ; en sommant, \(\frac1{n+1}\sum_{j=1}^{n+1}\binom{n+1}j=\frac{2^{n+1}-1}{n+1}\) ✓. Contrôle \(n=3\) : \(20=\binom63\) ; \(1+\frac32+1+\frac14=\frac{15}4=\frac{15}4\) ✓.
 
 \end{boxex}
 
 \begin{boxex}
 
-\hypertarget{deux-applications-de-cauchy-schwarz-et-de-linuxe9galituxe9-arithmuxe9tico-guxe9omuxe9trique}{%
-\subsection{4Deux applications de Cauchy-Schwarz et de l\textquotesingle inégalité arithmético-géométrique}\label{deux-applications-de-cauchy-schwarz-et-de-linuxe9galituxe9-arithmuxe9tico-guxe9omuxe9trique}}
+\hypertarget{exercice-4.-deux-applications-de-cauchy-schwarz-et-de-linuxe9galituxe9-arithmuxe9tico-guxe9omuxe9trique}{%
+\subsection{Exercice 4. Deux applications de Cauchy-Schwarz et de l\textquotesingle inégalité arithmético-géométrique}\label{exercice-4.-deux-applications-de-cauchy-schwarz-et-de-linuxe9galituxe9-arithmuxe9tico-guxe9omuxe9trique}}
 
 (a) Pour \(a_k>0\) : \(\big(\sum a_k\big)\big(\sum\frac1{a_k}\big)\ge n^2\). (b) \(n!\le\big(\frac{n+1}2\big)^n\).
 
-Solution
-
-(a) Cauchy-Schwarz avec \(\sqrt{a_k}\) et \(\frac1{\sqrt{a_k}}\) : \(n^2=\big(\sum1\big)^2\le\sum a_k\sum\frac1{a_k}\). (b) Arithmético-géométrique sur \(1,\dots,n\) : \(\sqrt[n]{n!}\le\frac{1+\dots+n}n=\frac{n+1}2\). Contrôle : \(n=4\) : \(24\le(2{,}5)^4=39{,}06\) ✓.
+\textbf{Solution.} (a) Cauchy-Schwarz avec \(\sqrt{a_k}\) et \(\frac1{\sqrt{a_k}}\) : \(n^2=\big(\sum1\big)^2\le\sum a_k\sum\frac1{a_k}\). (b) Arithmético-géométrique sur \(1,\dots,n\) : \(\sqrt[n]{n!}\le\frac{1+\dots+n}n=\frac{n+1}2\). Contrôle : \(n=4\) : \(24\le(2{,}5)^4=39{,}06\) ✓.
 
 \end{boxex}
 
