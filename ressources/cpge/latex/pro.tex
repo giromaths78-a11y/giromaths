@@ -61,15 +61,19 @@
 
 \textbf{Preuve.}
 
-(i) \(1=P(A\cup\overline A)=P(A)+P(\overline A)\).
+\textbf{Cadre.} \((\Omega,P)\) est un espace probabilisé fini : \(P(A)=\sum_{\omega\in A}p_\omega\) avec \(p_\omega\ge0\) et \(\sum p_\omega=1\). En particulier \(P\ge0\), \(P(\Omega)=1\), et \(P(A\sqcup B)=P(A)+P(B)\) pour \(A,B\) disjoints.
 
-(ii) \(P(B)=P(A)+P(B\setminus A)\ge P(A)\).
+(i) \textbf{Complémentaire.} \(\Omega=A\sqcup\overline A\) donc \(1=P(A)+P(\overline A)\). Puis \(P(\varnothing)=P(\overline\Omega)=1-1=0\).
 
-(iii) \(A\cup B=A\sqcup(B\setminus A)\) et \(B=(B\setminus A)\sqcup(A\cap B)\) : \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\).
+(ii) \textbf{Croissance.} Si \(A\subset B\), \(B=A\sqcup(B\setminus A)\) donc \(P(B)=P(A)+P(B\setminus A)\ge P(A)\).
 
-(iv) récurrence avec (iii) ; le crible est le Théorème du chapitre « Dénombrement » appliqué aux probabilités (l\textquotesingle additivité fait passer les cardinaux aux probabilités).
+(iii) \textbf{Réunion.} \(A\cup B=A\sqcup(B\setminus A)\) et \(B=(B\setminus A)\sqcup(A\cap B)\) ; donc \(P(A\cup B)=P(A)+P(B\setminus A)=P(A)+P(B)-P(A\cap B)\).
 
-(v) \(A=\bigsqcup(A\cap B_i)\). ∎
+(iv) \textbf{Sous-additivité.} Récurrence sur \(n\) : \(n=1\) est clair. Si elle est vraie au rang \(n\), (iii) donne \(P\big(\bigcup_{i\le n+1}A_i\big)=P\big(\bigcup_{i\le n}A_i\big)+P(A_{n+1})-P\big(\big(\bigcup_{i\le n}A_i\big)\cap A_{n+1}\big)\le\sum_{i\le n+1}P(A_i)\) car le dernier terme est \(\ge0\).
+
+\textbf{Crible.} Même démonstration que le théorème 4 de « Dénombrement » : \(\mathbf 1_{\bigcup A_i}=\sum_{I\ne\varnothing}(-1)^{|I|-1}\mathbf 1_{\bigcap_IA_i}\), puis on multiplie par \(p_\omega\) et on somme sur \(\omega\in\Omega\), sachant que \(\sum_\omega p_\omega\mathbf 1_C(\omega)=P(C)\).
+
+(v) \textbf{Système complet.} Si \((B_i)\) est une partition de \(\Omega\), \(A=A\cap\Omega=\bigsqcup_i(A\cap B_i)\) (réunion disjointe), donc \(P(A)=\sum_iP(A\cap B_i)\). ∎
 
 \end{boxpf}
 
@@ -98,11 +102,13 @@
 
 \textbf{Preuve.}
 
-(i) Récurrence : \(P(A_1\cap\dots\cap A_n)=P(A_n|A_1\cap\dots\cap A_{n-1})P(A_1\cap\dots\cap A_{n-1})\) par définition.
+\textbf{Cadre.} Si \(P(B)>0\), \(P(A|B)=\frac{P(A\cap B)}{P(B)}\) ; donc \(P(A\cap B)=P(A|B)P(B)\).
 
-(ii) \(P(A)=\sum_iP(A\cap B_i)=\sum_iP(A|B_i)P(B_i)\) (Proposition 2 (v)).
+(i) \textbf{Probabilités composées.} Hypothèse : \(P(A_1\cap\dots\cap A_{n-1})>0\) ; comme \(A_1\cap\dots\cap A_k\supset A_1\cap\dots\cap A_{n-1}\) pour \(k\le n-1\), la croissance de \(P\) donne \(P(A_1\cap\dots\cap A_k)>0\) : tous les conditionnements écrits ont un sens. Récurrence sur \(n\) : le cas \(n=1\) est trivial. Soit \(C=A_1\cap\dots\cap A_{n-1}\) ; \(P(C\cap A_n)=P(A_n|C)P(C)\), et \(P(C)=P(A_1)P(A_2|A_1)\cdots P(A_{n-1}|A_1\cap\dots\cap A_{n-2})\) par hypothèse de récurrence.
 
-(iii) \(P(B_j|A)=\frac{P(A\cap B_j)}{P(A)}\) avec \(P(A\cap B_j)=P(A|B_j)P(B_j)\) et \(P(A)\) donné par (ii). ∎
+(ii) \textbf{Probabilités totales.} \((B_i)\) partition de \(\Omega\) avec \(P(B_i)>0\). Par la proposition 2 (v) puis la définition : \(P(A)=\sum_iP(A\cap B_i)=\sum_iP(A|B_i)P(B_i)\).
+
+(iii) \textbf{Bayes.} Pour \(P(A)>0\) : \(P(B_j|A)=\frac{P(B_j\cap A)}{P(A)}=\frac{P(A|B_j)P(B_j)}{P(A)}\) et on remplace \(P(A)\) par son expression (ii). ∎
 
 \end{boxpf}
 
@@ -116,13 +122,13 @@
 
 \textbf{Preuve.}
 
-\(P(A\cap\overline B)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)P(\overline B)\) ; on échange les rôles pour les autres.
+\textbf{Cadre.} \(A,B\) sont indépendants si \(P(A\cap B)=P(A)P(B)\).
 
-L\textquotesingle équivalence avec \(P(A|B)=P(A)\) est la définition.
+(1) \textbf{Complémentaire.} \(A=(A\cap B)\sqcup(A\cap\overline B)\) donc \(P(A\cap\overline B)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)\big(1-P(B)\big)=P(A)P(\overline B)\) : \(A\) et \(\overline B\) sont indépendants. La relation étant symétrique en \(A,B\), appliquer ce résultat à \((B,A)\) donne \(B\) et \(\overline A\) indépendants ; puis à \((\overline A,B)\) donne \(\overline A\) et \(\overline B\).
 
-Contre-exemple : deux pièces équilibrées ; \(A\) : pile au premier lancer, \(B\) : pile au deuxième, \(C\) : les deux résultats sont identiques.
+(2) \textbf{Conditionnement.} Si \(P(B)>0\), \(P(A|B)=P(A)\iff\frac{P(A\cap B)}{P(B)}=P(A)\iff P(A\cap B)=P(A)P(B)\).
 
-Alors \(P(A\cap B)=\frac14=P(A)P(B)\), de même pour les autres paires, mais \(P(A\cap B\cap C)=\frac14\ne\frac18\). ∎
+(3) \textbf{Contre-exemple.} Deux pièces équilibrées : \(\Omega=\{P,F\}^2\) muni de la probabilité uniforme (\(\frac14\) par issue). \(A=\{PP,PF\}\), \(B=\{PP,FP\}\), \(C=\{PP,FF\}\) ont chacun probabilité \(\frac12\). \(A\cap B=A\cap C=B\cap C=\{PP\}\), de probabilité \(\frac14=\frac12\cdot\frac12\) : indépendants deux à deux. Mais \(A\cap B\cap C=\{PP\}\) a probabilité \(\frac14\ne\frac18=P(A)P(B)P(C)\) : pas mutuellement indépendants. ∎
 
 \end{boxpf}
 
@@ -151,13 +157,15 @@ Alors \(P(A\cap B)=\frac14=P(A)P(B)\), de même pour les autres paires, mais \(P
 
 \textbf{Preuve.}
 
-(i) \(E(X+Y)=\sum_\omega(X+Y)(\omega)p_\omega\) ; linéarité de la somme.
+\textbf{Cadre.} \(\Omega\) fini, \(X,Y\) variables à valeurs réelles, \(E(X)=\sum_\omega X(\omega)p_\omega\), \(V(X)=E\big((X-E(X))^2\big)\). \(X,Y\) sont indépendantes si \(P(X=x,Y=y)=P(X=x)P(Y=y)\) pour tous \(x,y\).
 
-(ii) On regroupe les \(\omega\) selon la valeur de \(X\).
+(i) \textbf{Linéarité, croissance.} \(E(\lambda X+Y)=\sum_\omega(\lambda X+Y)(\omega)p_\omega=\lambda E(X)+E(Y)\). Si \(X\le Y\) : \(X(\omega)p_\omega\le Y(\omega)p_\omega\) pour chaque \(\omega\) (car \(p_\omega\ge0\)), donc \(E(X)\le E(Y)\).
 
-(iii) \(V(X)=E(X^2-2E(X)X+E(X)^2)=E(X^2)-E(X)^2\) ; \(V(aX+b)=E(a^2(X-E(X))^2)\).
+(ii) \textbf{Transfert.} On regroupe les \(\omega\) selon \(X(\omega)=x\) : \(E(g(X))=\sum_{x}\sum_{\omega:X(\omega)=x}g(x)p_\omega=\sum_xg(x)P(X=x)\). Même regroupement selon le couple \((X,Y)\) pour \(E(h(X,Y))=\sum_{x,y}h(x,y)P(X=x,Y=y)\).
 
-(iv) \(E(XY)=\sum_{x,y}xyP(X=x)P(Y=y)=E(X)E(Y)\). Avec Koenig-Huygens : \(V(X+Y)=E(X^2)+2E(XY)+E(Y^2)-(E(X)+E(Y))^2=V(X)+V(Y)+2\big(E(XY)-E(X)E(Y)\big)=V(X)+V(Y)\). ∎
+(iii) \textbf{Koenig-Huygens.} Posons \(\mu=E(X)\). Par linéarité, \(E\big((X-\mu)^2\big)=E(X^2)-2\mu E(X)+\mu^2=E(X^2)-\mu^2\). Puis \(E(aX+b)=a\mu+b\), donc \((aX+b)-E(aX+b)=a(X-\mu)\) et \(V(aX+b)=E\big(a^2(X-\mu)^2\big)=a^2V(X)\).
+
+(iv) \textbf{Indépendance.} D\textquotesingle après (ii), \(E(XY)=\sum_{x,y}xy\,P(X=x)P(Y=y)=\Big(\sum_xxP(X=x)\Big)\Big(\sum_yyP(Y=y)\Big)=E(X)E(Y)\). Par Koenig-Huygens, \(V(X+Y)=E(X^2)+2E(XY)+E(Y^2)-\big(E(X)+E(Y)\big)^2=V(X)+V(Y)+2\big(E(XY)-E(X)E(Y)\big)=V(X)+V(Y)\). Pour \(X_1,\dots,X_n\) deux à deux indépendantes, le même développement de \(V\big(\sum X_i\big)\) fait apparaître la somme des \(V(X_i)\) et des termes croisés \(2\big(E(X_iX_j)-E(X_i)E(X_j)\big)\) (\(i\lt j\)), tous nuls. ∎
 
 \end{boxpf}
 
@@ -169,9 +177,19 @@ Alors \(P(A\cap B)=\frac14=P(A)P(B)\), de même pour les autres paires, mais \(P
 
 \begin{boxpf}
 
-\textbf{Preuve (binomiale).}
+\textbf{Preuve.}
 
-\(X=X_1+\dots+X_n\) avec \(X_i\sim\mathcal B(p)\) indépendantes : \(E=np\) par linéarité, \(V=np(1-p)\) par (iv). Vérification directe de l\textquotesingle espérance : \(\sum_kk\binom nkp^kq^{n-k}=n\sum_k\binom{n-1}{k-1}p^kq^{n-k}=np(p+q)^{n-1}=np\) (formule du capitaine). ∎
+\textbf{Cadre.} On note \(q=1-p\).
+
+(1) \textbf{Uniforme sur \(\{1,\dots,n\}\).} \(E=\frac1n\sum_{k=1}^nk=\frac{n+1}2\) ; \(E(X^2)=\frac1n\sum k^2=\frac{(n+1)(2n+1)}6\) ; \(V=\frac{(n+1)(2n+1)}6-\frac{(n+1)^2}4=\frac{(n+1)(4n+2-3n-3)}{12}=\frac{n^2-1}{12}\).
+
+(2) \textbf{Bernoulli.} \(E=1\cdot p+0\cdot q=p\) ; \(X^2=X\) donc \(E(X^2)=p\) et \(V=p-p^2=p(1-p)\).
+
+(3) \textbf{Loi binomiale.} \(X\) compte les succès dans \(n\) épreuves indépendantes de probabilité de succès \(p\). Une suite donnée de résultats ayant exactement \(k\) succès a, par indépendance, la probabilité \(p^kq^{n-k}\) ; il y a \(\binom nk\) telles suites : \(P(X=k)=\binom nkp^kq^{n-k}\).
+
+(4) \textbf{Espérance et variance.} Soit \(X_i\) l\textquotesingle indicatrice du succès à l\textquotesingle épreuve \(i\) ; les \(X_i\) sont indépendantes de loi \(\mathcal B(p)\) et \(X=X_1+\dots+X_n\). Par linéarité, \(E(X)=np\) ; par le théorème 7 (iv), \(V(X)=\sum V(X_i)=np(1-p)\).
+
+(5) \textbf{Contrôle direct de \(E(X)\).} Avec \(k\binom nk=n\binom{n-1}{k-1}\) (\(k\ge1\)) : \(E(X)=\sum_{k=1}^nn\binom{n-1}{k-1}p^kq^{n-k}=np\sum_{j=0}^{n-1}\binom{n-1}jp^jq^{n-1-j}=np(p+q)^{n-1}=np\), d\textquotesingle après le binôme. ∎
 
 \end{boxpf}
 
@@ -185,7 +203,11 @@ Alors \(P(A\cap B)=\frac14=P(A)P(B)\), de même pour les autres paires, mais \(P
 
 \textbf{Preuve.}
 
-Markov : \(E(X)\ge E(a\mathbf 1_{X\ge a})=aP(X\ge a)\) car \(X\ge a\mathbf 1_{X\ge a}\). Tchebychev : appliquer Markov à \((X-E(X))^2\) avec \(a=\varepsilon^2\) : \(P(|X-E(X)|\ge\varepsilon)=P((X-E(X))^2\ge\varepsilon^2)\le\frac{V(X)}{\varepsilon^2}\). ∎
+\textbf{Cadre.} \(\Omega\) fini ; \(E\) est linéaire et croissante (th. 7 (i)).
+
+(1) \textbf{Markov.} Soient \(X\ge0\) et \(a>0\). On a, en tout \(\omega\), \(X(\omega)\ge a\mathbf 1_{X\ge a}(\omega)\) : si \(X(\omega)\ge a\), le second membre vaut \(a\le X(\omega)\) ; sinon il vaut \(0\le X(\omega)\) car \(X\ge0\). Par croissance et linéarité de \(E\) : \(E(X)\ge aE(\mathbf 1_{X\ge a})=aP(X\ge a)\), d\textquotesingle où \(P(X\ge a)\le\frac{E(X)}a\).
+
+(2) \textbf{Bienaymé-Tchebychev.} Soit \(\varepsilon>0\) et \(Y=(X-E(X))^2\ge0\). Comme \(t\mapsto t^2\) est strictement croissante sur \(\mathbb R_+\), \(|X-E(X)|\ge\varepsilon\iff Y\ge\varepsilon^2\). Markov avec \(a=\varepsilon^2>0\) donne \(P\big(|X-E(X)|\ge\varepsilon\big)=P(Y\ge\varepsilon^2)\le\frac{E(Y)}{\varepsilon^2}=\frac{V(X)}{\varepsilon^2}\). ∎
 
 \end{boxpf}
 
