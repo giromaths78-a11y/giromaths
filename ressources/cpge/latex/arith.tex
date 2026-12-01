@@ -1,0 +1,472 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Arithmétique dans ℤ}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Division euclidienne, pgcd, Bézout, Gauss, nombres premiers, congruences, petit théorème de Fermat, Wilson. Preuves, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} \(a=bq+r\), \(0\le r\lt |b|\) ; \(\gcd(a,b)=d\iff\exists u,v,\ au+bv=d\) (Bézout) ; \(a\mid bc\) et \(a\wedge b=1\Rightarrow a\mid c\) (Gauss) ; \(p\) premier \(\Rightarrow a^p\equiv a\ [p]\) (Fermat) ; \((p-1)!\equiv-1\ [p]\) (Wilson).\\
+\textbf{Niveau.} ★ programme ; ★★★ concours.
+
+\end{boxintro}
+
+\hypertarget{r1}{%
+\section{1. Division euclidienne et pgcd}\label{r1}}
+
+\begin{boxth}
+
+\textbf{Théorème 1 (division euclidienne).} Pour \(a\in\mathbb Z\) et \(b\in\mathbb N^*\), il existe un unique couple \((q,r)\in\mathbb Z\times\mathbb N\) avec \(a=bq+r\) et \(0\le r\lt b\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} \emph{Existence.} L\textquotesingle ensemble \(\{a-bk:k\in\mathbb Z\}\cap\mathbb N\) est non vide (prendre \(k=-|a|\)) ; il a un plus petit élément \(r=a-bq\). Si \(r\ge b\), alors \(r-b=a-b(q+1)\in\mathbb N\) serait plus petit : donc \(r\lt b\). \emph{Unicité.} Si \(bq+r=bq'+r'\), alors \(b(q-q')=r'-r\in]-b,b[\) est un multiple de \(b\) strictement compris entre \(-b\) et \(b\) : il est nul. ∎
+
+\end{boxpf}
+
+\begin{boxdf}
+
+\textbf{Définition 2.} \(\gcd(a,b)\) (noté aussi \(a\wedge b\)) est le plus grand entier \(d\ge1\) qui divise \(a\) et \(b\) (\((a,b)\ne(0,0)\)). Algorithme d\textquotesingle Euclide : \(\gcd(a,b)=\gcd(b,r)\) où \(r\) est le reste de \(a\) par \(b\) ; le dernier reste non nul est le pgcd.
+
+\end{boxdf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} \(\gcd(252,198)\) : \(252=198+54\), \(198=3\cdot54+36\), \(54=36+18\), \(36=2\cdot18\) : le pgcd est \(18\) ✓.
+
+\end{boxexm}
+
+\hypertarget{r2}{%
+\section{2. Bézout et Gauss}\label{r2}}
+
+\begin{boxth}
+
+\textbf{Théorème 3 (Bézout).} Si \(d=\gcd(a,b)\), il existe \(u,v\in\mathbb Z\) avec \(au+bv=d\). En particulier \(a\wedge b=1\iff\exists u,v,\ au+bv=1\). Plus généralement, l\textquotesingle équation \(ax+by=c\) a des solutions entières si et seulement si \(d\mid c\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} L\textquotesingle ensemble \(E=\{au+bv\}\cap\mathbb N^*\) est non vide ; soit \(m\) son plus petit élément, \(m=au_0+bv_0\). La division de \(a\) par \(m\) : \(a=mq+r\), avec \(r=a-mq=a(1-qu_0)+b(-qv_0)\in\{au+bv\}\) et \(0\le r\lt m\) ; par minimalité \(r=0\) : \(m\mid a\), de même \(m\mid b\). Donc \(m\le d\) ; et \(d\mid a,b\) donne \(d\mid m\) donc \(d\le m\) : \(m=d\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 4 (Gauss).} Si \(a\mid bc\) et \(a\wedge b=1\), alors \(a\mid c\). Corollaire (lemme d\textquotesingle Euclide) : si \(p\) est premier et \(p\mid bc\), alors \(p\mid b\) ou \(p\mid c\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Bézout : \(au+bv=1\), donc \(c=acu+bcv\) ; \(a\) divise \(acu\) et \(bc\), donc \(c\). Pour le corollaire : si \(p\nmid b\) alors \(p\wedge b=1\) (les seuls diviseurs positifs de \(p\) sont \(1\) et \(p\)). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 2 (équation diophantienne).} \(15x+21y=9\) : \(\gcd=3\mid9\) donne \(5x+7y=3\). Bézout : \(5\cdot3-7\cdot2=1\), donc \((x_0,y_0)=(9,-6)\) (\(15\cdot9-21\cdot6=9\) ✓). Si \((x,y)\) est solution, \(5(x-9)=-7(y+6)\) : \(5\mid7(y+6)\) avec \(5\wedge7=1\), donc \(y+6=5t\) (Gauss) ; les solutions sont \((9+7t,\,-6-5t)\), \(t\in\mathbb Z\).
+
+\end{boxexm}
+
+\hypertarget{r3}{%
+\section{3. Nombres premiers}\label{r3}}
+
+\begin{boxth}
+
+\textbf{Théorème 5.} (i) Tout entier \(n\ge2\) est produit de nombres premiers, de façon unique à l\textquotesingle ordre près. (ii) Il y a une infinité de nombres premiers.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) \emph{Existence} par récurrence forte : si \(n\) est premier, c\textquotesingle est fini ; sinon \(n=ab\) avec \(1\lt a,b\lt n\), on décompose \(a\) et \(b\). \emph{Unicité} : si \(p_1\cdots p_r=q_1\cdots q_s\), \(p_1\) divise le produit des \(q_j\) ; par le lemme d\textquotesingle Euclide, \(p_1=q_j\) pour un \(j\) ; on simplifie et on recommence. (ii) Si \(p_1,\dots,p_k\) étaient tous les premiers, \(N=p_1\cdots p_k+1\ge2\) aurait un diviseur premier \(p_i\), qui diviserait \(N-p_1\cdots p_k=1\) : absurde. ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 3.} \(\sqrt2\notin\mathbb Q\) : si \(\sqrt2=\frac pq\) avec \(p\wedge q=1\), alors \(p^2=2q^2\), donc \(2\mid p^2\), \(2\mid p\) (Euclide), \(p=2p'\), \(2p'^2=q^2\) et \(2\mid q\) : contradiction avec \(p\wedge q=1\).
+
+\end{boxexm}
+
+\hypertarget{r4}{%
+\section{4. Congruences, Fermat, Wilson}\label{r4}}
+
+\begin{boxdf}
+
+\textbf{Définition 6.} \(a\equiv b\ [n]\) si \(n\mid a-b\). Cette relation est compatible avec \(+\) et \(\times\) : on peut additionner, multiplier et élever à une puissance, mais \emph{pas} simplifier par un facteur non premier avec \(n\) ni diviser.
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Théorème 7 (Fermat).} Si \(p\) est premier, \(a^p\equiv a\ [p]\) pour tout \(a\in\mathbb Z\) ; et si \(p\nmid a\), \(a^{p-1}\equiv1\ [p]\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Pour \(1\le k\le p-1\), \(\binom pk=\frac{p!}{k!(p-k)!}\) est divisible par \(p\) (car \(p\) divise le numérateur et est premier avec \(k!(p-k)!\), Gauss). Le binôme donne \((a+1)^p\equiv a^p+1\ [p]\). Récurrence sur \(a\ge0\) : \((a+1)^p\equiv a^p+1\equiv a+1\) ; le cas \(a\lt 0\) s\textquotesingle en déduit (congruence modulo \(p\)). Si \(p\nmid a\), on simplifie par \(a\) (premier avec \(p\)). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 8 (Wilson).} Si \(p\) est premier, \((p-1)!\equiv-1\ [p]\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} \(p=2\) : \(1\equiv-1\). Pour \(p\ge3\), chaque \(a\in\{1,\dots,p-1\}\) a un inverse unique \(a'\) dans ce même ensemble modulo \(p\) (Bézout) ; \(a=a'\) équivaut à \(p\mid a^2-1=(a-1)(a+1)\), donc \(a=1\) ou \(a=p-1\). Les autres éléments se regroupent en paires \(\{a,a'\}\) de produit \(\equiv1\) : \((p-1)!\equiv1\cdot(p-1)\equiv-1\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 4.} \(3^{100}\bmod7\) : \(3^6\equiv1\) (Fermat) et \(100=6\cdot16+4\), donc \(3^{100}\equiv3^4=81\equiv4\) ✓. \(7^{2026}\bmod100\) : \(7^2=49\), \(7^4=2401\equiv1\ [100]\) ; \(2026=4\cdot506+2\) : \(\equiv49\) ✓.
+
+\end{boxexm}
+
+\hypertarget{r9}{%
+\section{Méthodes}\label{r9}}
+
+\begin{boxmeth}
+
+\textbf{Méthode 1 --- Calculer un pgcd et une relation de Bézout.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Algorithme d\textquotesingle Euclide : divisions successives, le pgcd est le dernier reste non nul.
+\item
+  \textbf{Remonter} les égalités pour exprimer le pgcd comme combinaison.
+\end{enumerate}
+
+\emph{Exemple.} \(252=198+54\), \(198=3\cdot54+36\), \(54=36+18\) : \(18=54-36=54-(198-3\cdot54)=4\cdot54-198=4(252-198)-198=4\cdot252-5\cdot198\) ✓ (\(1008-990=18\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 2 --- Résoudre \(ax+by=c\) dans \(\mathbb Z^2\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer \(d=\gcd(a,b)\) ; si \(d\nmid c\), aucune solution.
+\item
+  Diviser par \(d\) : \(a'x+b'y=c'\) avec \(a'\wedge b'=1\).
+\item
+  Solution particulière par Bézout.
+\item
+  Solutions générales par Gauss : \((x_0+b't,\,y_0-a't)\).
+\end{enumerate}
+
+\emph{Exemple.} Exemple 2 (\(15x+21y=9\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 3 --- Résoudre une congruence \(ax\equiv b\ [n]\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Si \(a\wedge n=1\) : chercher l\textquotesingle inverse \(a'\) de \(a\) modulo \(n\) (Bézout), puis \(x\equiv a'b\).
+\item
+  Sinon diviser par \(d=a\wedge n\) si \(d\mid b\) (équation modulo \(n/d\)).
+\end{enumerate}
+
+\emph{Exemple.} \(7x\equiv3\ [11]\) : \(7\cdot8=56\equiv1\), donc \(x\equiv8\cdot3=24\equiv2\ [11]\) ; contrôle \(7\cdot2=14\equiv3\) ✓.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 4 --- Calculer \(a^N\bmod n\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Chercher la période des puissances de \(a\) modulo \(n\) (ou utiliser Fermat si \(n\) est premier).
+\item
+  Réduire l\textquotesingle exposant : \(N=Tq+r\).
+\item
+  Calculer \(a^r\).
+\end{enumerate}
+
+\emph{Exemple.} \(3^{100}\bmod7\) et \(7^{2026}\bmod100\) (Exemple 4).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 5 --- Démontrer une divisibilité.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Factorisation : \(a^n-b^n\) divisible par \(a-b\).
+\item
+  Congruences : étudier tous les restes modulo \(n\) (tableau).
+\item
+  Récurrence : \(u_{n+1}=\text{(quelque chose)}\cdot u_n+\text{(multiple)}\).
+\item
+  Fermat/Gauss pour combiner des divisibilités premières entre elles.
+\end{enumerate}
+
+\emph{Exemple.} \(7\mid8^n-1\) car \(8\equiv1\ [7]\) ; \(6\mid n^3-n\) par \(n(n-1)(n+1)\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 6 --- Résoudre un système de congruences (lemme chinois).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Vérifier que les modules sont \textbf{premiers entre eux} deux à deux.
+\item
+  Écrire la première congruence en égalité : \(x=a_1+n_1k\).
+\item
+  Reporter dans la deuxième : \(a_1+n_1k\equiv a_2\ [n_2]\) ; résoudre en \(k\) (Méthode 3) : \(k\equiv k_0\ [n_2]\).
+\item
+  Remplacer : \(x\equiv a_1+n_1k_0\ [n_1n_2]\) ; répéter pour la congruence suivante ; contrôler dans chaque congruence.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(x\equiv2\ [3]\) et \(x\equiv3\ [5]\) : \(x=2+3k\), \(2+3k\equiv3\ [5]\iff3k\equiv1\ [5]\iff k\equiv2\ [5]\) (car \(3\times2=6\equiv1\)), donc \(x=8+15m\). Contrôle : \(8=2\cdot3+2\) et \(8=5+3\) ✓. On ajoute \(x\equiv2\ [7]\) : \(8+15m\equiv2\ [7]\iff1+m\equiv2\ [7]\) (car \(8\equiv1\) et \(15\equiv1\)), soit \(m\equiv1\ [7]\) et \(x\equiv23\ [105]\). Contrôle : \(23\equiv2\ [3]\), \(23\equiv3\ [5]\), \(23\equiv2\ [7]\) ✓.\\
+\emph{À éviter.} Appliquer la méthode avec des modules non premiers entre eux sans tester la compatibilité (par exemple \(x\equiv1\ [4]\) et \(x\equiv2\ [6]\) est impossible : parités contradictoires).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 7 --- Calculer une valuation \(v_p(n!)\) (formule de Legendre).}
+
+\begin{enumerate}
+\tightlist
+\item
+  \(v_p(n!)=\sum_{k\ge1}\Big\lfloor\frac n{p^k}\Big\rfloor\) (la somme s\textquotesingle arrête quand \(p^k>n\)).
+\item
+  Chaque terme compte les multiples de \(p^k\) dans \(\{1,\dots,n\}\).
+\item
+  Nombre de zéros terminaux de \(n!\) : \(\min(v_2,v_5)=v_5(n!)\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(v_5(100!)=\lfloor\frac{100}5\rfloor+\lfloor\frac{100}{25}\rfloor=20+4=24\) : \(100!\) se termine par \(24\) zéros. \(v_2(100!)=50+25+12+6+3+1=97\ge24\) ✓.\\
+\emph{À éviter.} Compter seulement \(\lfloor\frac n p\rfloor\) (on oublie les multiples de \(p^2\), qui comptent deux fois).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 8 --- Montrer qu\textquotesingle une équation n\textquotesingle a pas de solution entière (réduction modulo \(m\)).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Choisir un module \(m\) où les carrés (cubes\ldots) prennent peu de valeurs : \(m=4,8\) pour les carrés, \(9\) pour les cubes, \(7\) ou \(13\) pour d\textquotesingle autres puissances.
+\item
+  Dresser la \textbf{table des valeurs} de \(x^k\bmod m\).
+\item
+  Constater que le membre de gauche ne peut pas atteindre la valeur du membre de droite.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(x^2+y^2=2023\) : un carré est \(\equiv0\) ou \(1\ [4]\), donc \(x^2+y^2\in\{0,1,2\}\ [4]\) ; or \(2023=4\cdot505+3\equiv3\ [4]\) : impossible. De même \(x^3+y^3+z^3=4\) est impossible, car un cube est \(\equiv0,\pm1\ [9]\) et une somme de trois tels résidus ne vaut jamais \(4\).\\
+\emph{À éviter.} Choisir un module « au hasard » : si la table contient toutes les classes, aucune conclusion.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 9 --- Montrer qu\textquotesingle un entier est composé (identités de factorisation).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Chercher une factorisation algébrique : \(a^2-b^2\), \(a^n-b^n\), \(n^4+4=(n^2+2n+2)(n^2-2n+2)\) (Sophie Germain).
+\item
+  Vérifier que \textbf{chaque facteur est \(>1\)} pour les valeurs concernées.
+\item
+  Pour tester la primalité d\textquotesingle un entier \(N\) : divisibilité par les premiers \(\le\sqrt N\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(n^4+4\) est composé pour \(n\ge2\) : \(n=3\) : \(85=17\times5\) avec \(n^2+2n+2=17\) et \(n^2-2n+2=5\) ✓. Pour \(n=1\), \(n^2-2n+2=1\) : \(5\) est premier (le facteur vaut \(1\)). Test : \(N=211\), \(\sqrt N\lt 15\), premiers à tester \(2,3,5,7,11,13\) : aucun ne divise, donc \(211\) est premier.\\
+\emph{À éviter.} Oublier de vérifier que les facteurs ne sont pas \(1\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 10 --- Compter ou sommer les diviseurs.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Décomposer \(n=\prod p_i^{a_i}\).
+\item
+  Nombre de diviseurs : \(d(n)=\prod(a_i+1)\) (choisir l\textquotesingle exposant de chaque \(p_i\) entre \(0\) et \(a_i\)).
+\item
+  Somme des diviseurs : \(\sigma(n)=\prod\frac{p_i^{a_i+1}-1}{p_i-1}\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(360=2^3\cdot3^2\cdot5\) : \(d=4\cdot3\cdot2=24\), \(\sigma=15\cdot13\cdot6=1170\). Contrôle : \(d(12)=6\) (\(1,2,3,4,6,12\)), \(\sigma(12)=28=7\cdot4\) ✓.\\
+\emph{À éviter.} Appliquer ces formules sans avoir une décomposition en facteurs \emph{premiers}.
+
+\end{boxmeth}
+
+\hypertarget{quelle-muxe9thode-choisir}{%
+\subsection{Quelle méthode choisir ?}\label{quelle-muxe9thode-choisir}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Si l\textquotesingle énoncé demande\ldots{} & Réflexe \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\gcd(a,b)\) et une relation \(au+bv=d\) & Euclide et remontée (Méthode 1) \\
+\(ax+by=c\) ou \(ax\equiv b\ [n]\) & diviser par le pgcd, solution particulière, solution générale (Méthodes 2, 3) \\
+plusieurs congruences simultanées & lemme chinois pas à pas (Méthode 6) \\
+\(a^N\bmod n\) avec \(N\) grand & ordre, Fermat--Euler, chercher une puissance \(\equiv1\) (Méthode 4) \\
+« montrer que \(n\) divise\ldots{} » & récurrence, modulo, factorisation (Méthode 5) \\
+« pas de solution entière » & réduction modulo \(m\) (Méthode 8) \\
+\(v_p(n!)\), zéros terminaux & formule de Legendre (Méthode 7) \\
+\(d(n)\), \(\sigma(n)\) & décomposition en facteurs premiers (Méthode 10) \\
+\end{longtable}
+
+\hypertarget{r5}{%
+\section{5. Exercices types corrigés}\label{r5}}
+
+\begin{boxex}
+
+\hypertarget{divisibilituxe9-par-30}{%
+\subsection{1Divisibilité par 30}\label{divisibilituxe9-par-30}}
+
+Montrer que \(30\mid n^5-n\) pour tout \(n\in\mathbb Z\).
+
+Solution
+
+\(n^5-n=n(n-1)(n+1)(n^2+1)\) : trois entiers consécutifs donnent la divisibilité par \(2\) et par \(3\) ; Fermat avec \(p=5\) donne \(5\mid n^5-n\). Comme \(2,3,5\) sont deux à deux premiers entre eux, \(30\mid n^5-n\) (Gauss) ✓ (contrôle \(n=2\) : \(30\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{carruxe9s-modulo-4}{%
+\subsection{2Carrés modulo 4}\label{carruxe9s-modulo-4}}
+
+Montrer qu\textquotesingle aucun entier de la forme \(4k+3\) n\textquotesingle est somme de deux carrés.
+
+Solution
+
+Un carré est \(\equiv0\) ou \(1\ [4]\) (\(n\) pair : \(0\) ; \(n\) impair : \((2m+1)^2=4m(m+1)+1\)). Une somme de deux carrés est donc \(\equiv0,1,2\ [4]\), jamais \(3\) ✓.
+
+\end{boxex}
+
+\hypertarget{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}{%
+\subsubsection{Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)}\label{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}}
+
+\begin{boxex}
+
+\hypertarget{pgcd-de-nombres-de-mersenne}{%
+\subsection{3Pgcd de nombres de Mersenne}\label{pgcd-de-nombres-de-mersenne}}
+
+Montrer \(\gcd(2^a-1,2^b-1)=2^{\gcd(a,b)}-1\).
+
+Solution
+
+Si \(a=bq+r\), comme \(2^b\equiv1\ [2^b-1]\) on a \(2^a=2^r(2^b)^q\equiv2^r\ [2^b-1]\), donc \(2^a-1\equiv2^r-1\) et \(\gcd(2^a-1,2^b-1)=\gcd(2^b-1,2^r-1)\). L\textquotesingle algorithme d\textquotesingle Euclide sur les exposants \((a,b)\to(b,r)\to\dots\to(g,0)\) avec \(g=\gcd(a,b)\) conduit à \(\gcd(2^g-1,2^0-1)=\gcd(2^g-1,0)=2^g-1\) ✓. Contrôle : \(\gcd(2^{12}-1,2^{18}-1)=63=2^6-1\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{diviseurs-premiers-de-n21}{%
+\subsection{\texorpdfstring{4Diviseurs premiers de \(n^2+1\)}{4Diviseurs premiers de n\^{}2+1}}\label{diviseurs-premiers-de-n21}}
+
+Montrer que tout nombre premier impair \(p\) divisant \(n^2+1\) vérifie \(p\equiv1\ [4]\).
+
+Solution
+
+\(n^2\equiv-1\ [p]\) donc \(p\nmid n\) et, avec \(p=2m+1\), \(n^{p-1}=(n^2)^m\equiv(-1)^m\). Fermat donne \(n^{p-1}\equiv1\) : \((-1)^m\equiv1\ [p]\), donc \(m\) est pair (car \(-1\not\equiv1\) pour \(p\) impair), c\textquotesingle est-à-dire \(p=2m+1\equiv1\ [4]\) ✓. Contrôle : \(n=4\) : \(17=4\cdot4+1\) ; \(n=6\) : \(37=4\cdot9+1\).
+
+\end{boxex}
+
+\hypertarget{rp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{rp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(a\mid bc\Rightarrow a\mid b\) ou \(a\mid c\) & Vrai seulement si \(a\) est premier. Contre-exemple : \(6\mid2\cdot3\), mais \(6\nmid2\) et \(6\nmid3\). \\
+\(ac\equiv bc\ [n]\Rightarrow a\equiv b\ [n]\) & Il faut \(c\wedge n=1\) : \(2\cdot1\equiv2\cdot4\ [6]\) mais \(1\not\equiv4\ [6]\). \\
+\(a\mid c\) et \(b\mid c\Rightarrow ab\mid c\) & Il faut \(a\wedge b=1\) : \(4\mid12\) et \(6\mid12\) mais \(24\nmid12\). \\
+Fermat : \(a^{p-1}\equiv1\ [p]\) pour tout \(a\) & Il faut \(p\nmid a\) ; pour tout \(a\) : \(a^p\equiv a\). \\
+Fermat avec \(n\) quelconque & Faux pour \(n\) non premier en général : \(2^{n-1}\equiv1\ [n]\) pour \(n=341=11\cdot31\) (pseudo-premier). \\
+Le reste d\textquotesingle une division euclidienne peut être négatif & \(0\le r\lt b\) ; \(-7=3\cdot(-3)+2\). \\
+Bézout : les coefficients sont uniques & Infinité de couples \((u+kb',v-ka')\). \\
+\(1\) est premier & Un premier a exactement deux diviseurs positifs ; \(1\) n\textquotesingle est pas premier. \\
+\end{longtable}
+
+\hypertarget{r7}{%
+\section{À savoir refaire (checklist de colle)}\label{r7}}
+
+\begin{itemize}
+\tightlist
+\item
+  Existence et unicité de la division euclidienne ; algorithme d\textquotesingle Euclide et remontée vers Bézout.
+\item
+  Bézout (plus petit élément positif de \(au+bv\)), puis Gauss et lemme d\textquotesingle Euclide.
+\item
+  Existence et unicité de la décomposition en facteurs premiers ; infinité des premiers.
+\item
+  Fermat par le binôme ; Wilson par appariement des inverses.
+\item
+  Résoudre \(ax+by=c\) ; calculer \(a^N\bmod n\) par période ou Fermat.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de première année (MPSI / PCSI). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\end{document}

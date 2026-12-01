@@ -1,0 +1,441 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Fonctions usuelles}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{ln, exp, puissances, fonctions hyperboliques, arcsin, arccos, arctan : domaines, dérivées, identités, équations. Preuves, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} \(\ln'=\frac1x\) ; \(\cosh^2-\sinh^2=1\) ; \(\arcsin:[-1,1]\to[-\frac\pi2,\frac\pi2]\), \(\arccos:[-1,1]\to[0,\pi]\), \(\arctan:\mathbb R\to]-\frac\pi2,\frac\pi2[\) ; \(\arcsin'=\frac1{\sqrt{1-x^2}}\), \(\arctan'=\frac1{1+x^2}\) ; \(\arcsin x+\arccos x=\frac\pi2\).\\
+\textbf{Niveau.} ★ programme ; ★★★ concours.
+
+\end{boxintro}
+
+\hypertarget{f1}{%
+\section{1. ln, exp, puissances}\label{f1}}
+
+\begin{boxth}
+
+\textbf{Proposition 1.} \(\ln:\mathbb R_+^*\to\mathbb R\) est la primitive de \(\frac1x\) nulle en \(1\) ; c\textquotesingle est une bijection strictement croissante, de réciproque \(\exp\). Pour \(a,b>0\) : \(\ln(ab)=\ln a+\ln b\) ; pour \(x\ne0\) : \(\ln(x^2)=2\ln|x|\). Pour \(a>0\) et \(b\in\mathbb R\) : \(a^b=e^{b\ln a}\), avec \((a^b)^c=a^{bc}\) et \(a^{b+c}=a^ba^c\). Croissances comparées : \(\frac{\ln x}{x^\alpha}\to0\) et \(x^\alpha e^{-x}\to0\) en \(+\infty\) (\(\alpha>0\)).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve de \(\ln(ab)=\ln a+\ln b\).} Fixons \(a\) ; \(g(x)=\ln(ax)-\ln x\) a pour dérivée \(\frac{a}{ax}-\frac1x=0\) : constante, égale à \(g(1)=\ln a\). ∎
+
+\end{boxpf}
+
+\begin{boxatt}
+
+\textbf{⚠ Piège.} \(\ln(x^2)=2\ln x\) est faux pour \(x\lt 0\) (où \(\ln x\) n\textquotesingle existe pas) : on écrit \(2\ln|x|\). De même \(\sqrt{x^2}=|x|\).
+
+\end{boxatt}
+
+\hypertarget{f2}{%
+\section{2. Fonctions hyperboliques}\label{f2}}
+
+\begin{boxdf}
+
+\textbf{Définition 2.} \(\cosh x=\frac{e^x+e^{-x}}2\), \(\ \sinh x=\frac{e^x-e^{-x}}2\), \(\ \tanh x=\frac{\sinh x}{\cosh x}\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 3.} (i) \(\cosh^2x-\sinh^2x=1\). (ii) \(\cosh'=\sinh\), \(\sinh'=\cosh\), \(\tanh'=1-\tanh^2=\frac1{\cosh^2}\) ; \(\cosh\) est paire, \(\sinh,\tanh\) impaires. (iii) \(\cosh(a+b)=\cosh a\cosh b+\sinh a\sinh b\). (iv) \(\sinh:\mathbb R\to\mathbb R\) est bijective de réciproque \(\operatorname{argsh}x=\ln\big(x+\sqrt{x^2+1}\big)\) ; \(\tanh\) est bijective de \(\mathbb R\) sur \(]-1,1[\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) \(\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}4=\frac{4}{4}=1\). (ii) dérivation directe, et \(\tanh'=\frac{\cosh^2-\sinh^2}{\cosh^2}\). (iii) développement de \(\frac{e^{a+b}+e^{-a-b}}2\) en \(\frac14\big[(e^a+e^{-a})(e^b+e^{-b})+(e^a-e^{-a})(e^b-e^{-b})\big]\). (iv) \(\sinh\) est continue, strictement croissante de \(-\infty\) à \(+\infty\). Résolution de \(\sinh y=x\) : en posant \(t=e^y>0\), \(t^2-2xt-1=0\), de racines \(x\pm\sqrt{x^2+1}\) dont seule \(x+\sqrt{x^2+1}>0\) convient. ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} \(\cosh x=2\iff t^2-4t+1=0\) avec \(t=e^x\), soit \(t=2\pm\sqrt3\) ; comme \((2+\sqrt3)(2-\sqrt3)=1\), \(x=\pm\ln(2+\sqrt3)\) ✓ (\(\approx\pm1{,}317\)).
+
+\end{boxexm}
+
+\hypertarget{f3}{%
+\section{3. Fonctions circulaires réciproques}\label{f3}}
+
+\begin{boxdf}
+
+\textbf{Définition 4.} \(\arcsin\) est la réciproque de \(\sin:[-\frac\pi2,\frac\pi2]\to[-1,1]\) ; \(\arccos\) celle de \(\cos:[0,\pi]\to[-1,1]\) ; \(\arctan\) celle de \(\tan:]-\frac\pi2,\frac\pi2[\to\mathbb R\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 5.} (i) \(\arcsin\), \(\arccos\) sont dérivables sur \(]-1,1[\) avec \(\arcsin'x=\frac1{\sqrt{1-x^2}}\), \(\arccos'x=-\frac1{\sqrt{1-x^2}}\) ; \(\arctan'x=\frac1{1+x^2}\) sur \(\mathbb R\). (ii) \(\arcsin x+\arccos x=\frac\pi2\) sur \([-1,1]\). (iii) Pour \(x\ne0\) : \(\arctan x+\arctan\frac1x=\frac\pi2\) si \(x>0\) et \(-\frac\pi2\) si \(x\lt 0\). (iv) \(\arcsin(\sin x)=x\) si \(x\in[-\frac\pi2,\frac\pi2]\) et \(=\pi-x\) si \(x\in[\frac\pi2,\frac{3\pi}2]\) ; \(\arccos(\cos x)=|x|\) si \(x\in[-\pi,\pi]\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) \(\sin(\arcsin x)=x\) ; en dérivant, \(\cos(\arcsin x)\cdot\arcsin'x=1\), et \(\cos(\arcsin x)=\sqrt{1-x^2}>0\) car \(\arcsin x\in]-\frac\pi2,\frac\pi2[\) ; pour \(\arctan\), \(\tan'=1+\tan^2\). (ii) La dérivée de \(\arcsin+\arccos\) est nulle sur \(]-1,1[\), la somme est constante, égale à \(\frac\pi2\) en \(0\) (et par continuité en \(\pm1\)). (iii) La dérivée de \(\arctan x+\arctan\frac1x\) est \(\frac1{1+x^2}-\frac1{x^2}\cdot\frac1{1+1/x^2}=0\) sur chaque intervalle \(]0,+\infty[\) et \(]-\infty,0[\) ; les constantes valent \(2\arctan1=\frac\pi2\) en \(1\), et \(-\frac\pi2\) en \(-1\). (iv) Pour \(x\in[\frac\pi2,\frac{3\pi}2]\), \(\sin x=\sin(\pi-x)\) avec \(\pi-x\in[-\frac\pi2,\frac\pi2]\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Proposition 6 (somme d\textquotesingle arctan).} Si \(xy\lt 1\) : \(\arctan x+\arctan y=\arctan\dfrac{x+y}{1-xy}\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Posons \(a=\arctan x\), \(b=\arctan y\). Alors \(\cos(a+b)=\cos a\cos b\,(1-\tan a\tan b)=\cos a\cos b\,(1-xy)>0\) ; comme \(a+b\in]-\pi,\pi[\), on a \(a+b\in]-\frac\pi2,\frac\pi2[\), où \(\tan\) est injective ; or \(\tan(a+b)=\frac{x+y}{1-xy}\). ∎
+
+\end{boxpf}
+
+\begin{boxatt}
+
+\textbf{⚠ Piège.} Sans \(xy\lt 1\) la formule est fausse : \(\arctan 2+\arctan3=\frac{3\pi}4\), alors que \(\frac{2+3}{1-6}=-1\) donne \(\arctan(-1)=-\frac\pi4\). Contrôle : \(\frac{3\pi}4-\pi=-\frac\pi4\) : il manque \(\pi\).
+
+\end{boxatt}
+
+\begin{boxexm}
+
+\textbf{Exemple 2.} \(\arctan\frac12+\arctan\frac13=\arctan\frac{5/6}{1-1/6}=\arctan1=\frac\pi4\) ✓ (ici \(xy=\frac16\lt 1\)). \(\arcsin\big(\sin\frac{2\pi}3\big)=\pi-\frac{2\pi}3=\frac\pi3\) ; \(\arctan\big(\tan\frac{3\pi}4\big)=-\frac\pi4\).
+
+\end{boxexm}
+
+\hypertarget{f9}{%
+\section{Méthodes}\label{f9}}
+
+\begin{boxmeth}
+
+\textbf{Méthode 1 --- Résoudre une équation avec arcsin / arccos / arctan.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Déterminer le \textbf{domaine} et l\textquotesingle ensemble d\textquotesingle arrivée de chaque terme.
+\item
+  Appliquer \(\sin\), \(\cos\) ou \(\tan\) (en tenant compte de l\textquotesingle injectivité sur le bon intervalle).
+\item
+  \textbf{Vérifier} chaque candidat : on introduit souvent des solutions parasites.
+\end{enumerate}
+
+\emph{Exemple.} \(\arctan x+\arctan2x=\frac\pi4\) : Exercice 1 (une solution sur deux).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 2 --- Simplifier \(\arcsin(\sin x)\), \(\arccos(\cos x)\), \(\arctan(\tan x)\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Se ramener à \(x'\equiv\pm x\) ou \(\pi-x\) modulo \(2\pi\) dans l\textquotesingle intervalle de définition de la réciproque.
+\item
+  Utiliser la parité et les symétries (\(\sin(\pi-x)=\sin x\), \(\cos(-x)=\cos x\)).
+\end{enumerate}
+
+\emph{Exemple.} \(\arcsin\big(\sin\frac{5\pi}6\big)=\arcsin\big(\sin\frac\pi6\big)=\frac\pi6\) ; \(\arccos\big(\cos\frac{7\pi}4\big)=\arccos\big(\cos\frac\pi4\big)=\frac\pi4\) ✓.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 3 --- Calculer \(\cos(\arcsin x)\), \(\tan(\arccos x)\)\ldots.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Poser \(\theta=\arcsin x\in[-\frac\pi2,\frac\pi2]\) ; \(\sin\theta=x\).
+\item
+  \(\cos\theta=+\sqrt{1-x^2}\) car \(\cos\ge0\) sur cet intervalle.
+\end{enumerate}
+
+\emph{Exemple.} \(\arcsin\frac35+\arcsin\frac45=\frac\pi2\) car \(\arcsin\frac45=\arccos\frac35=\frac\pi2-\arcsin\frac35\) ✓.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 4 --- Établir une identité entre fonctions.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Dériver la différence : si elle est nulle sur un \textbf{intervalle}, la différence est constante.
+\item
+  Calculer la constante en un point simple.
+\item
+  Attention : plusieurs intervalles \(\Rightarrow\) une constante par intervalle.
+\end{enumerate}
+
+\emph{Exemple.} \(\arctan x+\arctan\frac1x\) : constante \(\frac\pi2\) sur \(\mathbb R_+^*\), \(-\frac\pi2\) sur \(\mathbb R_-^*\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 5 --- Équation en \(\cosh,\sinh\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Poser \(t=e^x>0\) et remplacer \(\cosh x=\frac{t+1/t}2\), \(\sinh x=\frac{t-1/t}2\).
+\item
+  Multiplier par \(t\) : équation polynomiale.
+\item
+  Garder les racines \(t>0\) et poser \(x=\ln t\).
+\end{enumerate}
+
+\emph{Exemple.} Exercice 2 : \(2\cosh x+3\sinh x=4\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 6 --- Déterminer un ensemble de définition.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Lister les \textbf{contraintes élémentaires} : dénominateur \(\ne0\), radicande \(\ge0\), argument de \(\ln\) \(>0\), argument de \(\arcsin\)/\(\arccos\) dans \([-1,1]\), base d\textquotesingle une puissance \(x^\alpha\) (\(\alpha\notin\mathbb Z\)) \(>0\).
+\item
+  Traiter les contraintes \textbf{de l\textquotesingle extérieur vers l\textquotesingle intérieur} (la contrainte sur une fonction composée porte sur la valeur de la fonction intérieure).
+\item
+  Résoudre chaque contrainte puis \textbf{intersecter}.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(f(x)=\ln(\arccos x)\) : \(x\in[-1,1]\) pour \(\arccos\), et \(\arccos x>0\iff x\lt 1\) ; donc \(\mathcal D_f=[-1,1[\). Contrôle : \(f(-1)=\ln\pi\approx1{,}1447\), \(f(0)=\ln\frac\pi2\approx0{,}4516\) ; en \(1\), \(\arccos1=0\) et \(\ln0\) n\textquotesingle existe pas ✓. Autre : \(\sqrt{\operatorname{ch}x-2}\) est définie ssi \(\operatorname{ch}x\ge2\), soit \(|x|\ge\ln(2+\sqrt3)\approx1{,}317\).\\
+\emph{À éviter.} Simplifier avant de chercher le domaine (par exemple \(\ln(x^2)=2\ln x\) est faux pour \(x\lt 0\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 7 --- Résoudre une équation ou une inéquation avec \(\exp\) et \(\ln\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Fixer le \textbf{domaine} (arguments des \(\ln\) strictement positifs).
+\item
+  Se ramener à une équation sans \(\ln\) en utilisant \(\ln a+\ln b=\ln(ab)\) (valable pour \(a,b>0\)), ou poser \(u=e^x>0\) pour une équation polynomiale en \(e^x\).
+\item
+  Résoudre, puis \textbf{intersecter avec le domaine} et éliminer les \(u\le0\).
+\item
+  Pour une inéquation : \(\ln\) et \(\exp\) sont strictement croissantes, le sens est conservé.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(e^{2x}-3e^x+2=0\) : \(u^2-3u+2=(u-1)(u-2)=0\), donc \(x=0\) ou \(x=\ln2\) ; contrôle en \(\ln2\) : \(4-6+2=0\) ✓. \(\ln(x-1)+\ln(x+1)\le\ln8\) : domaine \(x>1\) ; \(\ln(x^2-1)\le\ln8\iff x^2-1\le8\iff x\le3\) ; solution \(]1,3]\). Contrôle : \(x=3\) : \(\ln2+\ln4=\ln8\) ✓.\\
+\emph{À éviter.} Garder une solution négative de \(u\) (impossible pour \(u=e^x\)) ou oublier le domaine.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 8 --- Étudier une fonction de la forme \(u(x)^{v(x)}\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(u^v=e^{v\ln u}\) sur le domaine \(u>0\).
+\item
+  Dériver l\textquotesingle exposant \(w=v\ln u\) ; \((u^v)'=w'\,e^{w}\).
+\item
+  Étudier le signe de \(w'\), les limites (croissances comparées pour \(x\ln x\)) et dresser le tableau.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(g(x)=x^x=e^{x\ln x}\) sur \(]0,+\infty[\) : \(g'(x)=(\ln x+1)x^x\), négative sur \(]0,\frac1e[\), positive ensuite ; minimum \(g\big(\frac1e\big)=e^{-1/e}\approx0{,}6922\). Limite en \(0^+\) : \(x\ln x\to0\), donc \(g\to1\). Contrôle : \(g(0{,}5)\approx0{,}7071>0{,}6922\) et \(g(0{,}2)\approx0{,}7248>0{,}6922\) ✓.\\
+\emph{À éviter.} Dériver comme \(x\cdot x^{x-1}\) (c\textquotesingle est la formule pour un exposant \emph{constant}).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 9 --- Résoudre une équation trigonométrique.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Se ramener à l\textquotesingle un des types de base : \(\cos x=\cos a\iff x\equiv\pm a\ [2\pi]\) ; \(\sin x=\sin a\iff x\equiv a\) ou \(\pi-a\ [2\pi]\) ; \(\tan x=\tan a\iff x\equiv a\ [\pi]\).
+\item
+  Pour mélanger \(\cos\) et \(\sin\) du même angle : factoriser (formules produit/somme, \(\sin2x=2\sin x\cos x\)) ou passer à l\textquotesingle amplitude--phase.
+\item
+  Résoudre dans \([0,2\pi[\) puis ajouter \(2k\pi\) (ou \(k\pi\)) et \textbf{contrôler} sur une valeur.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\sin2x=\cos x\iff\cos x(2\sin x-1)=0\), donc \(x\equiv\frac\pi2\ [\pi]\) ou \(x\equiv\frac\pi6,\ \frac{5\pi}6\ [2\pi]\). Contrôle : \(x=\frac\pi6\) : \(\sin\frac\pi3=\frac{\sqrt3}2=\cos\frac\pi6\) ✓ ; \(x=\frac{3\pi}2\) : \(\sin3\pi=0=\cos\frac{3\pi}2\) ✓.\\
+\emph{À éviter.} \textbf{Diviser} par \(\cos x\) (on perd les solutions de \(\cos x=0\)) : toujours factoriser.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 10 --- L\textquotesingle angle moitié \(t=\tan\frac x2\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Pour \(x\not\equiv\pi\ [2\pi]\) : \(\cos x=\frac{1-t^2}{1+t^2}\), \(\sin x=\frac{2t}{1+t^2}\).
+\item
+  Résoudre l\textquotesingle équation \textbf{rationnelle} en \(t\).
+\item
+  Traiter à part \(x\equiv\pi\ [2\pi]\) (où \(t\) n\textquotesingle existe pas) en testant directement.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\cos x+\sin x=1\) : \(1-t^2+2t=1+t^2\iff2t(1-t)=0\), donc \(t=0\) ou \(t=1\), soit \(x\equiv0\) ou \(\frac\pi2\ [2\pi]\) ; pour \(x=\pi\) : \(-1+0\ne1\) (non solution). Contrôle : \(\cos\frac\pi2+\sin\frac\pi2=1\) ✓.\\
+\emph{À éviter.} Oublier le cas \(x\equiv\pi\ [2\pi]\) (qui peut être solution d\textquotesingle une autre équation).
+
+\end{boxmeth}
+
+\hypertarget{quelle-muxe9thode-choisir}{%
+\subsection{Quelle méthode choisir ?}\label{quelle-muxe9thode-choisir}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Si l\textquotesingle énoncé contient\ldots{} & Réflexe \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\arcsin(\sin x)\), \(\arccos(\cos x)\), \(\arctan(\tan x)\) & ramener \(x\) dans l\textquotesingle intervalle principal (Méthode 2) \\
+\(\cos(\arcsin x)\), \(\tan(\arccos x)\)\ldots{} & \(\cos^2+\sin^2=1\) et signe imposé par l\textquotesingle intervalle (Méthode 3) \\
+une identité à établir entre fonctions & dériver la différence + une valeur (Méthode 4) \\
+\(\ln\), \(\exp\) dans une équation & domaine, puis \(u=e^x\) ou regroupement des \(\ln\) (Méthode 7) \\
+une puissance variable \(u^v\) & \(e^{v\ln u}\) (Méthode 8) \\
+\(\cos x\) et \(\sin x\) mélangés & factoriser, amplitude--phase ou \(t=\tan\frac x2\) (Méthodes 9, 10) \\
+\(\operatorname{ch}\), \(\operatorname{sh}\) & poser \(u=e^x\) (Méthode 5) \\
+\end{longtable}
+
+\hypertarget{f4}{%
+\section{4. Exercices types corrigés}\label{f4}}
+
+\begin{boxex}
+
+\hypertarget{uxe9quation-avec-arctan}{%
+\subsection{1Équation avec arctan}\label{uxe9quation-avec-arctan}}
+
+Résoudre \(\arctan x+\arctan2x=\frac\pi4\).
+
+Solution
+
+Si \(x\lt 0\) la somme est \(\lt 0\) : pas de solution. Pour \(x>0\) avec \(2x^2\lt 1\) la Proposition 6 donne \(\frac{3x}{1-2x^2}=1\), soit \(2x^2+3x-1=0\), \(x=\frac{-3\pm\sqrt{17}}4\) ; seule \(x=\frac{-3+\sqrt{17}}4\approx0{,}28>0\) convient, et \(2x^2\approx0{,}16\lt 1\) ✓. Pour \(2x^2\ge1\), \(\arctan x+\arctan2x\ge\arctan0{,}7+\arctan1{,}4>\frac\pi4\) : pas de solution. Contrôle : \(\arctan0{,}2808+\arctan0{,}5616=0{,}7854\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{uxe9quation-avec-ch}{%
+\subsection{2Équation avec ch}\label{uxe9quation-avec-ch}}
+
+Résoudre \(2\cosh x+3\sinh x=4\).
+
+Solution
+
+Avec \(t=e^x\) : \((t+t^{-1})+\frac32(t-t^{-1})=4\), soit \(\frac52t-\frac12t^{-1}=4\), \(5t^2-8t-1=0\), \(t=\frac{4\pm\sqrt{21}}5\) ; seule \(t=\frac{4+\sqrt{21}}5>0\) convient : \(x=\ln\frac{4+\sqrt{21}}5\) ✓ (\(\approx0{,}167\)).
+
+\end{boxex}
+
+\hypertarget{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}{%
+\subsubsection{Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)}\label{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}}
+
+\begin{boxex}
+
+\hypertarget{formule-de-machin}{%
+\subsection{3Formule de Machin}\label{formule-de-machin}}
+
+Montrer \(4\arctan\frac15-\arctan\frac1{239}=\frac\pi4\).
+
+Solution
+
+Proposition 6 : \(2\arctan\frac15=\arctan\frac{2/5}{1-1/25}=\arctan\frac5{12}\), puis \(2\arctan\frac5{12}=\arctan\frac{5/6}{1-25/144}=\arctan\frac{120}{119}\). Pour la différence on applique la Proposition 6 à \(x=\frac{120}{119}\) et \(y=-\frac1{239}\) (\(xy\lt 0\lt 1\)) : \(\frac{x+y}{1-xy}=\frac{\frac{120}{119}-\frac1{239}}{1+\frac{120}{119\cdot239}}=\frac{28561}{28561}=1\), donc la différence vaut \(\arctan1=\frac\pi4\) ✓. (Formule historique pour calculer \(\pi\).)
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{angle-moitiuxe9-et-arccos}{%
+\subsection{4Angle moitié et arccos}\label{angle-moitiuxe9-et-arccos}}
+
+Montrer que \(\arctan\sqrt{\frac{1-x}{1+x}}=\frac12\arccos x\) pour \(x\in]-1,1]\).
+
+Solution
+
+Avec \(x=\cos\theta\), \(\theta\in[0,\pi[\) : \(\frac{1-x}{1+x}=\tan^2\frac\theta2\) et \(\tan\frac\theta2\ge0\) avec \(\frac\theta2\in[0,\frac\pi2[\), donc \(f(x)=\frac\theta2=\frac12\arccos x\) ✓. Contrôle : \(x=0\) : \(\arctan1=\frac\pi4=\frac12\cdot\frac\pi2\) ✓ ; \(x=\frac12\) : \(\arctan\frac1{\sqrt3}=\frac\pi6=\frac12\cdot\frac\pi3\) ✓.
+
+\end{boxex}
+
+\hypertarget{fp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{fp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\arcsin(\sin x)=x\) pour tout \(x\) & Seulement sur \([-\frac\pi2,\frac\pi2]\) ; ailleurs, se ramener (ex. \(\pi-x\)). \\
+\(\arctan x+\arctan y=\arctan\frac{x+y}{1-xy}\) toujours & Seulement si \(xy\lt 1\) ; sinon il faut ajouter \(\pm\pi\) (\(\arctan2+\arctan3=\frac{3\pi}4\)). \\
+\(\ln(x^2)=2\ln x\) & \(2\ln|x|\) ; \(\ln\) n\textquotesingle est définie que sur \(\mathbb R_+^*\). \\
+\(\arccos\) est impaire & \(\arccos(-x)=\pi-\arccos x\) ; c\textquotesingle est \(\arcsin\) et \(\arctan\) qui sont impaires. \\
+\(\arctan'=\frac1{\sqrt{1-x^2}}\) & \(\arctan'=\frac1{1+x^2}\) ; \(\arcsin'\) n\textquotesingle existe pas en \(\pm1\). \\
+\(\cosh^2+\sinh^2=1\) & \(\cosh^2-\sinh^2=1\) ; \(\cosh^2+\sinh^2=\cosh2x\). \\
+\(\sqrt{x^2}=x\) & \(\sqrt{x^2}=|x|\). \\
+\(a^b\) pour \(a\lt 0\) & \(a^b=e^{b\ln a}\) n\textquotesingle est définie que pour \(a>0\) (\(b\) réel quelconque). \\
+\(\arctan x+\arctan\frac1x=\frac\pi2\) pour tout \(x\ne0\) & \(\frac\pi2\) pour \(x>0\), \(-\frac\pi2\) pour \(x\lt 0\). \\
+\end{longtable}
+
+\hypertarget{f6}{%
+\section{À savoir refaire (checklist de colle)}\label{f6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Dérivées de arcsin, arccos, arctan à partir de la dérivée d\textquotesingle une réciproque.
+\item
+  \(\arcsin+\arccos=\frac\pi2\) ; \(\arctan x+\arctan\frac1x\) avec la discussion du signe.
+\item
+  Somme d\textquotesingle arctan et sa condition \(xy\lt 1\) ; formule de Machin.
+\item
+  Réciproque de \(\sinh\) ; résoudre \(a\cosh x+b\sinh x=c\) par \(t=e^x\).
+\item
+  Simplifier \(\arcsin(\sin x)\) et \(\arccos(\cos x)\) selon l\textquotesingle intervalle.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de première année (MPSI / PCSI). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\end{document}

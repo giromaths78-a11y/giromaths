@@ -1,0 +1,551 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Développements limités et équivalents}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Négligeabilité, équivalents, Taylor-Young, DL usuels, opérations, applications (limites, tangente, asymptotes). Preuves, 10 méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} \(f=o(g)\) : \(\frac fg\to0\) ; \(f\sim g\) : \(\frac fg\to1\). Taylor-Young : \(f(x)=\sum_{k\le n}\frac{f^{(k)}(0)}{k!}x^k+o(x^n)\). DL usuels en \(0\) : \(e^x\), \(\sin\), \(\cos\), \(\ln(1+x)\), \((1+x)^\alpha\), \(\arctan\). On \textbf{multiplie} et \textbf{compose} des DL, on \textbf{ne somme pas} des équivalents.\\
+\textbf{Niveau.} ★ programme ; ★★★ concours. Les preuves sont exigibles.
+
+\end{boxintro}
+
+\hypertarget{e1}{%
+\section{1. Négligeabilité et équivalents}\label{e1}}
+
+\begin{boxdf}
+
+\textbf{Définition 1.} Au voisinage de \(a\) (fini ou infini), avec \(g\) ne s\textquotesingle annulant pas au voisinage de \(a\) (sauf éventuellement en \(a\)) : \(f=o(g)\) si \(\frac fg\to0\) ; \(f\sim g\) si \(\frac fg\to1\), c\textquotesingle est-à-dire \(f=g+o(g)\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 2 (calcul).} (i) \(\sim\) est une relation d\textquotesingle équivalence. (ii) Si \(f\sim g\) et \(h\sim k\) : \(fh\sim gk\), \(\frac fh\sim\frac gk\), \(f^\alpha\sim g^\alpha\) (pour \(f,g>0\)). (iii) Si \(f\sim g\) et \(g\to\ell\in\overline{\mathbb R}\), alors \(f\to\ell\). (iv) \(f\sim g\) conserve le signe au voisinage. (v) \(o(f)+o(f)=o(f)\) ; \(o(f)\cdot o(g)=o(fg)\) ; si \(f=o(g)\) alors \(f+g\sim g\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (ii) \(\frac{fh}{gk}=\frac fg\cdot\frac hk\to1\) et de même pour le quotient ; \(\big(\frac fg\big)^\alpha\to1\) par continuité de \(t\mapsto t^\alpha\) en \(1\). (iii) \(f=\frac fg\cdot g\to1\cdot\ell\). (v) \(\frac{f+g}g=\frac fg+1\to1\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Équivalents usuels en \(0\).} \(\sin x\sim x\), \(\tan x\sim x\), \(\arctan x\sim x\), \(e^x-1\sim x\), \(\ln(1+x)\sim x\), \(1-\cos x\sim\frac{x^2}2\), \((1+x)^\alpha-1\sim\alpha x\) (\(\alpha\ne0\)). \textbf{En \(\pm\infty\) :} un polynôme est équivalent à son terme de plus haut degré ; \(\ln x\ll x^a\ll e^x\) (croissances comparées).
+
+\end{boxth}
+
+\begin{boxatt}
+
+\textbf{Attention.} On \textbf{ne peut pas additionner} des équivalents, ni les \textbf{composer} à gauche : \(x+x^2\sim x\) et \(-x\sim-x\) mais \((x+x^2)+(-x)=x^2\not\sim0\) ; \(x\sim x+1\) en \(+\infty\) mais \(e^x\not\sim e^{x+1}\) (rapport \(e^{-1}\)).
+
+\end{boxatt}
+
+\hypertarget{e2}{%
+\section{2. Formule de Taylor-Young}\label{e2}}
+
+\begin{boxth}
+
+\textbf{Lemme 3.} Si \(\varphi\) est dérivable au voisinage de \(0\), \(\varphi(0)=0\) et \(\varphi'(x)=o(x^{n-1})\) alors \(\varphi(x)=o(x^n)\) (\(n\ge1\)).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Soit \(\varepsilon>0\) : pour \(|x|\le\eta\), \(|\varphi'(t)|\le\varepsilon|t|^{n-1}\le\varepsilon|x|^{n-1}\) sur \([0,x]\). L\textquotesingle inégalité des accroissements finis donne \(|\varphi(x)|\le\varepsilon|x|^{n-1}\cdot|x|=\varepsilon|x|^n\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 4 (Taylor-Young).} Si \(f\) est \(n\) fois dérivable en \(0\) (\(n\ge1\)), alors \(f(x)=\sum_{k=0}^n\frac{f^{(k)}(0)}{k!}x^k+o(x^n)\). Ce développement est \textbf{unique} : si \(\sum_{k\le n}a_kx^k+o(x^n)=\sum_{k\le n}b_kx^k+o(x^n)\), alors \(a_k=b_k\) pour tout \(k\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Récurrence sur \(n\). Pour \(n=1\) c\textquotesingle est la définition du nombre dérivé. Soit \(n\ge2\) ; si c\textquotesingle est vrai à l\textquotesingle ordre \(n-1\) pour toute fonction \(n-1\) fois dérivable en \(0\), on l\textquotesingle applique à \(f'\) (dérivable au voisinage de \(0\)) : \(f'(x)=\sum_{k=0}^{n-1}\frac{f^{(k+1)}(0)}{k!}x^k+o(x^{n-1})\). Posons \(\varphi(x)=f(x)-\sum_{k=0}^n\frac{f^{(k)}(0)}{k!}x^k\) ; on a \(\varphi(0)=0\) et \(\varphi'(x)=f'(x)-\sum_{k=0}^{n-1}\frac{f^{(k+1)}(0)}{k!}x^k=o(x^{n-1})\). Le Lemme 3 donne \(\varphi=o(x^n)\). Unicité : soit \(c_k=a_k-b_k\) ; si \(c_m\) est le premier coefficient non nul, \(\sum_{k\ge m}c_kx^k=o(x^n)\) implique en divisant par \(x^m\) et en faisant \(x\to0\) que \(c_m=0\), contradiction. ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Corollaire 5 (parité).} Si \(f\) est paire (resp. impaire), son DL en \(0\) ne contient que des puissances paires (resp. impaires). Si \(f\) a un DL à l\textquotesingle ordre \(n\) en \(0\) et \(f=\sum a_kx^k+o(x^n)\), alors \(f\) est dérivable en \(0\) (si \(n\ge1\)) avec \(f'(0)=a_1\) et la tangente est \(y=a_0+a_1x\).
+
+\end{boxth}
+
+\begin{boxatt}
+
+\textbf{Attention.} Une fonction peut avoir un DL à l\textquotesingle ordre \(n\) \emph{sans} être \(n\) fois dérivable (Piège 5) : Taylor-Young est une implication, non une équivalence.
+
+\end{boxatt}
+
+\hypertarget{e3}{%
+\section{3. DL usuels et opérations}\label{e3}}
+
+\begin{boxth}
+
+\textbf{Théorème 6 (DL en \(0\)).} Quand \(x\to0\) :\\
+\(e^x=1+x+\frac{x^2}2+\dots+\frac{x^n}{n!}+o(x^n)\) ; \(\operatorname{ch}x=\sum\frac{x^{2k}}{(2k)!}\), \(\operatorname{sh}x=\sum\frac{x^{2k+1}}{(2k+1)!}\) ;\\
+\(\cos x=1-\frac{x^2}2+\frac{x^4}{24}-\dots\), \(\sin x=x-\frac{x^3}6+\frac{x^5}{120}-\dots\) ;\\
+\(\frac1{1-x}=1+x+x^2+\dots+x^n+o(x^n)\) ; \(\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots+(-1)^{n-1}\frac{x^n}n+o(x^n)\) ;\\
+\((1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+\dots+\binom\alpha nx^n+o(x^n)\) ; \(\arctan x=x-\frac{x^3}3+\frac{x^5}5-\dots+(-1)^k\frac{x^{2k+1}}{2k+1}+o(x^{2k+2})\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve (esquisse exigible).} Pour \(e^x,\sin,\cos,\operatorname{ch},\operatorname{sh}\) : Taylor-Young, car les dérivées successives en \(0\) sont connues (\(e^x\) : toutes \(1\) ; \(\sin^{(k)}(0)=\sin\frac{k\pi}2\)). Pour \((1+x)^\alpha\) : \(f^{(k)}(0)=\alpha(\alpha-1)\cdots(\alpha-k+1)\). Pour \(\frac1{1-x}\) : \(\frac1{1-x}=\sum_{k\le n}x^k+\frac{x^{n+1}}{1-x}\) et le reste est \(o(x^n)\). Pour \(\ln(1+x)\) et \(\arctan\) : on \textbf{intègre} le DL de la dérivée (\(\frac1{1+x}\), \(\frac1{1+x^2}\)), ce qui est licite car une primitive d\textquotesingle un \(o(x^n)\) est un \(o(x^{n+1})\) (Lemme 3). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Proposition 7 (opérations).} Soient \(f,g\) admettant des DL à l\textquotesingle ordre \(n\) en \(0\). (i) \(f+g\) : on additionne. (ii) \(fg\) : on \textbf{multiplie} les polynômes et on tronque au degré \(n\). (iii) Si \(u(0)=0\), \(f\circ u\) : on \textbf{substitue} le DL de \(u\) dans celui de \(f\) et on tronque. (iv) Si \(g(0)\ne0\), \(\frac1g\) s\textquotesingle obtient avec \(\frac1{1+v}=1-v+v^2-\dots\) (\(v\to0\)). (v) Si \(f\) a un DL d\textquotesingle ordre \(n\) et \(f'\) en a un d\textquotesingle ordre \(n-1\), le second se déduit du premier en \textbf{dérivant} terme à terme ; \textbf{intégrer} terme à terme est toujours licite.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (ii) Le produit de deux DL donne un polynôme de degré \(2n\) ; les termes de degré \(>n\) sont des \(o(x^n)\), les restes aussi (\(o(x^n)\cdot O(1)\)). (iii) Écrire \(f(u)=\sum a_ku^k+o(u^n)\) avec \(u=O(x)\) car \(u(0)=0\) : \(u^k=O(x^k)\) et \(o(u^n)=o(x^n)\). (iv) Composition avec \(t\mapsto\frac1{1+t}\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} \(e^x\cos x=\operatorname{Re}e^{(1+i)x}\) : coefficient de \(x^k\) égal à \(\frac{\operatorname{Re}(1+i)^k}{k!}\), d\textquotesingle où \(e^x\cos x=1+x-\frac{x^3}3-\frac{x^4}6+o(x^4)\) (car \((1+i)^2=2i\), \((1+i)^3=-2+2i\), \((1+i)^4=-4\)). \emph{Contrôle :} \(x=0{,}1\) : \(e^{0,1}\cos0{,}1=1{,}099650\) et \(1+0{,}1-0{,}000333-0{,}0000167=1{,}099650\) (écart \(\approx3\cdot10^{-7}\), d\textquotesingle ordre \(x^5\)) ✓.
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 2.} \(\tan x=\frac{\sin x}{\cos x}=x+\frac{x^3}3+\frac{2x^5}{15}+o(x^6)\). En effet \(\tan\) est impaire, et en posant \(\tan x=x+ax^3+bx^5+o(x^6)\) la relation \(\sin x=\tan x\cos x\) donne \(a-\frac12=-\frac16\) puis \(b-\frac a2+\frac1{24}=\frac1{120}\), soit \(a=\frac13\) et \(b=\frac2{15}\) ✓.
+
+\end{boxexm}
+
+\begin{boxexm}
+
+\textbf{Exemple 3.} \(\sqrt{4+h}=2\sqrt{1+\frac h4}=2+\frac h4-\frac{h^2}{64}+o(h^2)\) (DL en \(a=4\) avec \(h=x-4\)). \emph{Contrôle :} \(h=0{,}4\) : \(\sqrt{4{,}4}=2{,}097618\) et \(2+0{,}1-0{,}0025=2{,}0975\) ✓.
+
+\end{boxexm}
+
+\hypertarget{e4}{%
+\section{4. Applications}\label{e4}}
+
+\begin{boxth}
+
+\textbf{Proposition 8 (tangente et position).} Si \(f(x)=a_0+a_1x+a_px^p+o(x^p)\) avec \(p\ge2\) et \(a_p\ne0\) (premier terme non affine non nul), la tangente en \(0\) est \(y=a_0+a_1x\) et la position de la courbe par rapport à elle est donnée par le signe de \(a_px^p\) : au-dessus si \(a_p>0\) et \(p\) pair ; en dessous si \(a_p\lt 0\) et \(p\) pair ; traversée (point d\textquotesingle inflexion) si \(p\) est impair.
+
+\end{boxth}
+
+\begin{boxth}
+
+\textbf{Proposition 9 (asymptote).} Si \(f(x)=ax+b+\frac c{x^p}+o\big(\frac1{x^p}\big)\) en \(+\infty\) (\(c\ne0\), \(p\ge1\)), la droite \(y=ax+b\) est asymptote, et la position relative est donnée par le signe de \(\frac c{x^p}\). On obtient ce développement en posant \(x=\frac1h\) (\(h\to0^+\)) : \(f(x)=\frac1h\,\big(\text{DL de }hf(1/h)\big)\).
+
+\end{boxth}
+
+\begin{boxexm}
+
+\textbf{Exemple 4.} \(\sin x-x=-\frac{x^3}6+o(x^3)\) : tangente \(y=x\), traversée en \(0\) (point d\textquotesingle inflexion). \(f(x)=\sqrt{x^2+x+1}=x\sqrt{1+\frac1x+\frac1{x^2}}=x+\frac12+\frac3{8x}+o\big(\frac1x\big)\) : asymptote \(y=x+\frac12\), courbe au-dessus. \emph{Contrôle :} \(x=100\) : \(\sqrt{10101}=100{,}503731\) et \(100{,}5+0{,}00375=100{,}50375\) ✓.
+
+\end{boxexm}
+
+\hypertarget{e9}{%
+\section{Méthodes}\label{e9}}
+
+\begin{boxmeth}
+
+\textbf{Méthode 1 --- Déterminer l\textquotesingle ordre à utiliser.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Repérer la \textbf{valuation} du dénominateur (ou du premier terme non nul attendu), par exemple \(x^3\) pour \(\frac{f(x)}{x^3}\).
+\item
+  Développer chaque facteur jusqu\textquotesingle à l\textquotesingle ordre \(\text{(valuation visée)}+(\text{ordre requis})-(\text{valuation de l'autre facteur})\).
+\item
+  Si le résultat s\textquotesingle annule, remonter d\textquotesingle un ordre et recommencer.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\frac{\sin x-x\cos x}{x^3}\) : on développe à l\textquotesingle ordre \(3\) : \(\big(x-\frac{x^3}6\big)-x\big(1-\frac{x^2}2\big)=\frac{x^3}3\), donc la limite est \(\frac13\) ; l\textquotesingle ordre \(1\) aurait donné \(0-0\).\\
+\emph{À éviter.} S\textquotesingle arrêter à un ordre insuffisant et conclure « \(0\) ».
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 2 --- DL d\textquotesingle un produit.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Développer chaque facteur à l\textquotesingle ordre \(n-v\) où \(v\) est la valuation de l\textquotesingle autre facteur (ordre \(n\) si valuations nulles).
+\item
+  Multiplier les deux polynômes, en \textbf{ne gardant que les degrés \(\le n\)}.
+\item
+  Écrire \(+o(x^n)\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\frac{e^x}{1+x}\) à l\textquotesingle ordre \(3\) : \(e^x\cdot(1-x+x^2-x^3)=1+(1-1)x+\big(\frac12-1+1\big)x^2+\big(\frac16-\frac12+1-1\big)x^3=1+\frac{x^2}2-\frac{x^3}3+o(x^3)\). Contrôle : \(x=0{,}1\) : \(\frac{e^{0,1}}{1,1}=1{,}004701\) et \(1+0{,}005-0{,}000333=1{,}004667\) ✓ (écart \(\approx3\cdot10^{-5}\sim x^4\)).\\
+\emph{À éviter.} Garder les termes d\textquotesingle ordre \(>n\) : ils sont faux (les restes manquent).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 3 --- DL d\textquotesingle un quotient.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Mettre le dénominateur sous la forme \(a(1+v)\) avec \(v\to0\).
+\item
+  Utiliser \(\frac1{1+v}=1-v+v^2-\dots+(-v)^n+o(v^n)\), puis développer les puissances de \(v\).
+\item
+  Multiplier par le numérateur (Méthode 2).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\frac1{\cos x}\) à l\textquotesingle ordre \(4\) : \(v=-\frac{x^2}2+\frac{x^4}{24}\), \(\frac1{1+v}=1-v+v^2=1+\frac{x^2}2-\frac{x^4}{24}+\frac{x^4}4=1+\frac{x^2}2+\frac{5x^4}{24}+o(x^4)\). Contrôle : \(x=0{,}2\) : \(\frac1{\cos0{,}2}=1{,}020339\) et \(1+0{,}02+0{,}000333=1{,}020333\) ✓.\\
+\emph{À éviter.} Diviser « terme à terme » les DL.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 4 --- DL d\textquotesingle une composée \(f\circ u\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Vérifier que \(u(x)\to0\) (\(u(0)=0\)) ; sinon écrire \(u=u(0)+\bigl(u-u(0)\bigr)\) et développer autour de \(u(0)\).
+\item
+  Écrire le DL de \(f\) en \(0\) sous la forme \(\sum a_kt^k\) puis remplacer \(t\) par le DL de \(u\).
+\item
+  Ne garder que les puissances \(\le n\) de \(x\) : \(t^k=O(x^k)\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\ln\cos x\) à l\textquotesingle ordre \(4\) : \(t=-\frac{x^2}2+\frac{x^4}{24}\), \(\ln(1+t)=t-\frac{t^2}2=-\frac{x^2}2+\frac{x^4}{24}-\frac{x^4}8=-\frac{x^2}2-\frac{x^4}{12}+o(x^4)\). Autre : \(e^{\sin x}=1+x+\frac{x^2}2-\frac{x^4}8+o(x^4)\) (le terme en \(x^3\) s\textquotesingle annule). Contrôle : \(x=0{,}2\) : \(e^{\sin0,2}=1{,}219779\) et \(1+0{,}2+0{,}02-0{,}0002=1{,}219800\) ✓.\\
+\emph{À éviter.} Composer quand \(u(0)\ne0\) sans recentrer.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 5 --- Calculer une limite avec des DL.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Remplacer chaque fonction par son DL jusqu\textquotesingle à l\textquotesingle ordre utile (Méthode 1).
+\item
+  Simplifier : le terme dominant (premier terme non nul) donne la limite ou un équivalent.
+\item
+  Pour une forme \(f^g\) : passer en \(e^{g\ln f}\) et développer \(\ln f\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\lim_{x\to0}\big(\frac{\sin x}x\big)^{1/x^2}\) : \(\ln\frac{\sin x}x=\ln\big(1-\frac{x^2}6+o(x^2)\big)=-\frac{x^2}6+o(x^2)\), d\textquotesingle où l\textquotesingle exposant \(\to-\frac16\) et la limite \(e^{-1/6}\approx0{,}8465\). Contrôle : \(x=0{,}1\) : \(\big(\frac{\sin0,1}{0,1}\big)^{100}=0{,}8464\) ✓.\\
+\emph{À éviter.} Remplacer par des équivalents dans une somme (ici \(\ln\frac{\sin x}x\sim0\) serait faux).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 6 --- Position d\textquotesingle une courbe par rapport à sa tangente.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Calculer le DL de \(f\) en \(a\) jusqu\textquotesingle au \textbf{premier terme non affine non nul}.
+\item
+  Tangente : partie affine.
+\item
+  Signe du terme suivant : puissance paire, courbe d\textquotesingle un seul côté ; puissance impaire, traversée.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(f(x)=e^x-1-x-\frac{x^2}2\) n\textquotesingle a pas de partie affine, prendre \(g(x)=\ln(1+x)-x+\frac{x^2}2=\frac{x^3}3+o(x^3)\) : traversée de la droite \(y=0\) ; ou \(f(x)=\ln(1+x)\) : \(x-\frac{x^2}2+\dots\), tangente \(y=x\) avec \(-\frac{x^2}2\lt 0\) : la courbe est sous sa tangente (concavité). Contrôle : \(x=0{,}5\) : \(\ln1{,}5=0{,}405\lt 0{,}5\) ✓.\\
+\emph{À éviter.} Conclure avec \(a_2\) quand \(a_2=0\) (il faut passer à \(a_3\)).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 7 --- DL en un point \(a\ne0\) ou en \(\pm\infty\) ; asymptote.}
+
+\begin{enumerate}
+\tightlist
+\item
+  En \(a\) : poser \(h=x-a\) et développer en \(h\to0\).
+\item
+  En \(+\infty\) : poser \(h=\frac1x\) (\(h\to0^+\)) ; factoriser la puissance dominante pour que le reste soit de la forme \(1+v(h)\).
+\item
+  Le terme \(ax+b\) donne l\textquotesingle asymptote ; le premier terme suivant donne la position.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\sqrt{x^2+x+1}=x\big(1+\frac1x+\frac1{x^2}\big)^{1/2}\) avec \(v=\frac1x+\frac1{x^2}\) : \(x\big(1+\frac v2-\frac{v^2}8\big)=x+\frac12+\frac1{2x}-\frac1{8x}+o\big(\frac1x\big)=x+\frac12+\frac3{8x}+o\big(\frac1x\big)\). Asymptote \(y=x+\frac12\), courbe au-dessus (\(\frac3{8x}>0\)) ✓.\\
+\emph{À éviter.} Développer \(\sqrt{x^2+x+1}\) « en \(0\) » alors que la question est en \(+\infty\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 8 --- DL par intégration ou dérivation.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Si la dérivée a un DL simple connu, \textbf{intégrer terme à terme} et ajouter \(f(0)\).
+\item
+  Si \(f'\) s\textquotesingle écrit avec \(f\), injecter le DL de \(f\) dans la relation.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\arcsin'(x)=(1-x^2)^{-1/2}=1+\frac{x^2}2+\frac{3x^4}8+o(x^4)\), donc \(\arcsin x=x+\frac{x^3}6+\frac{3x^5}{40}+o(x^5)\). Contrôle : \(x=0{,}2\) : \(\arcsin0{,}2=0{,}201358\) et \(0{,}2+0{,}001333+0{,}000024=0{,}201357\) ✓.\\
+\emph{À éviter.} Oublier la constante \(f(0)\) en intégrant.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 9 --- Équivalent et développement asymptotique d\textquotesingle une suite.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(u_n=g\big(\frac1n\big)\) et développer en \(h=\frac1n\).
+\item
+  L\textquotesingle équivalent est le premier terme non nul ; pour une différence \(u_n-\ell\), soustraire d\textquotesingle abord les termes connus.
+\item
+  Pour une suite de forme \(a_n^{b_n}\) : \(e^{b_n\ln a_n}\) puis DL de \(\ln a_n\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\big(1+\frac1n\big)^n=e^{n\ln(1+1/n)}=e^{1-\frac1{2n}+\frac1{3n^2}+o(\frac1{n^2})}=e\big(1-\frac1{2n}+\frac{11}{24n^2}+o\big(\frac1{n^2}\big)\big)\). Contrôle : \(n=100\) : \(2{,}704814\) et \(e\big(1-0{,}005+0{,}0000458\big)=2{,}704815\) ✓. Et \(\ln\big(1+\frac1n\big)-\frac1n\sim-\frac1{2n^2}\).\\
+\emph{À éviter.} Calculer l\textquotesingle équivalent d\textquotesingle une \emph{différence} en soustrayant les équivalents.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 10 --- Identifier des coefficients (unicité du DL).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire l\textquotesingle objet inconnu sous forme \(\sum c_kx^k+o(x^n)\).
+\item
+  Injecter dans la relation (équation, identité) et développer.
+\item
+  Égaler les coefficients de \(1,x,x^2,\dots\) (unicité, Théorème 4) : on obtient un système triangulaire.
+\end{enumerate}
+
+\emph{Exemple chiffré.} Pour \(\tan x=x+ax^3+bx^5+o(x^6)\) vérifiant \(\sin x=\tan x\cos x\) : \(a-\frac12=-\frac16\) donne \(a=\frac13\) ; \(b-\frac a2+\frac1{24}=\frac1{120}\) donne \(b=\frac2{15}\) ✓.\\
+\emph{À éviter.} Égaler des coefficients sans avoir précisé l\textquotesingle ordre du \(o(\cdot)\) de chaque côté.
+
+\end{boxmeth}
+
+\hypertarget{quelle-muxe9thode-choisir}{%
+\subsection{Quelle méthode choisir ?}\label{quelle-muxe9thode-choisir}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Si l\textquotesingle énoncé demande\ldots{} & Réflexe \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+une limite \(\frac00\) en \(0\) & DL à l\textquotesingle ordre juste suffisant (Méthodes 1, 5) \\
+une limite de forme \(1^\infty\), \(0^0\), \(\infty^0\) & \(e^{g\ln f}\) et DL de \(\ln f\) (Méthode 5) \\
+un DL de \(fg\), \(\frac fg\), \(f\circ u\) & Méthodes 2, 3, 4 \\
+tangente, position, inflexion & premier terme non affine (Méthode 6) \\
+asymptote en \(\pm\infty\), DL en un point \(a\) & \(h=\frac1x\) ou \(h=x-a\) (Méthode 7) \\
+DL de \(\arctan\), \(\arcsin\), \(\ln\) & intégrer le DL de la dérivée (Méthode 8) \\
+équivalent / développement d\textquotesingle une suite & \(h=\frac1n\) (Méthode 9) \\
+coefficients inconnus d\textquotesingle un DL & unicité et identification (Méthode 10) \\
+\end{longtable}
+
+\hypertarget{e5}{%
+\section{5. Exercices types corrigés}\label{e5}}
+
+\begin{boxex}
+
+\hypertarget{limite-avec-exponentielle-et-cosinus}{%
+\subsection{1Limite avec exponentielle et cosinus}\label{limite-avec-exponentielle-et-cosinus}}
+
+Calculer \(\displaystyle\lim_{x\to0}\frac{e^x-\cos x-x}{x^2}\).
+
+Solution
+
+\(e^x-\cos x-x=\big(1+x+\frac{x^2}2\big)-\big(1-\frac{x^2}2\big)-x+o(x^2)=x^2+o(x^2)\), donc la limite est \(1\). Contrôle : \(x=0{,}01\) : \(\frac{e^{0,01}-\cos0{,}01-0{,}01}{10^{-4}}\approx1{,}0017\) (écart d\textquotesingle ordre \(x\)) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{diffuxe9rence-de-deux-infinis-en-0}{%
+\subsection{\texorpdfstring{2Différence de deux infinis en \(0\)}{2Différence de deux infinis en 0}}\label{diffuxe9rence-de-deux-infinis-en-0}}
+
+Calculer \(\displaystyle\lim_{x\to0}\Big(\frac1{x^2}-\frac1{\sin^2x}\Big)\).
+
+Solution
+
+\(\sin^2x=x^2\big(1-\frac{x^2}6+o(x^2)\big)^2=x^2\big(1-\frac{x^2}3+o(x^2)\big)\), donc \(\frac1{\sin^2x}=\frac1{x^2}\big(1+\frac{x^2}3+o(x^2)\big)=\frac1{x^2}+\frac13+o(1)\) et la limite est \(-\frac13\). Contrôle : \(x=0{,}1\) : \(100-\frac1{\sin^20{,}1}=100-100{,}3340=-0{,}3340\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{asymptote-avec-logarithme}{%
+\subsection{3Asymptote avec logarithme}\label{asymptote-avec-logarithme}}
+
+Étudier \(f(x)=x^2\ln\big(1+\frac1x\big)-x\) en \(+\infty\).
+
+Solution
+
+\(\ln\big(1+\frac1x\big)=\frac1x-\frac1{2x^2}+\frac1{3x^3}+o\big(\frac1{x^3}\big)\), donc \(f(x)=-\frac12+\frac1{3x}+o\big(\frac1x\big)\) : asymptote horizontale \(y=-\frac12\), courbe au-dessus. Contrôle : \(x=100\) : \(f(100)=-0{,}49669\) et \(-\frac12+\frac1{300}=-0{,}49667\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{une-limite-de-suite-en-frac1sqrt-n}{%
+\subsection{\texorpdfstring{4Une limite de suite en \(\frac1{\sqrt n}\) ★★}{4Une limite de suite en \textbackslash frac1\{\textbackslash sqrt n\} ★★}}\label{une-limite-de-suite-en-frac1sqrt-n}}
+
+Calculer \(\displaystyle\lim_{n\to\infty}\Big(\cos\frac1{\sqrt n}\Big)^n\).
+
+Solution
+
+\(n\ln\cos\frac1{\sqrt n}=n\big(-\frac1{2n}-\frac1{12n^2}+o\big(\frac1{n^2}\big)\big)=-\frac12-\frac1{12n}+o\big(\frac1n\big)\to-\frac12\) (DL de \(\ln\cos\) de la Méthode 4 avec \(x=n^{-1/2}\)). La limite est \(e^{-1/2}\approx0{,}6065\). Contrôle : \(n=10^4\) : \((\cos0{,}01)^{10000}=0{,}60653\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{duxe9veloppement-de-1frac1nn}{%
+\subsection{\texorpdfstring{5Développement de \((1+\frac1n)^n\) ★★}{5Développement de (1+\textbackslash frac1n)\^{}n ★★}}\label{duxe9veloppement-de-1frac1nn}}
+
+Montrer que \(\big(1+\frac1n\big)^n=e-\frac e{2n}+\frac{11e}{24n^2}+o\big(\frac1{n^2}\big)\).
+
+Solution
+
+Méthode 9 : \(n\ln\big(1+\frac1n\big)=1-\frac1{2n}+\frac1{3n^2}+o\big(\frac1{n^2}\big)\) ; on pose \(v=-\frac1{2n}+\frac1{3n^2}\) et \(e^v=1+v+\frac{v^2}2+o\big(\frac1{n^2}\big)=1-\frac1{2n}+\big(\frac13+\frac18\big)\frac1{n^2}\), et \(\frac13+\frac18=\frac{11}{24}\) ✓. Contrôle numérique pour \(n=100\) ✓.
+
+\end{boxex}
+
+\hypertarget{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}{%
+\subsubsection{Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)}\label{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}}
+
+\begin{boxex}
+
+\hypertarget{un-uxe9quivalent-uxe0-partir-dune-relation}{%
+\subsection{6Un équivalent à partir d\textquotesingle une relation}\label{un-uxe9quivalent-uxe0-partir-dune-relation}}
+
+Soit \(f:\mathbb R\to\mathbb R\) de classe \(\mathcal C^2\) avec \(f(0)=0\), \(f'(0)=1\). On pose \(u_n=\sum_{k=1}^nf\big(\frac1{n+k}\big)\). Montrer que \(u_n\to\ln2\).
+
+Solution
+
+\(f(t)=t+t\,\varepsilon(t)\) avec \(\varepsilon(t)\to0\). Alors \(u_n=\sum_{k=1}^n\frac1{n+k}+\sum_{k=1}^n\frac{\varepsilon(1/(n+k))}{n+k}\). La première somme vaut \(H_{2n}-H_n\to\ln2\). Pour la seconde : \(\big|\sum\big|\le\max_{k}\big|\varepsilon\big(\frac1{n+k}\big)\big|\cdot\sum\frac1{n+k}\le\sup_{|t|\le1/n}|\varepsilon(t)|\cdot1\to0\) (car \(\sum_{k=1}^n\frac1{n+k}\le1\)). Donc \(u_n\to\ln2\) ✓. Contrôle avec \(f=\sin\), \(n=1000\) : \(u_n=0{,}6929\) et \(\ln2=0{,}6931\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{valeur-de-arctan-en-suxe9rie}{%
+\subsection{\texorpdfstring{7Valeur de \(\arctan\) en série}{7Valeur de \textbackslash arctan en série}}\label{valeur-de-arctan-en-suxe9rie}}
+
+Montrer que \(\lim_{x\to0}\dfrac{\arctan x-\sin x}{x^3}\) existe et la calculer, puis comparer les positions des courbes en \(0\).
+
+Solution
+
+\(\arctan x=x-\frac{x^3}3+o(x^4)\), \(\sin x=x-\frac{x^3}6+o(x^4)\), d\textquotesingle où \(\arctan x-\sin x=-\frac{x^3}6+o(x^3)\) et la limite est \(-\frac16\). Les deux courbes ont la même tangente \(y=x\) ; elles se coupent en \(0\) et \(\arctan\) est au-dessous de \(\sin\) pour \(x>0\), au-dessus pour \(x\lt 0\) (signe de \(-\frac{x^3}6\)) ✓. Contrôle : \(x=0{,}1\) : \(\arctan0{,}1=0{,}0996687\), \(\sin0{,}1=0{,}0998334\), différence \(-1{,}648\cdot10^{-4}\approx-\frac{10^{-3}}6=-1{,}667\cdot10^{-4}\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{uxe9quation-implicite-et-duxe9veloppement}{%
+\subsection{8Équation implicite et développement}\label{uxe9quation-implicite-et-duxe9veloppement}}
+
+Pour \(n\ge1\) on note \(x_n\) l\textquotesingle unique solution dans \([0,1]\) de \(x^n+x=1\) (Suites, Méthode 8). On admet \(x_n\to1\) ; montrer que \(x_n=1-\dfrac{\ln n}n+o\big(\frac{\ln n}n\big)\).
+
+Solution
+
+Posons \(y_n=1-x_n\to0^+\). L\textquotesingle équation s\textquotesingle écrit \((1-y_n)^n=y_n\), soit \(n\ln(1-y_n)=\ln y_n\). Comme \(\ln(1-y_n)\sim-y_n\) : \(-ny_n(1+o(1))=\ln y_n\), donc \(y_n\to0\) avec \(\ln y_n\to-\infty\) et \(ny_n=-\ln y_n\,(1+o(1))\). Alors \(\ln n+\ln y_n=\ln(-\ln y_n)+o(1)\), soit \(\ln y_n=-\ln n+\ln\ln\frac1{y_n}+o(1)\). Comme \(\ln\ln\frac1{y_n}=o(\ln\frac1{y_n})\), on en tire \(\ln\frac1{y_n}\sim\ln n\) puis \(y_n=\frac{\ln\frac1{y_n}}n(1+o(1))\sim\frac{\ln n}n\) ✓. Contrôle : \(n=1000\) : \(1-x_n\approx0{,}00524\), à comparer à \(\frac{\ln n-\ln\ln n}n\approx0{,}0050\) ; la convergence vers \(\frac{\ln n}n=0{,}0069\) est lente (erreur relative en \(\frac{\ln\ln n}{\ln n}\)) ✓.
+
+\end{boxex}
+
+\hypertarget{ep}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{ep}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(f\sim g\) et \(h\sim k\Rightarrow f+h\sim g+k\) & Faux : \(x+x^2\sim x\) et \(-x\sim-x\) mais la somme \(x^2\not\sim0\). On somme les \emph{DL}, pas les équivalents. \\
+\(f\sim g\Rightarrow e^f\sim e^g\) ou \(\ln f\sim\ln g\) & Faux : \(x\sim x+1\) en \(+\infty\) mais \(e^{x+1}=e\,e^x\). Pour \(\ln\) : \(f\sim g\to\ell\ne1\) conserve, mais pas si \(\ell=1\) (\(1+\frac1n\sim1\) mais \(\ln(1+\frac1n)\not\sim0\)). \\
+\(f\sim g\Rightarrow f-g\to0\) & Faux : \(n^2+n\sim n^2\) mais \(n\to\infty\). On a \(f-g=o(g)\). \\
+Un équivalent à \(0\) : « \(f\sim0\) » & Interdit (sauf \(f=0\) localement) : \(\frac f0\) n\textquotesingle a pas de sens ; écrire \(f=o(g)\). \\
+\(o(x^n)+o(x^n)=2\,o(x^n)\) & \(=o(x^n)\) ; mais \(o(x^n)-o(x^n)\ne0\) (c\textquotesingle est un \(o(x^n)\)). \\
+Un DL à l\textquotesingle ordre \(n\) implique \(f\) \(n\) fois dérivable & Faux : \(x^3\sin\frac1x=o(x^2)\) n\textquotesingle est pas deux fois dérivable en \(0\). Taylor-Young : dérivable ⇒ DL, pas la réciproque. \\
+Composer \(f\circ u\) avec \(u(0)\ne0\) & Écrire \(u=u(0)+(u-u(0))\) et développer \(f\) en \(u(0)\) ; on ne substitue dans le DL en \(0\) que si \(u(0)=0\). \\
+Tronquer trop tôt un produit ou un quotient & Chaque facteur est développé à l\textquotesingle ordre \(n-v\) (\(v\) valuation de l\textquotesingle autre) ; un ordre trop bas donne un résultat nul ou faux. \\
+Dériver un DL terme à terme sans condition & Seulement si l\textquotesingle on sait que \(f'\) a un DL (par ex. \(f\) de classe \(\mathcal C^{n}\)) ; l\textquotesingle{}\emph{intégration} terme à terme est, elle, toujours licite. \\
+\((1+x)^\alpha=1+\alpha x+\alpha^2x^2\) & Le coefficient de \(x^2\) est \(\frac{\alpha(\alpha-1)}2\). \\
+\end{longtable}
+
+\hypertarget{e6}{%
+\section{À savoir refaire (checklist de colle)}\label{e6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Calcul sur les équivalents (produit, quotient, puissance) et contre-exemples pour la somme et l\textquotesingle exponentielle.
+\item
+  Démontrer Taylor-Young (Lemme 3 par IAF) et l\textquotesingle unicité du DL.
+\item
+  Les DL en \(0\) de \(e^x\), \(\sin\), \(\cos\), \(\operatorname{ch}\), \(\operatorname{sh}\), \(\ln(1+x)\), \((1+x)^\alpha\), \(\frac1{1-x}\), \(\arctan\) ; \(\tan\) jusqu\textquotesingle à \(x^5\).
+\item
+  DL d\textquotesingle un produit, d\textquotesingle un quotient, d\textquotesingle une composée ; DL de \(\arcsin\) ou \(\arctan\) par intégration.
+\item
+  Étudier une courbe avec DL : tangente, position, asymptote oblique avec position.
+\item
+  Limites de formes \(1^\infty\) avec \(e^{g\ln f}\) ; développement asymptotique d\textquotesingle une suite.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de première année (MPSI / PCSI). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\end{document}

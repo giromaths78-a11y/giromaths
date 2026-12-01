@@ -1,0 +1,516 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Espaces vectoriels et applications linéaires}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Sous-espaces, familles libres/génératrices, bases, dimension finie, Grassmann, noyau/image, théorème du rang, projecteurs. Preuves, 10 méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} \(F\) est un sous-espace de \(E\) ssi \(0\in F\) et \(\lambda x+y\in F\) pour \(x,y\in F\). Base = famille libre et génératrice ; en dimension \(n\) : \(n\) vecteurs libres (ou générateurs) forment une base. Grassmann : \(\dim(F+G)=\dim F+\dim G-\dim(F\cap G)\). Théorème du rang : \(\dim E=\dim\ker f+\operatorname{rg}f\). Projecteur : \(p^2=p\), \(E=\ker p\oplus\operatorname{Im}p\).\\
+\textbf{Niveau.} ★ programme ; ★★★ concours. Les preuves sont exigibles. \(\mathbb K=\mathbb R\) ou \(\mathbb C\).
+
+\end{boxintro}
+
+\hypertarget{v1}{%
+\section{1. Sous-espaces vectoriels}\label{v1}}
+
+\begin{boxdf}
+
+\textbf{Définition 1.} Une partie \(F\) d\textquotesingle un \(\mathbb K\)-espace vectoriel \(E\) est un \textbf{sous-espace vectoriel} si \(0_E\in F\) et \(\forall x,y\in F,\ \forall\lambda\in\mathbb K\) : \(\lambda x+y\in F\). L\textquotesingle intersection d\textquotesingle une famille de sous-espaces est un sous-espace. Pour une partie \(A\), \(\operatorname{Vect}(A)\) est le plus petit sous-espace contenant \(A\) : l\textquotesingle ensemble des combinaisons linéaires finies d\textquotesingle éléments de \(A\).\\
+\(F+G=\{x+y\,;\,x\in F,y\in G\}\) est un sous-espace. La somme est \textbf{directe} (\(F\oplus G\)) si \(F\cap G=\{0\}\) ; \(F\) et \(G\) sont \textbf{supplémentaires} si \(E=F\oplus G\), c\textquotesingle est-à-dire si tout \(x\in E\) s\textquotesingle écrit de façon \textbf{unique} \(x=y+z\) avec \(y\in F\), \(z\in G\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 2.} \(F+G\) est directe \(\iff F\cap G=\{0\}\iff\) l\textquotesingle écriture de tout élément de \(F+G\) est unique. Le noyau et l\textquotesingle image d\textquotesingle une application linéaire sont des sous-espaces ; une réunion \(F\cup G\) est un sous-espace ssi \(F\subset G\) ou \(G\subset F\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Si \(F\cap G=\{0\}\) et \(y+z=y'+z'\), alors \(y-y'=z'-z\in F\cap G=\{0\}\) : unicité. Réciproquement si \(x\in F\cap G\), \(x=x+0=0+x\) donne \(x=0\). Pour la réunion : si \(F\not\subset G\) et \(G\not\subset F\), soient \(x\in F\setminus G\) et \(y\in G\setminus F\) ; \(x+y\in F\cup G\) forcerait \(x+y\in F\) (donc \(y\in F\)) ou \(x+y\in G\) (donc \(x\in G\)), contradiction. ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} \(F=\{(x,y,z)\in\mathbb R^3\,;\,x+y+z=0\}=\operatorname{Vect}\big((1,-1,0),(0,1,-1)\big)\) est un plan, et \(G=\operatorname{Vect}(1,1,1)\) est un supplémentaire de \(F\) (car \(1+1+1=3\ne0\) : \(G\cap F=\{0\}\)). Décomposition de \((1,2,3)\) : \(2(1,1,1)+(-1,0,1)\) avec \((-1,0,1)\in F\) ✓.
+
+\end{boxexm}
+
+\hypertarget{v2}{%
+\section{2. Familles, bases, dimension}\label{v2}}
+
+\begin{boxdf}
+
+\textbf{Définition 3.} Une famille \((v_1,\dots,v_p)\) est \textbf{libre} si \(\sum\lambda_iv_i=0\Rightarrow\lambda_1=\dots=\lambda_p=0\) ; \textbf{génératrice} si \(\operatorname{Vect}(v_1,\dots,v_p)=E\) ; une \textbf{base} est une famille libre et génératrice : tout vecteur s\textquotesingle écrit de façon unique \(\sum x_iv_i\) (\textbf{coordonnées}).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Lemme 4.} Si \(E\) est engendré par \(n\) vecteurs, toute famille de \(n+1\) vecteurs de \(E\) est liée.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Récurrence sur \(n\) (\(n=0\) : \(E=\{0\}\) et un vecteur nul est lié). Soit \(E=\operatorname{Vect}(v_1,\dots,v_n)\) et \(w_1,\dots,w_{n+1}\in E\), \(w_j=\sum_ia_{ij}v_i\). Si tous les \(a_{nj}\) sont nuls, les \(w_j\) sont dans \(\operatorname{Vect}(v_1,\dots,v_{n-1})\) : \(n+1>n-1\) vecteurs, liés par hypothèse. Sinon, quitte à renuméroter, \(a_{n,n+1}\ne0\) ; les vecteurs \(w'_j=w_j-\frac{a_{nj}}{a_{n,n+1}}w_{n+1}\) (\(j\le n\)) sont dans \(\operatorname{Vect}(v_1,\dots,v_{n-1})\) : \(n\) vecteurs dans un espace engendré par \(n-1\), liés par hypothèse de récurrence ; une relation entre les \(w'_j\) est une relation non triviale entre les \(w_j\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 5 (dimension).} Si \(E\) est de dimension finie (engendré par une famille finie) : (i) \(E\) admet une base ; de toute famille génératrice on extrait une base ; toute famille libre se complète en une base (\textbf{base incomplète}). (ii) Toutes les bases ont le même nombre d\textquotesingle éléments, noté \(\dim E\). (iii) Si \(\dim E=n\) : une famille de \(n\) vecteurs est une base \(\iff\) libre \(\iff\) génératrice. (iv) Si \(F\subset E\) est un sous-espace : \(\dim F\le\dim E\) avec égalité ssi \(F=E\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) Dans une famille génératrice, on retire un vecteur combinaison linéaire des autres tant que possible : on obtient une famille libre génératrice. Une famille libre qui n\textquotesingle est pas génératrice se complète par un vecteur hors de son \(\operatorname{Vect}\) en restant libre ; le Lemme 4 empêche de continuer indéfiniment. (ii) Si \(\mathcal B\) (de cardinal \(n\)) est génératrice et \(\mathcal B'\) libre, \(|\mathcal B'|\le n\) (Lemme 4) ; appliquer aux deux bases dans les deux sens. (iii) par (i) : une famille libre de \(n\) éléments se complète en une base de \(n\) éléments, donc est déjà une base ; de même une famille génératrice de \(n\) éléments contient une base de \(n\) éléments. (iv) Une base de \(F\) est libre dans \(E\) : \(\dim F\le n\), et \(=n\) donne une base de \(E\) par (iii). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 6 (Grassmann).} Si \(F,G\) sont de dimension finie : \(\dim(F+G)=\dim F+\dim G-\dim(F\cap G)\). En particulier \(F\) et \(G\) sont supplémentaires dans \(E\) ssi \(F\cap G=\{0\}\) et \(\dim F+\dim G=\dim E\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Soit \((e_1,\dots,e_k)\) une base de \(F\cap G\), complétée en \((e_i,f_1,\dots,f_a)\) base de \(F\) et \((e_i,g_1,\dots,g_b)\) base de \(G\). La famille \((e_i,f_j,g_l)\) engendre \(F+G\). Elle est libre : si \(\sum\alpha_ie_i+\sum\beta_jf_j+\sum\gamma_lg_l=0\), alors \(\sum\gamma_lg_l=-\sum\alpha_ie_i-\sum\beta_jf_j\in F\cap G\) donc est combinaison des \(e_i\), ce qui force \(\gamma_l=0\) (liberté de la base de \(G\)) ; il reste \(\sum\alpha_ie_i+\sum\beta_jf_j=0\), donc \(\alpha=\beta=0\). Ainsi \(\dim(F+G)=k+a+b=\dim F+\dim G-k\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 2.} \((1,1,0),(1,0,1),(0,1,1)\) est une base de \(\mathbb R^3\) : trois vecteurs et déterminant \(\begin{vmatrix}1&1&0\\1&0&1\\0&1&1\end{vmatrix}=-2\ne0\). Dans \(\mathbb R^4\) : \(F=\operatorname{Vect}(1,0,1,0;\,0,1,0,1)\) et \(G=\operatorname{Vect}(1,1,1,1;\,0,0,1,0)\) : \(F\cap G=\operatorname{Vect}(1,1,1,1)\) (car \((1,1,1,1)=f_1+f_2\)) et \(\dim(F+G)=2+2-1=3\).
+
+\end{boxexm}
+
+\hypertarget{v3}{%
+\section{3. Applications linéaires et rang}\label{v3}}
+
+\begin{boxdf}
+
+\textbf{Définition 7.} \(f:E\to F\) est \textbf{linéaire} si \(f(\lambda x+y)=\lambda f(x)+f(y)\). On note \(\ker f=f^{-1}(\{0\})\) (sous-espace de \(E\)) et \(\operatorname{Im}f=f(E)\) (sous-espace de \(F\)) ; \(\operatorname{rg}f=\dim\operatorname{Im}f\). Un \textbf{endomorphisme} est une application linéaire de \(E\) dans \(E\).
+
+\end{boxdf}
+
+\begin{boxth}
+
+\textbf{Proposition 8.} \(f\) est injective \(\iff\ker f=\{0\}\) ; \(f\) est surjective \(\iff\operatorname{Im}f=F\). L\textquotesingle image d\textquotesingle une famille génératrice est génératrice de \(\operatorname{Im}f\) ; l\textquotesingle image d\textquotesingle une famille libre par une application \textbf{injective} est libre.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Si \(\ker f=\{0\}\) et \(f(x)=f(y)\) alors \(f(x-y)=0\), \(x=y\) ; la réciproque est claire. L\textquotesingle image d\textquotesingle une famille génératrice \((v_i)\) : \(f(\sum\lambda_iv_i)=\sum\lambda_if(v_i)\). Pour une famille libre et \(f\) injective : \(\sum\lambda_if(v_i)=0\Rightarrow f(\sum\lambda_iv_i)=0\Rightarrow\sum\lambda_iv_i=0\Rightarrow\lambda_i=0\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 9 (du rang).} Si \(E\) est de dimension finie et \(f:E\to F\) est linéaire : \(\dim E=\dim\ker f+\operatorname{rg}f\). Si \(\dim E=\dim F=n\) (ou \(f\) endomorphisme de \(E\)), alors \(f\) injective \(\iff\) surjective \(\iff\) bijective.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Soit \((e_1,\dots,e_k)\) une base de \(\ker f\) complétée en \((e_1,\dots,e_n)\) base de \(E\). La famille \((f(e_{k+1}),\dots,f(e_n))\) engendre \(\operatorname{Im}f\) (car \(f(e_i)=0\) pour \(i\le k\)). Elle est libre : si \(\sum_{i>k}\lambda_if(e_i)=0\) alors \(\sum_{i>k}\lambda_ie_i\in\ker f=\operatorname{Vect}(e_1,\dots,e_k)\), donc tous les \(\lambda_i\) sont nuls (liberté de \((e_1,\dots,e_n)\)). Donc \(\operatorname{rg}f=n-k\). Si \(\dim E=\dim F\) : injective \(\iff\dim\ker f=0\iff\operatorname{rg}f=\dim E=\dim F\iff\) surjective. ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Proposition 10 (projecteurs et symétries).} Si \(E=F\oplus G\), le \textbf{projecteur} \(p\) sur \(F\) parallèlement à \(G\) (\(p(y+z)=y\)) vérifie \(p^2=p\), \(\operatorname{Im}p=F\), \(\ker p=G\). Réciproquement si \(p\in\mathcal L(E)\) vérifie \(p^2=p\) alors \(E=\ker p\oplus\operatorname{Im}p\) et \(p\) est le projecteur sur \(\operatorname{Im}p\) parallèlement à \(\ker p\). La \textbf{symétrie} \(s=2p-\mathrm{Id}\) vérifie \(s^2=\mathrm{Id}\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Si \(p^2=p\) : \(x=p(x)+(x-p(x))\) avec \(p(x)\in\operatorname{Im}p\) et \(x-p(x)\in\ker p\) (car \(p(x-p(x))=p(x)-p^2(x)=0\)) ; et si \(x\in\ker p\cap\operatorname{Im}p\), \(x=p(u)\) donne \(p(x)=p^2(u)=p(u)=x\) et \(p(x)=0\), d\textquotesingle où \(x=0\). \(s^2=(2p-\mathrm{Id})^2=4p^2-4p+\mathrm{Id}=\mathrm{Id}\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 3.} \(f(x,y,z)=(x+y+z,\ x+2y+3z,\ 2x+3y+4z)\) : \(\ker f=\operatorname{Vect}(1,-2,1)\), \(\operatorname{rg}f=2\) et \(\operatorname{Im}f=\{(a,b,c)\,;\,c=a+b\}\) (la \(3^{\rm e}\) ligne est la somme des deux premières). Rang : \(3=1+2\) ✓. Pour \(p=\begin{pmatrix}2&-2\\1&-1\end{pmatrix}\) : \(p^2=p\), \(\operatorname{Im}p=\operatorname{Vect}(2,1)\), \(\ker p=\operatorname{Vect}(1,1)\), \(\operatorname{tr}p=1=\operatorname{rg}p\). La dérivation \(D\) de \(\mathbb R_n[X]\) dans lui-même : \(\ker D=\mathbb R_0[X]\) (dim \(1\)), \(\operatorname{Im}D=\mathbb R_{n-1}[X]\) (dim \(n\)) : \(n+1=1+n\) ✓.
+
+\end{boxexm}
+
+\hypertarget{v9}{%
+\section{Méthodes}\label{v9}}
+
+\begin{boxmeth}
+
+\textbf{Méthode 1 --- Montrer qu\textquotesingle une partie est un sous-espace vectoriel.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Vérifier \(0\in F\) (ne pas l\textquotesingle oublier : cela élimine les ensembles définis par une équation affine non homogène).
+\item
+  Prendre \(x,y\in F\), \(\lambda\in\mathbb K\) et vérifier \(\lambda x+y\in F\).
+\item
+  Ou : écrire \(F\) comme noyau d\textquotesingle une application linéaire, comme \(\operatorname{Vect}\), ou comme intersection de sous-espaces connus.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(F=\{f\in\mathcal C(\mathbb R,\mathbb R)\,;\,f(0)=0\}\) est un sous-espace (noyau de \(f\mapsto f(0)\)). \(G=\{(x,y)\in\mathbb R^2\,;\,x+y=1\}\) n\textquotesingle en est pas un (\(0\notin G\)) ; \(H=\{(x,y)\,;\,xy=0\}\) non plus : \((1,0)+(0,1)=(1,1)\notin H\).\\
+\emph{À éviter.} Vérifier seulement \(\lambda x\in F\) et \(x+y\in F\) séparément en oubliant \(0\in F\) pour un ensemble vide.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 2 --- Montrer qu\textquotesingle une famille est libre.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Écrire \(\sum\lambda_iv_i=0\).
+\item
+  Traduire en un système sur les \(\lambda_i\) (coordonnées, évaluation de fonctions en des points, limites en \(\pm\infty\), degrés).
+\item
+  Résoudre : seule solution \(\lambda=0\) \(\Rightarrow\) libre. Ou former la matrice et calculer son rang / son déterminant.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \((1,1,0),(1,0,1),(0,1,1)\) : \(\lambda_1+\lambda_2=0\), \(\lambda_1+\lambda_3=0\), \(\lambda_2+\lambda_3=0\) donne \(\lambda=0\) (déterminant \(-2\)). \((x\mapsto e^{x},e^{2x},e^{3x})\) est libre : diviser \(\sum\lambda_ke^{kx}=0\) par \(e^{3x}\) et faire tendre \(x\to+\infty\) donne \(\lambda_3=0\), etc.\\
+\emph{À éviter.} Tester seulement deux vecteurs à la fois : \((1,0),(0,1),(1,1)\) sont deux à deux libres mais la famille est liée dans \(\mathbb R^2\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 3 --- Montrer qu\textquotesingle une famille est une base.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Compter les vecteurs : si leur nombre est \(\dim E\), il suffit de montrer \textbf{libre} \emph{ou} \textbf{génératrice}.
+\item
+  Sinon vérifier les deux, ou montrer l\textquotesingle unicité de l\textquotesingle écriture de tout vecteur.
+\item
+  Pour trouver les coordonnées d\textquotesingle un vecteur : résoudre le système \(\sum x_iv_i=x\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \((1,X,X(X-1))\) est une base de \(\mathbb R_2[X]\) (trois polynômes de degrés échelonnés \(0,1,2\)). Coordonnées de \(X^2\) : \(X^2=X(X-1)+X\) : \((0,1,1)\). Contrôle : \(X(X-1)+X=X^2\) ✓.\\
+\emph{À éviter.} Compter \(n\) vecteurs et conclure « base » sans montrer libre ou génératrice.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 4 --- Trouver une base (et la dimension) d\textquotesingle un sous-espace défini par des équations.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Résoudre le système : exprimer les inconnues « principales » en fonction des inconnues « libres ».
+\item
+  Écrire un vecteur générique comme combinaison des vecteurs associés à chaque paramètre libre.
+\item
+  Ces vecteurs forment une base ; la dimension est le nombre de paramètres libres (\(\dim E-\operatorname{rg}\) du système).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(F=\{(x,y,z,t)\,;\,x+y=0,\ z=t\}\) : \((x,y,z,t)=x(1,-1,0,0)+z(0,0,1,1)\), base \(\big((1,-1,0,0),(0,0,1,1)\big)\), \(\dim F=2=4-2\).\\
+\emph{À éviter.} Compter des équations dépendantes : le rang du système compte, pas leur nombre.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 5 --- Montrer que deux sous-espaces sont supplémentaires.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Montrer \(F\cap G=\{0\}\) (intersection triviale).
+\item
+  Montrer \(\dim F+\dim G=\dim E\) (Grassmann), \textbf{ou} que tout \(x\) s\textquotesingle écrit \(y+z\) (analyse-synthèse : exprimer \(y\) et \(z\) en fonction de \(x\)).
+\item
+  En dimension infinie, seule la décomposition explicite fonctionne.
+\end{enumerate}
+
+\emph{Exemple chiffré.} Dans \(\mathbb R^3\), \(F=\{x+y+z=0\}\) et \(G=\operatorname{Vect}(1,1,1)\) : \(F\cap G=\{0\}\), \(2+1=3\) ; \((x,y,z)=\frac{x+y+z}3(1,1,1)+\big(x-s,y-s,z-s\big)\) avec \(s=\frac{x+y+z}3\) (le deuxième vecteur est de somme nulle). Pour \((1,2,3)\) : \(s=2\) et \(2(1,1,1)+(-1,0,1)\) ✓. Dans \(\mathcal F(\mathbb R,\mathbb R)\) : fonctions paires \(\oplus\) impaires, \(f=\frac{f(x)+f(-x)}2+\frac{f(x)-f(-x)}2\).\\
+\emph{À éviter.} Conclure avec \(\dim F+\dim G=\dim E\) sans vérifier \(F\cap G=\{0\}\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 6 --- Déterminer noyau, image et rang d\textquotesingle une application linéaire.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Noyau : résoudre \(f(x)=0\) (système homogène).
+\item
+  Image : engendrée par les images d\textquotesingle une base ; extraire une base de cette famille génératrice.
+\item
+  Contrôler avec le théorème du rang : \(\dim E=\dim\ker f+\operatorname{rg}f\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(f(x,y,z)=(x+y+z,x+2y+3z,2x+3y+4z)\) : \(x+y+z=0\) et \(x+2y+3z=0\) donnent \(y=-2z\), \(x=z\) : \(\ker f=\operatorname{Vect}(1,-2,1)\) ; \(f(e_1)=(1,1,2)\), \(f(e_2)=(1,2,3)\), \(f(e_3)=(1,3,4)=2f(e_2)-f(e_1)\) : \(\operatorname{Im}f=\operatorname{Vect}\big((1,1,2),(1,2,3)\big)\), rang \(2\) ✓ (\(3=1+2\)).\\
+\emph{À éviter.} Prendre pour base de l\textquotesingle image toutes les images \(f(e_i)\) sans éliminer les dépendances.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 7 --- Utiliser le théorème du rang pour l\textquotesingle injectivité / la surjectivité.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Vérifier \(\dim E=\dim F\) (ou endomorphisme).
+\item
+  Montrer l\textquotesingle{}\textbf{une} des deux propriétés (la plus facile : en général \(\ker f=\{0\}\)).
+\item
+  Conclure à la bijectivité et, par exemple, à l\textquotesingle existence d\textquotesingle un antécédent.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\Phi:\mathbb R_2[X]\to\mathbb R^3\), \(P\mapsto(P(0),P(1),P(2))\) : noyau \(=\{P\ ;\ P\) a trois racines\(\}=\{0\}\) (degré \(\le2\)), donc \(\Phi\) est bijective : \textbf{interpolation de Lagrange}. Contrôle : la matrice de Vandermonde \(\begin{pmatrix}1&0&0\\1&1&1\\1&2&4\end{pmatrix}\) a pour déterminant \(2\ne0\).\\
+\emph{À éviter.} Appliquer « injective \(\Rightarrow\) surjective » quand \(\dim E\ne\dim F\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 8 --- Reconnaître et étudier un projecteur ou une symétrie.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Vérifier \(p^2=p\) (projecteur) ou \(s^2=\mathrm{Id}\) (symétrie).
+\item
+  \(\ker p\) et \(\operatorname{Im}p=\ker(p-\mathrm{Id})\) sont supplémentaires.
+\item
+  Pour \(s\) : \(E=\ker(s-\mathrm{Id})\oplus\ker(s+\mathrm{Id})\) avec \(x=\frac{x+s(x)}2+\frac{x-s(x)}2\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(p=\begin{pmatrix}2&-2\\1&-1\end{pmatrix}\) : \(p^2=\begin{pmatrix}4-2&-4+2\\2-1&-2+1\end{pmatrix}=p\) ✓, \(\operatorname{Im}p=\operatorname{Vect}(2,1)\), \(\ker p=\operatorname{Vect}(1,1)\), \(s=2p-I=\begin{pmatrix}3&-4\\2&-3\end{pmatrix}\), \(s^2=I\) ✓.\\
+\emph{À éviter.} Confondre projecteur (\(p^2=p\)) et projection orthogonale (qui est un cas particulier).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 9 --- Calculer la dimension de \(F+G\) et de \(F\cap G\).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Obtenir une famille génératrice de \(F+G\) en réunissant des familles génératrices de \(F\) et de \(G\) ; son rang donne \(\dim(F+G)\).
+\item
+  Grassmann : \(\dim(F\cap G)=\dim F+\dim G-\dim(F+G)\).
+\item
+  Trouver explicitement \(F\cap G\) par un système si nécessaire.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(F=\operatorname{Vect}(1,0,1,0;0,1,0,1)\), \(G=\operatorname{Vect}(1,1,1,1;0,0,1,0)\) : le rang de la famille des \(4\) vecteurs est \(3\) ; \(\dim(F\cap G)=2+2-3=1\), \(F\cap G=\operatorname{Vect}(1,1,1,1)\) ✓.\\
+\emph{À éviter.} Écrire \(\dim(F+G)=\dim F+\dim G\) sans vérifier que la somme est directe.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 10 --- Raisonner dans \(\mathbb K_n[X]\) et dans des espaces de fonctions (isomorphismes).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Trouver un isomorphisme naturel (\(P\mapsto\) coefficients, \(P\mapsto\) valeurs en \(n+1\) points, base de Taylor \((X-a)^k\)).
+\item
+  Ramener une question de dimension ou de liberté à \(\mathbb K^{n+1}\).
+\item
+  Utiliser le degré pour la liberté : une famille de polynômes de \textbf{degrés échelonnés distincts} est libre.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\big(1,\ X-1,\ (X-1)^2\big)\) est une base de \(\mathbb R_2[X]\) (degrés \(0,1,2\)) ; coordonnées de \(X^2+X\) : \(X^2+X=(X-1)^2+3(X-1)+2\), soit \((2,3,1)\). Contrôle : \((X-1)^2+3(X-1)+2=X^2-2X+1+3X-3+2=X^2+X\) ✓.\\
+\emph{À éviter.} Dire « degrés tous distincts \(\Rightarrow\) base » : c\textquotesingle est une famille \emph{libre} ; il faut encore compter (\(n+1\) polynômes pour \(\mathbb K_n[X]\)).
+
+\end{boxmeth}
+
+\hypertarget{quelle-muxe9thode-choisir}{%
+\subsection{Quelle méthode choisir ?}\label{quelle-muxe9thode-choisir}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Si l\textquotesingle énoncé demande\ldots{} & Réflexe \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+« \(F\) est un sous-espace » & \(0\in F\) et stabilité, ou noyau/\(\operatorname{Vect}\) (Méthode 1) \\
+« la famille est libre / une base » & \(\sum\lambda_iv_i=0\), dimension (Méthodes 2, 3) \\
+une base d\textquotesingle un sous-espace d\textquotesingle équations & paramètres libres (Méthode 4) \\
+« \(F\oplus G=E\) » & \(F\cap G=\{0\}\) + dimension, ou analyse-synthèse (Méthode 5) \\
+noyau, image, rang & système homogène, images de la base, théorème du rang (Méthode 6) \\
+bijectivité en dimension finie & injective \(\iff\) surjective (Méthode 7) \\
+\(p^2=p\), \(s^2=\mathrm{Id}\) & \(\ker\oplus\operatorname{Im}\), \(x=y+z\) (Méthode 8) \\
+\(\dim(F\cap G)\), \(\dim(F+G)\) & Grassmann (Méthode 9) \\
+polynômes, interpolation & isomorphisme avec \(\mathbb K^{n+1}\), degrés (Méthode 10) \\
+\end{longtable}
+
+\hypertarget{v5}{%
+\section{4. Exercices types corrigés}\label{v5}}
+
+\begin{boxex}
+
+\hypertarget{un-sous-espace-et-son-suppluxe9mentaire}{%
+\subsection{1Un sous-espace et son supplémentaire}\label{un-sous-espace-et-son-suppluxe9mentaire}}
+
+Soit \(F=\{(x,y,z)\in\mathbb R^3\,;\,x-2y+z=0\}\). Donner une base de \(F\) et un supplémentaire.
+
+Solution
+
+\(x=2y-z\) : \((x,y,z)=y(2,1,0)+z(-1,0,1)\), base \(\big((2,1,0),(-1,0,1)\big)\), \(\dim F=2\). Le vecteur \((1,0,0)\notin F\) (\(1\ne0\)) engendre un supplémentaire (\(\dim1+2=3\) et \(F\cap\operatorname{Vect}(1,0,0)=\{0\}\)). Contrôle : \((0,1,0)=-2(1,0,0)+(2,1,0)\) avec \((2,1,0)\in F\) (\(2-2+0=0\)) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{endomorphisme-de-rang-2}{%
+\subsection{\texorpdfstring{2Endomorphisme de rang \(2\)}{2Endomorphisme de rang 2}}\label{endomorphisme-de-rang-2}}
+
+Soit \(f(x,y,z)=(x+y+z,\ x+2y+3z,\ 2x+3y+4z)\). Donner \(\ker f\), \(\operatorname{Im}f\) et justifier \(f^2\ne0\).
+
+Solution
+
+\(\ker f=\operatorname{Vect}(1,-2,1)\), \(\operatorname{Im}f=\{(a,b,c)\,;\,c=a+b\}\) (Exemple 3). \(f(1,0,0)=(1,1,2)\) puis \(f(1,1,2)=(4,9,13)\ne0\) : \(f^2\ne0\). Contrôle : \(\operatorname{Im}f\cap\ker f\) : \((1,-2,1)\) vérifie \(c=a+b\) ? \(1\ne-1\) : non, donc \(\ker f\cap\operatorname{Im}f=\{0\}\) et \(\ker f\oplus\operatorname{Im}f=\mathbb R^3\) ✓ (dimensions \(1+2=3\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{noyau-et-image-dun-endomorphisme}{%
+\subsection{3Noyau et image d\textquotesingle un endomorphisme ★★}\label{noyau-et-image-dun-endomorphisme}}
+
+Soit \(f\) un endomorphisme d\textquotesingle un espace \(E\) de dimension finie. Montrer que \(\ker f\oplus\operatorname{Im}f=E\iff\ker f=\ker f^2\).
+
+Solution
+
+(\(\Rightarrow\)) \(\ker f\subset\ker f^2\) toujours ; si \(f^2(x)=0\) alors \(f(x)\in\ker f\cap\operatorname{Im}f=\{0\}\), donc \(x\in\ker f\). (\(\Leftarrow\)) Soit \(y\in\ker f\cap\operatorname{Im}f\), \(y=f(u)\), \(f(y)=f^2(u)=0\) donc \(u\in\ker f^2=\ker f\) et \(y=f(u)=0\) : la somme est directe, et \(\dim\ker f+\dim\operatorname{Im}f=\dim E\) (théorème du rang) conclut. Contre-exemple pour \(f=\begin{pmatrix}0&1\\0&0\end{pmatrix}\) : \(\ker f=\ker f^2\) faux (\(f^2=0\)), \(\ker f=\operatorname{Im}f=\operatorname{Vect}(e_1)\) ✓.
+
+\end{boxex}
+
+\hypertarget{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}{%
+\subsubsection{Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)}\label{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}}
+
+\begin{boxex}
+
+\hypertarget{une-relation-polynomiale-scinde-lespace}{%
+\subsection{4Une relation polynomiale scinde l\textquotesingle espace}\label{une-relation-polynomiale-scinde-lespace}}
+
+Soit \(f\in\mathcal L(E)\) avec \(f^2-3f+2\,\mathrm{Id}=0\). Montrer que \(E=\ker(f-\mathrm{Id})\oplus\ker(f-2\,\mathrm{Id})\).
+
+Solution
+
+\((f-\mathrm{Id})(f-2\mathrm{Id})=f^2-3f+2\mathrm{Id}=0\). Pour \(x\in E\) : \(x=\big(f-\mathrm{Id}\big)(x)-\big(f-2\mathrm{Id}\big)(x)\). Or \((f-2\mathrm{Id})\big((f-\mathrm{Id})x\big)=0\), donc \((f-\mathrm{Id})x\in\ker(f-2\mathrm{Id})\) ; et \((f-\mathrm{Id})\big((f-2\mathrm{Id})x\big)=0\), donc \(-(f-2\mathrm{Id})x\in\ker(f-\mathrm{Id})\). Intersection : si \(f(x)=x\) et \(f(x)=2x\) alors \(x=0\). Contrôle avec \(A=\begin{pmatrix}3&-2\\1&0\end{pmatrix}\) (\(A^2=3A-2I\) ✓) : \(\ker(A-I)=\operatorname{Vect}(1,1)\), \(\ker(A-2I)=\operatorname{Vect}(2,1)\), base de \(\mathbb R^2\) (déterminant \(-1\ne0\)) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{induxe9pendance-des-exponentielles}{%
+\subsection{5Indépendance des exponentielles}\label{induxe9pendance-des-exponentielles}}
+
+Soient \(\lambda_1\lt \dots\lt \lambda_n\) réels. Montrer que \((x\mapsto e^{\lambda_ix})_{i\le n}\) est libre dans \(\mathcal F(\mathbb R,\mathbb R)\).
+
+Solution
+
+Récurrence sur \(n\). Si \(\sum_ia_ie^{\lambda_ix}=0\), on divise par \(e^{\lambda_nx}\) : \(a_n+\sum_{i\lt n}a_ie^{(\lambda_i-\lambda_n)x}=0\) ; en faisant tendre \(x\to+\infty\) les exponentielles tendent vers \(0\) (exposants \(\lt 0\)) et \(a_n=0\) ; on est ramené à \(n-1\) fonctions. Contrôle : \(\lambda=(0,1,2)\), Wronskien \(\begin{vmatrix}1&e^x&e^{2x}\\0&e^x&2e^{2x}\\0&e^x&4e^{2x}\end{vmatrix}=2e^{3x}\ne0\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{endomorphisme-nilpotent-dindice-maximal}{%
+\subsection{6Endomorphisme nilpotent d\textquotesingle indice maximal}\label{endomorphisme-nilpotent-dindice-maximal}}
+
+Soit \(E\) de dimension \(n\) et \(f\in\mathcal L(E)\) avec \(f^{n-1}\ne0\) et \(f^n=0\). Montrer qu\textquotesingle il existe \(x\) tel que \((x,f(x),\dots,f^{n-1}(x))\) soit une base de \(E\).
+
+Solution
+
+Soit \(x\) avec \(f^{n-1}(x)\ne0\). Si \(\sum_{k\lt n}\lambda_kf^k(x)=0\) et si \(m\) est le plus petit indice avec \(\lambda_m\ne0\), on applique \(f^{n-1-m}\) : \(\lambda_mf^{n-1}(x)+\sum_{k>m}\lambda_kf^{n-1-m+k}(x)=\lambda_mf^{n-1}(x)=0\) (car \(f^j=0\) pour \(j\ge n\)), donc \(\lambda_m=0\), contradiction. La famille est libre de \(n\) éléments, donc une base. Contrôle : \(f\) de matrice \(N=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}\) dans \(\mathbb R^3\), \(x=e_3\) : \((e_3,e_2,e_1)\) est une base ✓.
+
+\end{boxex}
+
+\hypertarget{vp}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{vp}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(F\cup G\) est un sous-espace & Seulement si \(F\subset G\) ou \(G\subset F\) ; le bon objet est \(F+G\). \\
+\(F\cap G=\{0\}\Rightarrow F\oplus G=E\) & Faux sans condition de dimension : deux droites de \(\mathbb R^3\) sont en somme directe sans engendrer \(\mathbb R^3\). \\
+Un supplémentaire de \(F\) est unique & Il y en a une infinité (toute droite non contenue dans un plan donné de \(\mathbb R^3\)) ; c\textquotesingle est \(F\oplus G\) avec \emph{un} \(G\). \\
+\(\{(x,y)\,;\,x+y=1\}\) est un plan vectoriel & Il ne contient pas \(0\) : c\textquotesingle est un sous-espace \emph{affine}. \\
+\(n\) vecteurs \(\Rightarrow\) base de \(\mathbb K^n\) & Seulement s\textquotesingle ils sont libres (ou générateurs) ; \(n\) vecteurs peuvent être liés. \\
+Libre deux à deux \(\Rightarrow\) libre & Faux : \((1,0),(0,1),(1,1)\). \\
+\(f\) injective \(\Rightarrow f\) surjective & Seulement si \(\dim E=\dim F\) fini ; \(P\mapsto XP\) est injective non surjective sur \(\mathbb R[X]\). \\
+\(\dim(F+G)=\dim F+\dim G\) & Retrancher \(\dim(F\cap G)\) (Grassmann). \\
+\(\ker f\oplus\operatorname{Im}f=E\) toujours & Théorème du rang donne la dimension, mais la somme n\textquotesingle est pas toujours directe (\(f^2=0\)). \\
+Théorème du rang en dimension infinie & Valable avec \(E\) de dimension finie (pas pour \(\mathbb R[X]\) sans précaution). \\
+\end{longtable}
+
+\hypertarget{v6}{%
+\section{À savoir refaire (checklist de colle)}\label{v6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Caractérisation des sous-espaces ; somme directe \(\iff F\cap G=\{0\}\iff\) unicité de l\textquotesingle écriture.
+\item
+  Lemme « \(n+1\) vecteurs dans un espace engendré par \(n\) sont liés » et le théorème de la dimension.
+\item
+  Formule de Grassmann (avec la base de \(F\cap G\) complétée).
+\item
+  Théorème du rang ; injective \(\iff\) surjective en dimension égale finie.
+\item
+  Projecteurs : \(p^2=p\Rightarrow E=\ker p\oplus\operatorname{Im}p\) ; symétries.
+\item
+  Base d\textquotesingle un sous-espace défini par équations ; calcul de noyau, image, rang ; interpolation de Lagrange.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de première année (MPSI / PCSI). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\end{document}

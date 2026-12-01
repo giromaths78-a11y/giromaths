@@ -1,0 +1,510 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{longtable,array,booktabs,enumitem,hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=cpge,urlcolor=cpge}
+\definecolor{cpge}{HTML}{991B1B}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setcounter{secnumdepth}{0}\sloppy\emergencystretch=2em
+\newcommand{\lt}{<}\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2605}{\ensuremath{\bigstar}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\blacksquare}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{26A0}{\textbf{!}}
+\DeclareUnicodeCharacter{2102}{\ensuremath{\mathbb C}}\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{3B8}{\ensuremath{\theta}}\DeclareUnicodeCharacter{21D2}{\ensuremath{\Rightarrow}}
+\DeclareUnicodeCharacter{21D0}{\ensuremath{\Leftarrow}}\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}\DeclareUnicodeCharacter{D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\bullet}}
+\newtcolorbox{boxth}{colback=red!6,colframe=cpge,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxdf}{colback=white,colframe=cpge,boxrule=1pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxexm}{colback=green!5,colframe=green!45!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxatt}{colback=red!4,colframe=red!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxmeth}{colback=blue!4,colframe=blue!60!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxgl}{colback=yellow!12,colframe=orange!70!black,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxcex}{colback=gray!8,colframe=gray!70,boxrule=0pt,leftrule=3pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxintro}{colback=white,colframe=cpge,boxrule=0.8pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt}
+\newtcolorbox{boxex}{colback=white,colframe=gray!60,boxrule=0.6pt,arc=2pt,breakable,left=5pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\newenvironment{boxpf}{\begin{quote}\small}{\end{quote}}
+\begin{document}
+\begin{center}{\Large\bfseries\color{cpge} Dénombrement}\\[2pt]{\small Cours de CPGE \textbullet{} GiroMaths}\end{center}
+{\small\textit{Cardinaux, listes, arrangements, combinaisons, double comptage, Vandermonde, formule du crible, dérangements, surjections, étoiles et barres. Preuves, 10 méthodes, pièges, exercices niveau grandes prépas.}}
+
+\begin{boxintro}
+
+\textbf{Synthèse.} \(|A\cup B|=|A|+|B|-|A\cap B|\), \(|A\times B|=|A||B|\), \(|\mathcal P(E)|=2^n\), \(|F^E|=|F|^{|E|}\). Listes \(n^p\) ; arrangements \(A_n^p=\frac{n!}{(n-p)!}\) ; combinaisons \(\binom np=\frac{n!}{p!(n-p)!}\) ; Pascal, Vandermonde ; crible de Poincaré ; dérangements \(D_n=n!\sum_{k\le n}\frac{(-1)^k}{k!}\) ; solutions de \(x_1+\dots+x_k=n\) en entiers \(\ge0\) : \(\binom{n+k-1}{k-1}\).\\
+\textbf{Niveau.} ★ programme ; ★★★ concours. Les preuves sont exigibles.
+
+\end{boxintro}
+
+\hypertarget{n1}{%
+\section{1. Cardinaux et modèles de base}\label{n1}}
+
+\begin{boxth}
+
+\textbf{Proposition 1.} Pour \(A,B\) finis : (i) \(|A\cup B|=|A|+|B|-|A\cap B|\) ; (ii) \(|A\times B|=|A|\,|B|\) ; (iii) s\textquotesingle il existe une bijection \(A\to B\) alors \(|A|=|B|\) (\textbf{principe des bergers}) ; (iv) si \(A\subset E\) : \(|E\setminus A|=|E|-|A|\) (\textbf{complémentaire}).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) \(A\cup B\) est la réunion disjointe de \(A\setminus B\), \(A\cap B\), \(B\setminus A\) ; donc \(|A\cup B|=(|A|-|A\cap B|)+|A\cap B|+(|B|-|A\cap B|)\). (ii) \(A\times B=\bigsqcup_{a\in A}\{a\}\times B\) : \(|A|\) blocs de \(|B|\) éléments. (iii) définition du cardinal. (iv) \(E=A\sqcup(E\setminus A)\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 2 (modèles de base).} Soit \(E\) à \(n\) éléments, \(F\) à \(p\) éléments.\\
+(i) \textbf{\(p\)-listes} (ordre, répétition) d\textquotesingle éléments de \(E\) : \(n^p\) ; applications \(F\to E\) : \(n^p\) ; \(|\mathcal P(E)|=2^n\).\\
+(ii) \textbf{Arrangements} (ordre, sans répétition) ou injections \(F\to E\) : \(A_n^p=n(n-1)\cdots(n-p+1)=\frac{n!}{(n-p)!}\) ; bijections de \(E\) sur \(E\) (permutations) : \(n!\).\\
+(iii) \textbf{Combinaisons} (sans ordre, sans répétition) : le nombre de parties à \(p\) éléments de \(E\) est \(\binom np=\frac{n!}{p!\,(n-p)!}\) (nul si \(p>n\)).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) Chaque coordonnée a \(n\) choix indépendants ; une application \(F\to E\) est une \(p\)-liste (images des éléments de \(F\)) ; une partie de \(E\) est codée par sa fonction indicatrice, application \(E\to\{0,1\}\) : \(2^n\). (ii) Le premier élément a \(n\) choix, le deuxième \(n-1\), etc. (iii) Chaque partie à \(p\) éléments donne exactement \(p!\) arrangements (on les ordonne) ; l\textquotesingle application « arrangement \(\mapsto\) ensemble sous-jacent » est \(p!\)-à-\(1\) : \(A_n^p=p!\binom np\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 1.} Mains de \(5\) cartes dans un jeu de \(32\) : \(\binom{32}5=201\,376\) ; exactement \(2\) as : \(\binom42\binom{28}3=6\cdot3276=19\,656\) ; au moins un as : \(\binom{32}5-\binom{28}5=201\,376-98\,280=103\,096\) (complémentaire). Anagrammes de ANANAS : \(\frac{6!}{3!\,2!}=60\) (on place les \(3\) A parmi \(6\) positions : \(\binom63=20\), puis les \(2\) N parmi \(3\) restantes : \(\binom32=3\), soit \(60\)).
+
+\end{boxexm}
+
+\hypertarget{n2}{%
+\section{2. Coefficients binomiaux}\label{n2}}
+
+\begin{boxth}
+
+\textbf{Théorème 3.} (i) Symétrie : \(\binom np=\binom n{n-p}\). (ii) \textbf{Pascal} : \(\binom np=\binom{n-1}p+\binom{n-1}{p-1}\) (\(n\ge1\)). (iii) \textbf{Formule du capitaine} : \(p\binom np=n\binom{n-1}{p-1}\) (\(p\ge1\)). (iv) \textbf{Binôme} : \((a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k}\). (v) \textbf{Vandermonde} : \(\sum_{k=0}^p\binom mk\binom n{p-k}=\binom{m+n}p\). (vi) \textbf{Hockey-stick} : \(\sum_{k=p}^n\binom kp=\binom{n+1}{p+1}\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) Passer au complémentaire d\textquotesingle une partie. (ii) Parties à \(p\) éléments de \(\{1,\dots,n\}\) : celles qui ne contiennent pas \(n\) (\(\binom{n-1}p\)) et celles qui le contiennent (\(\binom{n-1}{p-1}\)). (iii) On choisit une partie de \(p\) éléments puis un « capitaine » dedans : \(p\binom np\) ; ou d\textquotesingle abord le capitaine (\(n\)) puis les \(p-1\) autres : \(n\binom{n-1}{p-1}\). (iv) Dans le développement de \(\prod_{i=1}^n(a+b)\), on choisit le facteur \(a\) dans \(k\) des \(n\) parenthèses : \(\binom nk\) façons. (v) Une partie à \(p\) éléments d\textquotesingle un ensemble \(M\sqcup N\) (\(|M|=m\), \(|N|=n\)) contient \(k\) éléments de \(M\) et \(p-k\) de \(N\) ; on somme sur \(k\). (vi) Parties à \(p+1\) éléments de \(\{1,\dots,n+1\}\) classées selon leur plus grand élément \(k+1\) : les \(p\) autres sont dans \(\{1,\dots,k\}\), soit \(\binom kp\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 2.} \(\sum_{k=0}^n\binom nk^2=\binom{2n}n\) (Vandermonde avec \(m=n=p\) et \(\binom nk=\binom n{n-k}\)). \(\sum_kk\binom nk=n2^{n-1}\) : par (iii), \(\sum_kn\binom{n-1}{k-1}=n2^{n-1}\). Contrôle : \(n=5\) : \(0+5+20+30+20+5=80=5\cdot16\) ✓ ; \(\sum\binom4k^2=1+16+36+16+1=70=\binom84\) ✓.
+
+\end{boxexm}
+
+\hypertarget{n3}{%
+\section{3. Crible et dénombrements classiques}\label{n3}}
+
+\begin{boxth}
+
+\textbf{Théorème 4 (formule du crible, Poincaré).} Pour \(A_1,\dots,A_n\) finis : \(\Big|\bigcup_{i=1}^nA_i\Big|=\sum_{k=1}^n(-1)^{k-1}\sum_{1\le i_1\lt \dots\lt i_k\le n}|A_{i_1}\cap\dots\cap A_{i_k}|\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Sur un ensemble ambiant fini \(\Omega\supset\bigcup A_i\) : \(\mathbf 1_{\bigcup A_i}=1-\prod_{i}(1-\mathbf 1_{A_i})\). On développe le produit : \(\prod(1-\mathbf 1_{A_i})=\sum_{I}(-1)^{|I|}\mathbf 1_{\bigcap_{i\in I}A_i}\) (car \(\prod_{i\in I}\mathbf 1_{A_i}=\mathbf 1_{\bigcap_I A_i}\)) ; le terme \(I=\varnothing\) vaut \(1\). D\textquotesingle où \(\mathbf 1_{\bigcup A_i}=\sum_{I\ne\varnothing}(-1)^{|I|-1}\mathbf 1_{\bigcap_IA_i}\) ; on somme sur \(\Omega\) (le cardinal est la somme des indicatrices). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Corollaire 5 (dérangements et surjections).} (i) Le nombre de permutations de \(\{1,\dots,n\}\) \textbf{sans point fixe} (dérangements) est \(D_n=\sum_{k=0}^n(-1)^k\binom nk(n-k)!=n!\sum_{k=0}^n\frac{(-1)^k}{k!}\). (ii) Le nombre de surjections d\textquotesingle un ensemble à \(n\) éléments sur un ensemble à \(p\) éléments est \(\sum_{k=0}^p(-1)^k\binom pk(p-k)^n\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} (i) Soit \(A_i\) l\textquotesingle ensemble des permutations fixant \(i\) : \(|A_{i_1}\cap\dots\cap A_{i_k}|=(n-k)!\). Par le crible, le nombre de permutations ayant au moins un point fixe est \(\sum_{k\ge1}(-1)^{k-1}\binom nk(n-k)!\) ; on retranche à \(n!\). (ii) \(A_j\) : applications qui « manquent » la valeur \(j\) ; \(|A_{j_1}\cap\dots\cap A_{j_k}|=(p-k)^n\) ; on retranche à \(p^n\) de la même façon. ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Proposition 6 (étoiles et barres).} Le nombre de solutions de \(x_1+\dots+x_k=n\) en entiers \(x_i\ge0\) est \(\binom{n+k-1}{k-1}\) ; en entiers \(x_i\ge1\), c\textquotesingle est \(\binom{n-1}{k-1}\).
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} On aligne \(n\) « étoiles » et \(k-1\) « barres » : une solution correspond à la position des barres, c\textquotesingle est-à-dire à une partie de \(k-1\) places parmi \(n+k-1\) ; \(x_i\) est le nombre d\textquotesingle étoiles entre deux barres consécutives. Pour \(x_i\ge1\), on pose \(x_i'=x_i-1\ge0\) : \(\sum x_i'=n-k\) et \(\binom{n-k+k-1}{k-1}=\binom{n-1}{k-1}\). ∎
+
+\end{boxpf}
+
+\begin{boxth}
+
+\textbf{Théorème 7 (principe des tiroirs).} Si l\textquotesingle on range \(n\) objets dans \(p\) tiroirs, l\textquotesingle un des tiroirs contient au moins \(\big\lceil\frac np\big\rceil\) objets ; en particulier il n\textquotesingle y a pas d\textquotesingle injection d\textquotesingle un ensemble à \(n\) éléments dans un ensemble à \(p\lt n\) éléments.
+
+\end{boxth}
+
+\begin{boxpf}
+
+\textbf{Preuve.} Si chaque tiroir contenait au plus \(\lceil\frac np\rceil-1\lt \frac np\) objets, le total serait \(\lt n\). ∎
+
+\end{boxpf}
+
+\begin{boxexm}
+
+\textbf{Exemple 3.} \(D_4=24\big(1-1+\frac12-\frac16+\frac1{24}\big)=9\) ; \(D_5=120\big(\frac12-\frac16+\frac1{24}-\frac1{120}\big)=44\) ; surjections de \(5\) éléments sur \(3\) : \(3^5-3\cdot2^5+3\cdot1=243-96+3=150\) ; solutions de \(x+y+z=10\) en entiers \(\ge0\) : \(\binom{12}2=66\), en entiers \(\ge1\) : \(\binom92=36\). Entiers de \(1\) à \(100\) premiers avec \(30\) (non divisibles par \(2,3,5\)) : \(100-(50+33+20)+(16+10+6)-3=26\).
+
+\end{boxexm}
+
+\hypertarget{n9}{%
+\section{Méthodes}\label{n9}}
+
+\begin{boxmeth}
+
+\textbf{Méthode 1 --- Choisir le bon modèle (ordre ? répétition ?).}
+
+\begin{enumerate}
+\tightlist
+\item
+  L\textquotesingle{}\textbf{ordre} compte-t-il ? Les \textbf{répétitions} sont-elles autorisées ?
+\item
+  Ordre + répétitions : \(n^p\) (listes) ; ordre sans répétition : \(A_n^p\) ; sans ordre sans répétition : \(\binom np\) ; sans ordre avec répétition : \(\binom{n+p-1}p\) (multi-ensembles).
+\item
+  Ré-écrire le problème comme un \textbf{tirage} ou une \textbf{application} pour vérifier.
+\end{enumerate}
+
+\emph{Exemple chiffré.} Codes à \(4\) chiffres : \(10^4=10\,000\) ; à \(4\) chiffres distincts : \(A_{10}^4=5040\) ; une main de \(4\) chiffres distincts non ordonnés : \(\binom{10}4=210\) ; \(4\) boules identiques dans \(3\) urnes : \(\binom{6}2=15\).\\
+\emph{À éviter.} Compter avec ordre un tirage « simultané », ou l\textquotesingle inverse.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 2 --- Compter par le complémentaire.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Repérer « au moins un », « au plus », « pas tous égaux ».
+\item
+  Compter le cas contraire (souvent un produit simple).
+\item
+  Soustraire du total.
+\end{enumerate}
+
+\emph{Exemple chiffré.} Entiers de \(4\) chiffres (de \(1000\) à \(9999\), soit \(9000\)) contenant au moins un \(7\) : \(9000-8\cdot9^3=9000-5832=3168\) (premier chiffre \(\ne0,7\) : \(8\) choix ; les trois autres \(\ne7\) : \(9\) choix chacun).\\
+\emph{À éviter.} Oublier la restriction « premier chiffre \(\ne0\) » dans le total.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 3 --- Partitionner en cas disjoints.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Découper selon un critère exhaustif (valeur d\textquotesingle un paramètre, position d\textquotesingle un élément particulier).
+\item
+  Vérifier que les cas sont \textbf{disjoints} et \textbf{couvrent tout}.
+\item
+  Additionner les cardinaux des cas ; chaque cas est un produit.
+\end{enumerate}
+
+\emph{Exemple chiffré.} Nombre de nombres pairs de \(3\) chiffres distincts : terminés par \(0\) : \(9\cdot8=72\) ; terminés par un chiffre pair non nul (\(4\) choix) : \(4\cdot8\cdot8=256\) (le premier chiffre ne peut pas être \(0\) ni le dernier : \(8\) choix, puis \(8\) pour le milieu) ; total \(328\).\\
+\emph{À éviter.} Compter deux fois un élément qui relève de deux cas.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 4 --- Compter avec répétition d\textquotesingle éléments identiques (anagrammes).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Compter les mots comme si les lettres étaient distinctes : \(n!\).
+\item
+  Diviser par \(m_i!\) pour chaque lettre répétée \(m_i\) fois (permutations qui ne changent pas le mot).
+\item
+  Ou placer les lettres groupe par groupe avec des \(\binom{\cdot}{\cdot}\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} MISSISSIPPI : \(\frac{11!}{1!\,4!\,4!\,2!}=34\,650\) ; vérification par choix successifs : \(\binom{11}4\binom74\binom32=330\cdot35\cdot3=34\,650\) ✓.\\
+\emph{À éviter.} Diviser par \(m_i\) au lieu de \(m_i!\).
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 5 --- Étoiles et barres (équations en entiers, répartitions).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Traduire en solutions de \(x_1+\dots+x_k=n\).
+\item
+  Contraintes \(x_i\ge a_i\) : poser \(x_i'=x_i-a_i\ge0\) pour se ramener au cas \(\ge0\).
+\item
+  Appliquer \(\binom{n'+k-1}{k-1}\) avec \(n'=n-\sum a_i\).
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(x+y+z=10\) avec \(x\ge2\), \(y\ge1\), \(z\ge0\) : \(x'=x-2\), \(y'=y-1\) : \(x'+y'+z=7\), \(\binom92=36\).\\
+\emph{À éviter.} Oublier qu\textquotesingle une borne supérieure (\(x_i\le b\)) demande le crible.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 6 --- Double comptage.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Choisir un ensemble de configurations (paires \((a,S)\), objets marqués, etc.).
+\item
+  Compter ces configurations de \textbf{deux manières} (en commençant par \(a\), puis par \(S\)).
+\item
+  Égaler les deux résultats : on obtient une identité ou une valeur.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\sum_kk\binom nk=n2^{n-1}\) : on compte les paires (partie, élément marqué de la partie). Contrôle : \(n=5\), \(\sum k\binom5k=0+5+20+30+20+5=80=5\cdot16\) ✓. Poignées de main : \(n\) personnes, chacune serre \(m\) mains : \(\frac{nm}2\) poignées.\\
+\emph{À éviter.} Compter deux familles différentes.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 7 --- Formule du crible.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Définir les événements \(A_i\) ou les propriétés à exclure.
+\item
+  Calculer les cardinaux des intersections : en général, ne dépendent que de leur taille \(k\).
+\item
+  Appliquer \(\sum(-1)^{k-1}\binom nk c_k\) (ou le complémentaire).
+\end{enumerate}
+
+\emph{Exemple chiffré.} Entiers de \(1\) à \(100\) non divisibles par \(2\), \(3\) ni \(5\) : \(\lfloor\frac{100}{2}\rfloor=50\), \(33\), \(20\) ; deux à deux : \(\lfloor\frac{100}6\rfloor=16\), \(10\), \(6\) ; trois : \(\lfloor\frac{100}{30}\rfloor=3\) ; réponse \(100-(50+33+20)+(16+10+6)-3=26\). Dérangements : \(D_5=44\) (Exemple 3).\\
+\emph{À éviter.} Oublier d\textquotesingle alterner les signes ; confondre le crible avec la somme des cardinaux.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 8 --- Établir une identité par bijection ou interprétation.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Interpréter chaque membre comme le cardinal d\textquotesingle un ensemble.
+\item
+  Construire une bijection ou un double comptage.
+\item
+  Vérifier sur de petites valeurs.
+\end{enumerate}
+
+\emph{Exemple chiffré.} \(\sum_{k=0}^n\binom nk^2=\binom{2n}n\) : choisir \(n\) éléments parmi \(2n\) répartis en deux groupes de \(n\) (Vandermonde). Contrôle \(n=4\) : \(70=\binom84\) ✓. Hockey-stick : \(\sum_{k=2}^6\binom k2=1+3+6+10+15=35=\binom73\) ✓.\\
+\emph{À éviter.} Ne pas préciser l\textquotesingle ensemble de base : l\textquotesingle argument est alors invérifiable.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 9 --- Dénombrer par récurrence (relations de récurrence).}
+
+\begin{enumerate}
+\tightlist
+\item
+  Fixer la taille \(n\) et chercher comment un objet de taille \(n\) se ramène à un objet plus petit (dernier élément, premier élément).
+\item
+  Distinguer les cas disjoints (dernier symbole \(0\) ou \(1\), élément isolé ou apparié).
+\item
+  Écrire la récurrence avec ses conditions initiales et la résoudre.
+\end{enumerate}
+
+\emph{Exemple chiffré.} Mots binaires de longueur \(n\) sans deux \(1\) consécutifs : \(u_n=u_{n-1}+u_{n-2}\) (dernier symbole \(0\), ou fin « \(01\) »), \(u_1=2\), \(u_2=3\) : \(u_5=13\) (Fibonacci). Dérangements : \(D_n=(n-1)(D_{n-1}+D_{n-2})\) ; \(D_5=4(9+2)=44\).\\
+\emph{À éviter.} Oublier les conditions initiales.
+
+\end{boxmeth}
+
+\begin{boxmeth}
+
+\textbf{Méthode 10 --- Utiliser le principe des tiroirs.}
+
+\begin{enumerate}
+\tightlist
+\item
+  Identifier les « objets » et les « tiroirs » (classes d\textquotesingle équivalence naturelles : mois, restes modulo \(m\), parties de plan).
+\item
+  Vérifier \(\text{objets}>\text{tiroirs}\).
+\item
+  Conclure qu\textquotesingle un tiroir contient au moins deux objets (ou \(\lceil\frac np\rceil\)).
+\end{enumerate}
+
+\emph{Exemple chiffré.} Parmi \(n+1\) entiers de \(\{1,\dots,2n\}\), il y en a deux consécutifs (tiroirs \(\{1,2\},\{3,4\},\dots\) : \(n\) tiroirs, \(n+1\) objets) et il y en a deux dont l\textquotesingle un divise l\textquotesingle autre (tiroir : partie impaire \(m\) du nombre, \(n\) valeurs possibles). Pour \(n=5\) : tout choix de \(6\) nombres dans \(\{1,\dots,10\}\) vérifie les deux propriétés (vérifié par énumération).\\
+\emph{À éviter.} Un tiroir peut rester vide : le principe donne un minimum, pas une égalité.
+
+\end{boxmeth}
+
+\hypertarget{quelle-muxe9thode-choisir}{%
+\subsection{Quelle méthode choisir ?}\label{quelle-muxe9thode-choisir}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Si l\textquotesingle énoncé demande\ldots{} & Réflexe \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+combien de mots, codes, tirages & modèle ordre/répétition (Méthode 1) \\
+« au moins un », « pas tous » & complémentaire (Méthode 2) \\
+plusieurs cas de figure & partition en cas disjoints (Méthode 3) \\
+lettres ou objets répétés & \(\frac{n!}{\prod m_i!}\) (Méthode 4) \\
+solutions entières d\textquotesingle une somme & étoiles et barres (Méthode 5) \\
+identité sur des \(\binom nk\) & double comptage, Vandermonde (Méthodes 6, 8) \\
+contraintes « au moins une des propriétés » & crible (Méthode 7) \\
+objets construits pas à pas & récurrence (Méthode 9) \\
+« montrer qu\textquotesingle il existe deux\ldots{} » & tiroirs (Méthode 10) \\
+\end{longtable}
+
+\hypertarget{n5}{%
+\section{4. Exercices types corrigés}\label{n5}}
+
+\begin{boxex}
+
+\hypertarget{tirage-de-boules}{%
+\subsection{1Tirage de boules}\label{tirage-de-boules}}
+
+Une urne contient \(4\) boules rouges, \(3\) vertes et \(2\) bleues. On tire simultanément \(4\) boules. Combien de tirages contiennent exactement \(2\) rouges ? au moins une bleue ?
+
+Solution
+
+Exactement \(2\) rouges : \(\binom42\binom52=6\cdot10=60\) (les \(2\) autres parmi les \(5\) non rouges). Au moins une bleue : \(\binom94-\binom74=126-35=91\). Contrôle par énumération ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{placement-avec-contrainte}{%
+\subsection{2Placement avec contrainte}\label{placement-avec-contrainte}}
+
+De combien de façons peut-on asseoir \(5\) personnes sur \(5\) chaises en ligne si deux d\textquotesingle entre elles, \(A\) et \(B\), ne veulent pas être voisines ?
+
+Solution
+
+Total \(5!=120\) ; \(A\) et \(B\) voisins : on les colle en un bloc (\(2\) ordres), qui se place parmi les \(4\) « objets » : \(2\cdot4!=48\). Réponse \(120-48=72\). Contrôle par énumération ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{ruxe9partition-de-bonbons}{%
+\subsection{3Répartition de bonbons}\label{ruxe9partition-de-bonbons}}
+
+De combien de façons répartir \(10\) bonbons identiques entre \(4\) enfants si chacun en reçoit au moins un ? au plus \(3\) ?
+
+Solution
+
+Au moins un : \(\binom{9}{3}=84\). Au plus \(3\) chacun : crible sur les événements \(A_i=\{x_i\ge4\}\) : total \(\binom{13}3=286\) ; \(|A_i|=\binom{9}3=84\) (on retire \(4\) bonbons à l\textquotesingle enfant \(i\)) ; \(|A_i\cap A_j|=\binom53=10\) ; \(|A_i\cap A_j\cap A_k|=0\) (\(12>10\)). D\textquotesingle où \(286-4\cdot84+6\cdot10=286-336+60=10\) ✓ (énumération : \(\{3,3,3,1\}\) et permutations : \(4\), \(\{3,3,2,2\}\) : \(6\) ; total \(10\)).
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{surjections-et-partitions}{%
+\subsection{4Surjections et partitions ★★}\label{surjections-et-partitions}}
+
+Combien d\textquotesingle applications \(f:\{1,\dots,6\}\to\{1,2,3\}\) sont surjectives ?
+
+Solution
+
+Corollaire 5 : \(3^6-3\cdot2^6+3\cdot1^6=729-192+3=540\). Contrôle : \(3!\cdot S(6,3)=6\cdot90=540\) où \(S(6,3)=90\) (nombre de partitions en \(3\) blocs non vides) ✓.
+
+\end{boxex}
+
+\hypertarget{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}{%
+\subsubsection{Série « niveau grandes prépas » ★★★ (Louis-le-Grand, Henri-IV, Saint-Louis)}\label{suxe9rie-niveau-grandes-pruxe9pas-louis-le-grand-henri-iv-saint-louis}}
+
+\begin{boxex}
+
+\hypertarget{une-somme-ponduxe9ruxe9e}{%
+\subsection{5Une somme pondérée}\label{une-somme-ponduxe9ruxe9e}}
+
+Montrer que \(\sum_{k=0}^nk\binom nk^2=n\binom{2n-1}{n-1}\).
+
+Solution
+
+Pour \(k\ge1\) : \(k\binom nk=n\binom{n-1}{k-1}\) (formule du capitaine) et \(\binom nk=\binom n{n-k}\), donc \(\sum_kk\binom nk^2=n\sum_{k\ge1}\binom{n-1}{k-1}\binom n{n-k}\). Les indices en bas somment à \((k-1)+(n-k)=n-1\) : Vandermonde donne \(\binom{(n-1)+n}{n-1}=\binom{2n-1}{n-1}\) ✓. Contrôle \(n=4\) : \(1\cdot16+2\cdot36+3\cdot16+4\cdot1=140\) et \(4\binom73=4\cdot35=140\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{nombres-de-catalan-par-ruxe9flexion}{%
+\subsection{6Nombres de Catalan par réflexion}\label{nombres-de-catalan-par-ruxe9flexion}}
+
+Soit \(C_n\) le nombre de chemins de \((0,0)\) à \((n,n)\) formés de pas \((1,0)\) et \((0,1)\) qui ne passent jamais strictement au-dessus de la diagonale \(y=x\). Montrer que \(C_n=\binom{2n}n-\binom{2n}{n+1}=\frac1{n+1}\binom{2n}n\).
+
+Solution
+
+Les chemins de \((0,0)\) à \((n,n)\) sont au nombre de \(\binom{2n}n\) (on choisit les \(n\) pas horizontaux). Un chemin « mauvais » touche la droite \(y=x+1\) ; en réfléchissant son début, jusqu\textquotesingle au premier contact, par rapport à cette droite, on obtient une bijection avec les chemins de \((-1,1)\) à \((n,n)\), dont le nombre est \(\binom{2n}{n+1}\) (\(n+1\) pas horizontaux et \(n-1\) verticaux). D\textquotesingle où \(C_n=\binom{2n}n-\binom{2n}{n+1}\), et \(\binom{2n}{n+1}=\frac n{n+1}\binom{2n}n\) donne \(C_n=\frac1{n+1}\binom{2n}n\). Contrôle : \(n=4\) : \(70-56=14=\frac{70}5\) ✓ ; énumération : \(C_1,\dots,C_5=1,2,5,14,42\) ✓.
+
+\end{boxex}
+
+\begin{boxex}
+
+\hypertarget{uxe9quilibre-dun-tirage-duxe9rangements-et-crible}{%
+\subsection{7Équilibre d\textquotesingle un tirage : dérangements et crible ★★★}\label{uxe9quilibre-dun-tirage-duxe9rangements-et-crible}}
+
+Montrer que \(\frac{D_n}{n!}\to e^{-1}\) et que \(D_n\) est l\textquotesingle entier le plus proche de \(\frac{n!}e\) pour \(n\ge1\).
+
+Solution
+
+Par le Corollaire 5 : \(\frac{D_n}{n!}=\sum_{k=0}^n\frac{(-1)^k}{k!}\to e^{-1}\). Le reste de cette série alternée vérifie \(\big|\frac{D_n}{n!}-e^{-1}\big|\le\frac1{(n+1)!}\) (critère de Leibniz), donc \(\big|D_n-\frac{n!}e\big|\le\frac1{n+1}\lt \frac12\) pour \(n\ge2\) ; pour \(n=1\), \(D_1=0\) et \(\frac1e\approx0{,}37\) : l\textquotesingle entier le plus proche est \(0\) ✓. Contrôle : \(\frac{5!}e=44{,}15\) et \(D_5=44\) ; \(\frac{4!}e=8{,}83\) et \(D_4=9\) ✓.
+
+\end{boxex}
+
+\hypertarget{np}{%
+\section{⚠ Pièges classiques (à connaître avant la colle)}\label{np}}
+
+\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.470\linewidth}>{\raggedright\arraybackslash}p{0.470\linewidth}@{}}
+\toprule\noalign{}
+Faux & Correct \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Tirage simultané compté avec ordre (\(A_n^p\)) & Sans ordre : \(\binom np\) ; avec ordre : \(A_n^p=p!\binom np\). \\
+« Au moins \(2\) rouges » = choisir \(2\) rouges puis le reste & Compte plusieurs fois les mains à \(3\) rouges : partitionner (exactement \(2\), exactement \(3\), \ldots) ou passer au complémentaire. \\
+\(|A\cup B|=|A|+|B|\) & Seulement si \(A\cap B=\varnothing\) ; sinon retrancher \(|A\cap B|\) (et alterner dans le crible). \\
+Anagrammes de lettres répétées : \(n!\) & Diviser par \(m_i!\) pour chaque lettre répétée \(m_i\) fois (pas par \(m_i\)). \\
+\(\binom{n}{p}\) avec \(p>n\) « n\textquotesingle existe pas » & \(\binom np=0\) : il n\textquotesingle y a aucune partie à \(p\) éléments. \\
+Étoiles et barres : \(\binom{n+k}{k}\) & \(k\) variables \(\Rightarrow\) \(k-1\) barres : \(\binom{n+k-1}{k-1}\) (et \(x_i\ge1\) : \(\binom{n-1}{k-1}\)). \\
+Un nombre de \(4\) chiffres : \(10^4\) & Un nombre de \(4\) chiffres commence par un chiffre \(\ne0\) : \(9\cdot10^3\) ; \(10^4\) compte \(0000\) à \(9999\). \\
+Le principe des tiroirs donne le nombre de tiroirs vides & Il garantit un tiroir avec \emph{au moins} \(\lceil\frac np\rceil\) objets, rien sur les autres. \\
+\(A_n^p=\binom np\) & \(A_n^p=p!\binom np\). \\
+\end{longtable}
+
+\hypertarget{n6}{%
+\section{À savoir refaire (checklist de colle)}\label{n6}}
+
+\begin{itemize}
+\tightlist
+\item
+  Démontrer \(|A\cup B|\), le nombre de parties \(2^n\), \(A_n^p\) puis \(\binom np\).
+\item
+  Pascal, formule du capitaine, binôme, Vandermonde (avec interprétation ensembliste).
+\item
+  Formule du crible par les fonctions indicatrices ; en déduire les dérangements et les surjections.
+\item
+  Étoiles et barres ; principe des tiroirs et une application (\(n+1\) entiers dans \(\{1,\dots,2n\}\)).
+\item
+  Choisir entre complémentaire, partition en cas, double comptage, récurrence.
+\end{itemize}
+
+Sources d\textquotesingle inspiration : programme officiel de première année (MPSI / PCSI). Rédaction, preuves et exemples propres à GiroMaths ; chaque exemple chiffré est recalculé avant publication.
+
+\end{document}
