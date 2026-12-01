@@ -55,7 +55,19 @@
 
 \textbf{Preuve.}
 
-\(\operatorname{tr}(AB)=\sum_i\sum_kA_{ik}B_{ki}=\sum_k\sum_iB_{ki}A_{ik}=\operatorname{tr}(BA)\). Le binôme se démontre par récurrence comme pour les nombres, en utilisant \(AB=BA\) pour regrouper \(A^kB^{n-k}\) ; la factorisation de \(A^n-B^n\) par télescopage de \(\sum A^kB^{n-1-k}(A-B)\) aussi. ∎
+\textbf{Cadre.} Les matrices sont à coefficients dans \(\mathbb K\) ; \((AB)_{ij}=\sum_kA_{ik}B_{kj}\) ; les tailles sont supposées compatibles.
+
+(1) \textbf{Associativité.} \(\big((AB)C\big)_{ij}=\sum_l\big(\sum_kA_{ik}B_{kl}\big)C_{lj}=\sum_k\sum_lA_{ik}B_{kl}C_{lj}=\sum_kA_{ik}(BC)_{kj}=\big(A(BC)\big)_{ij}\) (somme finie, on permute les deux sommes). La distributivité vient de la distributivité dans \(\mathbb K\). \((AI)_{ij}=\sum_kA_{ik}\delta_{kj}=A_{ij}\) ; de même \(IA=A\).
+
+(2) \textbf{Non commutativité.} Avec \(E_{12}\) et \(E_{21}\) (un seul coefficient \(1\)) : \(E_{12}E_{21}=E_{11}\ne E_{22}=E_{21}E_{12}\).
+
+(3) \textbf{Transposée.} \(\big((AB)^\top\big)_{ij}=(AB)_{ji}=\sum_kA_{jk}B_{ki}=\sum_k(B^\top)_{ik}(A^\top)_{kj}=(B^\top A^\top)_{ij}\).
+
+(4) \textbf{Trace.} Pour \(A\) de taille \(n\times p\) et \(B\) de taille \(p\times n\) : \(\operatorname{tr}(AB)=\sum_{i}\sum_kA_{ik}B_{ki}=\sum_k\sum_iB_{ki}A_{ik}=\operatorname{tr}(BA)\). Pour \(P\) inversible : \(\operatorname{tr}\big(P^{-1}(AP)\big)=\operatorname{tr}\big((AP)P^{-1}\big)=\operatorname{tr}A\).
+
+(5) \textbf{Binôme.} Supposons \(AB=BA\). Alors \(BA^k=A^kB\) pour tout \(k\) (récurrence : \(BA^{k+1}=(BA^k)A=A^kBA=A^{k+1}B\)). Récurrence sur \(n\) : \((A+B)^0=I\). Si c\textquotesingle est vrai au rang \(n\), \((A+B)^{n+1}=(A+B)\sum_k\binom nkA^kB^{n-k}=\sum_k\binom nkA^{k+1}B^{n-k}+\sum_k\binom nkA^kB^{n+1-k}\), en utilisant \(BA^k=A^kB\) dans la seconde somme. Le décalage \(j=k+1\) et la formule de Pascal concluent exactement comme pour des nombres : \((A+B)^{n+1}=\sum_{j=0}^{n+1}\binom{n+1}jA^jB^{n+1-j}\).
+
+(6) \textbf{Factorisation} (\(n\ge1\)). \((A-B)\sum_{k=0}^{n-1}A^kB^{n-1-k}=\sum_{k=0}^{n-1}A^{k+1}B^{n-1-k}-\sum_{k=0}^{n-1}A^kB^{n-k}\) (on a utilisé \(BA^k=A^kB\)). Dans la première somme, avec \(j=k+1\) : \(\sum_{j=1}^nA^jB^{n-j}\). La différence télescope en \(A^n-B^n\) (reste \(A^nB^0\) moins \(A^0B^n\)). ∎
 
 \end{boxpf}
 
@@ -75,11 +87,19 @@
 
 \textbf{Preuve.}
 
-Soit \(f:X\mapsto AX\) endomorphisme de \(\mathbb K^n\) : \(A\) est inversible \(\iff f\) est bijectif ; par le théorème du rang (dimension finie) \(f\) bijectif \(\iff\) injectif (\(\ker f=\{0\}\), c\textquotesingle est (ii)) \(\iff\) surjectif (\(\operatorname{rg}=n\), c\textquotesingle est (iii)).
+\textbf{Cadre.} \(A\in\mathcal M_n(\mathbb K)\) ; \(f:\mathbb K^n\to\mathbb K^n\), \(X\mapsto AX\), est linéaire ; \(\operatorname{rg}A=\dim\operatorname{Im}f\) ; « \(A\) inversible » signifie qu\textquotesingle il existe \(B\) avec \(AB=BA=I_n\).
 
-(iv) : \(AB=I\) donne \(f\) surjectif donc bijectif ; alors \(B=A^{-1}AB=A^{-1}\) et \(BA=I\). La formule \(2\times2\) se vérifie par produit.
+(1) \textbf{(i)\(\Rightarrow\)(ii).} Si \(AX=0\) alors \(X=A^{-1}AX=0\).
 
-(v) est le Théorème 10. ∎
+(2) \textbf{(ii)\(\iff\)(iii).} (ii) signifie \(\ker f=\{0\}\), c\textquotesingle est-à-dire \(\dim\ker f=0\), c\textquotesingle est-à-dire, par le théorème du rang (\(n=\dim\ker f+\operatorname{rg}f\)), \(\operatorname{rg}A=n\).
+
+(3) \textbf{(ii) et (iii) \(\Rightarrow\) (i).} \(f\) est injective (ii) et surjective (\(\dim\operatorname{Im}f=n\), donc \(\operatorname{Im}f=\mathbb K^n\)), donc bijective ; sa réciproque \(f^{-1}\) est linéaire ; sa matrice \(B\) dans la base canonique vérifie \(AB=BA=I_n\) (matrices de \(f\circ f^{-1}\) et \(f^{-1}\circ f\)).
+
+(4) \textbf{(iv).} (i)\(\Rightarrow\)(iv) trivial. Si \(AB=I_n\) : \(f\circ g=\mathrm{Id}\) pour \(g:X\mapsto BX\), donc \(f\) est surjective, donc \(\operatorname{rg}A=n\) (iii), donc \(A\) est inversible par (3). Alors \(B=A^{-1}(AB)=A^{-1}\).
+
+(5) \textbf{(v).} L\textquotesingle équivalence avec \(\det A\ne0\) est le théorème 10.
+
+(6) \textbf{Cas \(2\times2\).} Soit \(M=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\). Un calcul direct donne \(AM=MA=(ad-bc)I_2\). Si \(ad-bc\ne0\), \(\frac1{ad-bc}M\) est donc l\textquotesingle inverse de \(A\). ∎
 
 \end{boxpf}
 
@@ -108,7 +128,17 @@ Soit \(f:X\mapsto AX\) endomorphisme de \(\mathbb K^n\) : \(A\) est inversible \
 
 \textbf{Preuve.}
 
-\(x=\sum x'_je'_j\) avec \(e'_j=\sum_iP_{ij}e_i\) donne \(X=PX'\). Pour \(f\) : \(Y=AX\) (\(Y\) coordonnées de \(f(x)\) dans \(\mathcal B\)), \(Y=PY'\), donc \(PY'=APX'\) et \(Y'=P^{-1}APX'\). Même rang : \(P\) inversible ne change pas le rang ; même trace : \(\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})\) ; même déterminant : \(\det(P^{-1})\det A\det P\) (multiplicativité). ∎
+\textbf{Cadre.} \(E\) de dimension \(n\), bases \(\mathcal B=(e_i)\) et \(\mathcal B'=(e'_j)\) ; \(P_{ij}\) est la \(i\)-ème coordonnée de \(e'_j\) dans \(\mathcal B\), soit \(e'_j=\sum_iP_{ij}e_i\). \(X,X'\) désignent les colonnes de coordonnées d\textquotesingle un vecteur \(x\) dans \(\mathcal B,\mathcal B'\).
+
+(1) \textbf{\(X=PX'\).} \(x=\sum_jx'_je'_j=\sum_jx'_j\sum_iP_{ij}e_i=\sum_i\big(\sum_jP_{ij}x'_j\big)e_i\) ; par unicité des coordonnées, \(X=PX'\). L\textquotesingle application \(X'\mapsto X\) est bijective (composée des deux applications coordonnées, bijectives), donc \(P\) est inversible (th. 3).
+
+(2) \textbf{\(A'=P^{-1}AP\).} Soit \(u\) un endomorphisme, de matrice \(A\) dans \(\mathcal B\) et \(A'\) dans \(\mathcal B'\). Pour tout \(x\), avec \(Y,Y'\) les coordonnées de \(u(x)\) : \(Y=AX\), \(Y'=A'X'\), \(X=PX'\), \(Y=PY'\). Donc \(PA'X'=PY'=Y=AX=APX'\) pour tout \(X'\in\mathbb K^n\) ; en prenant \(X'\) égal aux vecteurs de la base canonique, on obtient \(PA'=AP\), soit \(A'=P^{-1}AP\).
+
+(3) \textbf{Rang.} Soit \(A'=P^{-1}AP\). \(\operatorname{Im}(AP)=A(P(\mathbb K^n))=\operatorname{Im}A\) car \(P\) est surjective ; puis \(\operatorname{Im}A'=P^{-1}(\operatorname{Im}A)\) a la même dimension que \(\operatorname{Im}A\) car \(P^{-1}\) est injective linéaire (elle envoie une base sur une famille libre de même cardinal). Donc \(\operatorname{rg}A'=\operatorname{rg}A\).
+
+(4) \textbf{Trace.} \(\operatorname{tr}(P^{-1}AP)=\operatorname{tr}A\) par la proposition 1 (4).
+
+(5) \textbf{Déterminant.} \(\det(P^{-1}AP)=\det(P^{-1})\det A\det P=\det A\cdot\det(P^{-1}P)=\det A\), car le déterminant est multiplicatif et ses valeurs sont des scalaires qui commutent. ∎
 
 \end{boxpf}
 
@@ -131,7 +161,17 @@ Soit \(f:X\mapsto AX\) endomorphisme de \(\mathbb K^n\) : \(A\) est inversible \
 
 \textbf{Preuve.}
 
-Chaque opération élémentaire est la multiplication à gauche par une matrice inversible (matrice élémentaire) : \(AX=B\iff EAX=EB\). Si les opérations ramènent \(A\) à \(I\) avec \(E_k\cdots E_1A=I\), alors \(E_k\cdots E_1=A^{-1}\) et appliquées à \(I\) elles donnent \(A^{-1}\). ∎
+\textbf{Cadre.} Un système est \(AX=B\) ; les opérations portent sur les lignes de la matrice augmentée \((A\,|\,B)\).
+
+(1) \textbf{Matrices élémentaires.} Appliquer une opération élémentaire \(\omega\) à une matrice \(M\) revient à la multiplier à gauche par la matrice \(E_\omega\) obtenue en appliquant \(\omega\) à \(I\). En effet : \(E=I+\mu E_{ij}\) (\(i\ne j\)) donne \((EM)\) dont la ligne \(i\) est \(L_i+\mu L_j\), les autres inchangées ; \(E=\operatorname{diag}(1,..,\lambda,..,1)\) multiplie la ligne \(i\) par \(\lambda\) ; la matrice de permutation échange deux lignes. Chacune est inversible, d\textquotesingle inverse \(E_i(\lambda^{-1})\), \(I-\mu E_{ij}\), ou elle-même.
+
+(2) \textbf{Systèmes équivalents.} \(AX=B\Rightarrow EAX=EB\) (multiplication à gauche) et \(EAX=EB\Rightarrow AX=B\) (multiplication par \(E^{-1}\)). Les deux systèmes ont les mêmes solutions.
+
+(3) \textbf{Rang.} \(\operatorname{Im}(EA)=E(\operatorname{Im}A)\), de même dimension que \(\operatorname{Im}A\) puisque \(E\) est inversible (injective) : \(\operatorname{rg}(EA)=\operatorname{rg}A\).
+
+(4) \textbf{Forme échelonnée.} Par récurrence sur le nombre de lignes : si \(A=0\), rien à faire. Sinon soit \(j\) la première colonne non nulle ; par échange de lignes, \(A_{1j}\ne0\) ; avec \(L_i\leftarrow L_i-\frac{A_{ij}}{A_{1j}}L_1\) pour \(i>1\) on annule le reste de la colonne \(j\) (les colonnes précédentes restent nulles) ; on applique l\textquotesingle hypothèse de récurrence aux lignes \(2,\dots,n\).
+
+(5) \textbf{Matrice inversible.} Si \(A\) est inversible, \(\operatorname{rg}A=n\) : l\textquotesingle échelonnement donne \(n\) pivots, la matrice est triangulaire supérieure à diagonale non nulle ; en normalisant les pivots à \(1\) puis en éliminant au-dessus (de bas en haut), on arrive à \(I\). Avec des matrices élémentaires, \(E_k\cdots E_1A=I\), donc \(E_k\cdots E_1=A^{-1}\) (multiplier à droite par \(A^{-1}\)). Les mêmes opérations appliquées à \(I\) donnent \(E_k\cdots E_1I=A^{-1}\) : on passe de \((A\,|\,I)\) à \((I\,|\,A^{-1})\). Enfin \(AX=B\iff X=A^{-1}B\) : la solution est unique. ∎
 
 \end{boxpf}
 
@@ -145,9 +185,13 @@ Chaque opération élémentaire est la multiplication à gauche par une matrice 
 
 \textbf{Preuve.}
 
-\(\ker A\) est le noyau de \(X\mapsto AX\) de \(\mathbb K^p\) dans \(\mathbb K^n\) ; théorème du rang.
+\textbf{Cadre.} \(A\in\mathcal M_{n,p}(\mathbb K)\), \(f:\mathbb K^p\to\mathbb K^n\), \(X\mapsto AX\) (linéaire), \(\operatorname{rg}A=\dim\operatorname{Im}f\).
 
-Si \(AX_0=B\), \(AX=B\iff A(X-X_0)=0\). ∎
+(1) \textbf{Système homogène.} L\textquotesingle ensemble des solutions de \(AX=0\) est \(\ker f\), sous-espace de \(\mathbb K^p\) ; le théorème du rang donne \(\dim\ker f=p-\operatorname{rg}A\).
+
+(2) \textbf{Compatibilité.} \(AX=B\) a une solution \(\iff B\in\operatorname{Im}f=\operatorname{Vect}(\text{colonnes de }A)\). Or les colonnes de \((A\,|\,B)\) sont celles de \(A\) et \(B\) : si \(B\in\operatorname{Vect}(\text{colonnes de }A)\) le sous-espace engendré ne change pas, \(\operatorname{rg}(A|B)=\operatorname{rg}A\) ; sinon sa dimension augmente de \(1\). Donc compatible \(\iff\operatorname{rg}(A|B)=\operatorname{rg}A\).
+
+(3) \textbf{Ensemble des solutions.} Soit \(X_0\) avec \(AX_0=B\). Alors \(AX=B\iff A(X-X_0)=B-B=0\iff X-X_0\in\ker A\). L\textquotesingle ensemble des solutions est \(X_0+\ker A\), translaté d\textquotesingle un sous-espace de dimension \(p-\operatorname{rg}A\). ∎
 
 \end{boxpf}
 
@@ -180,9 +224,15 @@ Si \(AX_0=B\), \(AX=B\iff A(X-X_0)=0\). ∎
 
 \begin{boxpf}
 
-\textbf{Preuve (inversibilité).}
+\textbf{Preuve.}
 
-Si \(A\) est inversible, \(\det A\cdot\det A^{-1}=\det I=1\) donc \(\det A\ne0\). Si \(A\) n\textquotesingle est pas inversible, ses colonnes sont liées : une colonne est combinaison des autres, et l\textquotesingle on obtient une colonne nulle par opérations sur les colonnes sans changer le déterminant : \(\det A=0\). ∎
+\textbf{Cadre.} \(A\in\mathcal M_n(\mathbb K)\). On utilise : \(\det\) est multiplicatif, \(\det I_n=1\), \(\det\) est linéaire par rapport à chaque colonne, et il ne change pas lorsqu\textquotesingle on ajoute à une colonne une combinaison linéaire des autres.
+
+(1) \textbf{Inversible \(\Rightarrow\det A\ne0\).} \(\det A\cdot\det A^{-1}=\det(AA^{-1})=\det I_n=1\) : \(\det A\ne0\) et \(\det A^{-1}=\frac1{\det A}\).
+
+(2) \textbf{Non inversible \(\Rightarrow\det A=0\).} Si \(A\) n\textquotesingle est pas inversible, \(\operatorname{rg}A\lt n\) (th. 3), donc les colonnes \(C_1,\dots,C_n\) sont liées : \(\sum\lambda_jC_j=0\) avec un \(\lambda_k\ne0\), d\textquotesingle où \(C_k=-\sum_{j\ne k}\frac{\lambda_j}{\lambda_k}C_j\). Remplaçons \(C_k\) par \(C_k+\sum_{j\ne k}\frac{\lambda_j}{\lambda_k}C_j\) : le déterminant est inchangé et la colonne \(k\) devient nulle ; par linéarité en cette colonne, \(\det A=0\cdot\det(\dots)=0\). Par contraposée : \(\det A\ne0\Rightarrow A\) inversible.
+
+(3) \textbf{Bases.} Une famille de \(n\) vecteurs d\textquotesingle un espace de dimension \(n\) est une base \(\iff\) elle est libre \(\iff\) la matrice de ses coordonnées (en colonnes) est de rang \(n\) \(\iff\) inversible (th. 3) \(\iff\) son déterminant est non nul, d\textquotesingle après (1) et (2). ∎
 
 \end{boxpf}
 
