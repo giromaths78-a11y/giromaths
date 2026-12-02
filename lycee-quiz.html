@@ -42,36 +42,33 @@
 .qz-q label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:6px 0;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;line-height:1.35}
 .qz-q label.ok{border-color:#16a34a;background:#dcfce7}.qz-q label.ko{border-color:#dc2626;background:#fee2e2}
 .qz-fb{margin-top:8px;padding:10px 12px;border-radius:10px;background:#eef2ff;display:none;line-height:1.4}
+.qz-btn{padding:12px 22px;border-radius:12px;border:0;background:#4F46E5;color:#fff;font:700 1rem var(--font,sans-serif);cursor:pointer;margin:12px 0}
 .qz-sc{position:sticky;bottom:10px;padding:10px 16px;border-radius:12px;background:#4F46E5;color:#fff;font-weight:700;text-align:center}
 </style>
 <section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="vers-lycee.html">Lycée</a> / <a href="lycee-terminale.html">Terminale Spé</a> / Quiz</p>
-<h1 id="qt">Quiz</h1><p class="lead">Réponds, puis lis la correction.</p></div><span class="hero-sym" aria-hidden="true">🎯</span></section>
-<div class="wrap seq-page ly-page" style="--ly:#4F46E5;--ly-l:#eef2ff"><div id="qz"></div><div class="qz-sc" id="sc"></div>
+<h1 id="qt">Quiz</h1><p class="lead">Chaque fiche tire 10 questions parmi une grande banque, avec de nouvelles valeurs à chaque fois : clique sur « Nouvelle fiche » pour recommencer.</p></div><span class="hero-sym" aria-hidden="true">🎯</span></section>
+<div class="wrap seq-page ly-page" style="--ly:#4F46E5;--ly-l:#eef2ff"><div id="qz"></div><div class="qz-sc" id="sc"></div><p style="text-align:center"><button class="qz-btn" id="nf">🔄 Nouvelle fiche</button></p>
 <p><a href="lycee-terminale.html">← Retour à Terminale Spé</a></p></div>
+<script src="lycee-quiz-banques.js"></script>
 <script>
-var Q={
-binomiale:{t:"Quiz : Loi binomiale",q:[
-["Dans un schéma de Bernoulli, X compte le nombre de succès sur n répétitions indépendantes, la probabilité de succès étant p. Quelle est la loi de X ?",["Loi de Bernoulli de paramètre p","Loi binomiale B(n ; p)","Loi uniforme sur {0 ; … ; n}"],1,"X compte les succès de n épreuves de Bernoulli identiques et indépendantes : X suit B(n ; p)."],
-["On tire 3 boules <b>sans remise</b> dans une urne de 10 boules dont 4 rouges. X est le nombre de boules rouges. X suit-elle la loi B(3 ; 0,4) ?",["Oui : il y a 3 tirages et 2 issues possibles","Non : sans remise, les tirages ne sont pas indépendants","Oui : la probabilité d'une boule rouge est 0,4"],1,"Sans remise, la composition de l'urne change : les tirages ne sont pas indépendants, donc ce n'est pas un schéma de Bernoulli."],
-["X suit B(4 ; 0,5). Que vaut P(X = 2) ?",["0,375","0,5","0,25"],0,"P(X = 2) = C(4,2) × 0,5² × 0,5² = 6 × 0,0625 = 0,375."],
-["X suit B(10 ; 0,3). Que valent E(X) et V(X) ?",["E(X) = 3 et V(X) = 2,1","E(X) = 3 et V(X) = 0,21","E(X) = 7 et V(X) = 2,1"],0,"E(X) = np = 3 et V(X) = np(1 − p) = 10 × 0,3 × 0,7 = 2,1."],
-["X suit B(5 ; 0,2). Quelle est la valeur approchée de P(X ≥ 1) ?",["0,2","0,328","0,672"],2,"P(X ≥ 1) = 1 − P(X = 0) = 1 − 0,8⁵ = 1 − 0,32768 ≈ 0,672."],
-["X suit B(3 ; 0,4). Que vaut P(X = 0) ?",["0,216","0,4","0,064"],0,"P(X = 0) = 0,6³ = 0,216 (trois échecs de suite)."]]},
-va:{t:"Quiz : Variables aléatoires et Bernoulli",q:[
-["X prend les valeurs 0, 1 et 2 avec les probabilités 0,5 ; 0,3 et 0,2. Que vaut E(X) ?",["0,7","1","0,5"],0,"E(X) = 0 × 0,5 + 1 × 0,3 + 2 × 0,2 = 0,7."],
-["Même loi (valeurs 0, 1, 2 ; probabilités 0,5 ; 0,3 ; 0,2). Que vaut V(X) ?",["0,61","0,7","0,49"],0,"V(X) = E(X²) − E(X)² = (0,3 + 4 × 0,2) − 0,7² = 1,1 − 0,49 = 0,61."],
-["Avec E(X) = 0,7, que vaut E(2X + 1) ?",["1,4","2,4","1,7"],1,"E(aX + b) = aE(X) + b = 2 × 0,7 + 1 = 2,4."],
-["Avec V(X) = 0,61, que vaut V(2X + 1) ?",["2,44","1,22","3,44"],0,"V(aX + b) = a²V(X) = 4 × 0,61 = 2,44 (le +1 ne change pas la dispersion)."],
-["X suit une loi de Bernoulli de paramètre p = 0,3. Que valent E(X) et V(X) ?",["E(X) = 0,3 et V(X) = 0,21","E(X) = 0,3 et V(X) = 0,09","E(X) = 0,7 et V(X) = 0,21"],0,"E(X) = p = 0,3 et V(X) = p(1 − p) = 0,3 × 0,7 = 0,21."],
-["X prend les valeurs 1, 2 et 3 avec les probabilités 0,2 ; 0,5 et a. Que vaut a ?",["0,3","0,7","0,5"],0,"La somme des probabilités vaut 1 : a = 1 − 0,2 − 0,5 = 0,3."]]}};
-var c=new URLSearchParams(location.search).get('c'); if(!Q[c])c='binomiale';
-var D=Q[c],ok=0,done=0,n=D.q.length;
+var c=new URLSearchParams(location.search).get('c'); if(!window.QUIZ_BANQUES[c])c='ch5';
+var D=window.QUIZ_BANQUES[c],NB=10,ok=0,done=0,n=0,FI=[];
 document.getElementById('qt').textContent=D.t; document.title=D.t+' · GiroMaths';
-var h='';D.q.forEach(function(q,i){h+='<div class="qz-q" id="q'+i+'"><h3>'+(i+1)+'. '+q[0]+'</h3>';q[1].forEach(function(o,j){h+='<label><input type="radio" name="r'+i+'" value="'+j+'"><span>'+o+'</span></label>';});h+='<div class="qz-fb"></div></div>';});
-document.getElementById('qz').innerHTML=h;
-function sc(){document.getElementById('sc').textContent='Score : '+ok+' / '+n+(done==n?' — terminé !':'');}sc();
-D.q.forEach(function(q,i){var d=document.getElementById('q'+i);d.addEventListener('change',function(e){var v=+e.target.value,L=d.querySelectorAll('label');L.forEach(function(l,j){l.querySelector('input').disabled=true;if(j==q[2])l.className='ok';else if(j==v)l.className='ko';});
-var f=d.querySelector('.qz-fb');f.style.display='block';f.innerHTML=(v==q[2]?'✅ Bravo ! ':'❌ Pas tout à fait. ')+q[3];done++;if(v==q[2])ok++;sc();});});
+function sh(t){t=t.slice();for(var i=t.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=t[i];t[i]=t[j];t[j]=x;}return t;}
+function fiche(){var L=[],T=sh(D.q);
+  for(var i=0;i<T.length&&L.length<NB;i++){for(var t=0;t<15;t++){try{var x=T[i]();var idx=x.o.map(function(_,k){return k;});if(!x.fix)idx=sh(idx);
+    L.push({q:x.q,o:idx.map(function(k){return x.o[k];}),a:idx.indexOf(x.a),fb:x.fb});break;}catch(e){}}}
+  return L;}
+function sc(){document.getElementById('sc').textContent='Score : '+ok+' / '+n+(done==n?' — fiche terminée !':'');}
+function nouvelle(){FI=fiche();n=FI.length;ok=0;done=0;var h='';
+  FI.forEach(function(q,i){h+='<div class="qz-q" id="q'+i+'"><h3>'+(i+1)+'. '+q.q+'</h3>';q.o.forEach(function(o,j){h+='<label><input type="radio" name="r'+i+'" value="'+j+'"><span>'+o+'</span></label>';});h+='<div class="qz-fb"></div></div>';});
+  document.getElementById('qz').innerHTML=h;sc();
+  FI.forEach(function(q,i){var d=document.getElementById('q'+i);d.addEventListener('change',function(e){var v=+e.target.value,L=d.querySelectorAll('label');
+    L.forEach(function(l,j){l.querySelector('input').disabled=true;if(j==q.a)l.className='ok';else if(j==v)l.className='ko';});
+    var f=d.querySelector('.qz-fb');f.style.display='block';f.innerHTML=(v==q.a?'✅ Bravo ! ':'❌ Pas tout à fait. ')+q.fb;done++;if(v==q.a)ok++;sc();});});
+  window.scrollTo(0,0);}
+document.getElementById('nf').addEventListener('click',nouvelle);
+nouvelle();
 </script>
 </main>
 <footer class="site-footer"><div class="wrap footer-inner"><span class="logo small"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
