@@ -146,6 +146,15 @@ function(){ var ap=R(2,6);
   return mk('On trace la droite d\'équation y = x et la courbe de f pour représenter u<sub>n+1</sub> = f(u<sub>n</sub>). Pour passer de u<sub>n</sub> à u<sub>n+1</sub> sur l\'axe des abscisses, on utilise :',
    'la courbe de f (pour lire l\'ordonnée) puis la droite y = x (pour reporter)',['la droite y = x seulement','l\'axe des ordonnées seulement','la tangente à la courbe'],
    'On monte jusqu\'à la courbe (ordonnée f(u<sub>n</sub>) = u<sub>n+1</sub>) puis on reporte cette valeur sur l\'axe des abscisses avec la droite y = x.',false);}
+,
+function(){ var a=R(2,6),k=P([1,2]);
+  var f=(k==1)?a+' − e<sup>−x</sup>':a+' − e<sup>−x²</sup>';
+  var ok=(k==1)?'Croissante sur ℝ':'Croissante sur [0 ; +∞[';
+  return mk('La fonction f définie par f(x) = '+f+' est :',ok,['Décroissante sur ℝ','Décroissante sur [0 ; +∞[','Croissante sur ]−∞ ; 0]'],
+   (k==1)?'f\'(x) = e<sup>−x</sup> &gt; 0 : f est <b>croissante</b> sur ℝ.':'f\'(x) = 2x·e<sup>−x²</sup> ≥ 0 pour x ≥ 0 : f est <b>croissante</b> sur [0 ; +∞[.',true);},
+function(){ var v0=P([1,2,3]);
+  return mk('v<sub>0</sub> = '+v0+' et v<sub>n+1</sub> = v<sub>n</sub>·e<sup>−v<sub>n</sub></sup>. La suite (v<sub>n</sub>) est :','Décroissante et minorée par 0, donc convergente',['Croissante et majorée, donc convergente','Décroissante et tend vers −∞','Non monotone'],
+   'v<sub>n</sub> &gt; 0 donc e<sup>−v<sub>n</sub></sup> &lt; 1 et v<sub>n+1</sub> − v<sub>n</sub> = v<sub>n</sub>(e<sup>−v<sub>n</sub></sup> − 1) &lt; 0. Décroissante, minorée par 0 : <b>elle converge</b>.',true);}
 ];
 
 /* ================= Chapitre 5 ================= */
