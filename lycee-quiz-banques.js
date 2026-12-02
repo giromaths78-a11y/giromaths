@@ -149,6 +149,10 @@ function(){ var ap=R(2,6);
 ];
 
 /* ================= Chapitre 5 ================= */
+/* ---- tableaux de loi ---- */
+function loiTab(){ var xs=P([[0,1,2,3],[1,2,3,4],[-1,0,1,2],[0,2,4,6],[-2,0,1,5]]);
+  var ps; do{ ps=[R(1,5)*5,R(1,5)*5,R(1,5)*5]; }while(ps[0]+ps[1]+ps[2]>=95);
+  ps.push(100-ps[0]-ps[1]-ps[2]); return {xs:xs,ps:ps}; }
 var B5=[
 function(){ var n=R(4,10),p=P([0.2,0.3,0.4,0.6,0.7]),k=R(1,n-1),q=1-p;
   var ok=fr(bp(n,p,k));
@@ -262,7 +266,28 @@ function(){ var L=[
 function(){ return mk('Sur la calculatrice, pour calculer P(X ≤ k) avec X ~ B(n ; p), on utilise :','binomFRép(n, p, k)',['binomFdp(n, p, k)','binomFRép(n, k, p)','nCr(n, k)'],
    'binomFdp donne P(X = k) ; binomFRép donne P(X ≤ k) (probabilité <i>cumulée</i>).',false);},
 function(){ return mk('Que signifie E(X) = 2,4 pour le nombre de succès X de 6 épreuves ?','En moyenne, sur de nombreuses séries de 6 épreuves, on obtient 2,4 succès par série',
-   ['On obtient toujours 2,4 succès','Il y a une probabilité 2,4 d\'avoir un succès','Le plus probable est d\'obtenir 2,4 succès'],'E(X) est une <b>moyenne</b> à long terme, pas une valeur prise par X.',false);}
+   ['On obtient toujours 2,4 succès','Il y a une probabilité 2,4 d\'avoir un succès','Le plus probable est d\'obtenir 2,4 succès'],'E(X) est une <b>moyenne</b> à long terme, pas une valeur prise par X.',false);},
+function(){ var L=loiTab(),a=L.ps[3],i=R(0,3),ps=L.ps.slice(),m=ps[i];
+  var d=['0,'+(i+1)+'0'];var tot=100-(ps.reduce(function(x,y){return x+y;},0)-m);
+  var txt=L.xs.map(function(x,j){return 'P(X = '+x+') = '+(j==i?'a':N(ps[j]/100,2));}).join(' ; ');
+  return mk('La loi de X est donnée par : '+txt+'. Quelle est la valeur de a ?',N(m/100,2),[N((100-m)/100,2),N((m+5)/100,2),N(Math.abs(m-5)/100+0.1,2),N(m/50,2)],
+   'La somme des probabilités vaut 1 : a = 1 − (somme des autres) = <b>'+N(m/100,2)+'</b>.',false);},
+function(){ var L=loiTab(),E=0,E2=0;L.xs.forEach(function(x,j){E+=x*L.ps[j]/100;E2+=x*x*L.ps[j]/100;});
+  var ok=N(E,2);
+  return mk('Loi de X : valeurs '+L.xs.map(function(x){return N(x,0);}).join(' ; ')+' de probabilités '+L.ps.map(function(p){return N(p/100,2);}).join(' ; ')+'. Que vaut E(X) ?',ok,[N(L.xs.reduce(function(a,b){return a+b;},0)/4,2),N(E+0.5,2),N(E2,2),N(E-0.3,2)],
+   'E(X) = Σ x<sub>i</sub>P(X = x<sub>i</sub>) = <b>'+ok+'</b>.',false);},
+function(){ var L=loiTab(),E=0,E2=0;L.xs.forEach(function(x,j){E+=x*L.ps[j]/100;E2+=x*x*L.ps[j]/100;});
+  var V=E2-E*E,ok=N(V,4);
+  return mk('Loi de X : valeurs '+L.xs.map(function(x){return N(x,0);}).join(' ; ')+' de probabilités '+L.ps.map(function(p){return N(p/100,2);}).join(' ; ')+'. Que vaut V(X) ?',ok,[N(E2,4),N(E*E,4),N(Math.sqrt(Math.abs(V)),4),N(V+0.25,4)],
+   'V(X) = E(X²) − E(X)² = '+N(E2,4)+' − '+N(E*E,4)+' = <b>'+ok+'</b>.',false);},
+function(){ var L=loiTab(),j=R(1,2),s=0;for(var i=j;i<4;i++)s+=L.ps[i];
+  var ok=N(s/100,2),b=[];for(var i=j+1;i<4;i++){var t=0;for(var k=i;k<4;k++)t+=L.ps[k];b.push(N(t/100,2));}
+  return mk('Loi de X : valeurs '+L.xs.map(function(x){return N(x,0);}).join(' ; ')+' de probabilités '+L.ps.map(function(p){return N(p/100,2);}).join(' ; ')+'. Que vaut P(X ≥ '+L.xs[j]+') ?',ok,b.concat([N(L.ps[j]/100,2),N(1-s/100,2)]),
+   'On additionne les probabilités des valeurs ≥ '+L.xs[j]+' : <b>'+ok+'</b>.',false);},
+function(){ var n=P([3,4,5]),p=P([0.2,0.3,0.4,0.5]),k=R(0,n),E=0,E2=0,t=[];for(var i=0;i<=n;i++){t.push(bp(n,p,i));E+=i*t[i];}
+  var ok=N(E,2);
+  return mk('On construit le tableau de la loi de X ~ B('+n+' ; '+N(p,1)+') et on calcule Σ k·P(X = k). On trouve :',ok,[N(E+0.5,2),N(n*p*(1-p),2),N(n*p*p,2),N(n/p,2)],
+   'On retrouve E(X) = np = '+n+' × '+N(p,1)+' = <b>'+ok+'</b>.',false);}
 ];
 g.QUIZ_BANQUES={ch4:{t:'Quiz : Limites des suites géométriques et des suites monotones',q:B4},ch5:{t:'Quiz : Rappels sur les probabilités et loi binomiale',q:B5}};
 g.QUIZ_SH=sh;g.QUIZ_R=R;
