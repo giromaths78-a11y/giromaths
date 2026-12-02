@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2nde · GiroMaths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=cf299910">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="visibilite.js"></script>
+</head>
+<body class="lvl vl" style="--accent:#334155;--accent-light:#e2e8f0">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></a>
+    <nav class="main-nav"><a href="6eme.html" style="--c:#2563eb">6<sup>ème</sup></a><a href="5eme.html" style="--c:#0d9488">5<sup>ème</sup></a><a href="4eme.html" style="--c:#ea580c">4<sup>ème</sup></a><a href="3eme.html" style="--c:#c026d3">3<sup>ème</sup></a><a href="brevet.html" style="--c:#1e293b">Brevet</a><a href="vers-lycee.html" style="--c:#334155">Lycée</a><a href="prepa-cpge.html" style="--c:#991b1b">CPGE</a><span class="sep"></span><a href="concours.html" class="ic" title="Concours" aria-label="Concours" style="--c:#4f46e5"><em>🏆</em><span class="tip">Concours</span></a><a href="podcasts.html" class="ic" title="Podcasts/Vidéos" aria-label="Podcasts/Vidéos" style="--c:#e11d48"><em>🎧</em><span class="tip">Podcasts/Vidéos</span></a><a href="culture.html" class="ic" title="Culture" aria-label="Culture" style="--c:#0891b2"><em>🎬</em><span class="tip">Culture</span></a><a href="enigmes.html" class="ic" title="Énigmes" aria-label="Énigmes" style="--c:#7c3aed"><em>🧩</em><span class="tip">Énigmes</span></a><a href="tableur.html" class="ic" title="Tableur" aria-label="Tableur" style="--c:#0f766e"><em>📊</em><span class="tip">Tableur</span></a><a href="scratch.html" class="ic" title="Scratch" aria-label="Scratch" style="--c:#4d7c0f"><em>🐱</em><span class="tip">Scratch</span></a><span class="sep adm"></span><a href="admin.html" class="ic" title="Admin" aria-label="Admin" style="--c:#475569"><em>⚙️</em><span class="tip">Admin</span></a></nav>
+  </div>
+</header>
+<main>
+<style>
+.vl-page{max-width:900px}
+.vl-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.vl-tabs button{font:inherit;font-weight:700;padding:10px 16px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;cursor:pointer;color:#334155}
+.vl-tabs button[aria-pressed=true]{background:#334155;color:#fff;border-color:#334155}
+.vl-part{display:none}.vl-part.on{display:block}
+.vl-retenir{background:#f1f5f9;border-left:6px solid #334155;border-radius:10px;padding:12px 16px;margin:14px 0}
+.vl-retenir h3{margin:0 0 6px;font-size:1.05rem}.vl-retenir p,.vl-retenir ul{margin:6px 0}
+.vl-q{border:2px solid #e2e8f0;border-radius:14px;padding:14px 16px;margin:16px 0;background:#fff}
+.vl-q h3{margin:0 0 8px;font-size:1.05rem}
+.vl-fig{width:240px;max-width:100%;display:block;margin:6px auto 10px}
+.vl-leg{width:90px;height:30px;vertical-align:middle}
+.vl-leg-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.vl-leg-row span{display:flex;align-items:center;gap:6px}
+.vl-opts{display:grid;gap:8px;margin:8px 0}
+.vl-opts label{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;line-height:1.35}
+.vl-opts label:hover{border-color:#94a3b8}
+.vl-opts label.ok{border-color:#16a34a;background:#dcfce7}
+.vl-opts label.ko{border-color:#dc2626;background:#fee2e2}
+.vl-opts label.miss{border-color:#16a34a;border-style:dashed}
+.vl-vf{grid-template-columns:1fr 1fr}.vl-vf label{justify-content:center;align-items:center;font-size:1.7rem;font-weight:900;letter-spacing:.06em;padding:16px 10px;border-width:3px}.vl-vf label:nth-child(1){color:#15803d}.vl-vf label:nth-child(2){color:#b91c1c}.vl-vf input{width:22px;height:22px}.vl-sub{font-weight:700;margin:10px 0 2px}
+.vl-btn{font:inherit;font-weight:700;padding:8px 18px;border-radius:10px;border:0;background:#334155;color:#fff;cursor:pointer}
+.vl-btn:disabled{opacity:.45;cursor:default}
+.vl-fb{margin-top:8px;padding:10px 12px;border-radius:10px;display:none;line-height:1.4}
+.vl-fb.ok{display:block;background:#dcfce7}.vl-fb.ko{display:block;background:#fee2e2}
+.vl-score{position:sticky;bottom:10px;margin:20px 0;padding:10px 16px;border-radius:12px;background:#334155;color:#fff;font-weight:700;text-align:center}
+.vl-end{border:3px solid #334155;border-radius:14px;padding:14px 18px;margin:20px 0;background:#f8fafc}
+.vl-end h2{margin-top:0}.vl-end li{margin:6px 0}
+.vl-card-lien{display:block;padding:18px 20px;border:2px solid #334155;border-radius:16px;background:#f8fafc;color:inherit;text-decoration:none;margin:14px 0}
+.vl-card-lien:hover{background:#e2e8f0}
+.vl-prog{opacity:.75;border-style:dashed}
+.vl-livret{cursor:default}.vl-livret:hover{background:#f8fafc}.vl-liens{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.vl-liens .vl-btn{background:#334155;color:#fff;display:inline-block;text-decoration:none;padding:10px 18px;border-radius:12px}.vl-liens .vl-btn2{background:#16a34a}.vl-livret small{opacity:.8}.vl-tab{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002}.vl-tab th,.vl-tab td{padding:12px 14px;text-align:left;border-bottom:1px solid #e2e8f0;vertical-align:middle}.vl-tab th{background:#334155;color:#fff}.vl-logo{display:flex;gap:14px;align-items:center}.vl-logo img{border-radius:8px;flex:none;width:150px;height:100px;object-fit:contain}.vl-logo>div{min-width:0}.vl-tab small{opacity:.75}.vl-tab .vl-btn{background:#334155;color:#fff;display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;white-space:nowrap}.vl-tab .vl-btn2{background:#16a34a}@media(max-width:640px){.vl-tab thead{display:none}.vl-tab,.vl-tab tbody{display:block}.vl-tab tr{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid #e2e8f0}.vl-tab td{padding:0;border:0;flex:1 1 40%}.vl-tab td.vl-logo{flex:1 1 100%;flex-direction:column;align-items:flex-start;gap:10px}.vl-logo img{width:auto;max-width:100%;height:80px}.vl-tab td .vl-btn{display:block;text-align:center}}
+.vl-fiche{border:3px solid #334155;border-radius:16px;padding:6px 16px 14px;margin:24px 0;background:#f8fafc}.vl-fh{margin:10px 0 0;font-size:1.15rem;color:#334155}.vl-prop{font-style:italic;background:#f1f5f9;border-radius:8px;padding:8px 12px;margin:6px 0}
+
+.vl-part{--pc:#2563eb;--pl:#dbeafe}#part-2{--pc:#ea580c;--pl:#ffedd5}#part-3{--pc:#7c3aed;--pl:#ede9fe}#part-4{--pc:#16a34a;--pl:#dcfce7}
+.vl-part>h2{background:var(--pc);color:#fff;padding:14px 18px;border-radius:14px;font-size:1.4rem}
+.vl-part>h2::before{content:attr(data-e);margin-right:10px;font-size:1.7rem}
+.vl-retenir{background:var(--pl);border-left-color:var(--pc)}
+.vl-fiche{border-color:var(--pc);background:#fff;box-shadow:0 4px 0 var(--pc);padding:0 0 14px;overflow:hidden}
+.vl-fiche>*:not(.vl-fh){margin-left:16px;margin-right:16px}
+.vl-fh{display:flex;align-items:center;gap:12px;background:var(--pc);color:#fff!important;margin:0!important;padding:12px 16px;font-size:1.2rem!important}
+.vl-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--pc);font-weight:900}
+.vl-ft{flex:1}.vl-done{font-size:.95rem;font-weight:700}
+.vl-dots{display:flex;gap:6px;margin:10px 16px 0}.vl-dots i{width:26px;height:8px;border-radius:5px;background:#e2e8f0;transition:.3s}.vl-dots i.on{background:#16a34a}
+.vl-fiche.fini{box-shadow:0 4px 0 #16a34a;border-color:#16a34a}.vl-fiche.fini .vl-fh{background:#16a34a}.vl-fiche.fini .vl-num{color:#16a34a}
+.vl-hide{display:none}
+.vl-fiche{display:none}.vl-fiche.vl-cur{display:block;min-height:70vh;animation:vlin .4s ease both}
+.vl-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px!important;padding-top:14px;border-top:2px dashed #cbd5e1}
+.vl-nb{font:inherit;font-weight:800;font-size:1.05rem;padding:12px 20px;border-radius:999px;border:3px solid var(--pc);background:#fff;color:var(--pc);cursor:pointer}
+.vl-nb:disabled{opacity:.3;cursor:default}
+.vl-nb-next{background:var(--pc);color:#fff}
+.vl-nb-next.pret{animation:vlpulse 1s infinite}
+@keyframes vlpulse{50%{transform:scale(1.07);box-shadow:0 0 0 8px rgba(22,163,74,.25)}}
+.vl-pos{font-weight:800;color:#475569}
+@media(max-width:560px){.vl-nb{padding:10px 12px;font-size:.9rem}}
+.vl-q{border:0;padding:6px 0;margin:12px 16px 0;animation:vlin .35s ease both}
+@keyframes vlin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.vl-prop{background:var(--pl);font-style:normal;font-weight:600;font-size:1.08rem;padding:12px 16px;border-radius:12px;border:2px dashed var(--pc)}
+.vl-sub{font-size:1.05rem}
+.vl-opts label{border-radius:14px;padding:11px 14px;font-size:1.02rem;transition:.15s}
+.vl-opts label:hover{background:var(--pl);border-color:var(--pc);transform:translateX(3px)}
+.vl-vf label:hover{transform:scale(1.03)}
+.vl-opts label.ok{animation:vlpop .4s}.vl-opts label.ko{animation:vlshake .35s}
+@keyframes vlpop{50%{transform:scale(1.04)}}@keyframes vlshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.vl-btn{background:var(--pc);font-size:1rem;padding:9px 22px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.vl-fb{font-size:1.02rem;border-radius:12px}.vl-fb.ok{border-left:6px solid #16a34a}.vl-fb.ko{border-left:6px solid #dc2626}
+.vl-fb .vl-fig{background:#fff;border-radius:12px;padding:6px;width:min(300px,100%)}
+.vl-fig{background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:6px}
+.vl-tabs button{border-radius:999px;border-width:3px;padding:10px 18px}
+.vl-tabs button[data-p="1"]{--c:#2563eb}.vl-tabs button[data-p="2"]{--c:#ea580c}.vl-tabs button[data-p="3"]{--c:#7c3aed}.vl-tabs button[data-p="4"]{--c:#16a34a}
+.vl-tabs button{border-color:var(--c);color:var(--c)}.vl-tabs button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.vl-score{background:linear-gradient(90deg,#2563eb,#7c3aed,#ea580c);border-radius:999px}
+
+/* fiche condensée : questions côte à côte */
+.vl-fiche.vl-cur{display:grid!important;grid-template-columns:1fr 1fr;gap:0 14px;min-height:0;align-content:start}
+.vl-fiche>.vl-fh,.vl-fiche>.vl-dots,.vl-fiche>.vl-sub,.vl-fiche>.vl-prop,.vl-fiche>.vl-nav{grid-column:1/-1}.vl-fiche{align-items:start}
+.vl-fiche>.vl-sub{margin-top:8px!important;margin-bottom:0}
+.vl-fiche>.vl-prop{margin-top:4px!important;margin-bottom:2px!important;padding:8px 14px}
+.vl-fiche>.vl-dots{margin-top:6px!important}
+.vl-q{margin:8px 8px 0 16px!important;padding:4px 0;min-width:0}.vl-q.vl-c2{margin:8px 16px 0 8px!important}
+.vl-fiche.vl-cur{grid-auto-flow:row dense}
+.vl-q>.vl-sub{margin:2px 0 4px;font-size:.98rem}
+.vl-opts{gap:5px;margin:4px 0}.vl-opts label{padding:6px 10px;font-size:.93rem;border-width:2px}
+.vl-vf label{font-size:1.5rem!important;padding:8px!important}
+.vl-btn{padding:6px 16px;font-size:.92rem}
+.vl-fb{padding:6px 10px;font-size:.92rem;margin-top:5px}
+.vl-q>.vl-fig{width:170px;margin:2px auto 4px;padding:2px}.vl-fb .vl-fig{width:190px;margin:4px auto 0}
+.vl-nav{margin-top:10px!important;padding-top:8px}.vl-nb{padding:8px 16px;font-size:.95rem}
+.vl-fh{padding:8px 14px;font-size:1.1rem!important}.vl-num{width:30px;height:30px}
+.vl-fs{font:inherit;font-weight:700;font-size:.85rem;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.vl-fs:hover{background:#fff;color:var(--pc)}
+@media(max-width:700px){.vl-fiche.vl-cur{grid-template-columns:1fr}.vl-q,.vl-q.vl-c2{margin:8px 16px 0!important;grid-column:1!important}}
+/* plein écran */
+body.vl-full>header,body.vl-full .site-header,body.vl-full footer,body.vl-full .level-hero,body.vl-full .vl-tabs,body.vl-full .vl-intro,body.vl-full .vl-retenir,body.vl-full .vl-part>h2,body.vl-full .vl-score{display:none!important}
+body.vl-full .vl-fiche.vl-cur{position:fixed;inset:0;z-index:9999;margin:0;border:0;border-radius:0;box-shadow:none;background:#fff;overflow:auto;padding-bottom:10px;grid-template-rows:auto auto auto auto 1fr;align-content:start;animation:none}
+body.vl-full .vl-fiche.vl-cur>.vl-nav{position:sticky;bottom:0;background:#fff;z-index:2}
+body.vl-full .vl-opts label{font-size:.95rem;padding:5px 10px}body.vl-full .vl-fiche>.vl-prop{font-size:1rem}
+.vl-og{grid-template-columns:1fr 1fr}
+.vl-oi{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;width:100%}
+.vl-oi-ce{flex-direction:row;justify-content:center;gap:10px;text-align:left;margin-top:4px}
+.vl-mini{width:120px;height:auto;background:#fff;border-radius:8px}
+.vl-og label{align-items:center}
+.vl-duo{display:flex;flex-direction:column;border:2px solid var(--pc);border-radius:14px;margin:8px 8px 0 16px;background:#fff;min-width:0;overflow:hidden}
+.vl-duo.vl-c2{margin:8px 16px 0 8px}
+.vl-duo>.vl-q{margin:2px 12px!important;padding:2px 0!important}
+.vl-duo>.vl-q:first-child{margin-top:8px!important}
+.vl-duo>.vl-q+.vl-q{border-top:3px dotted var(--pc);padding-top:6px!important;margin-top:4px!important;position:relative}
+.vl-duo>.vl-q+.vl-q::before{content:'⬇ puis';position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--pc);color:#fff;font-size:.7rem;font-weight:800;padding:1px 10px;border-radius:999px}
+@media(max-width:700px){.vl-duo,.vl-duo.vl-c2{margin:8px 16px 0!important;grid-column:1!important}}
+.vl-fiche.vl-withfig{grid-template-columns:minmax(250px,38%) 1fr}
+.vl-hand-badge{background:#fef3c7;border:2px dashed #d97706;color:#92400e;font-weight:800;border-radius:12px;padding:6px 10px;margin:0 0 8px;text-align:center;font-size:.9rem}
+.vl-bigfig{grid-column:1;grid-row:span 2;align-self:center;padding:12px 8px 0 16px}
+.vl-bigfig .vl-fig{width:100%;max-width:360px;margin:0 auto;padding:8px;border-width:3px}
+.vl-withfig .vl-q,.vl-withfig .vl-q.vl-c2{margin:8px 16px 0 8px!important}
+@media(max-width:700px){.vl-fiche.vl-withfig{grid-template-columns:1fr}.vl-bigfig{grid-column:1;grid-row:auto}}
+</style><style>
+.ly-page{max-width:900px}
+.ly-ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;margin:10px 0;border:2px solid #e2e8f0;border-radius:14px;background:#fff;border-left:6px solid var(--ly,#4F46E5)}
+.ly-ch b{display:block;line-height:1.25}.ly-ch small{display:block;opacity:.75;line-height:1.3;margin-top:2px}
+.ly-ic{display:flex;gap:6px}
+.ly-ic a,.ly-ic span{width:46px;text-align:center;text-decoration:none;color:#0f172a;font-size:1.45rem;line-height:1;padding:6px 0 3px;border-radius:10px;background:var(--ly-l,#eef2ff);border:2px solid var(--ly,#4F46E5)}
+.ly-ic i{display:block;font:700 .62rem/1.2 var(--font,sans-serif);font-style:normal;margin-top:3px;color:#334155}
+.ly-ic a:hover{background:#fff}
+.ly-ic span{opacity:.35;filter:grayscale(1);border-color:#94a3b8;background:#f1f5f9;cursor:default}
+.ly-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.ly-card{display:block;padding:22px;border-radius:16px;border:3px solid var(--ly);background:var(--ly-l);text-decoration:none;color:#0f172a}
+.ly-card:hover{transform:translateY(-3px)}.ly-card h2{margin:0 0 6px;color:var(--ly)}.ly-card p{margin:0}
+.ly-soon{padding:16px;border:2px dashed #94a3b8;border-radius:14px;opacity:.8}
+.ly-leg{font-size:.85rem;opacity:.8;margin:6px 0 12px}
+</style>
+<section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="vers-lycee.html">Lycée</a> / 2nde</p>
+<h1>2nde</h1><p class="lead">Se préparer à la seconde : livrets de révision, activité et calcul mental.</p></div><span class="hero-sym" aria-hidden="true">↗</span></section>
+<div class="wrap seq-page vl-page ly-page" style="--ly:#334155;--ly-l:#f1f5f9">
+<a class="cm-band" href="ressources/calcul-mental/index.html?niveau=lycee" target="_blank" rel="noopener" aria-label="Calcul mental : lancer mon entraînement Lycée">
+<span class="cm-eq" aria-hidden="true">f(3) = <span class="cm-q">?</span></span>
+<span class="cm-txt"><b><span aria-hidden="true">⚡</span> Calcul mental</b><span>Images par une fonction, équations, identités, puissances, évolutions en pourcentage, moyennes. Correction et bilan immédiats.</span></span>
+<span class="cm-go"><span class="cm-go-t">C'est parti </span>→</span></a>
+<div class="meth-bandeau"><a class="meth-band-img" href="ressources/methode/bien-apprendre-lycee.pdf" target="_blank" rel="noopener"><img src="ressources/methode/apercu-lycee.png" alt="Fiche méthode Lycée" loading="lazy"></a>
+<div><b>Méthode : bien apprendre ses leçons au lycée</b><span>La fiche à imprimer et à garder dans le cahier.</span>
+<span class="meth-band-liens"><a class="meth-band-btn" href="ressources/methode/bien-apprendre-lycee.pdf" target="_blank" rel="noopener">Fiche Lycée (PDF, 1 page)</a></span></div></div>
+<h2>Activité</h2>
+<table class="vl-tab"><thead><tr><th>Titre</th><th>Activité</th></tr></thead><tbody>
+<tr><td class="vl-logo"><img src="ressources/lycee/logo-logique.svg" alt="Raisonner avec logique" height="100"><div><b>Raisonner avec logique</b><br><small>Figures codées, contre-exemples, réciproque et contraposée. Activité interactive corrigée pas à pas.</small></div></td><td><a class="vl-btn" href="vers-lycee-logique.html">🧩 Lancer</a></td></tr>
+</tbody></table>
+<h2>Livret</h2>
+<table class="vl-tab"><thead><tr><th>Titre</th><th>Énoncés</th><th>Corrigés</th></tr></thead><tbody>
+<tr><td class="vl-logo"><img src="ressources/lycee/logo-louis-le-grand.png" alt="Lycée Louis-le-Grand" height="100"><div><b>Livret de travail - Lycée Louis Legrand</b><br><small>Exercices de révision du programme de troisième pour préparer la seconde. Auteurs : Anne Paradas Arroyo (lycée Louis-le-Grand) et Laurent Lemaire (lycée Henri-IV).</small></div></td><td><a class="vl-btn" href="ressources/lycee/livret-3e-2nde-enonce.pdf" target="_blank" rel="noopener">📄 Énoncés</a></td><td><a class="vl-btn vl-btn2" href="ressources/lycee/livret-3e-2nde-corrige.pdf" target="_blank" rel="noopener">✅ Corrigés</a></td></tr>
+<tr><td class="vl-logo" style="border-left:6px solid #57c463"><img src="ressources/lycee/logo-jda.png" alt="Lycée Jeanne d'Albret" height="100"><div><b>Livret de travail - Lycée Jeanne d'Albret</b><br><small>Rappels de cours, exercices résolus, exercices d'entraînement et énigmes : arithmétique, fractions, puissances, calcul littéral, équations, fonctions.</small></div></td><td><a class="vl-btn" href="ressources/lycee/livret-jda-enonce.pdf" target="_blank" rel="noopener">📄 Énoncés</a></td><td><a class="vl-btn vl-btn2" href="ressources/lycee/livret-jda-corrige.pdf" target="_blank" rel="noopener">✅ Corrigés</a></td></tr>
+<tr><td class="vl-logo" style="border-left:6px solid;border-image:linear-gradient(#3644b6 50%,#f2d6ea 50%) 1"><img src="ressources/lycee/logo-debussy.png" alt="Collège Debussy" height="100"><div><b>Livret de Travail - Collège Debussy</b><br><small>31 chapitres d'exercices classés par difficulté : nombres, calcul littéral, fonctions, statistiques, probabilités, géométrie, plus des compléments pour la seconde.</small></div></td><td><a class="vl-btn" href="ressources/lycee/livret-debussy-enonce.pdf" target="_blank" rel="noopener">📄 Énoncés</a></td><td><a class="vl-btn vl-btn2" href="ressources/lycee/livret-debussy-corrige.pdf" target="_blank" rel="noopener">✅ Corrigés</a></td></tr>
+</tbody></table>
+<h2>Chapitres de 2nde</h2><div class="ly-soon"><b>Chapitres bientôt disponibles.</b> Chaque chapitre aura sa ligne : 📘 Cours PDF · ✏️ Exercices · ✅ Corrigés · 🎯 Quiz.</div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span class="logo small"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></span><span>Cours de mathématiques de la 6ème à la 3ème</span><p class="copyright">© 2026 Stéphane GIROLD - Professeur Certifié de Mathématiques - Collège Claude DEBUSSY - ST. GERMAIN-EN-LAYE. Tous droits réservés.</p></div></footer>
+</body>
+</html>

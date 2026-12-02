@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Terminale · GiroMaths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=cf299910">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="visibilite.js"></script>
+</head>
+<body class="lvl vl" style="--accent:#4F46E5;--accent-light:#eef2ff">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></a>
+    <nav class="main-nav"><a href="6eme.html" style="--c:#2563eb">6<sup>ème</sup></a><a href="5eme.html" style="--c:#0d9488">5<sup>ème</sup></a><a href="4eme.html" style="--c:#ea580c">4<sup>ème</sup></a><a href="3eme.html" style="--c:#c026d3">3<sup>ème</sup></a><a href="brevet.html" style="--c:#1e293b">Brevet</a><a href="vers-lycee.html" style="--c:#334155">Lycée</a><a href="prepa-cpge.html" style="--c:#991b1b">CPGE</a><span class="sep"></span><a href="concours.html" class="ic" title="Concours" aria-label="Concours" style="--c:#4f46e5"><em>🏆</em><span class="tip">Concours</span></a><a href="podcasts.html" class="ic" title="Podcasts/Vidéos" aria-label="Podcasts/Vidéos" style="--c:#e11d48"><em>🎧</em><span class="tip">Podcasts/Vidéos</span></a><a href="culture.html" class="ic" title="Culture" aria-label="Culture" style="--c:#0891b2"><em>🎬</em><span class="tip">Culture</span></a><a href="enigmes.html" class="ic" title="Énigmes" aria-label="Énigmes" style="--c:#7c3aed"><em>🧩</em><span class="tip">Énigmes</span></a><a href="tableur.html" class="ic" title="Tableur" aria-label="Tableur" style="--c:#0f766e"><em>📊</em><span class="tip">Tableur</span></a><a href="scratch.html" class="ic" title="Scratch" aria-label="Scratch" style="--c:#4d7c0f"><em>🐱</em><span class="tip">Scratch</span></a><span class="sep adm"></span><a href="admin.html" class="ic" title="Admin" aria-label="Admin" style="--c:#475569"><em>⚙️</em><span class="tip">Admin</span></a></nav>
+  </div>
+</header>
+<main>
+<style>
+.ly-page{max-width:900px}
+.ly-ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;margin:10px 0;border:2px solid #e2e8f0;border-radius:14px;background:#fff;border-left:6px solid var(--ly,#4F46E5)}
+.ly-ch b{display:block;line-height:1.25}.ly-ch small{display:block;opacity:.75;line-height:1.3;margin-top:2px}
+.ly-ic{display:flex;gap:6px}
+.ly-ic a,.ly-ic span{width:46px;text-align:center;text-decoration:none;color:#0f172a;font-size:1.45rem;line-height:1;padding:6px 0 3px;border-radius:10px;background:var(--ly-l,#eef2ff);border:2px solid var(--ly,#4F46E5)}
+.ly-ic i{display:block;font:700 .62rem/1.2 var(--font,sans-serif);font-style:normal;margin-top:3px;color:#334155}
+.ly-ic a:hover{background:#fff}
+.ly-ic span{opacity:.35;filter:grayscale(1);border-color:#94a3b8;background:#f1f5f9;cursor:default}
+.ly-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.ly-card{display:block;padding:22px;border-radius:16px;border:3px solid var(--ly);background:var(--ly-l);text-decoration:none;color:#0f172a}
+.ly-card:hover{transform:translateY(-3px)}.ly-card h2{margin:0 0 6px;color:var(--ly)}.ly-card p{margin:0}
+.ly-soon{padding:16px;border:2px dashed #94a3b8;border-radius:14px;opacity:.8}
+.ly-leg{font-size:.85rem;opacity:.8;margin:6px 0 12px}
+</style><style>
+.qz-q{border:2px solid #e2e8f0;border-radius:14px;padding:14px 16px;margin:14px 0;background:#fff}
+.qz-q h3{margin:0 0 8px;font-size:1.05rem}
+.qz-q label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:6px 0;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;line-height:1.35}
+.qz-q label.ok{border-color:#16a34a;background:#dcfce7}.qz-q label.ko{border-color:#dc2626;background:#fee2e2}
+.qz-fb{margin-top:8px;padding:10px 12px;border-radius:10px;background:#eef2ff;display:none;line-height:1.4}
+.qz-sc{position:sticky;bottom:10px;padding:10px 16px;border-radius:12px;background:#4F46E5;color:#fff;font-weight:700;text-align:center}
+</style>
+<section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="vers-lycee.html">Lycée</a> / <a href="lycee-terminale.html">Terminale Spé</a> / Quiz</p>
+<h1 id="qt">Quiz</h1><p class="lead">Réponds, puis lis la correction.</p></div><span class="hero-sym" aria-hidden="true">🎯</span></section>
+<div class="wrap seq-page ly-page" style="--ly:#4F46E5;--ly-l:#eef2ff"><div id="qz"></div><div class="qz-sc" id="sc"></div>
+<p><a href="lycee-terminale.html">← Retour à Terminale Spé</a></p></div>
+<script>
+var Q={
+binomiale:{t:"Quiz : Loi binomiale",q:[
+["Dans un schéma de Bernoulli, X compte le nombre de succès sur n répétitions indépendantes, la probabilité de succès étant p. Quelle est la loi de X ?",["Loi de Bernoulli de paramètre p","Loi binomiale B(n ; p)","Loi uniforme sur {0 ; … ; n}"],1,"X compte les succès de n épreuves de Bernoulli identiques et indépendantes : X suit B(n ; p)."],
+["On tire 3 boules <b>sans remise</b> dans une urne de 10 boules dont 4 rouges. X est le nombre de boules rouges. X suit-elle la loi B(3 ; 0,4) ?",["Oui : il y a 3 tirages et 2 issues possibles","Non : sans remise, les tirages ne sont pas indépendants","Oui : la probabilité d'une boule rouge est 0,4"],1,"Sans remise, la composition de l'urne change : les tirages ne sont pas indépendants, donc ce n'est pas un schéma de Bernoulli."],
+["X suit B(4 ; 0,5). Que vaut P(X = 2) ?",["0,375","0,5","0,25"],0,"P(X = 2) = C(4,2) × 0,5² × 0,5² = 6 × 0,0625 = 0,375."],
+["X suit B(10 ; 0,3). Que valent E(X) et V(X) ?",["E(X) = 3 et V(X) = 2,1","E(X) = 3 et V(X) = 0,21","E(X) = 7 et V(X) = 2,1"],0,"E(X) = np = 3 et V(X) = np(1 − p) = 10 × 0,3 × 0,7 = 2,1."],
+["X suit B(5 ; 0,2). Quelle est la valeur approchée de P(X ≥ 1) ?",["0,2","0,328","0,672"],2,"P(X ≥ 1) = 1 − P(X = 0) = 1 − 0,8⁵ = 1 − 0,32768 ≈ 0,672."],
+["X suit B(3 ; 0,4). Que vaut P(X = 0) ?",["0,216","0,4","0,064"],0,"P(X = 0) = 0,6³ = 0,216 (trois échecs de suite)."]]},
+va:{t:"Quiz : Variables aléatoires et Bernoulli",q:[
+["X prend les valeurs 0, 1 et 2 avec les probabilités 0,5 ; 0,3 et 0,2. Que vaut E(X) ?",["0,7","1","0,5"],0,"E(X) = 0 × 0,5 + 1 × 0,3 + 2 × 0,2 = 0,7."],
+["Même loi (valeurs 0, 1, 2 ; probabilités 0,5 ; 0,3 ; 0,2). Que vaut V(X) ?",["0,61","0,7","0,49"],0,"V(X) = E(X²) − E(X)² = (0,3 + 4 × 0,2) − 0,7² = 1,1 − 0,49 = 0,61."],
+["Avec E(X) = 0,7, que vaut E(2X + 1) ?",["1,4","2,4","1,7"],1,"E(aX + b) = aE(X) + b = 2 × 0,7 + 1 = 2,4."],
+["Avec V(X) = 0,61, que vaut V(2X + 1) ?",["2,44","1,22","3,44"],0,"V(aX + b) = a²V(X) = 4 × 0,61 = 2,44 (le +1 ne change pas la dispersion)."],
+["X suit une loi de Bernoulli de paramètre p = 0,3. Que valent E(X) et V(X) ?",["E(X) = 0,3 et V(X) = 0,21","E(X) = 0,3 et V(X) = 0,09","E(X) = 0,7 et V(X) = 0,21"],0,"E(X) = p = 0,3 et V(X) = p(1 − p) = 0,3 × 0,7 = 0,21."],
+["X prend les valeurs 1, 2 et 3 avec les probabilités 0,2 ; 0,5 et a. Que vaut a ?",["0,3","0,7","0,5"],0,"La somme des probabilités vaut 1 : a = 1 − 0,2 − 0,5 = 0,3."]]}};
+var c=new URLSearchParams(location.search).get('c'); if(!Q[c])c='binomiale';
+var D=Q[c],ok=0,done=0,n=D.q.length;
+document.getElementById('qt').textContent=D.t; document.title=D.t+' · GiroMaths';
+var h='';D.q.forEach(function(q,i){h+='<div class="qz-q" id="q'+i+'"><h3>'+(i+1)+'. '+q[0]+'</h3>';q[1].forEach(function(o,j){h+='<label><input type="radio" name="r'+i+'" value="'+j+'"><span>'+o+'</span></label>';});h+='<div class="qz-fb"></div></div>';});
+document.getElementById('qz').innerHTML=h;
+function sc(){document.getElementById('sc').textContent='Score : '+ok+' / '+n+(done==n?' — terminé !':'');}sc();
+D.q.forEach(function(q,i){var d=document.getElementById('q'+i);d.addEventListener('change',function(e){var v=+e.target.value,L=d.querySelectorAll('label');L.forEach(function(l,j){l.querySelector('input').disabled=true;if(j==q[2])l.className='ok';else if(j==v)l.className='ko';});
+var f=d.querySelector('.qz-fb');f.style.display='block';f.innerHTML=(v==q[2]?'✅ Bravo ! ':'❌ Pas tout à fait. ')+q[3];done++;if(v==q[2])ok++;sc();});});
+</script>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span class="logo small"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></span><span>Cours de mathématiques de la 6ème à la 3ème</span><p class="copyright">© 2026 Stéphane GIROLD - Professeur Certifié de Mathématiques - Collège Claude DEBUSSY - ST. GERMAIN-EN-LAYE. Tous droits réservés.</p></div></footer>
+</body>
+</html>
