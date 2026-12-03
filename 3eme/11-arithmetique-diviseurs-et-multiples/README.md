@@ -16,7 +16,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-- [Cours complet – Arithmétique : multiples et diviseurs, nombres premiers, décomposition, fractions irréductibles, PGCD (avec objectifs, déroulé et pièges)](cours-prof/cours-arithmetique-prof.pdf) (PDF)
+- [Cours complet – Arithmétique : multiples et diviseurs, nombres premiers, décomposition, fractions irréductibles, PGCD, PPCM (avec objectifs, déroulé et pièges)](cours-prof/cours-arithmetique-prof.pdf) (PDF)
 
 ## Cours élève
 
@@ -37,6 +37,8 @@ _Bientôt disponible._
 
 - [Outils pas à pas (étape par étape) : nombre premier ?, décomposition (avec et sans puissances), diviseurs et multiples, PGCD et PPCM (facteurs communs en couleur), fraction irréductible, crible d'Ératosthène](outils-interactifs/arithmetique-outils.html) (Interactif)
 - [Quiz de cours : arithmétique (10 questions tirées au hasard, explications)](outils-interactifs/quiz-arithmetique.html) (Quiz)
+- [Animation : deux engrenages tournent ensemble ; ils se retrouvent au départ après PPCM dents (plus petit multiple commun)](outils-interactifs/ppcm-engrenages.html) (Interactif)
+- [Animation : faire des lots identiques sans reste (roses/muguets, framboises/fraises…) ; le plus grand nombre de lots est le PGCD](outils-interactifs/pgcd-lots.html) (Interactif)
 
 ## Autres fichiers
 
