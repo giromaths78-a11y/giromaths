@@ -2,4 +2,4 @@
 
 [← Retour à la séquence](../README.md)
 
-_Bientôt disponible._
+- [Cours élève à compléter – Fonctions linéaires et pourcentages](cours-fonctions-lineaires-eleve.pdf) (PDF)

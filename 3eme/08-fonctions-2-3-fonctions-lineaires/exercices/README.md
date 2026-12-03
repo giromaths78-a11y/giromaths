@@ -2,4 +2,4 @@
 
 [← Retour à la séquence](../README.md)
 
-_Bientôt disponible._
+- [Fiche d'exercices (★ à ★★★★) : reconnaître, images, antécédents, déterminer une fonction, représentation graphique, pourcentages d'évolution, problèmes](fiche-exercices-fonctions-lineaires.pdf) (PDF) · [corrigé](fiche-exercices-fonctions-lineaires-corrige.pdf)

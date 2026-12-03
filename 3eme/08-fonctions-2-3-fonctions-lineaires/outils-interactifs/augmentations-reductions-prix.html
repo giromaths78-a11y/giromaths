@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Augmentations et réductions de prix : exercices interactifs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#c026d3;--acc2:#86198f;--soft:#fbe6fd;--bg:#fdf7fe;--card:#fff;--ink:#2a1530;--muted:#6b5873;--line:#ecd5f0;
+  --ok:#15803d;--oksoft:#dcfce7;--ko:#b91c1c;--kosoft:#fee2e2;--warn:#b45309;--warnsoft:#fef3c7;--connu:#2563eb;--cherche:#dc2626;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--ko:#f87171;--kosoft:#450a0a;--warn:#fbbf24;--warnsoft:#422006;--connu:#60a5fa;--cherche:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--ko:#f87171;--kosoft:#450a0a;--warn:#fbbf24;--warnsoft:#422006;--connu:#60a5fa;--cherche:#f87171;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header.hero{background:linear-gradient(135deg,#c026d3,#701a75);color:#fff;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
+header.hero::after{content:"f(x) = ax";position:absolute;right:14px;bottom:-10px;font:700 46px/1 "Space Grotesk",sans-serif;opacity:.14;white-space:nowrap}
+.eyebrow{font:600 .8rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.5rem,4.5vw,2.2rem)/1.1 "Space Grotesk",sans-serif;margin:4px 0 6px}
+header.hero p{margin:0;max-width:64ch;opacity:.95;position:relative;z-index:1}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab .st{color:#f59e0b;font-size:.8em;margin-left:3px}.tab[aria-selected="true"] .st{color:#fde68a}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card h2{font:700 1.05rem "Space Grotesk",sans-serif;color:var(--acc2);margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.score{margin-left:auto;font:700 .95rem "Space Grotesk",sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.niv{color:#f59e0b;font-size:.9rem}
+.consigne{color:var(--muted);font-size:.93rem;margin:0 0 8px}
+.enonce{font-weight:600;font-size:1.08rem;margin:6px 0}
+.ch{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 14px;font:600 1.02rem Inter,sans-serif;cursor:pointer;min-width:64px;text-align:left}
+.ch:hover{border-color:var(--acc)}.ch.bon{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}.ch.faux{background:var(--kosoft);border-color:var(--ko);color:var(--ko)}.ch:disabled{cursor:default}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.choix.col{flex-direction:column;align-items:stretch}
+.saisie{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.saisie label{font-weight:600}
+.saisie input{font:600 1.05rem Inter,sans-serif;width:8.5em;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.btn{border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:7px 14px;font:600 .95rem Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--soft)}.btn.primary{background:var(--acc);color:#fff}
+.btn:focus-visible,.tab:focus-visible,.ch:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+.msg.ok{background:var(--oksoft);color:var(--ok)}.msg.ko{background:var(--kosoft);color:var(--ko)}.msg.warn{background:var(--warnsoft);color:var(--warn)}
+.corr{border:2px solid var(--ok);border-radius:12px;padding:10px 14px;margin-top:8px;background:var(--card)}
+.corr h3{font:700 .85rem "Space Grotesk",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ok);margin:0 0 4px}
+.corr ol{margin:0;padding-left:1.3em}.corr li{padding:2px 0}
+.corr .note{color:var(--muted);font-style:italic;font-size:.9rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.95em;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.k{color:var(--connu);font-weight:700}.q{color:var(--cherche);font-weight:700}
+.rappel{font-size:.92rem;background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:10px}
+.hide{display:none!important}
+svg.fig{width:100%;max-width:440px;height:auto;display:block;margin:6px auto;touch-action:manipulation}
+svg.fig text{font:600 10px Inter,sans-serif;fill:var(--ink)}
+svg.fig .g{stroke:var(--line);stroke-width:1}svg.fig .ax{stroke:var(--ink);stroke-width:1.6}
+svg.fig .dr{stroke:var(--acc);stroke-width:3;stroke-linecap:round}
+svg.fig .pt{fill:var(--cherche)}svg.fig .pc{fill:var(--connu)}
+svg.fig text.pl{font-size:13px;font-weight:700;fill:var(--cherche)}
+.fsbtn{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:6px 12px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1300px}
+table.tp{border-collapse:collapse;margin:6px 8px;font-variant-numeric:tabular-nums}table.tp td{border:1.5px solid var(--acc);padding:3px 12px;text-align:center;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <button class="fsbtn" id="fsbtn" type="button" title="Plein écran (touche F)">⛶ Plein écran</button>
+  <div class="eyebrow">3<sup>e</sup> · Fonctions linéaires et pourcentages · exercices interactifs</div>
+  <h1>Augmenter, diminuer : les pourcentages</h1>
+  <p>Augmenter de <i>t</i> % revient à multiplier par 1 + <i>t</i>/100 ; diminuer de <i>t</i> % revient à multiplier par 1 − <i>t</i>/100. Entraîne-toi à calculer un coefficient multiplicateur, un montant final, un montant initial et un pourcentage d'évolution.</p>
+</header>
+<div class="tabs" role="tablist" id="tabs"></div>
+<section class="card">
+  <h2><span id="titre"></span><span class="niv" id="niv"></span><span class="score" id="score"></span></h2>
+  <p class="consigne" id="consigne"></p>
+  <div class="enonce" id="enonce"></div>
+  <div id="fig"></div>
+  <div id="zone"></div>
+  <div id="retour"></div>
+  <div id="correction"></div>
+  <div class="saisie"><button class="btn" id="voir" type="button">Voir la correction</button><button class="btn primary" id="suivante" type="button">Question suivante ▶</button></div>
+  <div class="rappel"><b>Rappel :</b> <b>augmenter</b> de <i>t</i> %, c'est multiplier par <b>1 + <i>t</i>/100</b> ; <b>diminuer</b> de <i>t</i> %, c'est multiplier par <b>1 − <i>t</i>/100</b>. C'est une fonction linéaire : x ↦ cx, où <i>c</i> est le coefficient multiplicateur. <br>Réponses : nombre décimal (1,15) ou fraction ; tu peux écrire le signe % ou l'unité, ce n'est pas obligatoire.</div>
+</section>
+</div>
+<script>
+
+"use strict";
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const $=id=>document.getElementById(id);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+const Q=(n,d=1)=>{if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;return {n:n/g,d:d/g};};
+const mul=(x,y)=>Q(x.n*y.n,x.d*y.d),div=(x,y)=>Q(x.n*y.d,x.d*y.n),add=(x,y)=>Q(x.n*y.d+y.n*x.d,x.d*y.d),sub=(x,y)=>Q(x.n*y.d-y.n*x.d,x.d*y.d);
+const eq=(x,y)=>x.n===y.n&&x.d===y.d,neg=x=>Q(-x.n,x.d),inv=x=>Q(x.d,x.n),num=x=>x.n/x.d,isInt=x=>x.d===1;
+const isDec=x=>{let d=x.d;while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1;};
+const MOINS="−";
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+// écriture décimale exacte (virgule) d'un rationnel décimal
+function dec(x){let p=0,m=1;while(m%x.d!==0){m*=10;p++;if(p>9)break;}
+  let s=String(Math.abs(x.n)*(m/x.d));if(p){while(s.length<=p)s="0"+s;s=s.slice(0,s.length-p)+","+s.slice(s.length-p);}return (x.n<0?MOINS:"")+s;}
+// affichage : décimal si possible, sinon fraction
+function fmt(x){if(isDec(x))return dec(x);return (x.n<0?MOINS:"")+fr(Math.abs(x.n),x.d);}
+const ps=x=>x.n<0?"("+fmt(x)+")":fmt(x);              // avec parenthèses si négatif
+const fx=a=>{ // « ax » écrit proprement (coefficient 1 et -1)
+  if(eq(a,Q(1)))return "x";if(eq(a,Q(-1)))return MOINS+"x";return fmt(a)+"x";};
+const FX=a=>`<b>f(x) = ${fx(a)}</b>`;
+// lecture d'une réponse : entier, décimal (virgule ou point) ou fraction a/b
+function parse(s){s=String(s).trim().replace(/(%|€|euros?|habitants?|adhérents?)+$/i,"").replace(/\s/g,"").replace(/[−–]/g,"-").replace(/,/g,".");if(!s)return null;
+  const D=t=>{const m=/^([+-]?)(\d+)(?:\.(\d+))?$/.exec(t);if(!m)return null;const f=m[3]||"";return Q(parseInt(m[2]+f,10)*(m[1]==="-"?-1:1),Math.pow(10,f.length));};
+  let m=/^(.+)\/(.+)$/.exec(s);
+  if(m){const a=D(m[1]),b=D(m[2]);if(!a||!b||b.n===0)return null;const r=div(a,b);r.frac=true;return r;}
+  const r=D(s);if(r)r.frac=false;return r;}
+// compare une saisie à une valeur exacte : renvoie {ok,msg}
+function verifNum(txt,att){const p=parse(txt);
+  if(!p)return {ok:false,msg:"Je ne comprends pas ta réponse : écris un nombre (3,5) ou une fraction (7/2)."};
+  if(eq(p,att))return {ok:true,msg:""};
+  if(!isDec(att)&&!p.frac&&Math.abs(num(p)-num(att))<0.011)return {ok:false,msg:"C'est une valeur approchée : ici, écris la valeur exacte sous forme de fraction a/b."};
+  return {ok:false,msg:""};}
+const stars=n=>"★".repeat(n);
+const DEMOS=null;
+
+
+let mode=null,q=null,compte=false,score={};
+function majScore(){const s=score[mode.id];$("score").textContent=s[1]?`${s[0]} / ${s[1]}`:"";}
+function marque(ok){if(compte)return;compte=true;const s=score[mode.id];s[1]++;if(ok)s[0]++;majScore();}
+function msg(cl,t){$("retour").innerHTML=`<div class="msg ${cl}">${t}</div>`;}
+function showCorr(){$("correction").innerHTML=`<div class="corr"><h3>Correction</h3><ol>${q.corr.map(l=>`<li>${l}</li>`).join("")}</ol></div>`;if(q.afterCorr)q.afterCorr();}
+function bravo(t){marque(true);msg("ok",t||"Bravo, c'est exact !");showCorr();}
+function rate(t){marque(false);msg("ko",t||"Ce n'est pas la bonne réponse. Réessaie, ou clique sur « Voir la correction ».");}
+const champ=(id,label,suffixe="")=>`<div class="saisie"><label for="${id}">${label}</label><input id="${id}" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false">${suffixe}</div>`;
+const BTN=`<div class="saisie"><button class="btn primary" id="ver" type="button">Vérifier</button></div>`;
+function entree(ids,fn){const go=()=>fn();$("ver").onclick=go;ids.forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go();}}));$(ids[0]).focus();}
+function nouvelle(){q=mode.gen();compte=false;
+  $("titre").textContent=mode.titre;$("niv").textContent=q.niv?stars(q.niv):"";
+  $("consigne").innerHTML=q.consigne||"";$("enonce").innerHTML=q.enonce||"";$("fig").innerHTML=q.fig||"";
+  $("zone").innerHTML=q.zone||"";$("retour").innerHTML="";$("correction").innerHTML="";majScore();if(q.init)q.init();}
+function choisir(id){mode=MODES.find(m=>m.id===id);document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.t===id?"true":"false"));
+  try{history.replaceState(null,"","#"+id);}catch(e){}nouvelle();}
+function demarre(){const T=$("tabs");MODES.forEach((m,i)=>{score[m.id]=[0,0];const b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.dataset.t=m.id;
+  b.innerHTML=`${i+1}. ${m.titre}<span class="st">${m.st}</span>`;b.onclick=()=>choisir(m.id);T.appendChild(b);});
+  $("suivante").onclick=nouvelle;$("voir").onclick=()=>{if(!q)return;marque(false);showCorr();};
+  const h=(location.hash||"").slice(1);choisir(MODES.some(m=>m.id===h)?h:MODES[0].id);}
+
+const NOMS=[{n:"le prix d'un article",u:"€",d:true,v:[20,24,25,30,32,40,45,48,50,60,64,75,80,90,100,120,150,160,200]},
+ {n:"le prix d'un manteau",u:"€",d:true,v:[60,80,90,100,120,150,160,200,240,250,300]},
+ {n:"le loyer d'un appartement",u:"€",d:true,v:[400,450,500,600,640,700,750,800,900,1000,1200]},
+ {n:"le salaire de Léa",u:"€",d:true,v:[1200,1400,1500,1600,1800,2000,2400,2500,3000]},
+ {n:"le prix d'un abonnement",u:"€",d:true,v:[20,24,25,30,40,45,50,60,80]},
+ {n:"le prix d'un ordinateur",u:"€",d:true,v:[300,400,450,500,600,800,900,1000,1200,1500,2000]},
+ {n:"le nombre d'habitants d'une ville",u:"habitants",d:false,v:[1200,2000,2500,4000,5000,8000,12000,20000,25000,40000]},
+ {n:"le nombre d'adhérents d'un club",u:"adhérents",d:false,v:[40,60,80,120,150,200,250,300,400,500]}];
+const ok2=(x,d)=>d?(100%x.d===0):isInt(x);                // valeur représentable (centimes ou entier)
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const T1=[2,5,10,15,20,25,30,40,50,60,75,80,90].map(n=>Q(n));
+const T2=[3,4,6,8,12,18,35,45].map(n=>Q(n));
+const T3=[[5,2],[15,2],[25,2],[1,2],[3,2],[150,1],[120,1],[200,1]].map(([n,d])=>Q(n,d));
+function tirage(sensImpose){ // renvoie {N,I,t,aug,c,F}
+  for(let k=0;k<400;k++){
+    const l=pick([1,1,1,2,2,3]),t=pick(l===1?T1:l===2?T2:T3),aug=sensImpose===undefined?Math.random()<.5:sensImpose;
+    if(num(t)>60)continue;
+    const N=pick(NOMS),I=Q(pick(N.v)),c=aug?add(Q(1),div(t,Q(100))):sub(Q(1),div(t,Q(100))),F=mul(I,c);
+    if(!ok2(I,N.d)||!ok2(F,N.d)||F.n<=0)continue;
+    return {N,I,t,aug,c,F,l};}
+  return null;}
+const unit=(N,x)=>`${fmt(x)} ${N.u}`;
+const mot=(aug)=>aug?"augmente":"diminue";
+const coefTxt=(t,aug)=>aug?`1 + ${fr(fmt(t),100)}`:`1 ${MOINS} ${fr(fmt(t),100)}`;
+const unitI=U=>U;
+
+// ---------- 1. coefficient ----------
+function genCoef(){const aug=Math.random()<.5,sens=Math.random()<.65;let t,l;
+  do{l=pick([1,1,2,3]);t=pick(l===1?T1:l===2?T2:T3);}while(!aug&&num(t)>=100);
+  const c=aug?add(Q(1),div(t,Q(100))):sub(Q(1),div(t,Q(100)));
+  if(sens){
+    const q={niv:l,consigne:"Augmenter de t %, c'est multiplier par 1 + t/100. Diminuer de t %, c'est multiplier par 1 − t/100.",
+     enonce:`${aug?"Augmenter":"Diminuer"} une quantité de <b>${fmt(t)} %</b>, c'est la multiplier par quel nombre ?`,
+     zone:champ("rep","Coefficient multiplicateur :")+BTN,
+     corr:[`${aug?"Augmenter":"Diminuer"} de ${fmt(t)} %, c'est ${aug?"ajouter":"retirer"} ${fmt(t)} % de la quantité : x ${aug?"+":MOINS} ${fr(fmt(t),100)}x.`,
+       `Coefficient : ${coefTxt(t,aug)} = <b>${fmt(c)}</b>`,`On multiplie par ${fmt(c)} : la fonction linéaire associée est x ↦ ${fmt(c)}x.`],
+     init(){entree(["rep"],()=>{const r=verifNum($("rep").value,c);if(r.ok)bravo();else rate(r.msg||"Ce n'est pas le bon coefficient : calcule 1 "+(aug?"+":"−")+" t/100.");});}};
+    q.att=c;return q;}
+  const q={niv:Math.max(2,l),consigne:"Multiplier par c, c'est augmenter si c > 1 et diminuer si c < 1.",
+   enonce:`Multiplier une quantité par <b>${fmt(c)}</b>, c'est ${c.n>c.d?"l'<b>augmenter</b>":"la <b>diminuer</b>"} de combien de pour cent ?`,
+   zone:champ("rep","Pourcentage :","<span style='font-weight:600'>%</span>")+BTN,
+   corr:[`${fmt(c)} est ${aug?"supérieur":"inférieur"} à 1 : la quantité ${aug?"augmente":"diminue"}.`,
+     `${fmt(c)} = 1 ${aug?"+":MOINS} ${fmt(aug?sub(c,Q(1)):sub(Q(1),c))}, et ${fmt(aug?sub(c,Q(1)):sub(Q(1),c))} = ${fr(fmt(t),100)}.`,
+     `Donc multiplier par ${fmt(c)}, c'est ${aug?"augmenter":"diminuer"} de <b>${fmt(t)} %</b>.`],
+   init(){entree(["rep"],()=>{const r=verifNum($("rep").value,t);if(r.ok)bravo();else rate(r.msg||"Ce n'est pas le bon pourcentage.");});}};
+  q.att=t;return q;}
+
+// ---------- 2. montant final ----------
+function genFinal(){const d=tirage();const {N,I,t,aug,c,F,l}=d;
+  const q={niv:l,consigne:"Montant final = montant initial × coefficient multiplicateur.",
+   enonce:`${cap(N.n)} est de <b>${unit(N,I)}</b>. Il ${mot(aug)} de <b>${fmt(t)} %</b>.<br>Quel est le nouveau montant ?`,
+   zone:champ("c","Coefficient multiplicateur :")+champ("rep","Nouveau montant (en "+N.u+") :")+BTN,
+   corr:[`${aug?"Augmenter":"Diminuer"} de ${fmt(t)} %, c'est multiplier par ${coefTxt(t,aug)} = <b>${fmt(c)}</b>.`,
+     `Nouveau montant : ${fmt(I)} × ${fmt(c)} = <b>${unit(N,F)}</b>.`],
+   init(){entree(["c","rep"],()=>{const a=verifNum($("c").value,c),b=verifNum($("rep").value,F);
+     if(a.ok&&b.ok)bravo("Bravo : coefficient "+fmt(c)+" et nouveau montant "+unit(N,F)+".");
+     else if(!a.ok)rate(a.msg||"Le coefficient multiplicateur n'est pas bon : calcule "+(aug?"1 + t/100":"1 − t/100")+".");
+     else rate(b.msg||"Le coefficient est bon, mais le montant final non : multiplie le montant initial par "+fmt(c)+".");});}};
+  q.att={c,F};return q;}
+
+// ---------- 3. montant initial ----------
+function genInitial(){const d=tirage();const {N,I,t,aug,c,F,l}=d;
+  const q={niv:Math.min(3,l+1),consigne:"Si on connaît le montant final, on cherche le montant initial en résolvant : coefficient × x = montant final.",
+   enonce:`Après ${aug?"une augmentation":"une diminution"} de <b>${fmt(t)} %</b>, ${N.n} est de <b>${unit(N,F)}</b>.<br>Quel était ce montant avant l'évolution ?`,
+   zone:champ("c","Coefficient multiplicateur :")+champ("rep","Montant initial (en "+N.u+") :")+BTN,
+   corr:[`${aug?"Augmenter":"Diminuer"} de ${fmt(t)} %, c'est multiplier par ${coefTxt(t,aug)} = <b>${fmt(c)}</b>.`,
+     `Soit x le montant initial : ${fmt(c)} × x = ${fmt(F)}.`,
+     `x = ${fmt(F)} ÷ ${fmt(c)} = <b>${unit(N,I)}</b>.`,
+     `<span class="note">Vérification : ${fmt(I)} × ${fmt(c)} = ${fmt(F)}. Attention : on ne calcule pas ${fmt(t)} % du montant final !</span>`],
+   init(){entree(["c","rep"],()=>{const a=verifNum($("c").value,c),b=verifNum($("rep").value,I);
+     if(a.ok&&b.ok)bravo("Bravo : le montant initial était "+unit(N,I)+".");
+     else if(!a.ok)rate(a.msg||"Le coefficient multiplicateur n'est pas bon : calcule "+(aug?"1 + t/100":"1 − t/100")+".");
+     else rate(b.msg||"Le coefficient est bon, mais le montant initial non : résous "+fmt(c)+" × x = "+fmt(F)+" (on divise par "+fmt(c)+").");});}};
+  q.att={c,I};return q;}
+
+// ---------- 4. pourcentage d'évolution ----------
+function genPct(){const d=tirage();const {N,I,t,aug,c,F,l}=d;
+  const q={niv:Math.min(3,l+1),consigne:"Coefficient multiplicateur = montant final ÷ montant initial. On en déduit le pourcentage d'évolution.",
+   enonce:`${cap(N.n)} passe de <b>${unit(N,I)}</b> à <b>${unit(N,F)}</b>.<br>Quel est le pourcentage d'évolution ?`,
+   zone:champ("c","Coefficient multiplicateur :")+`<div class="saisie"><label for="sens">C'est une</label><select id="sens" class="ch"><option value="">… à choisir</option><option value="h">augmentation</option><option value="b">diminution</option></select><label for="rep">de</label><input id="rep" type="text" autocomplete="off" spellcheck="false"><span style="font-weight:600">%</span></div>`+BTN,
+   corr:[`Coefficient multiplicateur : ${fr(fmt(F),fmt(I))} = <b>${fmt(c)}</b>.`,
+     `${fmt(c)} ${aug?">":"<"} 1 : c'est une ${aug?"<b>augmentation</b>":"<b>diminution</b>"}.`,
+     `${fmt(c)} = 1 ${aug?"+":MOINS} ${fmt(aug?sub(c,Q(1)):sub(Q(1),c))} et ${fmt(aug?sub(c,Q(1)):sub(Q(1),c))} = ${fr(fmt(t),100)}.`,
+     `Le montant a ${aug?"augmenté":"diminué"} de <b>${fmt(t)} %</b>.`],
+   init(){entree(["c","rep"],()=>{const a=verifNum($("c").value,c),s=$("sens").value,b=verifNum($("rep").value,t);
+     if(!a.ok)return rate(a.msg||"Le coefficient multiplicateur n'est pas bon : c'est montant final ÷ montant initial.");
+     if(!s)return msg("warn","Choisis « augmentation » ou « diminution ».");
+     if((s==="h")!==aug)return rate("Le coefficient est bon, mais regarde s'il est plus grand ou plus petit que 1 : "+(aug?"le montant augmente.":"le montant diminue."));
+     if(b.ok)bravo("Bravo : "+(aug?"augmentation":"diminution")+" de "+fmt(t)+" %.");else rate(b.msg||"Le sens est bon, mais pas le pourcentage : écris le coefficient sous la forme 1 "+(aug?"+":"−")+" t/100.");});}};
+  q.att={c,t,aug};return q;}
+
+const MODES=[
+ {id:"coef",titre:"Coefficient multiplicateur",st:"★",gen:genCoef},
+ {id:"final",titre:"Montant final",st:"★★",gen:genFinal},
+ {id:"initial",titre:"Montant initial",st:"★★★",gen:genInitial},
+ {id:"pct",titre:"Pourcentage d'évolution",st:"★★★",gen:genPct},
+];
+demarre();
+
+(function(){const b=$("fsbtn");if(!b)return;const el=document.documentElement;
+ if(!el.requestFullscreen){b.style.display="none";return;}
+ const t=()=>document.fullscreenElement?document.exitFullscreen():el.requestFullscreen();
+ b.onclick=t;document.addEventListener("keydown",e=>{if((e.key==="f"||e.key==="F")&&!/INPUT|TEXTAREA/.test((e.target.tagName||"")))t();});})();
+</script>
+</body>
+</html>
