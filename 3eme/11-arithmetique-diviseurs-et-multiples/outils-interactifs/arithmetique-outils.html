@@ -42,7 +42,7 @@ header.hero p{margin:0;max-width:64ch;opacity:.95;position:relative;z-index:1}
 .etape b.t{font:700 .8rem "Space Grotesk",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--acc2);display:block}
 table.col{border-collapse:collapse;font-variant-numeric:tabular-nums;font-weight:600;margin:4px 14px 4px 0;display:inline-table;vertical-align:top}
 table.col td{padding:1px 10px}table.col td:first-child{text-align:right;border-right:2px solid var(--ink)}
-table.col td.p{color:var(--acc2)}
+table.col td.p{color:var(--acc2)}table.col td.ex{border:0;text-align:left;font-weight:400;padding-left:18px}table.col td.ex:first-child{border:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .chip{border:1.5px solid var(--line);border-radius:999px;padding:1px 10px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--card)}
 .chip.y{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}.chip.n{background:var(--kosoft);border-color:var(--ko);color:var(--ko)}
@@ -105,10 +105,10 @@ const err=m=>`<div class="msg warn">${m}</div>`;
 const saisie=(champs,btn)=>`<div class="saisie">${champs.map(c=>`<label for="${c[0]}">${c[1]}</label><input id="${c[0]}" inputmode="numeric" value="${c[2]}" autocomplete="off">`).join("")}<button class="btn primary" id="go" type="button">${btn}</button></div>`;
 function lier(f){$("go").onclick=f;document.querySelectorAll(".saisie input").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();f();}});f();}
 // ---------- défilement pas à pas ----------
-function pas(steps,final){ // steps : tableau de HTML ; final : HTML affiché après la dernière étape
+function pas(steps,final,wrap){ // steps : tableau de HTML ; final : HTML affiché après la dernière étape
   let k=1;const N=steps.length;
   const aff=()=>{const fini=k>=N;
-    $("res").innerHTML=`<div class="saisie"><button class="btn primary" id="suiv" type="button" ${fini?"disabled":""}>Étape suivante ▶</button><button class="btn" id="tout" type="button" ${fini?"disabled":""}>Tout afficher</button><button class="btn" id="raz" type="button">Recommencer</button><span class="consigne" style="margin:0">Étape ${k} sur ${N}</span></div>`+steps.slice(0,k).join("")+(fini?final:"");
+    $("res").innerHTML=`<div class="saisie"><button class="btn primary" id="suiv" type="button" ${fini?"disabled":""}>Étape suivante ▶</button><button class="btn" id="tout" type="button" ${fini?"disabled":""}>Tout afficher</button><button class="btn" id="raz" type="button">Recommencer</button><span class="consigne" style="margin:0">Étape ${k} sur ${N}</span></div>`+(wrap?wrap(steps.slice(0,k)):steps.slice(0,k).join(""))+(fini?final:"");
     if(!fini){$("suiv").onclick=()=>{k++;aff();$("suiv")&&$("suiv").focus();};$("tout").onclick=()=>{k=N;aff();};}
     $("raz").onclick=()=>{k=1;aff();};};
   aff();}
@@ -140,11 +140,11 @@ function vueDecomp(){
     if(n<2)return $("res").innerHTML=err("Choisis un entier supérieur ou égal à 2.");
     const {lignes,fac}=decompose(n);const T=lignes.length-1,steps=[];
     for(let i=0;i<T;i++){const [m,p]=lignes[i],nx=lignes[i+1][0];
-      steps.push(etape(`Division ${i+1}`,tableau(lignes.slice(0,i+1).concat(i===T-1?[lignes[T]]:[]))+`<div style="display:inline-block;vertical-align:top;margin-top:4px">${m===p?`${fmt(m)} est un nombre premier : ${fmt(m)} ÷ ${fmt(m)} = 1. <b>On a obtenu 1 : c'est fini.</b>`:`${fmt(m)} est divisible par <b>${fmt(p)}</b> : ${fmt(m)} ÷ ${fmt(p)} = ${fmt(nx)}`}</div>`));}
+      steps.push(`<tr><td>${fmt(m)}</td><td class="p">${fmt(p)}</td><td class="ex">${m===p?`${fmt(m)} est un nombre premier : ${fmt(m)} ÷ ${fmt(m)} = 1. <b>On a obtenu 1 : c'est fini.</b>`:`${fmt(m)} est divisible par <b>${fmt(p)}</b> : ${fmt(m)} ÷ ${fmt(p)} = ${fmt(nx)}`}</td></tr>`+(i===T-1?`<tr><td>1</td><td class="p"></td><td class="ex"></td></tr>`:""));}
     let f=fac.length===1?`<div class="msg ok">${fmt(n)} est un nombre premier : sa décomposition est lui-même.</div>`:"";
     f+=etape("La décomposition de "+fmt(n)+" (deux écritures)",`Sans puissances : ${fmt(n)} = <b>${ecrit(fac,false)}</b><br>Avec puissances : ${fmt(n)} = <b>${ecrit(fac,true)}</b>`);
     if(fac.length>1)f+=etape("Nombre de diviseurs",`On ajoute 1 à chaque exposant puis on multiplie : ${expos(fac).map(x=>`(${x[1]}+1)`).join(" × ")} = <b>${nbDiv(fac)}</b> diviseurs.`);
-    pas(steps,f);});}
+    pas(steps,f,rows=>etape("Divisions successives",`<table class="col" style="display:table">${rows.join("")}</table>`));});}
 // ---------- 3. Diviseurs, multiples, critères ----------
 function vueDiv(){
   $("panneau").innerHTML=`<h2>Diviseurs, multiples et critères de divisibilité</h2><p class="consigne">Les diviseurs se trouvent par paires : 36 = 1×36 = 2×18 = 3×12… Chaque paire s'affiche une par une.</p>${saisie([["n","Nombre :",36]],"Chercher")}<div class="res" id="res"></div>
