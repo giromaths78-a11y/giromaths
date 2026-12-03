@@ -284,9 +284,13 @@ function genGra(){let xp,yp,a,l;
    zone:champ("rep","f(x) =","<span style='font-weight:600'>× x</span>")+BTN,
    corr:["La droite passe par l'origine : c'est la représentation graphique d'une fonction linéaire, f(x) = ax.",
      `Le point P a pour coordonnées <b>P(${S(xp)} ; ${S(yp)})</b> : on lit son abscisse puis son ordonnée.`,
-     `Donc f(${S(xp)}) = ${S(yp)}, c'est-à-dire ${ps(Q(xp))}a = ${S(yp)}.`,
-     `a = ${fr(S(yp),S(xp))} = <b>${fmt(a)}</b>`,`Donc ${FX(a)}.`],
-   init(){entree(["rep"],()=>{const r=verifNum($("rep").value,a);if(r.ok)bravo("Oui : f(x) = "+fx(a)+".");else rate(r.msg||"Ce n'est pas le bon coefficient. Indice : P(x ; y) est sur la droite, donc y = a × x.");});}};
+     `Le coefficient est le quotient d'une <b>différence d'images</b> par la <b>différence d'antécédents</b> correspondante. On prend O(0 ; 0) et P(${S(xp)} ; ${S(yp)}) : f(0) = 0 et f(${S(xp)}) = ${S(yp)}.`,
+     `<span style="color:#d97706"><b>Différence d'antécédents</b> : ${S(xp)} − 0 = ${S(xp)}</span> (écart horizontal) ; <span style="color:#2563eb"><b>différence d'images</b> : ${S(yp)} − 0 = ${S(yp)}</span> (écart vertical).`,
+     `a = <span style="color:#2563eb">${S(yp)}</span> ÷ <span style="color:#d97706">${S(xp)}</span> = ${fr(S(yp),S(xp))} = <b>${fmt(a)}</b>`,`Donc ${FX(a)}.`],
+   afterCorr(){const hz=`<line x1="${C0}" y1="${C0}" x2="${C0+xp*U}" y2="${C0}" stroke="#d97706" stroke-width="3.5"/><text x="${C0+xp*U/2}" y="${C0+(yp>0?30:-20)}" text-anchor="middle" fill="#d97706" font-weight="700">${S(xp)}</text>`,
+       vt=`<line x1="${C0+xp*U}" y1="${C0}" x2="${C0+xp*U}" y2="${C0-yp*U}" stroke="#2563eb" stroke-width="3.5"/><text x="${C0+xp*U+(xp>0?10:-10)}" y="${C0-yp*U/2+4}" text-anchor="${xp>0?"start":"end"}" fill="#2563eb" font-weight="700">${S(yp)}</text>`;
+     $("calque").innerHTML=droiteSVG(a)+hz+vt+pt(xp,yp,"pt","P")+pt(0,0,"pc","O");},
+   init(){entree(["rep"],()=>{const r=verifNum($("rep").value,a);if(r.ok)bravo("Oui : f(x) = "+fx(a)+".");else rate(r.msg||"Ce n'est pas le bon coefficient. Indice : a = différence d'images ÷ différence d'antécédents, entre O et P.");});}};
   q.att=a;return q;}
 
 // ---------- 6. construire la droite ----------
