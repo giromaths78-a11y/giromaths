@@ -187,7 +187,7 @@ function genCoef(){const aug=Math.random()<.5,sens=Math.random()<.65;let t,l;
    enonce:`Multiplier une quantité par <b>${fmt(c)}</b>, c'est ${c.n>c.d?"l'<b>augmenter</b>":"la <b>diminuer</b>"} de combien de pour cent ?`,
    zone:champ("rep","Pourcentage :","<span style='font-weight:600'>%</span>")+BTN,
    corr:[`${fmt(c)} est ${aug?"supérieur":"inférieur"} à 1 : la quantité ${aug?"augmente":"diminue"}.`,
-     `${fmt(c)} = 1 ${aug?"+":MOINS} ${fmt(aug?sub(c,Q(1)):sub(Q(1),c))}, et ${fmt(aug?sub(c,Q(1)):sub(Q(1),c))} = ${fr(fmt(t),100)}.`,
+     `${fmt(c)} = 1 ${aug?"+":MOINS} ${fmt(aug?sub(c,Q(1)):sub(Q(1),c))} = 1 ${aug?"+":MOINS} ${fr(fmt(t),100)}`,
      `Donc multiplier par ${fmt(c)}, c'est ${aug?"augmenter":"diminuer"} de <b>${fmt(t)} %</b>.`],
    init(){entree(["rep"],()=>{const r=verifNum($("rep").value,t);if(r.ok)bravo();else rate(r.msg||"Ce n'est pas le bon pourcentage.");});}};
   q.att=t;return q;}
@@ -227,7 +227,7 @@ function genPct(){const d=tirage();const {N,I,t,aug,c,F,l}=d;
    zone:champ("c","Coefficient multiplicateur :")+`<div class="saisie"><label for="sens">C'est une</label><select id="sens" class="ch"><option value="">… à choisir</option><option value="h">augmentation</option><option value="b">diminution</option></select><label for="rep">de</label><input id="rep" type="text" autocomplete="off" spellcheck="false"><span style="font-weight:600">%</span></div>`+BTN,
    corr:[`Coefficient multiplicateur : ${fr(fmt(F),fmt(I))} = <b>${fmt(c)}</b>.`,
      `${fmt(c)} ${aug?">":"<"} 1 : c'est une ${aug?"<b>augmentation</b>":"<b>diminution</b>"}.`,
-     `${fmt(c)} = 1 ${aug?"+":MOINS} ${fmt(aug?sub(c,Q(1)):sub(Q(1),c))} et ${fmt(aug?sub(c,Q(1)):sub(Q(1),c))} = ${fr(fmt(t),100)}.`,
+     `${fmt(c)} = 1 ${aug?"+":MOINS} ${fmt(aug?sub(c,Q(1)):sub(Q(1),c))} = 1 ${aug?"+":MOINS} ${fr(fmt(t),100)}`,
      `Le montant a ${aug?"augmenté":"diminué"} de <b>${fmt(t)} %</b>.`],
    init(){entree(["c","rep"],()=>{const a=verifNum($("c").value,c),s=$("sens").value,b=verifNum($("rep").value,t);
      if(!a.ok)return rate(a.msg||"Le coefficient multiplicateur n'est pas bon : c'est montant final ÷ montant initial.");
