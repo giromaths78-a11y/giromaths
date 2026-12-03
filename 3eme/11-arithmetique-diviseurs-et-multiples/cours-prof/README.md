@@ -2,4 +2,4 @@
 
 [← Retour à la séquence](../README.md)
 
-_Bientôt disponible._
+- [Cours complet – Arithmétique : multiples et diviseurs, nombres premiers, décomposition, fractions irréductibles, PGCD (avec objectifs, déroulé et pièges)](cours-arithmetique-prof.pdf) (PDF)

@@ -2,4 +2,4 @@
 
 [← Retour à la séquence](../README.md)
 
-_Bientôt disponible._
+- [Cours élève à compléter – Arithmétique : diviseurs et multiples](cours-arithmetique-eleve.pdf) (PDF)

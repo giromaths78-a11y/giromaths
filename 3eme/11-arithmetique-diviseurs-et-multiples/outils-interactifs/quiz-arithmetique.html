@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz de cours : arithmétique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#c026d3;--acc2:#86198f;--soft:#fbe6fd;--bg:#fdf7fe;--card:#fff;--ink:#2a1530;--muted:#6b5873;--line:#ecd5f0;
+  --ok:#15803d;--oksoft:#dcfce7;--ko:#b91c1c;--kosoft:#fee2e2;--warn:#b45309;--warnsoft:#fef3c7;--connu:#2563eb;--cherche:#dc2626;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--ko:#f87171;--kosoft:#450a0a;--warn:#fbbf24;--warnsoft:#422006;--connu:#60a5fa;--cherche:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--ko:#f87171;--kosoft:#450a0a;--warn:#fbbf24;--warnsoft:#422006;--connu:#60a5fa;--cherche:#f87171;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header.hero{background:linear-gradient(135deg,#c026d3,#701a75);color:#fff;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
+header.hero::after{content:"PGCD(a ; b)";position:absolute;right:14px;bottom:-10px;font:700 46px/1 "Space Grotesk",sans-serif;opacity:.14;white-space:nowrap}
+.eyebrow{font:600 .8rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.5rem,4.5vw,2.2rem)/1.1 "Space Grotesk",sans-serif;margin:4px 0 6px}
+header.hero p{margin:0;max-width:64ch;opacity:.95;position:relative;z-index:1}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab .st{color:#f59e0b;font-size:.8em;margin-left:3px}.tab[aria-selected="true"] .st{color:#fde68a}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card h2{font:700 1.05rem "Space Grotesk",sans-serif;color:var(--acc2);margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.score{margin-left:auto;font:700 .95rem "Space Grotesk",sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.niv{color:#f59e0b;font-size:.9rem}
+.consigne{color:var(--muted);font-size:.93rem;margin:0 0 8px}
+.enonce{font-weight:600;font-size:1.08rem;margin:6px 0}
+.ch{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 14px;font:600 1.02rem Inter,sans-serif;cursor:pointer;min-width:64px;text-align:left}
+.ch:hover{border-color:var(--acc)}.ch.bon{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}.ch.faux{background:var(--kosoft);border-color:var(--ko);color:var(--ko)}.ch:disabled{cursor:default}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.choix.col{flex-direction:column;align-items:stretch}
+.saisie{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.saisie label{font-weight:600}
+.saisie input{font:600 1.05rem Inter,sans-serif;width:8.5em;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.btn{border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:7px 14px;font:600 .95rem Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--soft)}.btn.primary{background:var(--acc);color:#fff}
+.btn:focus-visible,.tab:focus-visible,.ch:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+.msg.ok{background:var(--oksoft);color:var(--ok)}.msg.ko{background:var(--kosoft);color:var(--ko)}.msg.warn{background:var(--warnsoft);color:var(--warn)}
+.corr{border:2px solid var(--ok);border-radius:12px;padding:10px 14px;margin-top:8px;background:var(--card)}
+.corr h3{font:700 .85rem "Space Grotesk",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ok);margin:0 0 4px}
+.corr ol{margin:0;padding-left:1.3em}.corr li{padding:2px 0}
+.corr .note{color:var(--muted);font-style:italic;font-size:.9rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.95em;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.k{color:var(--connu);font-weight:700}.q{color:var(--cherche);font-weight:700}
+.rappel{font-size:.92rem;background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:10px}
+.hide{display:none!important}
+svg.fig{width:100%;max-width:440px;height:auto;display:block;margin:6px auto;touch-action:manipulation}
+svg.fig text{font:600 10px Inter,sans-serif;fill:var(--ink)}
+svg.fig .g{stroke:var(--line);stroke-width:1}svg.fig .ax{stroke:var(--ink);stroke-width:1.6}
+svg.fig .dr{stroke:var(--acc);stroke-width:3;stroke-linecap:round}
+svg.fig .pt{fill:var(--cherche)}svg.fig .pc{fill:var(--connu)}
+svg.fig text.pl{font-size:13px;font-weight:700;fill:var(--cherche)}
+.fsbtn{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:6px 12px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1300px}
+table.tp{border-collapse:collapse;margin:6px 8px;font-variant-numeric:tabular-nums}table.tp td{border:1.5px solid var(--acc);padding:3px 12px;text-align:center;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <button class="fsbtn" id="fsbtn" type="button" title="Plein écran (touche F)">⛶ Plein écran</button>
+  <div class="eyebrow">3<sup>e</sup> · Arithmétique · quiz de cours</div>
+  <h1>Quiz : arithmétique</h1>
+  <p>10 questions tirées au hasard parmi 41 : division euclidienne, multiples et diviseurs, critères, nombres premiers, décomposition, fractions irréductibles, PGCD. Une explication est donnée après chaque réponse.</p>
+</header>
+<div class="tabs" role="tablist" id="tabs"></div>
+<section class="card">
+  <h2><span id="titre"></span><span class="niv" id="niv"></span><span class="score" id="score"></span></h2>
+  <p class="consigne" id="consigne"></p>
+  <div class="enonce" id="enonce"></div>
+  <div id="fig"></div>
+  <div id="zone"></div>
+  <div id="retour"></div>
+  <div id="correction"></div>
+  <div class="saisie"><button class="btn" id="voir" type="button">Voir la correction</button><button class="btn primary" id="suivante" type="button">Question suivante ▶</button></div>
+  <div class="rappel"><b>Rappel :</b> a = b × q + r avec 0 ≤ r &lt; b ; premier = exactement deux diviseurs (1 et lui-même) ; décomposition : on divise par 2, 3, 5, 7… ; fraction irréductible : on simplifie par le PGCD ; PGCD par décomposition, soustractions ou divisions successives (Euclide).</div>
+</section>
+</div>
+<script>
+
+"use strict";
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const $=id=>document.getElementById(id);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+const Q=(n,d=1)=>{if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;return {n:n/g,d:d/g};};
+const mul=(x,y)=>Q(x.n*y.n,x.d*y.d),div=(x,y)=>Q(x.n*y.d,x.d*y.n),add=(x,y)=>Q(x.n*y.d+y.n*x.d,x.d*y.d),sub=(x,y)=>Q(x.n*y.d-y.n*x.d,x.d*y.d);
+const eq=(x,y)=>x.n===y.n&&x.d===y.d,neg=x=>Q(-x.n,x.d),inv=x=>Q(x.d,x.n),num=x=>x.n/x.d,isInt=x=>x.d===1;
+const isDec=x=>{let d=x.d;while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1;};
+const MOINS="−";
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+// écriture décimale exacte (virgule) d'un rationnel décimal
+function dec(x){let p=0,m=1;while(m%x.d!==0){m*=10;p++;if(p>9)break;}
+  let s=String(Math.abs(x.n)*(m/x.d));if(p){while(s.length<=p)s="0"+s;s=s.slice(0,s.length-p)+","+s.slice(s.length-p);}return (x.n<0?MOINS:"")+s;}
+// affichage : décimal si possible, sinon fraction
+function fmt(x){if(isDec(x))return dec(x);return (x.n<0?MOINS:"")+fr(Math.abs(x.n),x.d);}
+const ps=x=>x.n<0?"("+fmt(x)+")":fmt(x);              // avec parenthèses si négatif
+const fx=a=>{ // « ax » écrit proprement (coefficient 1 et -1)
+  if(eq(a,Q(1)))return "x";if(eq(a,Q(-1)))return MOINS+"x";return fmt(a)+"x";};
+const FX=a=>`<b>f(x) = ${fx(a)}</b>`;
+// lecture d'une réponse : entier, décimal (virgule ou point) ou fraction a/b
+function parse(s){s=String(s).trim().replace(/(%|€|euros?|habitants?|adhérents?)+$/i,"").replace(/\s/g,"").replace(/[−–]/g,"-").replace(/,/g,".");if(!s)return null;
+  const D=t=>{const m=/^([+-]?)(\d+)(?:\.(\d+))?$/.exec(t);if(!m)return null;const f=m[3]||"";return Q(parseInt(m[2]+f,10)*(m[1]==="-"?-1:1),Math.pow(10,f.length));};
+  let m=/^(.+)\/(.+)$/.exec(s);
+  if(m){const a=D(m[1]),b=D(m[2]);if(!a||!b||b.n===0)return null;const r=div(a,b);r.frac=true;return r;}
+  const r=D(s);if(r)r.frac=false;return r;}
+// compare une saisie à une valeur exacte : renvoie {ok,msg}
+function verifNum(txt,att){const p=parse(txt);
+  if(!p)return {ok:false,msg:"Je ne comprends pas ta réponse : écris un nombre (3,5) ou une fraction (7/2)."};
+  if(eq(p,att))return {ok:true,msg:""};
+  if(!isDec(att)&&!p.frac&&Math.abs(num(p)-num(att))<0.011)return {ok:false,msg:"C'est une valeur approchée : ici, écris la valeur exacte sous forme de fraction a/b."};
+  return {ok:false,msg:""};}
+const stars=n=>"★".repeat(n);
+const DEMOS=null;
+
+
+const QS=[
+{
+"q": "Dans la division euclidienne de 689 par 37, que valent le quotient et le reste ?",
+"o": [
+"Quotient 18 ; reste 23",
+"Quotient 23 ; reste 18",
+"Quotient 18,6 ; reste 0",
+"Quotient 19 ; reste −14"
+],
+"e": "37 × 18 = 666 et 689 − 666 = 23, avec 23 < 37."
+},
+{
+"q": "Dans la division euclidienne de a par b, le reste r vérifie…",
+"o": [
+"0 ≤ r < b",
+"0 ≤ r ≤ b",
+"r > b",
+"r = 0 toujours"
+],
+"e": "Le reste est toujours strictement inférieur au diviseur."
+},
+{
+"q": "418 = 8 × 51 + 10. Que peut-on dire ?",
+"o": [
+"51 est le diviseur et 8 le quotient dans la division euclidienne de 418 par 51",
+"8 est le quotient de la division euclidienne de 418 par 51 mais le reste est 51",
+"8 est un diviseur de 418",
+"51 est un diviseur de 418"
+],
+"e": "Pour 418 par 51 : 10 < 51, donc quotient 8 et reste 10. Pour 418 par 8 le reste 10 serait plus grand que 8 : ce n'est pas une division euclidienne. Le reste n'étant pas nul, ni 8 ni 51 ne divise 418."
+},
+{
+"q": "196 ÷ 56 = 3,5 à la calculatrice. Quel est le reste de la division euclidienne de 196 par 56 ?",
+"o": [
+"28",
+"0",
+"5",
+"3,5"
+],
+"e": "Le quotient entier est 3 et 196 − 56 × 3 = 196 − 168 = 28. Comme le reste n'est pas nul, 196 n'est pas divisible par 56."
+},
+{
+"q": "Le quotient de la division euclidienne de 3 105 par 14 est 221. Quel est le reste ?",
+"o": [
+"11",
+"0",
+"14",
+"221"
+],
+"e": "3 105 − 14 × 221 = 3 105 − 3 094 = 11."
+},
+{
+"q": "Si le reste de la division euclidienne de a par b est 0, alors…",
+"o": [
+"a est un multiple de b",
+"b est un multiple de a",
+"a est premier",
+"b est premier"
+],
+"e": "Reste 0 : a = b × q, donc a est un multiple de b et b est un diviseur de a."
+},
+{
+"q": "435 est…",
+"o": [
+"divisible par 5",
+"un diviseur de 5",
+"divisible par 10",
+"divisible par 3 seulement"
+],
+"e": "435 se termine par 5 donc il est multiple de 5 (435 = 5 × 87). Il n'est pas divisible par 10 (il ne finit pas par 0). Et 4+3+5 = 12 : divisible par 3, mais pas seulement."
+},
+{
+"q": "17 est…",
+"o": [
+"un diviseur de 3 672",
+"un diviseur de 3 673",
+"un diviseur de 18",
+"le seul diviseur de 17"
+],
+"e": "3 672 = 17 × 216. Les diviseurs de 17 sont 1 et 17 ; 17 ne divise pas 18."
+},
+{
+"q": "n = 12k, où k est un entier. Que peut-on affirmer ?",
+"o": [
+"n est un multiple de 4",
+"n est un diviseur de 12",
+"n est premier",
+"n est impair"
+],
+"e": "n = 12k = 4 × (3k) : n est un multiple de 4 (et de 2, 3, 6, 12). Il est donc divisible par 2, 3, 4, 6 et 12."
+},
+{
+"q": "Laquelle de ces affirmations est vraie ?",
+"o": [
+"Tout entier non nul est un diviseur de lui-même",
+"Tout entier est un multiple de 0",
+"La liste des diviseurs d'un entier est infinie",
+"Un entier peut ne pas avoir de diviseur commun avec un autre"
+],
+"e": "n = n × 1 : tout entier non nul est un diviseur de lui-même. 1 est toujours un diviseur commun ; seuls les multiples sont en nombre infini."
+},
+{
+"q": "Combien 36 a-t-il de diviseurs ?",
+"o": [
+"9",
+"8",
+"12",
+"6"
+],
+"e": "1, 2, 3, 4, 6, 9, 12, 18, 36 : 9 diviseurs."
+},
+{
+"q": "Quel nombre n'est pas un diviseur de 72 ?",
+"o": [
+"16",
+"12",
+"18",
+"24"
+],
+"e": "72 = 12 × 6 = 18 × 4 = 24 × 3, mais 72 = 16 × 4 + 8 : 16 ne divise pas 72."
+},
+{
+"q": "Parmi ces nombres, lequel est divisible par 9 ?",
+"o": [
+"5 013",
+"4 238",
+"6 139",
+"1 075"
+],
+"e": "5+0+1+3 = 9 : multiple de 9 (5 013 = 9 × 557). Les autres sommes de chiffres (17, 19, 13) ne sont pas multiples de 9."
+},
+{
+"q": "Parmi ces nombres, lequel est divisible à la fois par 2, 3 et 5 ?",
+"o": [
+"2 460",
+"2 465",
+"7 128",
+"1 075"
+],
+"e": "2 460 est pair, se termine par 0 (donc divisible par 5), et 2+4+6+0 = 12 est divisible par 3."
+},
+{
+"q": "Pour quel chiffre u le nombre 65u est-il divisible par 9 ?",
+"o": [
+"7",
+"2",
+"3",
+"9"
+],
+"e": "6+5+u = 11+u doit être un multiple de 9 : 11+7 = 18, donc u = 7 (657 = 9 × 73)."
+},
+{
+"q": "Qu'est-ce qu'un nombre premier ?",
+"o": [
+"Un entier qui a exactement deux diviseurs : 1 et lui-même",
+"Un entier impair",
+"Un entier qui n'est divisible que par lui-même",
+"Un entier qui n'est pas divisible par 2"
+],
+"e": "Exemples : 2, 3, 5, 7, 11… Le nombre 2 est premier mais pair ; 1 n'a qu'un diviseur, donc il n'est pas premier."
+},
+{
+"q": "Quel nombre est premier ?",
+"o": [
+"97",
+"91",
+"87",
+"57"
+],
+"e": "91 = 7 × 13, 87 = 3 × 29, 57 = 3 × 19 ; 97 n'est divisible ni par 2, 3, 5 ni 7."
+},
+{
+"q": "1 est-il un nombre premier ?",
+"o": [
+"Non, il n'a qu'un seul diviseur",
+"Oui, il est divisible par 1 et par lui-même",
+"Oui, c'est le plus petit nombre premier",
+"Non, car il est impair"
+],
+"e": "Un nombre premier a exactement deux diviseurs. 1 n'en a qu'un : lui-même. Le plus petit nombre premier est 2."
+},
+{
+"q": "Quel est le seul nombre premier pair ?",
+"o": [
+"2",
+"4",
+"1",
+"0"
+],
+"e": "Tout autre nombre pair est divisible par 2, donc possède au moins trois diviseurs."
+},
+{
+"q": "Combien y a-t-il de nombres premiers inférieurs à 30 ?",
+"o": [
+"10",
+"9",
+"11",
+"8"
+],
+"e": "2, 3, 5, 7, 11, 13, 17, 19, 23, 29 : 10 nombres premiers (4 + 4 + 2)."
+},
+{
+"q": "Pour savoir si 331 est premier, jusqu'à quel nombre premier faut-il tester les divisions ?",
+"o": [
+"17",
+"13",
+"23",
+"331"
+],
+"e": "√331 ≈ 18,2 : on teste les nombres premiers dont le carré est inférieur à 331, soit jusqu'à 17 (19² = 361 > 331)."
+},
+{
+"q": "447 est-il premier ?",
+"o": [
+"Non, 447 = 3 × 149",
+"Oui, aucun petit nombre ne le divise",
+"Non, car il est impair",
+"Oui, car il se termine par 7"
+],
+"e": "4+4+7 = 15 est divisible par 3, donc 447 = 3 × 149."
+},
+{
+"q": "Quelle est la décomposition de 300 en produit de facteurs premiers ?",
+"o": [
+"2² × 3 × 5²",
+"2 × 3 × 5²",
+"3 × 10²",
+"2³ × 3 × 5"
+],
+"e": "300 = 2 × 2 × 3 × 5 × 5 = 2² × 3 × 5²."
+},
+{
+"q": "Laquelle de ces écritures est une décomposition en facteurs premiers de 60 ?",
+"o": [
+"2 × 2 × 3 × 5",
+"3 × 4 × 5",
+"6 × 10",
+"2 × 30"
+],
+"e": "Tous les facteurs doivent être premiers : 4, 6, 10 et 30 ne le sont pas."
+},
+{
+"q": "Que vaut 2³ × 3² × 5 ?",
+"o": [
+"360",
+"120",
+"90",
+"180"
+],
+"e": "8 × 9 × 5 = 360."
+},
+{
+"q": "1 280 = 2⁸ × 5. Combien 1 280 a-t-il de diviseurs ?",
+"o": [
+"18",
+"9",
+"10",
+"13"
+],
+"e": "On ajoute 1 à chaque exposant puis on multiplie : (8+1) × (1+1) = 18."
+},
+{
+"q": "Quel est le nombre de diviseurs de 2² × 3 × 7 (c'est-à-dire de 84) ?",
+"o": [
+"12",
+"7",
+"6",
+"16"
+],
+"e": "(2+1) × (1+1) × (1+1) = 12."
+},
+{
+"q": "Quelle est la fraction irréductible égale à 60/126 ?",
+"o": [
+"10/21",
+"30/63",
+"20/42",
+"5/9"
+],
+"e": "60 = 2² × 3 × 5 et 126 = 2 × 3² × 7 ; en simplifiant par 2 × 3 = 6 : 10/21."
+},
+{
+"q": "Laquelle de ces fractions est irréductible ?",
+"o": [
+"1 601/1 621",
+"2 590/3 885",
+"74/111",
+"2 429/1 735"
+],
+"e": "2 590 et 3 885 sont multiples de 5 ; 74 = 2×37 et 111 = 3×37 ; 2 429 = 7 × 347 et 1 735 = 5 × 347. En revanche 1 601 et 1 621 sont premiers entre eux."
+},
+{
+"q": "Quelle est la forme irréductible de 630/924 ?",
+"o": [
+"15/22",
+"45/66",
+"105/154",
+"5/8"
+],
+"e": "PGCD(630 ; 924) = 42 ; 630 ÷ 42 = 15 et 924 ÷ 42 = 22."
+},
+{
+"q": "Une fraction est irréductible lorsque…",
+"o": [
+"son numérateur et son dénominateur n'ont pour seul diviseur commun que 1",
+"son numérateur est premier",
+"son dénominateur est impair",
+"elle est plus petite que 1"
+],
+"e": "On dit que le numérateur et le dénominateur sont premiers entre eux."
+},
+{
+"q": "Quel est le PGCD de 252 et 196 ?",
+"o": [
+"28",
+"14",
+"7",
+"56"
+],
+"e": "252 = 196 × 1 + 56 ; 196 = 56 × 3 + 28 ; 56 = 28 × 2 + 0 : le dernier reste non nul est 28."
+},
+{
+"q": "15 est…",
+"o": [
+"le PGCD de 30 et 45",
+"le plus grand multiple commun à 3 et 5",
+"un diviseur de 20",
+"un nombre premier"
+],
+"e": "30 = 2×3×5 et 45 = 3²×5 : le PGCD est 3 × 5 = 15."
+},
+{
+"q": "Quel est le PGCD de 24 et 36 ?",
+"o": [
+"12",
+"6",
+"4",
+"72"
+],
+"e": "Diviseurs communs : 1, 2, 3, 4, 6, 12 ; le plus grand est 12. (72 est le PPCM.)"
+},
+{
+"q": "Si n est un entier non nul, que vaut PGCD(n ; n + 1) ?",
+"o": [
+"1",
+"n",
+"n + 1",
+"2"
+],
+"e": "Un diviseur commun de n et n + 1 divise leur différence 1 : deux entiers consécutifs sont premiers entre eux."
+},
+{
+"q": "18 et 35 sont…",
+"o": [
+"premiers entre eux",
+"tous les deux premiers",
+"sans diviseur commun",
+"tous les deux pairs"
+],
+"e": "18 = 2 × 3² et 35 = 5 × 7 : leur seul diviseur commun est 1, donc PGCD(18 ; 35) = 1. Ils ne sont pas premiers (18 = 2 × 9 et 35 = 5 × 7)."
+},
+{
+"q": "Quels nombres sont premiers entre eux ?",
+"o": [
+"224 et 447",
+"357 et 468",
+"435 et 812",
+"13 450 et 9 985"
+],
+"e": "224 = 2⁵ × 7 et 447 = 3 × 149 n'ont aucun facteur commun. 357 et 468 ont 3 en commun, 435 et 812 ont 29, 13 450 et 9 985 ont 5."
+},
+{
+"q": "Julie a 156 roses et 182 brins de muguet. Elle fait le maximum de bouquets identiques. Combien de roses par bouquet ?",
+"o": [
+"6",
+"3",
+"7",
+"26"
+],
+"e": "PGCD(156 ; 182) = 26 bouquets ; 156 ÷ 26 = 6 roses et 182 ÷ 26 = 7 muguets par bouquet."
+},
+{
+"q": "Deux bus partent ensemble : l'un passe toutes les 12 min, l'autre toutes les 18 min. Au bout de combien de temps repartent-ils ensemble pour la première fois ?",
+"o": [
+"36 min",
+"6 min",
+"216 min",
+"30 min"
+],
+"e": "On cherche le PPCM de 12 et 18 : 36 (multiples de 12 : 12, 24, 36 ; de 18 : 18, 36). Le PGCD 6 n'a pas de sens ici."
+},
+{
+"q": "Dans la méthode des soustractions successives pour PGCD(96 ; 60), quel est le dernier résultat non nul ?",
+"o": [
+"12",
+"6",
+"24",
+"36"
+],
+"e": "96 − 60 = 36 ; 60 − 36 = 24 ; 36 − 24 = 12 ; 24 − 12 = 12 ; 12 − 12 = 0. Le dernier résultat non nul est 12."
+},
+{
+"q": "Un nombre est parfait s'il est égal à la somme de ses diviseurs autres que lui-même. Lequel est parfait ?",
+"o": [
+"28",
+"12",
+"24",
+"4"
+],
+"e": "28 : 1 + 2 + 4 + 7 + 14 = 28. Pour 12 la somme vaut 16, pour 24 elle vaut 36, pour 4 elle vaut 3."
+}
+];
+let serie=[],i=0,bonnes=0,repondu=false;const N=10;
+function aff(){
+  if(i>=N)return fin();
+  const k=serie[i];repondu=false;
+  $("titre").textContent=`Question ${i+1} / ${N}`;$("score").textContent=`${bonnes} bonne${bonnes>1?"s":""} réponse${bonnes>1?"s":""}`;
+  $("consigne").textContent="Choisis la bonne réponse.";$("enonce").innerHTML=k.q;$("fig").innerHTML="";$("retour").innerHTML="";$("correction").innerHTML="";
+  const ord=shuffle(k.o.map((t,j)=>({t,ok:j===0})));
+  $("zone").innerHTML=`<div class="choix col">${ord.map((x,j)=>`<button class="ch" data-j="${j}">${x.t}</button>`).join("")}</div>`;
+  $("suivante").disabled=true;$("suivante").textContent=i===N-1?"Voir le résultat ▶":"Question suivante ▶";
+  document.querySelectorAll("#zone .ch").forEach(b=>b.onclick=()=>{
+    if(repondu)return;repondu=true;const x=ord[+b.dataset.j];
+    document.querySelectorAll("#zone .ch").forEach((c,jj)=>{c.disabled=true;if(ord[jj].ok)c.classList.add("bon");});
+    if(x.ok){bonnes++;msg("ok","Bonne réponse !");}else{b.classList.add("faux");msg("ko","Ce n'est pas la bonne réponse.");}
+    $("correction").innerHTML=`<div class="corr"><h3>Explication</h3>${k.e}</div>`;
+    $("score").textContent=`${bonnes} bonne${bonnes>1?"s":""} réponse${bonnes>1?"s":""}`;$("suivante").disabled=false;$("suivante").focus();});
+}
+function msg(cl,t){$("retour").innerHTML=`<div class="msg ${cl}">${t}</div>`;}
+function fin(){
+  const m=bonnes>=9?"Excellent : tu maîtrises le cours !":bonnes>=7?"Très bien, encore un petit effort sur les erreurs.":bonnes>=5?"C'est correct, mais relis le cours sur les points manqués.":"Reprends le cours d'arithmétique, puis refais le quiz.";
+  $("titre").textContent="Résultat";$("score").textContent="";$("consigne").textContent="";
+  $("enonce").innerHTML=`Tu as ${bonnes} bonne${bonnes>1?"s":""} réponse${bonnes>1?"s":""} sur ${N}.`;$("fig").innerHTML="";$("zone").innerHTML="";
+  $("retour").innerHTML=`<div class="msg ${bonnes>=7?"ok":"warn"}">${m}</div>`;$("correction").innerHTML="";
+  $("suivante").disabled=false;$("suivante").textContent="Recommencer ↻";repondu=true;
+}
+function debut(){serie=shuffle(QS).slice(0,N);i=0;bonnes=0;aff();}
+$("tabs").classList.add("hide");$("voir").classList.add("hide");
+$("suivante").onclick=()=>{if(i>=N){debut();return;}i++;aff();};
+debut();
+
+(function(){const b=$("fsbtn");if(!b)return;const el=document.documentElement;
+ if(!el.requestFullscreen){b.style.display="none";return;}
+ const t=()=>document.fullscreenElement?document.exitFullscreen():el.requestFullscreen();
+ b.onclick=t;document.addEventListener("keydown",e=>{if((e.key==="f"||e.key==="F")&&!/INPUT|TEXTAREA/.test((e.target.tagName||"")))t();});})();
+</script>
+</body>
+</html>

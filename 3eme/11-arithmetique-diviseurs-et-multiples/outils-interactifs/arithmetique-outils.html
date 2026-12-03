@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arithmétique : outils interactifs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#c026d3;--acc2:#86198f;--soft:#fbe6fd;--bg:#fdf7fe;--card:#fff;--ink:#2a1530;--muted:#6b5873;--line:#ecd5f0;
+  --ok:#15803d;--oksoft:#dcfce7;--ko:#b91c1c;--kosoft:#fee2e2;--warn:#b45309;--warnsoft:#fef3c7;--connu:#2563eb;--cherche:#dc2626;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--ko:#f87171;--kosoft:#450a0a;--warn:#fbbf24;--warnsoft:#422006;--connu:#60a5fa;--cherche:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--ko:#f87171;--kosoft:#450a0a;--warn:#fbbf24;--warnsoft:#422006;--connu:#60a5fa;--cherche:#f87171;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header.hero{background:linear-gradient(135deg,#c026d3,#701a75);color:#fff;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
+header.hero::after{content:"2² × 3 × 5";position:absolute;right:14px;bottom:-12px;font:700 46px/1 "Space Grotesk",sans-serif;opacity:.14;white-space:nowrap}
+.eyebrow{font:600 .8rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.5rem,4.5vw,2.2rem)/1.1 "Space Grotesk",sans-serif;margin:4px 0 6px}
+header.hero p{margin:0;max-width:64ch;opacity:.95;position:relative;z-index:1}
+.fsbtn{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:6px 12px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card h2{font:700 1.05rem "Space Grotesk",sans-serif;color:var(--acc2);margin:0 0 8px}
+.consigne{color:var(--muted);font-size:.93rem;margin:0 0 8px}
+.saisie{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.saisie label{font-weight:600}
+.saisie input{font:600 1.05rem Inter,sans-serif;width:8em;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.btn{border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:7px 14px;font:600 .95rem Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--soft)}.btn.primary{background:var(--acc);color:#fff}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+.msg.ok{background:var(--oksoft);color:var(--ok)}.msg.ko{background:var(--kosoft);color:var(--ko)}.msg.warn{background:var(--warnsoft);color:var(--warn)}
+.res{margin-top:8px}
+.etape{border-left:4px solid var(--acc);padding:4px 12px;margin:8px 0;background:var(--soft);border-radius:0 10px 10px 0}
+.etape b.t{font:700 .8rem "Space Grotesk",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--acc2);display:block}
+table.col{border-collapse:collapse;font-variant-numeric:tabular-nums;font-weight:600;margin:4px 14px 4px 0;display:inline-table;vertical-align:top}
+table.col td{padding:1px 10px}table.col td:first-child{text-align:right;border-right:2px solid var(--ink)}
+table.col td.p{color:var(--acc2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1.5px solid var(--line);border-radius:999px;padding:1px 10px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--card)}
+.chip.y{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}.chip.n{background:var(--kosoft);border-color:var(--ko);color:var(--ko)}
+.chip.c{background:var(--warnsoft);border-color:var(--warn);color:var(--warn)}
+.k{color:var(--connu);font-weight:700}.q{color:var(--cherche);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.95em;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.crible{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:520px}
+.crible div{border:1.5px solid var(--line);border-radius:8px;text-align:center;padding:5px 0;font-weight:600;font-variant-numeric:tabular-nums;background:var(--card)}
+.crible .rayé{background:var(--kosoft);color:var(--ko);text-decoration:line-through;border-color:var(--ko);opacity:.7}
+.crible .prem{background:var(--oksoft);color:var(--ok);border-color:var(--ok)}
+.crible .cur{background:var(--warnsoft);color:var(--warn);border-color:var(--warn)}
+.crible .un{opacity:.5}
+.hide{display:none!important}
+html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1300px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <button class="fsbtn" id="fsbtn" type="button" title="Plein écran (touche F)">⛶ Plein écran</button>
+  <div class="eyebrow">3<sup>e</sup> · Arithmétique · outils interactifs</div>
+  <h1>Arithmétique : outils pas à pas</h1>
+  <p>Tester si un nombre est premier, le décomposer, trouver ses diviseurs, calculer un PGCD, simplifier une fraction. Chaque outil montre les étapes comme dans le cours : à toi de les refaire sur ton cahier !</p>
+</header>
+<div class="tabs" role="tablist" id="tabs"></div>
+<section class="card" id="panneau"></section>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const MAX=1000000;
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const sup=e=>e===1?"":`<sup>${e}</sup>`;
+// ---------- cœur arithmétique ----------
+function gcd(a,b){while(b){[a,b]=[b,a%b];}return a;}
+function premiersJusqua(m){const c=new Uint8Array(m+1),r=[];for(let i=2;i<=m;i++){if(!c[i]){r.push(i);for(let j=i*i;j<=m;j+=i)c[j]=1;}}return r;}
+function estPremier(n){if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;}
+// décomposition : lignes du tableau (n | p), facteurs avec multiplicité
+function decompose(n){const lignes=[],fac=[];let m=n,p=2;
+  while(m>1){if(p*p>m){lignes.push([m,m]);fac.push(m);m=1;break;}
+    if(m%p===0){lignes.push([m,p]);fac.push(p);m/=p;}else p+=(p===2?1:2);}
+  lignes.push([1,""]);return {lignes,fac};}
+function expos(fac){const m=new Map();fac.forEach(p=>m.set(p,(m.get(p)||0)+1));return [...m.entries()];}
+function ecrit(fac,puiss){if(!fac.length)return "1";
+  if(puiss)return expos(fac).map(([p,e])=>p+sup(e)).join(" × ");return fac.join(" × ");}
+function diviseurs(n){const pet=[],gr=[];for(let d=1;d*d<=n;d++)if(n%d===0){pet.push(d);if(d*d!==n)gr.push(n/d);}return {pet,gr:gr.reverse(),tous:pet.concat(gr.slice())};}
+function nbDiv(fac){return expos(fac).reduce((s,[p,e])=>s*(e+1),1);}
+function pgcdDecomp(fa,fb){const A=new Map(expos(fa)),B=new Map(expos(fb));let g=1;const comm=[];
+  A.forEach((e,p)=>{if(B.has(p)){const m=Math.min(e,B.get(p));for(let i=0;i<m;i++){g*=p;comm.push(p);}}});return {g,comm};}
+// ---------- aides d'affichage ----------
+function tableau(l){return `<table class="col">${l.map(([a,b],i)=>`<tr><td>${fmt(a)}</td><td class="p">${b===""?"":fmt(b)}</td></tr>`).join("")}</table>`;}
+function etape(t,h){return `<div class="etape"><b class="t">${t}</b>${h}</div>`;}
+function lit(id){const v=$(id).value.trim().replace(/\s| /g,"");
+  if(!/^\d+$/.test(v))return {err:"Écris un nombre entier positif (sans virgule)."};
+  const n=Number(v);if(n>MAX)return {err:`Ici, les nombres sont limités à ${fmt(MAX)}.`};return {n};}
+const err=m=>`<div class="msg warn">${m}</div>`;
+const saisie=(champs,btn)=>`<div class="saisie">${champs.map(c=>`<label for="${c[0]}">${c[1]}</label><input id="${c[0]}" inputmode="numeric" value="${c[2]}" autocomplete="off">`).join("")}<button class="btn primary" id="go" type="button">${btn}</button></div>`;
+function lier(f){$("go").onclick=f;document.querySelectorAll(".saisie input").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();f();}});f();}
+// ---------- 1. Premier ? ----------
+function vuePremier(){
+  $("panneau").innerHTML=`<h2>Ce nombre est-il premier ?</h2><p class="consigne">Méthode du cours : on teste les nombres premiers 2, 3, 5, 7… tant que leur carré reste inférieur ou égal au nombre.</p>${saisie([["n","Nombre :",447]],"Tester")}<div class="res" id="res"></div>`;
+  lier(()=>{const r=lit("n");if(r.err)return $("res").innerHTML=err(r.err);const n=r.n;let h="";
+    if(n<2){$("res").innerHTML=`<div class="msg ko">${n} n'est pas un nombre premier : ${n===1?"il n'a qu'un seul diviseur (1).":"0 est divisible par tous les entiers."}</div>`;return;}
+    const ps=premiersJusqua(Math.floor(Math.sqrt(n))+1).filter(p=>p*p<=n);
+    h+=etape("Étape 1 · jusqu'où tester ?",`√${fmt(n)} ≈ ${Math.sqrt(n).toFixed(1).replace(".",",")} : on teste les nombres premiers <b>p</b> tels que <b>p² ≤ ${fmt(n)}</b>${ps.length?` (de 2 à ${ps[ps.length-1]})`:`. Aucun : 2² = 4 est déjà plus grand que ${n}.`}`);
+    let trouve=null,ch="";
+    for(const p of ps){const q=Math.floor(n/p),rr=n%p;if(rr===0){ch+=`<span class="chip y">${p} divise : ${fmt(n)} = ${p} × ${fmt(q)}</span>`;trouve=[p,q];break;}
+      ch+=`<span class="chip n">${p} : ${fmt(n)} = ${p} × ${fmt(q)} + ${rr}</span>`;}
+    if(ps.length)h+=etape("Étape 2 · on teste (reste 0 = le nombre premier divise)",`<div class="chips">${ch}</div>`);
+    $("res").innerHTML=h+(trouve?`<div class="msg ko">${fmt(n)} = ${trouve[0]} × ${fmt(trouve[1])} : il a un diviseur autre que 1 et lui-même, donc <b>${fmt(n)} n'est pas premier</b>.</div>`
+      :`<div class="msg ok">Aucun nombre premier ne divise ${fmt(n)} : <b>${fmt(n)} est un nombre premier</b>.</div>`);});}
+// ---------- 2. Décomposition ----------
+function vueDecomp(){
+  $("panneau").innerHTML=`<h2>Décomposer en produit de facteurs premiers</h2><p class="consigne">On divise par le plus petit nombre premier possible, jusqu'à obtenir 1.</p>${saisie([["n","Nombre :",300]],"Décomposer")}<div class="res" id="res"></div>`;
+  lier(()=>{const r=lit("n");if(r.err)return $("res").innerHTML=err(r.err);const n=r.n;
+    if(n<2)return $("res").innerHTML=err("Choisis un entier supérieur ou égal à 2.");
+    const {lignes,fac}=decompose(n);let h=etape("Divisions successives",tableau(lignes)+`<div style="display:inline-block;vertical-align:top;margin-top:4px">Dans la colonne de droite : les facteurs premiers.</div>`);
+    if(fac.length===1)h+=`<div class="msg ok">${fmt(n)} est un nombre premier : sa décomposition est lui-même.</div>`;
+    else{h+=etape("Décomposition",`${fmt(n)} = ${ecrit(fac,false)}${expos(fac).some(x=>x[1]>1)?`<br>${fmt(n)} = <b>${ecrit(fac,true)}</b>`:""}`);
+      h+=etape("Nombre de diviseurs",`On ajoute 1 à chaque exposant puis on multiplie : ${expos(fac).map(x=>`(${x[1]}+1)`).join(" × ")} = <b>${nbDiv(fac)}</b> diviseurs.`);}
+    $("res").innerHTML=h;});}
+// ---------- 3. Diviseurs, multiples, critères ----------
+function vueDiv(){
+  $("panneau").innerHTML=`<h2>Diviseurs, multiples et critères de divisibilité</h2><p class="consigne">Les diviseurs se trouvent par paires : 36 = 1×36 = 2×18 = 3×12…</p>${saisie([["n","Nombre :",36]],"Chercher")}<div class="res" id="res"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><h2>Division euclidienne</h2>${`<div class="saisie"><label for="a">a =</label><input id="a" inputmode="numeric" value="689"><label for="b">b =</label><input id="b" inputmode="numeric" value="37"><button class="btn primary" id="go2" type="button">Diviser</button></div>`}<div class="res" id="res2"></div>`;
+  const f1=()=>{const r=lit("n");if(r.err)return $("res").innerHTML=err(r.err);const n=r.n;
+    if(n<1)return $("res").innerHTML=err("Choisis un entier supérieur ou égal à 1.");
+    const D=diviseurs(n);let paires=D.pet.map(d=>`${d} × ${fmt(n/d)}`).join(" ; ");
+    let h=etape("Les produits égaux à "+fmt(n),`<div class="chips">${D.pet.map(d=>`<span class="chip">${d} × ${fmt(n/d)}</span>`).join("")}</div>`);
+    h+=etape(`Les diviseurs de ${fmt(n)} (${D.tous.length})`,`<div class="chips">${D.tous.map(d=>`<span class="chip y">${fmt(d)}</span>`).join("")}</div>${D.tous.length===2?"<b>Il n'y en a que deux : "+fmt(n)+" est premier.</b>":""}`);
+    h+=etape("Les premiers multiples non nuls",`<div class="chips">${Array.from({length:10},(_,i)=>`<span class="chip c">${fmt(n*(i+1))}</span>`).join("")}…</div>`);
+    const s=String(n).split("").map(Number),som=s.reduce((x,y)=>x+y,0),u=s[s.length-1];
+    const ligne=(k,txt,ok)=>`<tr><td>par ${k}</td><td>${txt}</td><td><span class="chip ${ok?"y":"n"}">${ok?"oui":"non"}</span></td></tr>`;
+    h+=etape("Critères de divisibilité",`<table style="border-collapse:collapse"><tbody>${ligne(2,`chiffre des unités : ${u}`,[0,2,4,6,8].includes(u))}${ligne(5,`chiffre des unités : ${u}`,u===0||u===5)}${ligne(10,`chiffre des unités : ${u}`,u===0)}${ligne(3,`somme des chiffres : ${s.join("+")} = ${som}`,som%3===0)}${ligne(9,`somme des chiffres : ${s.join("+")} = ${som}`,som%9===0)}</tbody></table>`);
+    $("res").innerHTML=h;};
+  const f2=()=>{const a=lit("a"),b=lit("b");if(a.err||b.err)return $("res2").innerHTML=err((a.err||b.err));if(b.n<1)return $("res2").innerHTML=err("Le diviseur b doit être au moins 1.");
+    const q=Math.floor(a.n/b.n),r=a.n%b.n;
+    $("res2").innerHTML=`<div class="etape"><b class="t">Division euclidienne de ${fmt(a.n)} par ${fmt(b.n)}</b>${fmt(a.n)} = ${fmt(b.n)} × <span class="k">${fmt(q)}</span> + <span class="q">${fmt(r)}</span> avec ${fmt(r)} &lt; ${fmt(b.n)}<br>quotient <span class="k">${fmt(q)}</span>, reste <span class="q">${fmt(r)}</span></div>`+
+      (r===0?`<div class="msg ok">Le reste est 0 : ${fmt(b.n)} est un diviseur de ${fmt(a.n)}, et ${fmt(a.n)} est un multiple de ${fmt(b.n)} (divisible par ${fmt(b.n)}).</div>`:`<div class="msg ko">Le reste n'est pas nul : ${fmt(b.n)} n'est pas un diviseur de ${fmt(a.n)}.</div>`);};
+  lier(f1);$("go2").onclick=f2;["a","b"].forEach(i=>$(i).onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();f2();}});f2();}
+// ---------- 4. PGCD et PPCM ----------
+function vuePGCD(){
+  $("panneau").innerHTML=`<h2>PGCD et PPCM de deux nombres</h2><p class="consigne">Trois méthodes pour le PGCD, qui donnent toujours le même résultat.</p>${saisie([["a","a =",252],["b","b =",196]],"Calculer")}<div class="res" id="res"></div>`;
+  lier(()=>{const A=lit("a"),B=lit("b");if(A.err||B.err)return $("res").innerHTML=err(A.err||B.err);
+    const a=A.n,b=B.n;if(a<1||b<1)return $("res").innerHTML=err("Choisis deux entiers supérieurs ou égaux à 1.");
+    const g=gcd(a,b);let h="";
+    // diviseurs communs si petits
+    if(Math.max(a,b)<=3000){const da=diviseurs(a).tous,db=new Set(diviseurs(b).tous),c=da.filter(d=>db.has(d));
+      h+=etape("Diviseurs communs",`<div class="chips">${c.map(d=>`<span class="chip ${d===g?"y":""}">${d}</span>`).join("")}</div>Le plus grand : <b>${g}</b>.`);}
+    const fa=a>1?decompose(a).fac:[],fb=b>1?decompose(b).fac:[],pd=pgcdDecomp(fa,fb);
+    h+=etape("Méthode 1 · décomposition en facteurs premiers",`${fmt(a)} = ${ecrit(fa,true)}<br>${fmt(b)} = ${ecrit(fb,true)}<br>Facteurs communs avec le plus petit exposant : ${pd.comm.length?ecrit(pd.comm,true):"aucun"} → PGCD = <b>${fmt(pd.g)}</b>`);
+    let x=a,y=b,L=[],n=0;while(x!==y){const d=Math.abs(x-y);if(L.length<28)L.push(`${fmt(Math.max(x,y))} − ${fmt(Math.min(x,y))} = ${fmt(d)}`);if(x>y)x-=y;else y-=x;n++;}
+    h+=etape("Méthode 2 · soustractions successives",`<div class="chips">${L.map(t=>`<span class="chip">${t}</span>`).join("")}${n>L.length?`<span class="chip c">… (${fmt(n)} soustractions au total)</span>`:""}<span class="chip">${fmt(x)} − ${fmt(x)} = 0</span></div>Le dernier résultat non nul est <b>${fmt(x)}</b>.`);
+    let u=Math.max(a,b),v=Math.min(a,b),E=[];while(v){const q=Math.floor(u/v),r=u%v;E.push(`${fmt(u)} = ${fmt(v)} × ${fmt(q)} + ${r}`);u=v;v=r;}
+    h+=etape("Méthode 3 · divisions euclidiennes successives",`<div class="chips">${E.map(t=>`<span class="chip">${t}</span>`).join("")}</div>Le dernier reste non nul est <b>${fmt(u)}</b>.`);
+    const ppcm=a/g*b;
+    h+=`<div class="msg ok">PGCD(${fmt(a)} ; ${fmt(b)}) = <b>${fmt(g)}</b>${g===1?" : les deux nombres sont <b>premiers entre eux</b>.":""}</div>`;
+    h+=etape("Pour aller plus loin · PPCM",`PPCM = ${fmt(a)} × ${fmt(b)} ÷ PGCD = <b>${fmt(ppcm)}</b> (le plus petit multiple commun non nul).`);
+    $("res").innerHTML=h;});}
+// ---------- 5. Fraction irréductible ----------
+function vueFraction(){
+  $("panneau").innerHTML=`<h2>Rendre une fraction irréductible</h2><p class="consigne">On décompose le numérateur et le dénominateur, puis on simplifie les facteurs communs.</p><div class="saisie"><label for="a">Numérateur</label><input id="a" inputmode="numeric" value="630"><label for="b">Dénominateur</label><input id="b" inputmode="numeric" value="924"><button class="btn primary" id="go" type="button">Simplifier</button></div><div class="res" id="res"></div>`;
+  lier(()=>{const A=lit("a"),B=lit("b");if(A.err||B.err)return $("res").innerHTML=err(A.err||B.err);
+    const a=A.n,b=B.n;if(a<1||b<1)return $("res").innerHTML=err("Choisis deux entiers supérieurs ou égaux à 1.");
+    const fa=a>1?decompose(a).fac:[],fb=b>1?decompose(b).fac:[];
+    let h=etape("Décompositions",`${fmt(a)} = ${ecrit(fa,false)}<br>${fmt(b)} = ${ecrit(fb,false)}`);
+    // simplification des facteurs communs
+    const rest=[...fb];const A2=[],barres=[];fa.forEach(p=>{const i=rest.indexOf(p);if(i>=0){rest.splice(i,1);barres.push(p);}else A2.push(p);});
+    const g=gcd(a,b),na=a/g,nb=b/g;
+    const bar=barres.length?`On simplifie les facteurs communs : <b>${barres.join(" × ")}</b> (c'est le PGCD : ${fmt(g)}).`:"Aucun facteur commun.";
+    h+=etape("Simplification",`${fr(ecrit(fa,false),ecrit(fb,false))} = ${fr(ecrit(A2,false),ecrit(rest,false))} = ${fr(fmt(na),fmt(nb))}<br>${bar}`);
+    h+=g===1?`<div class="msg ok">${fr(fmt(a),fmt(b))} est déjà irréductible : ${fmt(a)} et ${fmt(b)} sont premiers entre eux.</div>`
+      :`<div class="msg ok">${fr(fmt(a),fmt(b))} = <b>${fr(fmt(na),fmt(nb))}</b> et ${fmt(na)} et ${fmt(nb)} sont premiers entre eux : cette fraction est irréductible.</div><div class="etape"><b class="t">Autre méthode</b>On divise le numérateur et le dénominateur par le PGCD : ${fmt(a)} ÷ ${fmt(g)} = ${fmt(na)} et ${fmt(b)} ÷ ${fmt(g)} = ${fmt(nb)}.</div>`;
+    $("res").innerHTML=h;});}
+// ---------- 6. Crible d'Ératosthène ----------
+function vueCrible(){
+  $("panneau").innerHTML=`<h2>Le crible d'Ératosthène (de 1 à 100)</h2><p class="consigne">1 n'est pas premier. On garde 2 puis on raye tous ses multiples ; on garde le premier nombre non rayé (3) et on raye ses multiples… jusqu'à 7 (car 11² = 121 &gt; 100).</p><div class="saisie"><button class="btn primary" id="suiv" type="button">Étape suivante ▶</button><button class="btn" id="tout" type="button">Tout faire</button><button class="btn" id="raz" type="button">Recommencer</button></div><div class="chips" id="info"></div><div class="crible" id="grille"></div><div class="res" id="res"></div>`;
+  let etat,p;const init=()=>{etat=Array(101).fill(0);etat[1]=3;p=0;aff();};  // 0 normal,1 rayé,2 premier gardé,3 un
+  const aff=(cur)=>{$("grille").innerHTML=etat.slice(1).map((s,i)=>{const n=i+1;return `<div class="${s===1?"rayé":s===2?"prem":s===3?"un":""}${n===cur?" cur":""}">${n}</div>`;}).join("");
+    const premiers=etat.map((s,n)=>s===2?n:0).filter(Boolean);$("info").innerHTML=premiers.map(x=>`<span class="chip y">${x}</span>`).join("");};
+  const suivant=()=>{let n=p+1;while(n<=100&&etat[n])n++;
+    if(n>100){fin();return false;}
+    if(n*n>100){for(let k=n;k<=100;k++)if(!etat[k])etat[k]=2;fin();aff();return false;}
+    etat[n]=2;p=n;for(let k=n*n;k<=100;k+=n)if(!etat[k])etat[k]=1;aff(n);
+    $("res").innerHTML=`<div class="etape"><b class="t">Étape</b>${n} est gardé (premier). On raye ses multiples à partir de ${n}×${n} = ${n*n}.</div>`;return true;};
+  const fin=()=>{const c=etat.filter(s=>s===2).length;$("res").innerHTML=`<div class="msg ok">Il reste ${c} nombres non rayés : ce sont les ${c} nombres premiers inférieurs ou égaux à 100.</div>`;};
+  $("suiv").onclick=suivant;$("tout").onclick=()=>{while(suivant());};$("raz").onclick=()=>{$("res").innerHTML="";init();};init();}
+// ---------- onglets ----------
+const VUES=[["Premier ?",vuePremier],["Décomposition",vueDecomp],["Diviseurs et multiples",vueDiv],["PGCD et PPCM",vuePGCD],["Fraction irréductible",vueFraction],["Crible d'Ératosthène",vueCrible]];
+VUES.forEach(([t,f],i)=>{const b=document.createElement("button");b.className="tab";b.type="button";b.role="tab";b.textContent=t;b.onclick=()=>{[...$("tabs").children].forEach((x,j)=>x.setAttribute("aria-selected",j===i));f();};$("tabs").appendChild(b);});
+$("tabs").children[0].click();
+window.ARITH={gcd,estPremier,decompose,diviseurs,premiersJusqua,nbDiv,expos};
+(function(){const b=$("fsbtn");if(!b)return;const el=document.documentElement;if(!el.requestFullscreen){b.style.display="none";return;}
+ const t=()=>document.fullscreenElement?document.exitFullscreen():el.requestFullscreen();b.onclick=t;
+ document.addEventListener("keydown",e=>{if((e.key==="f"||e.key==="F")&&!/INPUT|TEXTAREA/.test((e.target.tagName||"")))t();});})();
+</script>
+</body>
+</html>
