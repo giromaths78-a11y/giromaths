@@ -11,7 +11,7 @@ Page du site : [3eme.html](../3eme.html)
 | 05 | [Théorème de Thalès 2/2 · Réciproque et contraposée](05-theoreme-de-thales-2-2-reciproque-et-contraposee/README.md) | Espace et géométrie | 18 ressources |
 | 06 | [Statistiques · Moyenne, étendue, médiane](06-statistiques-moyenne-etendue-mediane/README.md) | Données et probabilités | 7 ressources |
 | 07 | [Trigonométrie 1/2 · CAH SOH TOA](07-trigonometrie-1-2-cah-soh-toa/README.md) | Espace et géométrie | 10 ressources |
-| 08 | [Fonctions 2/3 · Fonctions linéaires](08-fonctions-2-3-fonctions-lineaires/README.md) | Fonctions | en préparation |
+| 08 | [Fonctions 2/3 · Fonctions linéaires](08-fonctions-2-3-fonctions-lineaires/README.md) | Fonctions | 6 ressources |
 | 09 | [Agrandissement et réduction · Solides et volumes](09-agrandissement-et-reduction-solides-et-volumes/README.md) | Grandeurs et mesures | 11 ressources |
 | 10 | [Calcul littéral 2/3 · Factorisation et équation produit nul](10-calcul-litteral-2-3-factorisation-et-equation-produit-nul/README.md) | Nombres et calculs | en préparation |
 | 11 | [Arithmétique · Diviseurs et multiples](11-arithmetique-diviseurs-et-multiples/README.md) | Nombres et calculs | 9 ressources |
