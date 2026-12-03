@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fonctions linéaires : exercices interactifs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#c026d3;--acc2:#86198f;--soft:#fbe6fd;--bg:#fdf7fe;--card:#fff;--ink:#2a1530;--muted:#6b5873;--line:#ecd5f0;
+  --ok:#15803d;--oksoft:#dcfce7;--ko:#b91c1c;--kosoft:#fee2e2;--warn:#b45309;--warnsoft:#fef3c7;--connu:#2563eb;--cherche:#dc2626;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--ko:#f87171;--kosoft:#450a0a;--warn:#fbbf24;--warnsoft:#422006;--connu:#60a5fa;--cherche:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--ko:#f87171;--kosoft:#450a0a;--warn:#fbbf24;--warnsoft:#422006;--connu:#60a5fa;--cherche:#f87171;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header.hero{background:linear-gradient(135deg,#c026d3,#701a75);color:#fff;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
+header.hero::after{content:"f(x) = ax";position:absolute;right:14px;bottom:-10px;font:700 46px/1 "Space Grotesk",sans-serif;opacity:.14;white-space:nowrap}
+.eyebrow{font:600 .8rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.5rem,4.5vw,2.2rem)/1.1 "Space Grotesk",sans-serif;margin:4px 0 6px}
+header.hero p{margin:0;max-width:64ch;opacity:.95;position:relative;z-index:1}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab .st{color:#f59e0b;font-size:.8em;margin-left:3px}.tab[aria-selected="true"] .st{color:#fde68a}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card h2{font:700 1.05rem "Space Grotesk",sans-serif;color:var(--acc2);margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.score{margin-left:auto;font:700 .95rem "Space Grotesk",sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.niv{color:#f59e0b;font-size:.9rem}
+.consigne{color:var(--muted);font-size:.93rem;margin:0 0 8px}
+.enonce{font-weight:600;font-size:1.08rem;margin:6px 0}
+.ch{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 14px;font:600 1.02rem Inter,sans-serif;cursor:pointer;min-width:64px;text-align:left}
+.ch:hover{border-color:var(--acc)}.ch.bon{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}.ch.faux{background:var(--kosoft);border-color:var(--ko);color:var(--ko)}.ch:disabled{cursor:default}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.choix.col{flex-direction:column;align-items:stretch}
+.saisie{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.saisie label{font-weight:600}
+.saisie input{font:600 1.05rem Inter,sans-serif;width:8.5em;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.btn{border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:7px 14px;font:600 .95rem Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--soft)}.btn.primary{background:var(--acc);color:#fff}
+.btn:focus-visible,.tab:focus-visible,.ch:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+.msg.ok{background:var(--oksoft);color:var(--ok)}.msg.ko{background:var(--kosoft);color:var(--ko)}.msg.warn{background:var(--warnsoft);color:var(--warn)}
+.corr{border:2px solid var(--ok);border-radius:12px;padding:10px 14px;margin-top:8px;background:var(--card)}
+.corr h3{font:700 .85rem "Space Grotesk",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--ok);margin:0 0 4px}
+.corr ol{margin:0;padding-left:1.3em}.corr li{padding:2px 0}
+.corr .note{color:var(--muted);font-style:italic;font-size:.9rem}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.95em;margin:0 3px;line-height:1.25}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.k{color:var(--connu);font-weight:700}.q{color:var(--cherche);font-weight:700}
+.rappel{font-size:.92rem;background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:10px}
+.hide{display:none!important}
+svg.fig{width:100%;max-width:440px;height:auto;display:block;margin:6px auto;touch-action:manipulation}
+svg.fig text{font:600 10px Inter,sans-serif;fill:var(--ink)}
+svg.fig .g{stroke:var(--line);stroke-width:1}svg.fig .ax{stroke:var(--ink);stroke-width:1.6}
+svg.fig .dr{stroke:var(--acc);stroke-width:3;stroke-linecap:round}
+svg.fig .pt{fill:var(--cherche)}svg.fig .pc{fill:var(--connu)}
+svg.fig text.pl{font-size:13px;font-weight:700;fill:var(--cherche)}
+.fsbtn{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:6px 12px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1300px}
+table.tp{border-collapse:collapse;margin:6px 8px;font-variant-numeric:tabular-nums}table.tp td{border:1.5px solid var(--acc);padding:3px 12px;text-align:center;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <button class="fsbtn" id="fsbtn" type="button" title="Plein écran (touche F)">⛶ Plein écran</button>
+  <div class="eyebrow">3<sup>e</sup> · Fonctions linéaires · exercices interactifs</div>
+  <h1>Fonctions linéaires : je m'entraîne</h1>
+  <p>Reconnaître une fonction linéaire, calculer des images et des antécédents, déterminer une fonction linéaire (à partir d'un couple ou d'un graphique) et construire sa droite. Une nouvelle question à chaque fois, avec la correction rédigée comme dans le cours.</p>
+</header>
+<div class="tabs" role="tablist" id="tabs"></div>
+<section class="card">
+  <h2><span id="titre"></span><span class="niv" id="niv"></span><span class="score" id="score"></span></h2>
+  <p class="consigne" id="consigne"></p>
+  <div class="enonce" id="enonce"></div>
+  <div id="fig"></div>
+  <div id="zone"></div>
+  <div id="retour"></div>
+  <div id="correction"></div>
+  <div class="saisie"><button class="btn" id="voir" type="button">Voir la correction</button><button class="btn primary" id="suivante" type="button">Question suivante ▶</button></div>
+  <div class="rappel"><b>Rappel :</b> la fonction linéaire de coefficient <i>a</i> est f(x) = ax. Image de <i>x</i> : on remplace. Antécédent de <i>y</i> : on résout ax = y. Sa représentation graphique est une droite qui passe par l'origine. <br>Réponses : nombre décimal (3,5) ou fraction (7/2) ; si le résultat n'est pas décimal, écris la fraction.</div>
+</section>
+</div>
+<script>
+
+"use strict";
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const $=id=>document.getElementById(id);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+const Q=(n,d=1)=>{if(d<0){n=-n;d=-d;}const g=gcd(n,d)||1;return {n:n/g,d:d/g};};
+const mul=(x,y)=>Q(x.n*y.n,x.d*y.d),div=(x,y)=>Q(x.n*y.d,x.d*y.n),add=(x,y)=>Q(x.n*y.d+y.n*x.d,x.d*y.d),sub=(x,y)=>Q(x.n*y.d-y.n*x.d,x.d*y.d);
+const eq=(x,y)=>x.n===y.n&&x.d===y.d,neg=x=>Q(-x.n,x.d),inv=x=>Q(x.d,x.n),num=x=>x.n/x.d,isInt=x=>x.d===1;
+const isDec=x=>{let d=x.d;while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1;};
+const MOINS="−";
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+// écriture décimale exacte (virgule) d'un rationnel décimal
+function dec(x){let p=0,m=1;while(m%x.d!==0){m*=10;p++;if(p>9)break;}
+  let s=String(Math.abs(x.n)*(m/x.d));if(p){while(s.length<=p)s="0"+s;s=s.slice(0,s.length-p)+","+s.slice(s.length-p);}return (x.n<0?MOINS:"")+s;}
+// affichage : décimal si possible, sinon fraction
+function fmt(x){if(isDec(x))return dec(x);return (x.n<0?MOINS:"")+fr(Math.abs(x.n),x.d);}
+const ps=x=>x.n<0?"("+fmt(x)+")":fmt(x);              // avec parenthèses si négatif
+const fx=a=>{ // « ax » écrit proprement (coefficient 1 et -1)
+  if(eq(a,Q(1)))return "x";if(eq(a,Q(-1)))return MOINS+"x";return fmt(a)+"x";};
+const FX=a=>`<b>f(x) = ${fx(a)}</b>`;
+// lecture d'une réponse : entier, décimal (virgule ou point) ou fraction a/b
+function parse(s){s=String(s).trim().replace(/\s/g,"").replace(/[−–]/g,"-").replace(/,/g,".");if(!s)return null;
+  const D=t=>{const m=/^([+-]?)(\d+)(?:\.(\d+))?$/.exec(t);if(!m)return null;const f=m[3]||"";return Q(parseInt(m[2]+f,10)*(m[1]==="-"?-1:1),Math.pow(10,f.length));};
+  let m=/^(.+)\/(.+)$/.exec(s);
+  if(m){const a=D(m[1]),b=D(m[2]);if(!a||!b||b.n===0)return null;const r=div(a,b);r.frac=true;return r;}
+  const r=D(s);if(r)r.frac=false;return r;}
+// compare une saisie à une valeur exacte : renvoie {ok,msg}
+function verifNum(txt,att){const p=parse(txt);
+  if(!p)return {ok:false,msg:"Je ne comprends pas ta réponse : écris un nombre (3,5) ou une fraction (7/2)."};
+  if(eq(p,att))return {ok:true,msg:""};
+  if(!isDec(att)&&!p.frac&&Math.abs(num(p)-num(att))<0.011)return {ok:false,msg:"C'est une valeur approchée : ici, écris la valeur exacte sous forme de fraction a/b."};
+  return {ok:false,msg:""};}
+const stars=n=>"★".repeat(n);
+const DEMOS=null;
+
+
+let mode=null,q=null,compte=false,score={};
+function majScore(){const s=score[mode.id];$("score").textContent=s[1]?`${s[0]} / ${s[1]}`:"";}
+function marque(ok){if(compte)return;compte=true;const s=score[mode.id];s[1]++;if(ok)s[0]++;majScore();}
+function msg(cl,t){$("retour").innerHTML=`<div class="msg ${cl}">${t}</div>`;}
+function showCorr(){$("correction").innerHTML=`<div class="corr"><h3>Correction</h3><ol>${q.corr.map(l=>`<li>${l}</li>`).join("")}</ol></div>`;if(q.afterCorr)q.afterCorr();}
+function bravo(t){marque(true);msg("ok",t||"Bravo, c'est exact !");showCorr();}
+function rate(t){marque(false);msg("ko",t||"Ce n'est pas la bonne réponse. Réessaie, ou clique sur « Voir la correction ».");}
+const champ=(id,label,suffixe="")=>`<div class="saisie"><label for="${id}">${label}</label><input id="${id}" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false">${suffixe}</div>`;
+const BTN=`<div class="saisie"><button class="btn primary" id="ver" type="button">Vérifier</button></div>`;
+function entree(ids,fn){const go=()=>fn();$("ver").onclick=go;ids.forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go();}}));$(ids[0]).focus();}
+function nouvelle(){q=mode.gen();compte=false;
+  $("titre").textContent=mode.titre;$("niv").textContent=q.niv?stars(q.niv):"";
+  $("consigne").innerHTML=q.consigne||"";$("enonce").innerHTML=q.enonce||"";$("fig").innerHTML=q.fig||"";
+  $("zone").innerHTML=q.zone||"";$("retour").innerHTML="";$("correction").innerHTML="";majScore();if(q.init)q.init();}
+function choisir(id){mode=MODES.find(m=>m.id===id);document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.t===id?"true":"false"));
+  try{history.replaceState(null,"","#"+id);}catch(e){}nouvelle();}
+function demarre(){const T=$("tabs");MODES.forEach((m,i)=>{score[m.id]=[0,0];const b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.dataset.t=m.id;
+  b.innerHTML=`${i+1}. ${m.titre}<span class="st">${m.st}</span>`;b.onclick=()=>choisir(m.id);T.appendChild(b);});
+  $("suivante").onclick=nouvelle;$("voir").onclick=()=>{if(!q)return;marque(false);showCorr();};
+  const h=(location.hash||"").slice(1);choisir(MODES.some(m=>m.id===h)?h:MODES[0].id);}
+
+// ---------- coefficients ----------
+const P1=[2,3,4,5,6,7,8,9,10,-2,-3,-4,-5,-6,-7,-8].map(n=>Q(n));
+const P2=[[1,2],[3,2],[5,2],[-1,2],[-3,2],[-5,2],[1,4],[-1,4],[3,4],[-3,4],[1,5],[2,5],[-2,5],[-3,5],[6,5],[-4,5],[7,4],[-7,2]].map(([n,d])=>Q(n,d));
+const P3=[[2,3],[-2,3],[4,3],[-4,3],[1,3],[-1,3],[5,3],[5,6],[-5,6],[3,7],[-3,7],[2,7],[-6,7],[7,3],[7,6]].map(([n,d])=>Q(n,d));
+const POOL={1:P1,2:P2,3:P3};
+const lvl=()=>pick([1,1,2,2,3]);
+const S=n=>(n<0?MOINS:"")+Math.abs(n);
+const plus=n=>n<0?` ${MOINS} ${-n}`:` + ${n}`;
+const fnx="<b>f(x)</b>";
+
+// ---------- 1. linéaire ou non ----------
+function exprLin(l){ // renvoie {html,c2,c1,c0,inv,expl}
+  const a=pick([2,3,4,5,6,7,-2,-3,-4,-5,-6,8,9,-8]),b=pick([2,3,4,5,6,7,-2,-3,-4,-5]),c=pick([2,3,4,5]);
+  const L=[];
+  if(l===1){
+    L.push(()=>({html:S(a)+"x",c2:0,c1:Q(a),c0:0,inv:false,expl:`${S(a)}x s'écrit « a x » avec a = ${S(a)}.`}));
+    L.push(()=>({html:"x",c2:0,c1:Q(1),c0:0,inv:false,expl:`x = 1 × x : c'est de la forme « a x » avec a = 1.`}));
+    L.push(()=>({html:S(a)+"x²",c2:1,c1:Q(0),c0:0,inv:false,expl:`À cause du x² : ce n'est pas de la forme « a x ».`}));
+    L.push(()=>({html:S(a)+"x"+plus(b),c2:0,c1:Q(a),c0:b,inv:false,expl:`À cause du ${plus(b).trim()} : ce n'est pas de la forme « a x » (c'est une fonction affine, pas linéaire).`}));
+    L.push(()=>({html:"x"+plus(b),c2:0,c1:Q(1),c0:b,inv:false,expl:`À cause du ${plus(b).trim()} : ce n'est pas de la forme « a x ».`}));
+    L.push(()=>({html:(a<0?MOINS:"")+fr(c,"x"),c2:0,c1:Q(0),c0:0,inv:true,expl:`On divise par x : ce n'est pas de la forme « a x ».`}));
+    L.push(()=>({html:String(c),c2:0,c1:Q(0),c0:c,inv:false,expl:`${c} = ${c} + 0x n'est pas de la forme « a x » avec a nombre : c'est une fonction constante non nulle, qui n'est pas linéaire (0 n'a pas pour image 0).`}));
+  }else if(l===2){
+    const d=pick([3,4,5,7]),n=pick([1,2,3,4,5,-1,-2,-3]);
+    const dc=pick([0.5,1.5,2.5,0.2,0.3,-0.5,-1.5,-0.4,1.2]);
+    L.push(()=>({html:fr("x",d),c2:0,c1:Q(1,d),c0:0,inv:false,expl:`${fr("x",d)} = ${fr(1,d)} × x : de la forme « a x » avec a = ${fr(1,d)}.`}));
+    L.push(()=>({html:fr(MOINS+"x",d),c2:0,c1:Q(-1,d),c0:0,inv:false,expl:`${fr(MOINS+"x",d)} = ${MOINS}${fr(1,d)} x : de la forme « a x » avec a = ${fmt(Q(-1,d))}.`}));
+    L.push(()=>({html:fr(S(n)+"x",d),c2:0,c1:Q(n,d),c0:0,inv:false,expl:`${fr(S(n)+"x",d)} = ${fr(S(n),d)} x : de la forme « a x » avec a = ${fmt(Q(n,d))}.`}));
+    L.push(()=>{const x=Q(Math.round(dc*10),10);return {html:fmt(x)+"x",c2:0,c1:x,c0:0,inv:false,expl:`${fmt(x)}x est de la forme « a x » avec a = ${fmt(x)}.`};});
+    L.push(()=>({html:fr("x²",d),c2:1,c1:Q(0),c0:0,inv:false,expl:`À cause du x² : ce n'est pas de la forme « a x ».`}));
+    L.push(()=>({html:fr(d,"x"),c2:0,c1:Q(0),c0:0,inv:true,expl:`On divise par x : ce n'est pas de la forme « a x ».`}));
+    L.push(()=>({html:S(a)+"x"+plus(b),c2:0,c1:Q(a),c0:b,inv:false,expl:`À cause du ${plus(b).trim()} : fonction affine, pas linéaire.`}));
+    L.push(()=>({html:S(b)+"x "+MOINS+" "+c,c2:0,c1:Q(b),c0:-c,inv:false,expl:`À cause du ${MOINS} ${c} : fonction affine, pas linéaire.`}));
+  }else{
+    const m=pick([2,3,4]),n=pick([3,5,6]);
+    L.push(()=>{const ab=a*b,P=ab>0?String(ab):"("+S(ab)+")";return {html:`${S(a)}(x${plus(b)}) ${MOINS} ${P}`,c2:0,c1:Q(a),c0:0,inv:false,expl:`On développe : ${S(a)}(x${plus(b)}) = ${S(a)}x${plus(ab)}, puis on retire ${P} : ${S(a)}x${plus(ab)} ${MOINS} ${P} = ${S(a)}x. C'est de la forme « a x » avec a = ${S(a)}.`};});
+    L.push(()=>({html:`(x + ${c})² ${MOINS} x² ${MOINS} ${c*c}`,c2:0,c1:Q(2*c),c0:0,inv:false,expl:`On développe : (x + ${c})² = x² + ${2*c}x + ${c*c}, donc l'expression vaut ${2*c}x : de la forme « a x » avec a = ${2*c}.`}));
+    L.push(()=>({html:`${fr("x",m)} + ${fr("x",n)}`,c2:0,c1:add(Q(1,m),Q(1,n)),c0:0,inv:false,expl:`${fr("x",m)} + ${fr("x",n)} = ${fr(1,m)}x + ${fr(1,n)}x = ${fmt(add(Q(1,m),Q(1,n)))}x : de la forme « a x ».`}));
+    L.push(()=>({html:`x(x + ${c}) ${MOINS} x²`,c2:0,c1:Q(c),c0:0,inv:false,expl:`On développe : x(x + ${c}) = x² + ${c}x, donc l'expression vaut ${c}x : de la forme « a x » avec a = ${c}.`}));
+    L.push(()=>({html:`${c}(x${plus(b)}) ${MOINS} ${Math.abs(c*b)+3}`,c2:0,c1:Q(c),c0:c*b-(Math.abs(c*b)+3),inv:false,expl:`On développe : ${c}(x${plus(b)}) = ${c}x${plus(c*b)}, puis on enlève ${Math.abs(c*b)+3} : il reste un terme constant non nul. Ce n'est pas de la forme « a x ».`}));
+    L.push(()=>({html:`(x + ${c})²`,c2:1,c1:Q(2*c),c0:c*c,inv:false,expl:`On développe : (x + ${c})² = x² + ${2*c}x + ${c*c} : il y a un x² et un terme constant. Ce n'est pas linéaire.`}));
+    L.push(()=>({html:`x² + ${c}x`,c2:1,c1:Q(c),c0:0,inv:false,expl:`À cause du x² : ce n'est pas de la forme « a x ».`}));
+  }
+  return pick(L)();
+}
+function genLin(){const l=lvl();let e;do{e=exprLin(l);}while(false);
+  const lineaire=e.c2===0&&e.c0===0&&!e.inv;
+  let etape=0;
+  const q={niv:l,consigne:"Une fonction est linéaire si elle s'écrit sous la forme x ↦ ax (a est un nombre).",
+   enonce:`Soit la fonction f définie par <b>f(x) = ${e.html}</b>. Est-elle linéaire ?`,
+   zone:`<div class="choix"><button class="ch" id="oui">Oui, linéaire</button><button class="ch" id="non">Non, pas linéaire</button></div><div id="suite"></div>`,
+   corr:[],init(){
+     const fin=()=>{["oui","non"].forEach(i=>$(i).disabled=true);};
+     $("oui").onclick=()=>{
+       if(!lineaire){$("oui").classList.add("faux");rate("Non : cette fonction n'est pas linéaire. "+e.expl);return;}
+       $("oui").classList.add("bon");fin();
+       $("suite").innerHTML=champ("coef","Quel est son coefficient ?")+BTN;
+       entree(["coef"],()=>{const r=verifNum($("coef").value,e.c1);if(r.ok)bravo("Oui, f est linéaire, de coefficient "+fmt(e.c1)+".");else rate(r.msg||"Ce n'est pas le bon coefficient.");});};
+     $("non").onclick=()=>{
+       if(lineaire){$("non").classList.add("faux");rate("Si : cette fonction est linéaire. Pense à développer ou à simplifier l'expression.");return;}
+       $("non").classList.add("bon");fin();bravo("Exact : f n'est pas linéaire.");};
+   }};
+  q.att={lineaire,c1:e.c1};
+  q.corr=lineaire?[e.expl,`Donc f est une fonction linéaire, de coefficient <b>${fmt(e.c1)}</b>.`]:[e.expl,"Donc f <b>n'est pas</b> une fonction linéaire."];
+  return q;}
+
+// ---------- 2. image ----------
+function genImg(){const l=lvl(),a=pick(POOL[l]);let x0;
+  if(l===1)x0=Q(pick([-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9,10,12]));
+  else if(l===2)x0=Q(pick([-8,-6,-5,-4,-3,-2,2,3,4,5,6,8,10]));
+  else x0=Math.random()<.6?Q(pick([-1,1,2,-2,3,-3,4])*a.d):Q(pick([-3,-2,-1,1,2,3,5]));
+  const y=mul(a,x0),X=fmt(x0);
+  const q={niv:l,consigne:"Calculer une image, c'est remplacer x par la valeur donnée.",
+   enonce:`Soit f la fonction linéaire définie par ${FX(a)}.<br>${pick([`Calculer <b>f(${X})</b>.`,`Quelle est l'image de <b>${X}</b> par f ?`])}`,
+   zone:champ("rep",`f(${X}) =`)+BTN,
+   corr:[`f(x) = ${fx(a)}`,`f(${X}) = ${ps(a)} × ${ps(x0)} = <b>${fmt(y)}</b>`,`L'image de ${X} par f est ${fmt(y)}.`],
+   init(){entree(["rep"],()=>{const r=verifNum($("rep").value,y);if(r.ok)bravo();else rate(r.msg);});}};
+  q.att=y;return q;}
+
+// ---------- 3. antécédent ----------
+function genAnt(){const l=lvl();let a,x0,y0;
+  if(l===1){a=pick(P1);x0=Q(pick([-9,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,9]));}
+  else if(l===2){a=pick(P2);x0=Q(pick([-8,-6,-4,-3,-2,2,3,4,5,6,8,10]));}
+  else if(Math.random()<.5){a=pick(P3);x0=Q(pick([-2,-1,1,2,3])*a.d);}
+  else{a=pick(P1);x0=Q(pick([1,2,3,5,7,-1,-3]),pick([2,3,4,5]));}
+  y0=mul(a,x0);
+  const q={niv:l,consigne:"Calculer un antécédent, c'est résoudre une équation d'inconnue x.",
+   enonce:`Soit f la fonction linéaire définie par ${FX(a)}.<br>Quel est l'antécédent de <b>${fmt(y0)}</b> par f ?`,
+   zone:champ("rep","Antécédent :")+BTN,
+   corr:[`Chercher l'antécédent de ${fmt(y0)}, c'est résoudre l'équation f(x) = ${fmt(y0)}, c'est-à-dire ${fmt(a)}x = ${fmt(y0)}.`,
+     (a.d===1&&y0.d===1)?`x = ${fr(fmt(y0),ps(a))} = <b>${fmt(x0)}</b>`:`x = ${ps(y0)} ÷ ${ps(a)} = ${ps(y0)} × ${ps(inv(a))} = <b>${fmt(x0)}</b>`,
+     `L'antécédent de ${fmt(y0)} par f est ${fmt(x0)} <span class="note">(vérification : f(${fmt(x0)}) = ${ps(a)} × ${ps(x0)} = ${fmt(y0)})</span>.`],
+   init(){entree(["rep"],()=>{const r=verifNum($("rep").value,x0);if(r.ok)bravo();else rate(r.msg);});}};
+  q.att=x0;return q;}
+
+// ---------- 4. à partir d'un couple ----------
+function genCpl(){const l=lvl();let x0,y0;
+  const xs=[-9,-8,-6,-5,-4,-3,-2,2,3,4,5,6,8,9,10];
+  for(let k=0;k<60;k++){x0=pick(xs);
+    if(l===1){y0=x0*pick([-7,-6,-5,-4,-3,-2,2,3,4,5,6,7]);}
+    else if(l===2){y0=Math.round(x0*pick([0.5,1.5,2.5,-0.5,-1.5,0.25,-0.25,0.2,0.4,-0.8,1.2,-2.5])*100)/100;if(!Number.isInteger(y0)&&Math.abs(x0)>12)continue;}
+    else{y0=pick([-17,-13,-11,-9,-7,-5,-3,3,5,7,9,11,13,17,19]);}
+    const a=Q(Math.round(y0*100),Math.round(x0*100));
+    if(y0!==0&&Math.abs(y0)<=40&&(l!==3||!isDec(a)||Math.random()<.3)&&(l!==2||isDec(a)&&!isInt(a))&&(l!==1||isInt(a)))break;}
+  const a=Q(Math.round(y0*100),Math.round(x0*100)),X=S(x0),Y=fmt(Q(Math.round(y0*100),100));
+  const v=R(0,2);
+  const phr=[`f(${X}) = ${Y}`,`l'image de ${X} par f est ${Y}`,`l'antécédent de ${Y} par f est ${X}`][v];
+  const q={niv:l,consigne:"Pour déterminer une fonction linéaire, on écrit f(x) = ax et on résout une équation d'inconnue a.",
+   enonce:`f est la fonction linéaire telle que <b>${phr}</b>.<br>Déterminer son expression.`,
+   zone:champ("rep","f(x) =","<span style='font-weight:600'>× x</span>")+BTN,
+   corr:[`f est linéaire, donc f(x) = ax.`,v===2?`« L'antécédent de ${Y} est ${X} » signifie f(${X}) = ${Y}.`:`On sait que f(${X}) = ${Y}.`,
+     `Or f(${X}) = a × ${ps(Q(x0))}, donc ${ps(Q(x0))}a = ${Y}.`,
+     (x0>0?`a = ${fr(Y,S(x0))}`:`a = ${Y} ÷ (${S(x0)})`)+(x0>0&&fr(Y,S(x0))===fmt(a)?"":` = <b>${fmt(a)}</b>`),`Donc ${FX(a)}.`],
+   init(){entree(["rep"],()=>{const r=verifNum($("rep").value,a);if(r.ok)bravo("Oui : f(x) = "+fx(a)+".");else rate(r.msg||"Ce n'est pas le bon coefficient. Indice : résous l'équation ax = ... d'inconnue a.");});}};
+  q.att=a;return q;}
+
+// ---------- repère ----------
+const U=22,C0=200;
+function repereSVG(extra,clic){let h=`<svg class="fig" id="svg" viewBox="0 0 400 400" role="img" aria-label="Repère orthogonal">`;
+  for(let i=-8;i<=8;i++){h+=`<line class="g" x1="${C0+i*U}" y1="${C0-8*U}" x2="${C0+i*U}" y2="${C0+8*U}"/><line class="g" x1="${C0-8*U}" y1="${C0-i*U}" x2="${C0+8*U}" y2="${C0-i*U}"/>`;}
+  h+=`<line class="ax" x1="${C0-8*U-6}" y1="${C0}" x2="${C0+8*U+10}" y2="${C0}"/><line class="ax" x1="${C0}" y1="${C0+8*U+6}" x2="${C0}" y2="${C0-8*U-10}"/>`;
+  h+=`<path class="ax" d="M${C0+8*U+10},${C0}l-7,-4v8z M${C0},${C0-8*U-10}l-4,7h8z" fill="currentColor"/>`;
+  for(let i=-8;i<=8;i++){if(!i)continue;h+=`<text x="${C0+i*U}" y="${C0+13}" text-anchor="middle">${S(i)}</text><text x="${C0-5}" y="${C0-i*U+3}" text-anchor="end">${S(i)}</text>`;}
+  h+=`<text x="${C0-6}" y="${C0+12}" text-anchor="end">0</text><text x="${C0+8*U+10}" y="${C0+16}">x</text><text x="${C0+6}" y="${C0-8*U-8}">y</text>`;
+  h+=`<g id="calque">${extra||""}</g>`;if(clic)h+=`<rect id="clic" x="${C0-8*U}" y="${C0-8*U}" width="${16*U}" height="${16*U}" fill="transparent" style="cursor:crosshair"/>`;
+  return h+"</svg>";}
+function droiteSVG(a){const am=Math.abs(num(a)),xm=Math.min(8,8/(am||1)),k=num(a);
+  return `<line class="dr" x1="${C0-xm*U}" y1="${C0+k*xm*U}" x2="${C0+xm*U}" y2="${C0-k*xm*U}"/>`;}
+const pt=(x,y,cl,t)=>`<circle class="${cl}" cx="${C0+x*U}" cy="${C0-y*U}" r="4.5"/>${t?`<text class="pl" x="${C0+x*U+8}" y="${C0-y*U-8}">${t}</text>`:""}`;
+
+// ---------- 5. à partir d'un point du graphique ----------
+function genGra(){let xp,yp,a,l;
+  const V=[-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8];xp=pick(V);yp=pick(V);a=Q(yp,xp);l=isInt(a)?1:isDec(a)?2:3;
+  const q={niv:l,consigne:"La droite représente une fonction linéaire f. Lis les coordonnées du point P (en t'aidant du quadrillage), puis retrouve f(x).",
+   enonce:"Quelle est l'expression de la fonction linéaire f représentée ci-dessous ?",
+   fig:repereSVG(droiteSVG(a)+pt(xp,yp,"pt","P")),
+   zone:champ("rep","f(x) =","<span style='font-weight:600'>× x</span>")+BTN,
+   corr:["La droite passe par l'origine : c'est la représentation graphique d'une fonction linéaire, f(x) = ax.",
+     `Le point P a pour coordonnées <b>P(${S(xp)} ; ${S(yp)})</b> : on lit son abscisse puis son ordonnée.`,
+     `Donc f(${S(xp)}) = ${S(yp)}, c'est-à-dire ${ps(Q(xp))}a = ${S(yp)}.`,
+     `a = ${fr(S(yp),S(xp))} = <b>${fmt(a)}</b>`,`Donc ${FX(a)}.`],
+   init(){entree(["rep"],()=>{const r=verifNum($("rep").value,a);if(r.ok)bravo("Oui : f(x) = "+fx(a)+".");else rate(r.msg||"Ce n'est pas le bon coefficient. Indice : P(x ; y) est sur la droite, donc y = a × x.");});}};
+  q.att=a;return q;}
+
+// ---------- 6. construire la droite ----------
+function genCon(){const l=lvl();let a;
+  do{a=pick(POOL[l]);}while(Math.abs(a.n)>8||a.d>8);
+  let fait=false;
+  const sol=()=>{const k=Math.floor(8/Math.max(Math.abs(a.n),a.d));const kk=Math.max(1,Math.min(k,3)); return [a.d*kk,a.n*kk];};
+  const q={niv:l,consigne:"La droite passe par l'origine O. Il faut un second point : calcule les coordonnées d'un point de la droite (abscisse entière, ordonnée entière), puis clique dessus dans le repère.",
+   enonce:`Construire la représentation graphique de la fonction linéaire ${FX(a)}.`,
+   fig:repereSVG("",true),zone:"",
+   corr:[],
+   init(){
+     const [xs,ys]=sol();
+     q.corr=[`f est linéaire : sa représentation graphique est une droite qui passe par l'origine O(0 ; 0).`,
+       `Il faut un second point : on choisit une abscisse qui donne une ordonnée facile à placer, par exemple x = ${S(xs)}.`,
+       `f(${S(xs)}) = ${ps(a)} × ${ps(Q(xs))} = ${S(ys)}. Le point A(${S(xs)} ; ${S(ys)}) est sur la droite.`,
+       `On trace la droite (OA).`];
+     q.afterCorr=()=>{$("calque").innerHTML=droiteSVG(a)+pt(xs,ys,"pc","A")+pt(0,0,"pc","");};
+     const svg=$("svg");
+     $("clic").addEventListener("click",e=>{if(fait)return;
+       const r=svg.getBoundingClientRect(),sx=400/r.width,px=(e.clientX-r.left)*sx,py=(e.clientY-r.top)*sx;
+       const x=Math.round((px-C0)/U),y=Math.round((C0-py)/U);
+       $("calque").innerHTML=pt(x,y,"pt","");
+       if(x===0){msg("warn","Ce point est l'origine : on sait déjà que la droite passe par O. Choisis un autre point.");return;}
+       const att=mul(a,Q(x));
+       if(eq(att,Q(y))){fait=true;$("calque").innerHTML=droiteSVG(a)+pt(x,y,"pc","")+pt(0,0,"pc","");bravo(`Oui ! f(${S(x)}) = ${S(y)} : le point (${S(x)} ; ${S(y)}) est sur la droite. La droite passe par O et par ce point.`);}
+       else rate(`Le point (${S(x)} ; ${S(y)}) n'est pas sur la droite : pour x = ${S(x)}, f(x) = ${ps(a)} × ${ps(Q(x))} = ${fmt(att)}, et non ${S(y)}.`);});
+   }};
+  q.att=a;return q;}
+
+const MODES=[
+ {id:"lin",titre:"Linéaire ou non ?",st:"★",gen:genLin},
+ {id:"img",titre:"Calculer une image",st:"★",gen:genImg},
+ {id:"ant",titre:"Calculer un antécédent",st:"★★",gen:genAnt},
+ {id:"cpl",titre:"Déterminer f : un couple",st:"★★",gen:genCpl},
+ {id:"gra",titre:"Déterminer f : un graphique",st:"★★",gen:genGra},
+ {id:"con",titre:"Construire la droite",st:"★★★",gen:genCon},
+];
+demarre();
+
+(function(){const b=$("fsbtn");if(!b)return;const el=document.documentElement;
+ if(!el.requestFullscreen){b.style.display="none";return;}
+ const t=()=>document.fullscreenElement?document.exitFullscreen():el.requestFullscreen();
+ b.onclick=t;document.addEventListener("keydown",e=>{if((e.key==="f"||e.key==="F")&&!/INPUT|TEXTAREA/.test((e.target.tagName||"")))t();});})();
+</script>
+</body>
+</html>

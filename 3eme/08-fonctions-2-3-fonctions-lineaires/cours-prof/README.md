@@ -2,4 +2,4 @@
 
 [← Retour à la séquence](../README.md)
 
-_Bientôt disponible._
+- [Cours complet – Fonctions linéaires : proportionnalité, définition, images et antécédents, déterminer une fonction, représentation graphique, augmentations et réductions (pourcentages)](cours-fonctions-lineaires-prof.pdf) (PDF)
