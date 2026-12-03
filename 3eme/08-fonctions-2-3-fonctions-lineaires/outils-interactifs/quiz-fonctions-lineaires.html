@@ -70,7 +70,7 @@ table.tp{border-collapse:collapse;margin:6px 8px;font-variant-numeric:tabular-nu
   <button class="fsbtn" id="fsbtn" type="button" title="Plein écran (touche F)">⛶ Plein écran</button>
   <div class="eyebrow">3<sup>e</sup> · Fonctions linéaires et pourcentages · quiz de cours</div>
   <h1>Quiz : fonctions linéaires et pourcentages</h1>
-  <p>10 questions tirées au hasard parmi 35 : définition, images et antécédents, représentation graphique, augmentations et réductions. Une explication est donnée après chaque réponse.</p>
+  <p>10 questions tirées au hasard parmi 60 : définition, images et antécédents, représentation graphique, augmentations et réductions. Une explication est donnée après chaque réponse.</p>
 </header>
 <div class="tabs" role="tablist" id="tabs"></div>
 <section class="card">
@@ -160,6 +160,31 @@ const QS=[
  {q:"Quelle fonction linéaire correspond à « diminuer de 8 % » ?",o:["x ↦ 0,92x","x ↦ 0,08x","x ↦ 1,08x","x ↦ x − 8"],e:"Diminuer de 8 %, c'est multiplier par 1 − 0,08 = 0,92."},
  {q:"On augmente un prix de 20 %, puis on le diminue de 20 %. Le prix final est…",o:["plus petit que le prix de départ","égal au prix de départ","plus grand que le prix de départ","impossible à savoir"],e:"1,2 × 0,8 = 0,96 : le prix a baissé de 4 % au total."},
  {q:"Un loyer augmente de 10 % puis de 20 %. L'augmentation totale est de…",o:["32 %","30 %","22 %","12 %"],e:"1,1 × 1,2 = 1,32 : l'augmentation totale est de 32 %."},
+ {q:"g est la fonction linéaire de coefficient −3. Quelle est l'image de 4 par g ?",o:["−12","12","1","−7"],e:"g(4) = −3 × 4 = −12."},
+ {q:"Soit f(x) = 5x. Quel est l'antécédent de −15 par f ?",o:["−3","3","−75","75"],e:"On résout 5x = −15, donc x = −15 ÷ 5 = −3."},
+ {q:"Quel est le coefficient de la fonction linéaire x ↦ 3x/4 ?",o:["3/4","4/3","3","4"],e:"3x/4 = (3/4) × x : le coefficient est 3/4."},
+ {q:"f est une fonction linéaire et f(3) = 12. Quelle est son expression ?",o:["f(x) = 4x","f(x) = 9x","f(x) = 36x","f(x) = x/4"],e:"3a = 12, donc a = 12 ÷ 3 = 4 et f(x) = 4x."},
+ {q:"f est une fonction linéaire et f(5) = 20. Que vaut f(10) ?",o:["40","25","30","15"],e:"10 = 2 × 5, donc f(10) = 2 × f(5) = 40 (ou : f(x) = 4x, f(10) = 40)."},
+ {q:"La représentation graphique d'une fonction linéaire passe par le point (2 ; 5). Quel est son coefficient ?",o:["5/2","2/5","10","3"],e:"La droite passe par O et par (2 ; 5) : 2a = 5, donc a = 5/2 = 2,5."},
+ {q:"Le point A(−4 ; 8) appartient-il à la droite d'équation y = −2x ?",o:["Oui, car −2 × (−4) = 8","Non, car −2 × (−4) = −8","Non, car 8 ÷ (−4) = 2","Oui, car −4 + 8 = 4"],e:"Pour x = −4 : y = −2 × (−4) = 8, qui est bien l'ordonnée de A."},
+ {q:"Laquelle de ces fonctions est linéaire ?",o:["x ↦ −0,5x","x ↦ x²","x ↦ x + 1","x ↦ 3/x"],e:"Seule x ↦ −0,5x est de la forme « ax » (a = −0,5)."},
+ {q:"Pour toute fonction linéaire f, que vaut f(0) ?",o:["0","1","a","On ne peut pas savoir"],e:"f(0) = a × 0 = 0 : la droite passe par l'origine du repère."},
+ {q:"Parmi ces droites, laquelle « monte » le plus vite ?",o:["y = 5x","y = 2x","y = 0,5x","y = −5x"],e:"Plus le coefficient positif est grand, plus la droite monte vite. y = −5x descend."},
+ {q:"Augmenter une quantité de 30 %, c'est la multiplier par…",o:["1,3","0,3","1,03","0,7"],e:"1 + 30/100 = 1,3."},
+ {q:"Diminuer une quantité de 5 %, c'est la multiplier par…",o:["0,95","0,05","1,05","−0,05"],e:"1 − 5/100 = 0,95."},
+ {q:"Multiplier par 0,75 revient à…",o:["diminuer de 25 %","diminuer de 75 %","augmenter de 25 %","diminuer de 0,75 %"],e:"0,75 = 1 − 0,25 = 1 − 25/100 : on diminue de 25 %."},
+ {q:"Multiplier par 1,5 revient à…",o:["augmenter de 50 %","augmenter de 15 %","augmenter de 150 %","augmenter de 1,5 %"],e:"1,5 = 1 + 0,5 = 1 + 50/100 : on augmente de 50 %."},
+ {q:"Un manteau coûte 60 €. Il est soldé à −30 %. Quel est son nouveau prix ?",o:["42 €","18 €","78 €","30 €"],e:"60 × 0,7 = 42 €. (Les 18 € sont le montant de la réduction.)"},
+ {q:"Un abonnement de 250 € augmente de 4 %. Quel est son nouveau prix ?",o:["260 €","254 €","10 €","240 €"],e:"250 × 1,04 = 260 €."},
+ {q:"Après une augmentation de 25 %, un objet coûte 150 €. Quel était son prix avant ?",o:["120 €","112,50 €","187,50 €","125 €"],e:"Avant : x. Alors 1,25x = 150, donc x = 150 ÷ 1,25 = 120 €. (150 × 0,75 = 112,50 est une erreur classique.)"},
+ {q:"Un prix passe de 50 € à 40 €. Quel est le pourcentage de baisse ?",o:["20 %","10 %","25 %","80 %"],e:"40 ÷ 50 = 0,8 = 1 − 20/100 : le prix a baissé de 20 %."},
+ {q:"Une ville passe de 2 000 à 2 300 habitants. Quel est le pourcentage d'augmentation ?",o:["15 %","13 %","30 %","1,15 %"],e:"2 300 ÷ 2 000 = 1,15 = 1 + 15/100 : la population a augmenté de 15 %."},
+ {q:"Un prix subit deux réductions successives de 10 %. La baisse totale est de…",o:["19 %","20 %","10 %","1 %"],e:"0,9 × 0,9 = 0,81 = 1 − 19/100 : la baisse totale est de 19 %."},
+ {q:"Un prix baisse de 50 %, puis augmente de 50 %. Le prix final vaut…",o:["75 % du prix de départ","100 % du prix de départ","125 % du prix de départ","50 % du prix de départ"],e:"0,5 × 1,5 = 0,75 : on n'est pas revenu au prix de départ."},
+ {q:"Un article coûte 50 € hors taxe. La TVA est de 20 %. Quel est son prix TTC ?",o:["60 €","70 €","52 €","10 €"],e:"50 × 1,2 = 60 €."},
+ {q:"Un article coûte 120 € TTC avec une TVA de 20 %. Quel est son prix hors taxe ?",o:["100 €","96 €","144 €","110 €"],e:"Prix HT : x. Alors 1,2x = 120, donc x = 120 ÷ 1,2 = 100 €."},
+ {q:"Pour retrouver le prix initial après une augmentation de t %, on…",o:["divise le prix final par 1 + t/100","multiplie le prix final par 1 − t/100","soustrait t % du prix final","divise le prix final par t/100"],e:"Prix final = prix initial × (1 + t/100), donc prix initial = prix final ÷ (1 + t/100)."},
+ {q:"Soit f(x) = −1,5x. Quel est l'antécédent de 6 par f ?",o:["−4","4","−9","9"],e:"On résout −1,5x = 6, donc x = 6 ÷ (−1,5) = −4."},
 ];
 let serie=[],i=0,bonnes=0,repondu=false;const N=10;
 function aff(){
