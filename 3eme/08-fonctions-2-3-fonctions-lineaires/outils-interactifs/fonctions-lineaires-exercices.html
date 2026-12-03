@@ -109,7 +109,7 @@ const fx=a=>{ // « ax » écrit proprement (coefficient 1 et -1)
   if(eq(a,Q(1)))return "x";if(eq(a,Q(-1)))return MOINS+"x";return fmt(a)+"x";};
 const FX=a=>`<b>f(x) = ${fx(a)}</b>`;
 // lecture d'une réponse : entier, décimal (virgule ou point) ou fraction a/b
-function parse(s){s=String(s).trim().replace(/\s/g,"").replace(/[−–]/g,"-").replace(/,/g,".");if(!s)return null;
+function parse(s){s=String(s).trim().replace(/(%|€|euros?|habitants?|adhérents?)+$/i,"").replace(/\s/g,"").replace(/[−–]/g,"-").replace(/,/g,".");if(!s)return null;
   const D=t=>{const m=/^([+-]?)(\d+)(?:\.(\d+))?$/.exec(t);if(!m)return null;const f=m[3]||"";return Q(parseInt(m[2]+f,10)*(m[1]==="-"?-1:1),Math.pow(10,f.length));};
   let m=/^(.+)\/(.+)$/.exec(s);
   if(m){const a=D(m[1]),b=D(m[2]);if(!a||!b||b.n===0)return null;const r=div(a,b);r.frac=true;return r;}
@@ -312,7 +312,11 @@ function genCon(){const l=lvl();let a;
        $("calque").innerHTML=pt(x,y,"pt","");
        if(x===0){msg("warn","Ce point est l'origine : on sait déjà que la droite passe par O. Choisis un autre point.");return;}
        const att=mul(a,Q(x));
-       if(eq(att,Q(y))){fait=true;$("calque").innerHTML=droiteSVG(a)+pt(x,y,"pc","")+pt(0,0,"pc","");bravo(`Oui ! f(${S(x)}) = ${S(y)} : le point (${S(x)} ; ${S(y)}) est sur la droite. La droite passe par O et par ce point.`);}
+       if(eq(att,Q(y))){fait=true;
+         q.corr=[`f est linéaire : sa représentation graphique est une droite qui passe par l'origine O(0 ; 0).`,
+           `Second point : tu as choisi l'abscisse x = ${S(x)}.`,
+           `f(${S(x)}) = ${ps(a)} × ${ps(Q(x))} = ${S(y)}. Le point A(${S(x)} ; ${S(y)}) est donc sur la droite.`,
+           `On trace la droite (OA).`];$("calque").innerHTML=droiteSVG(a)+pt(x,y,"pc","")+pt(0,0,"pc","");bravo(`Oui ! f(${S(x)}) = ${S(y)} : le point (${S(x)} ; ${S(y)}) est sur la droite. La droite passe par O et par ce point.`);}
        else rate(`Le point (${S(x)} ; ${S(y)}) n'est pas sur la droite : pour x = ${S(x)}, f(x) = ${ps(a)} × ${ps(Q(x))} = ${fmt(att)}, et non ${S(y)}.`);});
    }};
   q.att=a;return q;}
