@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les lots et le PGCD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#c026d3;--acc2:#86198f;--soft:#fbe6fd;--bg:#fdf7fe;--card:#fff;--ink:#2a1530;--muted:#6b5873;--line:#ecd5f0;
+  --ok:#15803d;--oksoft:#dcfce7;--ko:#b91c1c;--kosoft:#fee2e2;--warn:#b45309;--warnsoft:#fef3c7;--connu:#2563eb;--cherche:#dc2626;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--ko:#f87171;--kosoft:#450a0a;--warn:#fbbf24;--warnsoft:#422006;--connu:#60a5fa;--cherche:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--acc:#e879f9;--acc2:#f5d0fe;--soft:#3a1740;--bg:#170e1a;--card:#221626;--ink:#f6eaf8;--muted:#bfa9c6;--line:#43294a;
+  --ok:#4ade80;--oksoft:#0f2e1b;--ko:#f87171;--kosoft:#450a0a;--warn:#fbbf24;--warnsoft:#422006;--connu:#60a5fa;--cherche:#f87171;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+header.hero{background:linear-gradient(135deg,#c026d3,#701a75);color:#fff;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
+header.hero::after{content:"2² × 3 × 5";position:absolute;right:14px;bottom:-12px;font:700 46px/1 "Space Grotesk",sans-serif;opacity:.14;white-space:nowrap}
+.eyebrow{font:600 .8rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.5rem,4.5vw,2.2rem)/1.1 "Space Grotesk",sans-serif;margin:4px 0 6px}
+header.hero p{margin:0;max-width:64ch;opacity:.95;position:relative;z-index:1}
+.fsbtn{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:6px 12px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card h2{font:700 1.05rem "Space Grotesk",sans-serif;color:var(--acc2);margin:0 0 8px}
+.consigne{color:var(--muted);font-size:.93rem;margin:0 0 8px}
+.saisie{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.saisie label{font-weight:600}
+.saisie input{font:600 1.05rem Inter,sans-serif;width:8em;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.btn{border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:7px 14px;font:600 .95rem Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--soft)}.btn.primary{background:var(--acc);color:#fff}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+.msg.ok{background:var(--oksoft);color:var(--ok)}.msg.ko{background:var(--kosoft);color:var(--ko)}.msg.warn{background:var(--warnsoft);color:var(--warn)}
+.res{margin-top:8px}
+.etape{border-left:4px solid var(--acc);padding:4px 12px;margin:8px 0;background:var(--soft);border-radius:0 10px 10px 0}
+.etape b.t{font:700 .8rem "Space Grotesk",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--acc2);display:block}
+table.col{border-collapse:collapse;font-variant-numeric:tabular-nums;font-weight:600;margin:4px 14px 4px 0;display:inline-table;vertical-align:top}
+table.col td{padding:1px 10px}table.col td:first-child{text-align:right;border-right:2px solid var(--ink)}
+table.col td.p{color:var(--acc2)}table.col td.ex{border:0;text-align:left;font-weight:400;padding-left:18px}table.col td.ex:first-child{border:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1.5px solid var(--line);border-radius:999px;padding:1px 10px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--card)}
+.chip.y{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}.chip.n{background:var(--kosoft);border-color:var(--ko);color:var(--ko)}
+.chip.c{background:var(--warnsoft);border-color:var(--warn);color:var(--warn)}
+.k{color:var(--connu);font-weight:700}.q{color:var(--cherche);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:1.15em;margin:0 6px;line-height:1.35}
+.fr>span:first-child{border-bottom:2.5px solid var(--ink);padding:0 8px 3px}
+.fr>span:last-child{padding:3px 8px 0}
+.lg{margin:12px 0}
+.crible{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:520px}
+.crible div{border:1.5px solid var(--line);border-radius:8px;text-align:center;padding:5px 0;font-weight:600;font-variant-numeric:tabular-nums;background:var(--card)}
+.crible .rayé{background:var(--kosoft);color:var(--ko);text-decoration:line-through;border-color:var(--ko);opacity:.7}
+.crible .prem{background:var(--oksoft);color:var(--ok);border-color:var(--ok)}
+.crible .cur{background:var(--warnsoft);color:var(--warn);border-color:var(--warn)}
+.crible .un{opacity:.5}
+.fc{background:var(--oksoft);color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:0 5px;font-weight:700}.fn{background:var(--warnsoft);color:var(--warn);border:1.5px solid var(--warn);border-radius:6px;padding:0 5px;font-weight:700}
+.hide{display:none!important}
+html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1300px}
+
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ctl input[type=range]{accent-color:var(--acc)}
+.stat{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.stat .b{border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg);font-weight:600}
+.stat .b b{font-size:1.2em;color:var(--acc2)}
+.stat .b.ok{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}
+svg.gear{width:100%;max-width:760px;height:auto;display:block;margin:6px auto}
+svg.gear .corps{fill:var(--soft);stroke:var(--acc2);stroke-width:2;stroke-linejoin:round}
+svg.gear .corpsB{fill:var(--warnsoft);stroke:var(--warn);stroke-width:2;stroke-linejoin:round}
+svg.gear .mark{fill:var(--cherche);stroke:var(--cherche);stroke-width:1}
+svg.gear text{font:700 15px "Space Grotesk",sans-serif;fill:var(--ink)}
+svg.gear .hub{fill:var(--card);stroke:var(--muted);stroke-width:1.5}
+.lots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lot{border:2px solid var(--acc);border-radius:12px;padding:6px;background:var(--soft);display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start;min-width:46px;justify-content:center}
+.lot.bad{border-color:var(--ko);background:var(--kosoft)}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.dot.a{background:#dc2626}.dot.b{background:#2563eb}
+.reste{border:2px dashed var(--ko);border-radius:12px;padding:6px;background:var(--kosoft);display:flex;flex-wrap:wrap;gap:3px;min-width:60px;align-items:center}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <button class="fsbtn" id="fsbtn" type="button" title="Plein écran (touche F)">⛶ Plein écran</button>
+  <div class="eyebrow">3<sup>e</sup> · Arithmétique · animation</div>
+  <h1>Les lots sans reste et le PGCD</h1>
+  <p>On veut faire le plus grand nombre de lots identiques, sans rien laisser de côté. Teste des nombres de lots : le plus grand qui marche est le PGCD.</p>
+</header>
+<section class="card">
+  <h2>1. Choisis les quantités</h2>
+  <div class="saisie"><label for="th">Objets</label><select id="th" class="btn"></select>
+  <label for="a">Quantité A</label><input id="a" inputmode="numeric" value="156"><label for="b">Quantité B</label><input id="b" inputmode="numeric" value="182"><button class="btn primary" id="ok" type="button">Valider</button></div>
+  <div class="ctl" id="pre"></div>
+  <div class="msg ko hide" id="err"></div>
+</section>
+<section class="card">
+  <h2>2. Fais des lots</h2>
+  <div class="ctl"><button class="btn" id="moins" type="button">− 1 lot</button>
+  <label for="n">Nombre de lots :</label><input type="range" id="n" min="1" max="30" value="1" aria-label="Nombre de lots"><b id="nv">1</b>
+  <button class="btn" id="plus" type="button">+ 1 lot</button>
+  <button class="btn primary" id="auto" type="button">▶ Tester tous les nombres de lots</button></div>
+  <div class="leg"><span><span class="dot a"></span> <span id="la"></span></span><span><span class="dot b"></span> <span id="lb"></span></span></div>
+  <div class="lots" id="lots"></div>
+  <div class="stat" id="stat"></div>
+  <div class="msg" id="verdict"></div>
+  <div class="chips" id="hist" aria-label="Historique"></div>
+</section>
+<section class="card" id="concl-card">
+  <h2>3. Ce qu'il faut retenir</h2>
+  <div id="expl"></div>
+</section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const gcd=(x,y)=>y?gcd(y,x%y):x;
+function decomp(n){const f=[];for(let p=2;n>1;p++){while(n%p===0){f.push(p);n/=p;}if(p*p>n&&n>1){f.push(n);break;}}return f;}
+const THEMES=[["roses","muguets","des bouquets","bouquet"],["framboises","fraises","des tartelettes","tartelette"],["jetons rouges","jetons bleus","des sachets","sachet"]];
+let a=156,b=182,g=26,th=0,n=1,timer=null,teste=new Set();
+THEMES.forEach((t,i)=>{const o=document.createElement("option");o.value=i;o.textContent=t[0]+" / "+t[1];$("th").appendChild(o);});
+function lots(){
+  const T=THEMES[th],ok=a%n===0&&b%n===0,qa=Math.floor(a/n),qb=Math.floor(b/n);
+  const dots=(c,k)=>`<span class="dot ${c}"></span>`.repeat(k);
+  let h="";for(let i=0;i<n;i++)h+=`<div class="lot${ok?"":" bad"}" title="lot ${i+1}">${dots("a",qa)}${dots("b",qb)}</div>`;
+  const ra=a%n,rb=b%n;
+  if(!ok)h+=`<div class="reste" title="reste">${dots("a",ra)}${dots("b",rb)}<b>reste</b></div>`;
+  $("lots").innerHTML=h;$("nv").textContent=n;$("n").value=n;
+  $("stat").innerHTML=`<span class="b">${a} = ${n} × ${qa} + <b>${ra}</b></span><span class="b">${b} = ${n} × ${qb} + <b>${rb}</b></span>`;
+  const v=$("verdict");
+  if(ok){v.className="msg ok";v.textContent=`✔ Sans reste : ${n} divise ${a} et ${b}. Chaque lot contient ${qa} ${T[0]} et ${qb} ${T[1]}.`+(n===g?` C'est le plus grand possible : ${n} = PGCD(${a} ; ${b}).`:` (mais on peut faire mieux)`);}
+  else{v.className="msg ko";v.textContent=`✘ Il reste ${ra} ${T[0]} et ${rb} ${T[1]} : ${n} ne divise pas les deux nombres.`;}
+  teste.add(n);hist();}
+function hist(){
+  const m=Math.min(a,b);let h="";
+  for(let i=1;i<=m;i++){if(!teste.has(i))continue;const ok=a%i===0&&b%i===0;h+=`<span class="chip ${i===g&&ok?"y":ok?"c":"n"}">${i}${ok?" ✔":" ✘"}</span>`;}
+  $("hist").innerHTML=h?"<b>Essais :</b> "+h:"";}
+function expliquer(){
+  const T=THEMES[th],fa=decomp(a),fb=decomp(b),cm=[],rb=fb.slice();
+  fa.forEach(p=>{const j=rb.indexOf(p);if(j>=0){rb.splice(j,1);cm.push(p);}});
+  const col=(f,cmn)=>{const r=cmn.slice();return f.map(p=>{const j=r.indexOf(p);if(j>=0){r.splice(j,1);return `<span class="fc">${p}</span>`;}return `<span class="fn">${p}</span>`;}).join(" × ")||"1";};
+  const dv=[];for(let i=1;i<=g;i++)if(g%i===0)dv.push(i);
+  $("expl").innerHTML=`<p>Pour faire <b>n lots identiques sans reste</b>, il faut que <b>n divise ${a}</b> et que <b>n divise ${b}</b> : n est un <b>diviseur commun</b> de ${a} et ${b}. Le plus grand nombre de lots est le <b>plus grand</b> diviseur commun : le <b>PGCD</b>.</p>
+  <div class="etape"><b class="t">Diviseurs communs possibles</b><div class="chips">${dv.map(d=>`<span class="chip ${d===g?"y":"c"}">${d}</span>`).join("")}</div></div>
+  <div class="etape"><b class="t">Par décomposition</b>${a} = ${col(fa,cm)}<br>${b} = ${col(fb,cm)}<br>PGCD(${a} ; ${b}) = ${cm.length?cm.map(p=>`<span class="fc">${p}</span>`).join(" × ")+" = ":""}<b>${g}</b></div>
+  <p>On peut donc faire au plus <b>${g} ${T[2]}</b> sans reste. Chacun contient ${a/g} ${T[0]} et ${b/g} ${T[1]}.</p>`;}
+function nouveau(na,nb){
+  const e=$("err");if(!(Number.isInteger(na)&&Number.isInteger(nb)&&na>=2&&nb>=2&&na<=200&&nb<=200)){e.textContent="Choisis deux nombres entiers entre 2 et 200.";e.classList.remove("hide");return;}
+  e.classList.add("hide");clearInterval(timer);timer=null;$("auto").textContent="▶ Tester tous les nombres de lots";
+  a=na;b=nb;g=gcd(a,b);n=1;teste=new Set();th=+$("th").value;
+  $("n").max=Math.min(a,b);$("la").textContent=a+" "+THEMES[th][0];$("lb").textContent=b+" "+THEMES[th][1];
+  lots();expliquer();}
+function aller(v){n=Math.max(1,Math.min(Math.min(a,b),v));lots();}
+$("ok").onclick=()=>nouveau(parseInt($("a").value,10),parseInt($("b").value,10));
+$("th").onchange=()=>$("ok").click();
+$("moins").onclick=()=>aller(n-1);$("plus").onclick=()=>aller(n+1);
+$("n").oninput=e=>aller(+e.target.value);
+$("auto").onclick=()=>{
+  if(timer){clearInterval(timer);timer=null;$("auto").textContent="▶ Tester tous les nombres de lots";return;}
+  teste=new Set();n=0;$("auto").textContent="⏸ Pause";
+  timer=setInterval(()=>{if(n>=Math.min(a,b)){clearInterval(timer);timer=null;$("auto").textContent="▶ Tester tous les nombres de lots";return;}aller(n+1);},450);};
+[[156,182],[84,120],[72,108],[48,36],[90,75]].forEach(([x,y])=>{const bt=document.createElement("button");bt.className="btn";bt.type="button";bt.textContent=`${x} et ${y}`;bt.onclick=()=>{if(x>120||y>120){$("a").value=x;$("b").value=y;}else{$("a").value=x;$("b").value=y;}$("ok").click();};$("pre").appendChild(bt);});
+["a","b"].forEach(i=>$(i).onkeydown=e=>{if(e.key==="Enter")$("ok").click();});
+window.LOTS={nouveau,aller,get:()=>({a,b,g,n})};
+nouveau(156,182);
+(function(){const b=$("fsbtn");if(!b)return;const el=document.documentElement;if(!el.requestFullscreen){b.style.display="none";return;}
+ const t=()=>document.fullscreenElement?document.exitFullscreen():el.requestFullscreen();b.onclick=t;
+ document.addEventListener("keydown",e=>{if((e.key==="f"||e.key==="F")&&!/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||"")))t();});})();
+</script>
+</body>
+</html>
