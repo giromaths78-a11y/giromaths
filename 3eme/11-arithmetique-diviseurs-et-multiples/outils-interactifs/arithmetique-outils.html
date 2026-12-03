@@ -56,6 +56,7 @@ table.col td.p{color:var(--acc2)}
 .crible .prem{background:var(--oksoft);color:var(--ok);border-color:var(--ok)}
 .crible .cur{background:var(--warnsoft);color:var(--warn);border-color:var(--warn)}
 .crible .un{opacity:.5}
+.fc{background:var(--oksoft);color:var(--ok);border:1.5px solid var(--ok);border-radius:6px;padding:0 5px;font-weight:700}.fn{background:var(--warnsoft);color:var(--warn);border:1.5px solid var(--warn);border-radius:6px;padding:0 5px;font-weight:700}
 .hide{display:none!important}
 html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1300px}
 </style>
@@ -66,7 +67,7 @@ html:fullscreen{overflow:auto}html:fullscreen .wrap{max-width:1300px}
   <button class="fsbtn" id="fsbtn" type="button" title="Plein écran (touche F)">⛶ Plein écran</button>
   <div class="eyebrow">3<sup>e</sup> · Arithmétique · outils interactifs</div>
   <h1>Arithmétique : outils pas à pas</h1>
-  <p>Tester si un nombre est premier, le décomposer, trouver ses diviseurs, calculer un PGCD, simplifier une fraction. Chaque outil montre les étapes comme dans le cours : à toi de les refaire sur ton cahier !</p>
+  <p>Tester si un nombre est premier, le décomposer, trouver ses diviseurs, calculer un PGCD ou un PPCM, simplifier une fraction. Chaque outil montre les étapes comme dans le cours : à toi de les refaire sur ton cahier !</p>
 </header>
 <div class="tabs" role="tablist" id="tabs"></div>
 <section class="card" id="panneau"></section>
@@ -103,82 +104,97 @@ function lit(id){const v=$(id).value.trim().replace(/\s| /g,"");
 const err=m=>`<div class="msg warn">${m}</div>`;
 const saisie=(champs,btn)=>`<div class="saisie">${champs.map(c=>`<label for="${c[0]}">${c[1]}</label><input id="${c[0]}" inputmode="numeric" value="${c[2]}" autocomplete="off">`).join("")}<button class="btn primary" id="go" type="button">${btn}</button></div>`;
 function lier(f){$("go").onclick=f;document.querySelectorAll(".saisie input").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();f();}});f();}
+// ---------- défilement pas à pas ----------
+function pas(steps,final){ // steps : tableau de HTML ; final : HTML affiché après la dernière étape
+  let k=1;const N=steps.length;
+  const aff=()=>{const fini=k>=N;
+    $("res").innerHTML=`<div class="saisie"><button class="btn primary" id="suiv" type="button" ${fini?"disabled":""}>Étape suivante ▶</button><button class="btn" id="tout" type="button" ${fini?"disabled":""}>Tout afficher</button><button class="btn" id="raz" type="button">Recommencer</button><span class="consigne" style="margin:0">Étape ${k} sur ${N}</span></div>`+steps.slice(0,k).join("")+(fini?final:"");
+    if(!fini){$("suiv").onclick=()=>{k++;aff();$("suiv")&&$("suiv").focus();};$("tout").onclick=()=>{k=N;aff();};}
+    $("raz").onclick=()=>{k=1;aff();};};
+  aff();}
+const fc=t=>`<span class="fc">${t}</span>`,fn=t=>`<span class="fn">${t}</span>`;
+const LEG=`<p class="consigne" style="margin:4px 0">Code couleur : <span class="fc">facteur commun</span> <span class="fn">facteur non commun</span></p>`;
+// colore les facteurs : renvoie [htmlA, htmlB, communs(liste), resteA, resteB]
+function colorie(fa,fb){const A=new Map(expos(fa)),B=new Map(expos(fb));const cm=new Map();A.forEach((e,p)=>{if(B.has(p))cm.set(p,Math.min(e,B.get(p)));});
+  const mk=f=>{const used=new Map();return f.map(p=>{const u=used.get(p)||0;used.set(p,u+1);return u<(cm.get(p)||0)?fc(p):fn(p);}).join(" × ")||"1";};
+  const comm=[];cm.forEach((e,p)=>{for(let i=0;i<e;i++)comm.push(p);});
+  const reste=(f)=>{const used=new Map(),r=[];f.forEach(p=>{const u=used.get(p)||0;used.set(p,u+1);if(u>=(cm.get(p)||0))r.push(p);});return r;};
+  return {ha:mk(fa),hb:mk(fb),comm,ra:reste(fa),rb:reste(fb)};}
 // ---------- 1. Premier ? ----------
 function vuePremier(){
-  $("panneau").innerHTML=`<h2>Ce nombre est-il premier ?</h2><p class="consigne">Méthode du cours : on teste les nombres premiers 2, 3, 5, 7… tant que leur carré reste inférieur ou égal au nombre.</p>${saisie([["n","Nombre :",447]],"Tester")}<div class="res" id="res"></div>`;
-  lier(()=>{const r=lit("n");if(r.err)return $("res").innerHTML=err(r.err);const n=r.n;let h="";
+  $("panneau").innerHTML=`<h2>Ce nombre est-il premier ?</h2><p class="consigne">Méthode du cours : on teste les nombres premiers 2, 3, 5, 7… tant que leur carré reste inférieur ou égal au nombre. Les tests s'affichent un par un.</p>${saisie([["n","Nombre :",447]],"Tester")}<div class="res" id="res"></div>`;
+  lier(()=>{const r=lit("n");if(r.err)return $("res").innerHTML=err(r.err);const n=r.n;
     if(n<2){$("res").innerHTML=`<div class="msg ko">${n} n'est pas un nombre premier : ${n===1?"il n'a qu'un seul diviseur (1).":"0 est divisible par tous les entiers."}</div>`;return;}
     const ps=premiersJusqua(Math.floor(Math.sqrt(n))+1).filter(p=>p*p<=n);
-    h+=etape("Étape 1 · jusqu'où tester ?",`√${fmt(n)} ≈ ${Math.sqrt(n).toFixed(1).replace(".",",")} : on teste les nombres premiers <b>p</b> tels que <b>p² ≤ ${fmt(n)}</b>${ps.length?` (de 2 à ${ps[ps.length-1]})`:`. Aucun : 2² = 4 est déjà plus grand que ${n}.`}`);
-    let trouve=null,ch="";
-    for(const p of ps){const q=Math.floor(n/p),rr=n%p;if(rr===0){ch+=`<span class="chip y">${p} divise : ${fmt(n)} = ${p} × ${fmt(q)}</span>`;trouve=[p,q];break;}
-      ch+=`<span class="chip n">${p} : ${fmt(n)} = ${p} × ${fmt(q)} + ${rr}</span>`;}
-    if(ps.length)h+=etape("Étape 2 · on teste (reste 0 = le nombre premier divise)",`<div class="chips">${ch}</div>`);
-    $("res").innerHTML=h+(trouve?`<div class="msg ko">${fmt(n)} = ${trouve[0]} × ${fmt(trouve[1])} : il a un diviseur autre que 1 et lui-même, donc <b>${fmt(n)} n'est pas premier</b>.</div>`
+    const steps=[etape("Jusqu'où tester ?",`√${fmt(n)} ≈ ${Math.sqrt(n).toFixed(1).replace(".",",")} : on teste les nombres premiers <b>p</b> tels que <b>p² ≤ ${fmt(n)}</b>${ps.length?` (de 2 à ${ps[ps.length-1]})`:`. Aucun : 2² = 4 est déjà plus grand que ${n}.`}`)];
+    let trouve=null;
+    for(const p of ps){const q=Math.floor(n/p),rr=n%p;
+      if(rr===0){steps.push(etape(`On teste ${p}`,`${fmt(n)} = ${p} × ${fmt(q)} + 0 : le reste est nul, <b>${p} divise ${fmt(n)}</b>. On s'arrête.`));trouve=[p,q];break;}
+      steps.push(etape(`On teste ${p}`,`${fmt(n)} = ${p} × ${fmt(q)} + <b>${rr}</b> : le reste n'est pas nul, ${p} ne divise pas ${fmt(n)}.`));}
+    pas(steps,trouve?`<div class="msg ko">${fmt(n)} = ${trouve[0]} × ${fmt(trouve[1])} : il a un diviseur autre que 1 et lui-même, donc <b>${fmt(n)} n'est pas premier</b>.</div>`
       :`<div class="msg ok">Aucun nombre premier ne divise ${fmt(n)} : <b>${fmt(n)} est un nombre premier</b>.</div>`);});}
 // ---------- 2. Décomposition ----------
 function vueDecomp(){
-  $("panneau").innerHTML=`<h2>Décomposer en produit de facteurs premiers</h2><p class="consigne">On divise par le plus petit nombre premier possible, jusqu'à obtenir 1.</p>${saisie([["n","Nombre :",300]],"Décomposer")}<div class="res" id="res"></div>`;
+  $("panneau").innerHTML=`<h2>Décomposer en produit de facteurs premiers</h2><p class="consigne">On divise par le plus petit nombre premier possible, jusqu'à obtenir 1. Les divisions s'affichent une par une.</p>${saisie([["n","Nombre :",300]],"Décomposer")}<div class="res" id="res"></div>`;
   lier(()=>{const r=lit("n");if(r.err)return $("res").innerHTML=err(r.err);const n=r.n;
     if(n<2)return $("res").innerHTML=err("Choisis un entier supérieur ou égal à 2.");
-    const {lignes,fac}=decompose(n);let h=etape("Divisions successives",tableau(lignes)+`<div style="display:inline-block;vertical-align:top;margin-top:4px">Dans la colonne de droite : les facteurs premiers.</div>`);
-    if(fac.length===1)h+=`<div class="msg ok">${fmt(n)} est un nombre premier : sa décomposition est lui-même.</div>`;
-    else{h+=etape("Décomposition",`${fmt(n)} = ${ecrit(fac,false)}${expos(fac).some(x=>x[1]>1)?`<br>${fmt(n)} = <b>${ecrit(fac,true)}</b>`:""}`);
-      h+=etape("Nombre de diviseurs",`On ajoute 1 à chaque exposant puis on multiplie : ${expos(fac).map(x=>`(${x[1]}+1)`).join(" × ")} = <b>${nbDiv(fac)}</b> diviseurs.`);}
-    $("res").innerHTML=h;});}
+    const {lignes,fac}=decompose(n);const T=lignes.length-1,steps=[];
+    for(let i=0;i<T;i++){const [m,p]=lignes[i],nx=lignes[i+1][0];
+      steps.push(etape(`Division ${i+1}`,tableau(lignes.slice(0,i+1).concat(i===T-1?[lignes[T]]:[]))+`<div style="display:inline-block;vertical-align:top;margin-top:4px">${m===p?`${fmt(m)} est un nombre premier : ${fmt(m)} ÷ ${fmt(m)} = 1. <b>On a obtenu 1 : c'est fini.</b>`:`${fmt(m)} est divisible par <b>${fmt(p)}</b> : ${fmt(m)} ÷ ${fmt(p)} = ${fmt(nx)}`}</div>`));}
+    let f=fac.length===1?`<div class="msg ok">${fmt(n)} est un nombre premier : sa décomposition est lui-même.</div>`:"";
+    f+=etape("La décomposition de "+fmt(n)+" (deux écritures)",`Sans puissances : ${fmt(n)} = <b>${ecrit(fac,false)}</b><br>Avec puissances : ${fmt(n)} = <b>${ecrit(fac,true)}</b>`);
+    if(fac.length>1)f+=etape("Nombre de diviseurs",`On ajoute 1 à chaque exposant puis on multiplie : ${expos(fac).map(x=>`(${x[1]}+1)`).join(" × ")} = <b>${nbDiv(fac)}</b> diviseurs.`);
+    pas(steps,f);});}
 // ---------- 3. Diviseurs, multiples, critères ----------
 function vueDiv(){
-  $("panneau").innerHTML=`<h2>Diviseurs, multiples et critères de divisibilité</h2><p class="consigne">Les diviseurs se trouvent par paires : 36 = 1×36 = 2×18 = 3×12…</p>${saisie([["n","Nombre :",36]],"Chercher")}<div class="res" id="res"></div>
-  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><h2>Division euclidienne</h2>${`<div class="saisie"><label for="a">a =</label><input id="a" inputmode="numeric" value="689"><label for="b">b =</label><input id="b" inputmode="numeric" value="37"><button class="btn primary" id="go2" type="button">Diviser</button></div>`}<div class="res" id="res2"></div>`;
+  $("panneau").innerHTML=`<h2>Diviseurs, multiples et critères de divisibilité</h2><p class="consigne">Les diviseurs se trouvent par paires : 36 = 1×36 = 2×18 = 3×12… Chaque paire s'affiche une par une.</p>${saisie([["n","Nombre :",36]],"Chercher")}<div class="res" id="res"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><h2>Division euclidienne</h2><div class="saisie"><label for="a">a =</label><input id="a" inputmode="numeric" value="689"><label for="b">b =</label><input id="b" inputmode="numeric" value="37"><button class="btn primary" id="go2" type="button">Diviser</button></div><div class="res" id="res2"></div>`;
   const f1=()=>{const r=lit("n");if(r.err)return $("res").innerHTML=err(r.err);const n=r.n;
     if(n<1)return $("res").innerHTML=err("Choisis un entier supérieur ou égal à 1.");
-    const D=diviseurs(n);let paires=D.pet.map(d=>`${d} × ${fmt(n/d)}`).join(" ; ");
-    let h=etape("Les produits égaux à "+fmt(n),`<div class="chips">${D.pet.map(d=>`<span class="chip">${d} × ${fmt(n/d)}</span>`).join("")}</div>`);
-    h+=etape(`Les diviseurs de ${fmt(n)} (${D.tous.length})`,`<div class="chips">${D.tous.map(d=>`<span class="chip y">${fmt(d)}</span>`).join("")}</div>${D.tous.length===2?"<b>Il n'y en a que deux : "+fmt(n)+" est premier.</b>":""}`);
+    const D=diviseurs(n);
+    const steps=D.pet.map((d,i)=>etape(`Paire ${i+1}`,d*d===n?`${d} × ${d} = ${fmt(n)} : ${d} est un diviseur (il compte une seule fois).`:`${fmt(n)} ÷ ${fmt(d)} = ${fmt(n/d)} (reste 0) : ${fmt(n)} = ${fmt(d)} × ${fmt(n/d)}, donc <b>${fmt(d)}</b> et <b>${fmt(n/d)}</b> sont des diviseurs.`));
+    let h=etape(`Les diviseurs de ${fmt(n)} (${D.tous.length})`,`<div class="chips">${D.tous.map(d=>`<span class="chip y">${fmt(d)}</span>`).join("")}</div>${D.tous.length===2?"<b>Il n'y en a que deux : "+fmt(n)+" est premier.</b>":""}`);
     h+=etape("Les premiers multiples non nuls",`<div class="chips">${Array.from({length:10},(_,i)=>`<span class="chip c">${fmt(n*(i+1))}</span>`).join("")}…</div>`);
     const s=String(n).split("").map(Number),som=s.reduce((x,y)=>x+y,0),u=s[s.length-1];
     const ligne=(k,txt,ok)=>`<tr><td>par ${k}</td><td>${txt}</td><td><span class="chip ${ok?"y":"n"}">${ok?"oui":"non"}</span></td></tr>`;
     h+=etape("Critères de divisibilité",`<table style="border-collapse:collapse"><tbody>${ligne(2,`chiffre des unités : ${u}`,[0,2,4,6,8].includes(u))}${ligne(5,`chiffre des unités : ${u}`,u===0||u===5)}${ligne(10,`chiffre des unités : ${u}`,u===0)}${ligne(3,`somme des chiffres : ${s.join("+")} = ${som}`,som%3===0)}${ligne(9,`somme des chiffres : ${s.join("+")} = ${som}`,som%9===0)}</tbody></table>`);
-    $("res").innerHTML=h;};
+    pas(steps,h);};
   const f2=()=>{const a=lit("a"),b=lit("b");if(a.err||b.err)return $("res2").innerHTML=err((a.err||b.err));if(b.n<1)return $("res2").innerHTML=err("Le diviseur b doit être au moins 1.");
     const q=Math.floor(a.n/b.n),r=a.n%b.n;
     $("res2").innerHTML=`<div class="etape"><b class="t">Division euclidienne de ${fmt(a.n)} par ${fmt(b.n)}</b>${fmt(a.n)} = ${fmt(b.n)} × <span class="k">${fmt(q)}</span> + <span class="q">${fmt(r)}</span> avec ${fmt(r)} &lt; ${fmt(b.n)}<br>quotient <span class="k">${fmt(q)}</span>, reste <span class="q">${fmt(r)}</span></div>`+
       (r===0?`<div class="msg ok">Le reste est 0 : ${fmt(b.n)} est un diviseur de ${fmt(a.n)}, et ${fmt(a.n)} est un multiple de ${fmt(b.n)} (divisible par ${fmt(b.n)}).</div>`:`<div class="msg ko">Le reste n'est pas nul : ${fmt(b.n)} n'est pas un diviseur de ${fmt(a.n)}.</div>`);};
   lier(f1);$("go2").onclick=f2;["a","b"].forEach(i=>$(i).onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();f2();}});f2();}
-// ---------- 4. PGCD et PPCM ----------
-function vuePGCD(){
-  $("panneau").innerHTML=`<h2>PGCD et PPCM de deux nombres</h2><p class="consigne">Trois méthodes pour le PGCD, qui donnent toujours le même résultat.</p>${saisie([["a","a =",252],["b","b =",196]],"Calculer")}<div class="res" id="res"></div>`;
+// ---------- 4 et 5. PGCD / PPCM par les facteurs communs ----------
+function vueGM(ppcm){
+  const nom=ppcm?"PPCM":"PGCD";
+  $("panneau").innerHTML=`<h2>${nom} de deux nombres</h2><p class="consigne">${ppcm?"On décompose les deux nombres, puis on prend tous les facteurs : les communs une seule fois, plus les non communs.":"On décompose les deux nombres, puis on garde les facteurs communs."} Les étapes s'affichent une par une.</p>${saisie([["a","a =",ppcm?12:252],["b","b =",ppcm?18:196]],"Calculer")}<div class="res" id="res"></div>`;
   lier(()=>{const A=lit("a"),B=lit("b");if(A.err||B.err)return $("res").innerHTML=err(A.err||B.err);
     const a=A.n,b=B.n;if(a<1||b<1)return $("res").innerHTML=err("Choisis deux entiers supérieurs ou égaux à 1.");
-    const g=gcd(a,b);let h="";
-    // diviseurs communs si petits
-    if(Math.max(a,b)<=3000){const da=diviseurs(a).tous,db=new Set(diviseurs(b).tous),c=da.filter(d=>db.has(d));
-      h+=etape("Diviseurs communs",`<div class="chips">${c.map(d=>`<span class="chip ${d===g?"y":""}">${d}</span>`).join("")}</div>Le plus grand : <b>${g}</b>.`);}
-    const fa=a>1?decompose(a).fac:[],fb=b>1?decompose(b).fac:[],pd=pgcdDecomp(fa,fb);
-    h+=etape("Méthode 1 · décomposition en facteurs premiers",`${fmt(a)} = ${ecrit(fa,true)}<br>${fmt(b)} = ${ecrit(fb,true)}<br>Facteurs communs avec le plus petit exposant : ${pd.comm.length?ecrit(pd.comm,true):"aucun"} → PGCD = <b>${fmt(pd.g)}</b>`);
-    let x=a,y=b,L=[],n=0;while(x!==y){const d=Math.abs(x-y);if(L.length<28)L.push(`${fmt(Math.max(x,y))} − ${fmt(Math.min(x,y))} = ${fmt(d)}`);if(x>y)x-=y;else y-=x;n++;}
-    h+=etape("Méthode 2 · soustractions successives",`<div class="chips">${L.map(t=>`<span class="chip">${t}</span>`).join("")}${n>L.length?`<span class="chip c">… (${fmt(n)} soustractions au total)</span>`:""}<span class="chip">${fmt(x)} − ${fmt(x)} = 0</span></div>Le dernier résultat non nul est <b>${fmt(x)}</b>.`);
-    let u=Math.max(a,b),v=Math.min(a,b),E=[];while(v){const q=Math.floor(u/v),r=u%v;E.push(`${fmt(u)} = ${fmt(v)} × ${fmt(q)} + ${r}`);u=v;v=r;}
-    h+=etape("Méthode 3 · divisions euclidiennes successives",`<div class="chips">${E.map(t=>`<span class="chip">${t}</span>`).join("")}</div>Le dernier reste non nul est <b>${fmt(u)}</b>.`);
-    const ppcm=a/g*b;
-    h+=`<div class="msg ok">PGCD(${fmt(a)} ; ${fmt(b)}) = <b>${fmt(g)}</b>${g===1?" : les deux nombres sont <b>premiers entre eux</b>.":""}</div>`;
-    h+=etape("Pour aller plus loin · PPCM",`PPCM = ${fmt(a)} × ${fmt(b)} ÷ PGCD = <b>${fmt(ppcm)}</b> (le plus petit multiple commun non nul).`);
-    $("res").innerHTML=h;});}
-// ---------- 5. Fraction irréductible ----------
+    const fa=a>1?decompose(a).fac:[],fb=b>1?decompose(b).fac:[],c=colorie(fa,fb);
+    const prod=l=>l.length?l.join(" × "):"1";const val=l=>l.reduce((x,y)=>x*y,1);
+    const steps=[etape(`Décomposition de ${fmt(a)}`,`${fmt(a)} = ${ecrit(fa,false)}${expos(fa).some(x=>x[1]>1)?` = ${ecrit(fa,true)}`:""}`),
+      etape(`Décomposition de ${fmt(b)}`,`${fmt(b)} = ${ecrit(fb,false)}${expos(fb).some(x=>x[1]>1)?` = ${ecrit(fb,true)}`:""}`),
+      etape("Les facteurs communs",`${LEG}${fmt(a)} = ${c.ha}<br>${fmt(b)} = ${c.hb}<br>${c.comm.length?`Facteurs communs : ${c.comm.map(fc).join(" × ")}`:"Aucun facteur commun."}`)];
+    let g=val(c.comm),res;
+    if(!ppcm){steps.push(etape("Le PGCD",c.comm.length?`On multiplie les facteurs communs : ${c.comm.map(fc).join(" × ")} = <b>${fmt(g)}</b>`:`Aucun facteur commun : le PGCD est <b>1</b>.`));
+      res=`<div class="msg ok">PGCD(${fmt(a)} ; ${fmt(b)}) = <b>${fmt(g)}</b>${g===1?" : les deux nombres sont <b>premiers entre eux</b>.":""}</div>`;}
+    else{const p=a/gcd(a,b)*b;
+      steps.push(etape("Le PPCM",`On prend les facteurs communs une seule fois, puis les facteurs non communs de chaque nombre :<br>${c.comm.length?c.comm.map(fc).join(" × "):"1"}${c.ra.length?" × "+c.ra.map(fn).join(" × "):""}${c.rb.length?" × "+c.rb.map(fn).join(" × "):""} = <b>${fmt(p)}</b>`));
+      res=`<div class="msg ok">PPCM(${fmt(a)} ; ${fmt(b)}) = <b>${fmt(p)}</b> (le plus petit multiple commun non nul).</div>`;}
+    pas(steps,res);});}
+const vuePGCD=()=>vueGM(false),vuePPCM=()=>vueGM(true);
+// ---------- 5bis. Fraction irréductible ----------
 function vueFraction(){
-  $("panneau").innerHTML=`<h2>Rendre une fraction irréductible</h2><p class="consigne">On décompose le numérateur et le dénominateur, puis on simplifie les facteurs communs.</p><div class="saisie"><label for="a">Numérateur</label><input id="a" inputmode="numeric" value="630"><label for="b">Dénominateur</label><input id="b" inputmode="numeric" value="924"><button class="btn primary" id="go" type="button">Simplifier</button></div><div class="res" id="res"></div>`;
+  $("panneau").innerHTML=`<h2>Rendre une fraction irréductible</h2><p class="consigne">On décompose le numérateur et le dénominateur, puis on simplifie les facteurs communs. Les étapes s'affichent une par une.</p><div class="saisie"><label for="a">Numérateur</label><input id="a" inputmode="numeric" value="630"><label for="b">Dénominateur</label><input id="b" inputmode="numeric" value="924"><button class="btn primary" id="go" type="button">Simplifier</button></div><div class="res" id="res"></div>`;
   lier(()=>{const A=lit("a"),B=lit("b");if(A.err||B.err)return $("res").innerHTML=err(A.err||B.err);
     const a=A.n,b=B.n;if(a<1||b<1)return $("res").innerHTML=err("Choisis deux entiers supérieurs ou égaux à 1.");
-    const fa=a>1?decompose(a).fac:[],fb=b>1?decompose(b).fac:[];
-    let h=etape("Décompositions",`${fmt(a)} = ${ecrit(fa,false)}<br>${fmt(b)} = ${ecrit(fb,false)}`);
-    // simplification des facteurs communs
-    const rest=[...fb];const A2=[],barres=[];fa.forEach(p=>{const i=rest.indexOf(p);if(i>=0){rest.splice(i,1);barres.push(p);}else A2.push(p);});
-    const g=gcd(a,b),na=a/g,nb=b/g;
-    const bar=barres.length?`On simplifie les facteurs communs : <b>${barres.join(" × ")}</b> (c'est le PGCD : ${fmt(g)}).`:"Aucun facteur commun.";
-    h+=etape("Simplification",`${fr(ecrit(fa,false),ecrit(fb,false))} = ${fr(ecrit(A2,false),ecrit(rest,false))} = ${fr(fmt(na),fmt(nb))}<br>${bar}`);
-    h+=g===1?`<div class="msg ok">${fr(fmt(a),fmt(b))} est déjà irréductible : ${fmt(a)} et ${fmt(b)} sont premiers entre eux.</div>`
-      :`<div class="msg ok">${fr(fmt(a),fmt(b))} = <b>${fr(fmt(na),fmt(nb))}</b> et ${fmt(na)} et ${fmt(nb)} sont premiers entre eux : cette fraction est irréductible.</div><div class="etape"><b class="t">Autre méthode</b>On divise le numérateur et le dénominateur par le PGCD : ${fmt(a)} ÷ ${fmt(g)} = ${fmt(na)} et ${fmt(b)} ÷ ${fmt(g)} = ${fmt(nb)}.</div>`;
-    $("res").innerHTML=h;});}
+    const fa=a>1?decompose(a).fac:[],fb=b>1?decompose(b).fac:[],c=colorie(fa,fb),g=gcd(a,b),na=a/g,nb=b/g;
+    const steps=[etape(`Décomposition du numérateur ${fmt(a)}`,`${fmt(a)} = ${ecrit(fa,false)}`),etape(`Décomposition du dénominateur ${fmt(b)}`,`${fmt(b)} = ${ecrit(fb,false)}`),
+      etape("Les facteurs communs",`${LEG}${fr(c.ha,c.hb)}<br>${c.comm.length?"On peut simplifier par : "+c.comm.map(fc).join(" × ")+` (= ${fmt(g)})`:"Aucun facteur commun."}`),
+      etape("Simplification",`${fr(c.ha,c.hb)} = ${fr(prodS(c.ra),prodS(c.rb))} = ${fr(fmt(na),fmt(nb))}`)];
+    pas(steps,g===1?`<div class="msg ok">${fr(fmt(a),fmt(b))} est déjà irréductible : ${fmt(a)} et ${fmt(b)} sont premiers entre eux.</div>`
+      :`<div class="msg ok">${fr(fmt(a),fmt(b))} = <b>${fr(fmt(na),fmt(nb))}</b>, et ${fmt(na)} et ${fmt(nb)} sont premiers entre eux : cette fraction est irréductible.</div>`);});}
+const prodS=l=>l.length?l.join(" × "):"1";
 // ---------- 6. Crible d'Ératosthène ----------
 function vueCrible(){
   $("panneau").innerHTML=`<h2>Le crible d'Ératosthène (de 1 à 100)</h2><p class="consigne">1 n'est pas premier. On garde 2 puis on raye tous ses multiples ; on garde le premier nombre non rayé (3) et on raye ses multiples… jusqu'à 7 (car 11² = 121 &gt; 100).</p><div class="saisie"><button class="btn primary" id="suiv" type="button">Étape suivante ▶</button><button class="btn" id="tout" type="button">Tout faire</button><button class="btn" id="raz" type="button">Recommencer</button></div><div class="chips" id="info"></div><div class="crible" id="grille"></div><div class="res" id="res"></div>`;
@@ -193,7 +209,7 @@ function vueCrible(){
   const fin=()=>{const c=etat.filter(s=>s===2).length;$("res").innerHTML=`<div class="msg ok">Il reste ${c} nombres non rayés : ce sont les ${c} nombres premiers inférieurs ou égaux à 100.</div>`;};
   $("suiv").onclick=suivant;$("tout").onclick=()=>{while(suivant());};$("raz").onclick=()=>{$("res").innerHTML="";init();};init();}
 // ---------- onglets ----------
-const VUES=[["Premier ?",vuePremier],["Décomposition",vueDecomp],["Diviseurs et multiples",vueDiv],["PGCD et PPCM",vuePGCD],["Fraction irréductible",vueFraction],["Crible d'Ératosthène",vueCrible]];
+const VUES=[["Premier ?",vuePremier],["Décomposition",vueDecomp],["Diviseurs et multiples",vueDiv],["PGCD",vuePGCD],["PPCM",vuePPCM],["Fraction irréductible",vueFraction],["Crible d'Ératosthène",vueCrible]];
 VUES.forEach(([t,f],i)=>{const b=document.createElement("button");b.className="tab";b.type="button";b.role="tab";b.textContent=t;b.onclick=()=>{[...$("tabs").children].forEach((x,j)=>x.setAttribute("aria-selected",j===i));f();};$("tabs").appendChild(b);});
 $("tabs").children[0].click();
 window.ARITH={gcd,estPremier,decompose,diviseurs,premiersJusqua,nbDiv,expos};

@@ -24,10 +24,9 @@ Page du site : [index.html](index.html)
 
 ## Fiches d'exercices
 
-- [Multiples, diviseurs, division euclidienne, critères de divisibilité (★ à ★★★★)](exercices/fiche-multiples-diviseurs.pdf) (PDF) · [corrigé](exercices/fiche-multiples-diviseurs-corrige.pdf)
-- [Nombres premiers et décomposition en facteurs premiers, nombres parfaits (★ à ★★★★)](exercices/fiche-nombres-premiers-decomposition.pdf) (PDF) · [corrigé](exercices/fiche-nombres-premiers-decomposition-corrige.pdf)
-- [PGCD (décomposition, soustractions, divisions successives) et fractions irréductibles (★ à ★★★★)](exercices/fiche-pgcd-fractions-irreductibles.pdf) (PDF) · [corrigé](exercices/fiche-pgcd-fractions-irreductibles-corrige.pdf)
-- [Problèmes : partages (PGCD), carrelage, PPCM, énigmes (★★ à ★★★★)](exercices/fiche-problemes-arithmetique.pdf) (PDF) · [corrigé](exercices/fiche-problemes-arithmetique-corrige.pdf)
+- [Thème 1 · Division euclidienne, diviseurs, multiples, critères de divisibilité (★ à ★★★★)](exercices/fiche-division-diviseurs-multiples.pdf) (PDF) · [corrigé](exercices/fiche-division-diviseurs-multiples-corrige.pdf)
+- [Thème 2 · Décomposition en facteurs premiers, simplification de fractions, PGCD et PPCM (★ à ★★★★)](exercices/fiche-decomposition-fractions-pgcd-ppcm.pdf) (PDF) · [corrigé](exercices/fiche-decomposition-fractions-pgcd-ppcm-corrige.pdf)
+- [Thème 3 · Problèmes divers : partages (PGCD), carrelage, PPCM, énigmes (★★ à ★★★★)](exercices/fiche-problemes-arithmetique.pdf) (PDF) · [corrigé](exercices/fiche-problemes-arithmetique-corrige.pdf)
 - [Fiche courte (5 exercices, calculatrice autorisée) : nombres premiers, fraction irréductible, PGCD](exercices/fiche-premiers-irreductibles-pgcd.pdf) (PDF) · [corrigé](exercices/fiche-premiers-irreductibles-pgcd-corrige.pdf)
 
 ## Vidéos
@@ -36,7 +35,16 @@ _Bientôt disponible._
 
 ## Outils interactifs
 
-- [Outils pas à pas : nombre premier ?, décomposition, diviseurs et multiples, PGCD et PPCM (3 méthodes), fraction irréductible, crible d'Ératosthène](outils-interactifs/arithmetique-outils.html) (Interactif)
+- [Outils pas à pas (étape par étape) : nombre premier ?, décomposition (avec et sans puissances), diviseurs et multiples, PGCD et PPCM (facteurs communs en couleur), fraction irréductible, crible d'Ératosthène](outils-interactifs/arithmetique-outils.html) (Interactif)
 - [Quiz de cours : arithmétique (10 questions tirées au hasard, explications)](outils-interactifs/quiz-arithmetique.html) (Quiz)
+
+## Autres fichiers
+
+- [fiche-multiples-diviseurs-corrige.pdf](autres/fiche-multiples-diviseurs-corrige.pdf)
+- [fiche-multiples-diviseurs.pdf](autres/fiche-multiples-diviseurs.pdf)
+- [fiche-nombres-premiers-decomposition-corrige.pdf](autres/fiche-nombres-premiers-decomposition-corrige.pdf)
+- [fiche-nombres-premiers-decomposition.pdf](autres/fiche-nombres-premiers-decomposition.pdf)
+- [fiche-pgcd-fractions-irreductibles-corrige.pdf](autres/fiche-pgcd-fractions-irreductibles-corrige.pdf)
+- [fiche-pgcd-fractions-irreductibles.pdf](autres/fiche-pgcd-fractions-irreductibles.pdf)
 
 [← Toutes les séquences de 3ème](../README.md)
