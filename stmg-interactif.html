@@ -79,6 +79,10 @@ var TH=[
   txt:function(c){return 'En 2025, une commune compte '+F(c.u0,0)+' habitants. Sa population baisse de '+c.t+' % par an. On note p<sub>n</sub> la population en 2025 + n.';},
   nm:'la population',k:'en {y}',thr:'la population passe sous {S} habitants',thrAns:function(n){return 'en '+(2025+n);}}
 ];
+var SUBM={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','n':'ₙ','+':'₊'},
+SUPM={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','−':'⁻','-':'⁻','+':'⁺'};
+function U(h){var cv=function(m,M){return m.split('').map(function(c){return M[c];}).join('');},ok=function(m,M){return m.split('').every(function(c){return M[c]!==undefined;});};
+ return h.replace(/<sub>([^<]*)<\/sub>/g,function(a,m){return ok(m,SUBM)?cv(m,SUBM):a;}).replace(/<sup>([^<]*)<\/sup>/g,function(a,m){return ok(m,SUPM)?cv(m,SUPM):a;});}
 var ST,sc=0,nq=0,OK={};
 function gen(){var T=P(TH),c={T:T},t=P(T.rate);c.t=t;c.u0=P(T.u0);c.q=T.up?1+t/100:1-t/100;
  var off=T.i1?1:0;c.off=off;
@@ -119,14 +123,14 @@ function render(){ST=build();sc=0;nq=0;OK={};var h='<div class="ia-txt"><b>'+({p
   (it.fields||[]).forEach(function(f,j){h+='<div class="ia-row">'+f.l+' <input class="ia-in" id="f'+i+'_'+j+'" inputmode="decimal" autocomplete="off"></div>';});
   (it.sel||[]).forEach(function(s,j){var idx=sh(s.o.map(function(_,k){return k;}));s.idx=idx;h+='<div class="ia-row">'+(j?'u<sub>n</sub> = ':'u<sub>n+1</sub> = ')+'<select id="s'+i+'_'+j+'"><option value="-1">— choisir —</option>'+idx.map(function(k,p){return '<option value="'+k+'">'+s.o[k].replace(/<[^>]+>/g,function(m){return m;})+'</option>';}).join('')+'</select></div>';});
   h+='<button class="ia-b" data-i="'+i+'">Vérifier</button><button class="ia-b s" data-v="'+i+'">Voir la solution</button><div class="ia-fb" id="fb'+i+'"></div></div>';});
- document.getElementById('ia').innerHTML=h;
+ document.getElementById('ia').innerHTML=U(h);
  document.querySelectorAll('.ia-b[data-i]').forEach(function(b){b.onclick=function(){check(+b.getAttribute('data-i'));};});
  document.querySelectorAll('.ia-b[data-v]').forEach(function(b){b.onclick=function(){show(+b.getAttribute('data-v'),'');};});
  document.querySelectorAll('.ia-in').forEach(function(x){x.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check(+x.id.slice(1).split('_')[0]);}});});
  upd();window.scrollTo(0,0);}
 function opts(h){return h;}
 function upd(){document.getElementById('sc').textContent='Questions réussies : '+sc+' / '+nq;}
-function show(i,pre){var f=document.getElementById('fb'+i);f.style.display='block';f.innerHTML=pre+ST.items[i].sol;}
+function show(i,pre){var f=document.getElementById('fb'+i);f.style.display='block';f.innerHTML=U(pre+ST.items[i].sol);}
 function check(i){var it=ST.items[i],all=true;
  (it.fields||[]).forEach(function(f,j){var e=document.getElementById('f'+i+'_'+j),v=pnum(e.value),ok=!isNaN(v)&&Math.abs(v-f.a)<=f.tol;e.className='ia-in '+(ok?'ok':'ko');if(!ok)all=false;});
  (it.sel||[]).forEach(function(s,j){var e=document.getElementById('s'+i+'_'+j),ok=(+e.value===s.a);e.style.outline='2px solid '+(ok?'#16a34a':'#dc2626');if(!ok)all=false;});
