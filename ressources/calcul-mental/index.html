@@ -115,6 +115,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
 .clb{animation:clb 1s ease-in-out infinite}@keyframes clb{50%{transform:translateY(-6px)}}.flg{animation:flg 1s ease-in-out infinite;transform-origin:60px 29px}@keyframes flg{50%{transform:scaleX(.8)}}
 .fw{animation:fwb 1.8s ease-out infinite;opacity:0}@keyframes fwb{0%{transform:scale(.1);opacity:1}70%{opacity:1}100%{transform:scale(1.15);opacity:0}}
 #quiz,#profCard{position:relative}
+.cc{display:grid;grid-template-columns:auto 1fr;column-gap:2.2em;row-gap:9px;align-content:start}.cq{white-space:nowrap}.qz .cq{white-space:normal}.ca{font-weight:800;color:var(--ok)}
 /* CPGE */
 .q.mid{font-size:clamp(1.5rem,5vw,2.5rem)}
 .q.quiz{font-family:var(--f);font-weight:500;font-size:clamp(1.2rem,3.8vw,1.75rem);text-align:center}
@@ -857,11 +858,13 @@ function pFin() {
 $("pCorr").onclick = () => {
   $("prof").hidden = true; $("correction").hidden = false;
   if (document.fullscreenElement) document.exitFullscreen();
-  $("corrListe").innerHTML = serie.map((q, k) => `<div><b>${k + 1}.</b> ${q.h}${q.blanc ? "" : " ="} <span style="font-weight:800;color:var(--ok)">${repAff(q)}</span>${q.m ? `<div class="sol">${q.m}</div>` : ""}</div>`).join("");
-  // 2 colonnes : 1 à n/2 puis la suite (10 q. : 5+5 ; 20 q. : 10+10) ; 1 colonne sur petit écran
+  const item = (q, k) => `<div class="cq"><b>${k + 1}.</b> ${q.h}${q.blanc ? "" : " ="}</div><div class="ca">${repAff(q)}</div>${q.m ? `<div class="sol" style="grid-column:1/-1">${q.m}</div>` : ""}`;
+  // 2 colonnes : 1 à n/2 puis la suite (10 q. : 5+5 ; 20 q. : 10+10) ; réponses alignées, 1 colonne sur petit écran
   const cl = $("corrListe"), nr = Math.ceil(serie.length / 2), etroit = window.matchMedia("(max-width:640px)").matches;
-  cl.style.gridAutoFlow = etroit ? "row" : "column"; cl.style.gridTemplateRows = etroit ? "none" : `repeat(${nr},auto)`; cl.style.gridTemplateColumns = etroit ? "1fr" : "1fr 1fr";
-  cl.style.fontSize = QUIZ ? "1.05rem" : "1.25rem";
+  const moitie = etroit ? [serie] : [serie.slice(0, nr), serie.slice(nr)];
+  cl.style.display = "grid"; cl.style.gridTemplateColumns = etroit ? "1fr" : "1fr 1fr"; cl.style.gridAutoFlow = "row"; cl.style.gap = "0 36px";
+  cl.classList.toggle("qz", !!QUIZ); cl.style.fontSize = QUIZ ? "1.05rem" : "1.25rem";
+  cl.innerHTML = moitie.map((m, c) => `<div class="cc">${m.map((q, k) => item(q, k + (c ? nr : 0))).join("")}</div>`).join("");
   window.scrollTo(0, 0);
 }
 $("pSuiv").onclick = pSuiv;
