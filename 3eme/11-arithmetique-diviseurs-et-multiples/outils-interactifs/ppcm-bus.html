@@ -84,7 +84,7 @@ svg.gear .hub{fill:var(--card);stroke:var(--muted);stroke-width:1.5}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 svg.bus{width:100%;max-width:760px;height:auto;display:block;margin:6px auto}
 svg.bus .piste{fill:none;stroke:var(--line);stroke-width:14;stroke-linejoin:round}
-svg.bus .trace{fill:none;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+svg.bus .trace{fill:none;stroke-width:5;stroke-linecap:round}
 svg.bus .gl{font-weight:700;fill:var(--ink);stroke:var(--card);stroke-width:5px;paint-order:stroke}svg.bus .gare{fill:var(--ink)}
 svg.bus text{font:700 15px "Space Grotesk",sans-serif;fill:var(--ink)}
 svg.bus text.petit{font:600 13px Inter,sans-serif;fill:var(--muted)}
@@ -108,7 +108,7 @@ svg.bus .busB{fill:var(--warn);stroke:#fff;stroke-width:2}
 </section>
 <section class="card">
   <h2>2. Regarde les bus tourner</h2>
-  <p class="consigne">Les deux bus partent de la même <b>gare</b> (le carré noir) à 8 h. Le bus A fait son circuit en <span id="ta"></span> minutes et le bus B en <span id="tb"></span> minutes.</p>
+  <p class="consigne">Les deux bus partent de la même <b>gare</b> (le carré noir) à 8 h. Les deux bus roulent à la <b>même vitesse</b> : chaque point du tracé correspond à 1 minute de trajet. Le bus A fait son circuit en <span id="ta"></span> minutes et le bus B en <span id="tb"></span> minutes.</p>
   <svg class="bus" id="svg" role="img" aria-label="Deux circuits de bus"></svg>
   <div class="ctl"><button class="btn primary" id="play" type="button">▶ Lancer</button><button class="btn" id="step" type="button">+ 1 minute</button><button class="btn" id="raz" type="button">↺ Recommencer</button><label for="vit">Vitesse</label><input id="vit" type="range" min="1" max="12" value="4"></div>
   <div class="stat" id="stat"></div>
@@ -127,22 +127,30 @@ const SVGNS="http://www.w3.org/2000/svg";
 let a=12,b=18,ppcm=36,k=0,target=0,run=false,last=0,vitesse=4;
 const el=(t,at,p)=>{const e=document.createElementNS(SVGNS,t);for(const x in at)e.setAttribute(x,at[x]);if(p)p.appendChild(e);return e;};
 const heure=m=>{const t=480+m;return Math.floor(t/60)+" h "+String(t%60).padStart(2,"0");};
-let bA,bB,pA,pB,LA,LB;
-const GX=330,GY=135;
-// polygones aux angles légèrement arrondis ; la gare (330 ; 135) est au milieu d'une route commune aux deux circuits
-function arrondi(V,r){const n=V.length;let d="M"+V[0][0]+" "+GY;
+let bA,bB,pA,pB,LA,LB,U=20;
+const GX=330,GY=150;
+// circuits rectangulaires (lignes horizontales et verticales, angles légèrement arrondis) ;
+// la gare est au milieu d'une route commune ; longueur du circuit = n × U : les deux bus roulent à la même vitesse
+function chemin(V,r){const n=V.length;let d="M"+V[0][0]+" "+GY;
   for(let i=0;i<n;i++){const P=V[(i+n-1)%n],C=V[i],N=V[(i+1)%n];
     const u=(Q)=>{const dx=Q[0]-C[0],dy=Q[1]-C[1],l=Math.hypot(dx,dy);return [C[0]+dx*r/l,C[1]+dy*r/l];};
-    const p1=u(P),p2=u(N);d+=" L"+p1[0].toFixed(1)+" "+p1[1].toFixed(1)+" Q"+C[0]+" "+C[1]+" "+p2[0].toFixed(1)+" "+p2[1].toFixed(1);}
+    const p1=u(P),p2=u(N);d+=" L"+p1[0].toFixed(2)+" "+p1[1].toFixed(2)+" Q"+C[0].toFixed(2)+" "+C[1].toFixed(2)+" "+p2[0].toFixed(2)+" "+p2[1].toFixed(2);}
   return d+" Z";}
-const CIRC={A:arrondi([[326,45],[170,22],[60,90],[68,205],[165,256],[326,230]],16),
-            B:arrondi([[334,45],[505,24],[625,78],[605,208],[505,254],[334,230]],16)};
+function rect(n,sens,svg){ // sens=-1 : circuit à gauche de la route, +1 : à droite
+  const cible=n*U,hm=Math.min(150,0.45*cible/2),xs=GX+sens*4;
+  const tmp=el("path",{},svg);let w=cible/2-hm;
+  const geo=(w)=>{const x2=xs+sens*w,r=Math.max(2,Math.min(9,w/3,hm/3));
+    return chemin([[xs,GY-hm/2],[x2,GY-hm/2],[x2,GY+hm/2],[xs,GY+hm/2]],r);};
+  for(let i=0;i<14;i++){tmp.setAttribute("d",geo(w));const L=tmp.getTotalLength();w=Math.max(4,w+(cible-L)/2);}
+  const d=geo(w);svg.removeChild(tmp);return {d,w,h:hm,x2:xs+sens*w};}
 function construire(){
-  const svg=$("svg");svg.innerHTML="";svg.setAttribute("viewBox","0 0 660 285");
-  const mk=(d,col,cls,nom,tx,ty)=>{
-    const p=el("path",{d,class:"piste"},svg);el("path",{d,class:"trace",stroke:col},svg);
-    const t=el("text",{x:tx,y:ty,"text-anchor":"middle"},svg);t.textContent=nom;return p;};
-  pA=mk(CIRC.A,"#86198f","busA","Bus A",175,152);pB=mk(CIRC.B,"#b45309","busB","Bus B",495,152);
+  const svg=$("svg");svg.innerHTML="";svg.setAttribute("viewBox","0 0 660 320");
+  U=870/Math.max(a,b);
+  const mk=(n,sens,col,nom)=>{const g=rect(n,sens,svg);
+    const p=el("path",{d:g.d,class:"piste"},svg);
+    el("path",{d:g.d,class:"trace",stroke:col,"stroke-dasharray":"0.1 "+U},svg);
+    const t=el("text",{x:(GX+g.x2)/2,y:GY-g.h/2-10,"text-anchor":"middle"},svg);t.textContent=nom+" : "+n+" min";return p;};
+  pA=mk(a,-1,"#86198f","Bus A");pB=mk(b,1,"#b45309","Bus B");
   LA=pA.getTotalLength();LB=pB.getTotalLength();
   el("rect",{x:GX-10,y:GY-10,width:20,height:20,class:"gare"},svg);
   const g=el("text",{x:GX,y:GY-20,"text-anchor":"middle",class:"petit gl"},svg);g.textContent="gare";
