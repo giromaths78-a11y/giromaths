@@ -39,7 +39,7 @@ _Bientôt disponible._
 
 - [Outils pas à pas (étape par étape) : nombre premier ?, décomposition (avec et sans puissances), diviseurs et multiples, PGCD et PPCM (facteurs communs en couleur), fraction irréductible, crible d'Ératosthène](outils-interactifs/arithmetique-outils.html) (Interactif)
 - [Quiz de cours : arithmétique (10 questions tirées au hasard, explications)](outils-interactifs/quiz-arithmetique.html) (Quiz)
-- [Animation : deux engrenages tournent ensemble ; ils se retrouvent au départ après PPCM dents (plus petit multiple commun)](outils-interactifs/ppcm-engrenages.html) (Interactif)
+- [Animation : deux bus partent de la gare à 8 h, chacun avec une durée de tour différente ; ils se retrouvent ensemble à la gare après PPCM minutes (plus petit multiple commun)](outils-interactifs/ppcm-bus.html) (Interactif)
 - [Animation : faire des lots identiques sans reste (roses/muguets, framboises/fraises…) ; le plus grand nombre de lots est le PGCD](outils-interactifs/pgcd-lots.html) (Interactif)
 
 ## Autres fichiers
@@ -50,5 +50,6 @@ _Bientôt disponible._
 - [fiche-nombres-premiers-decomposition.pdf](autres/fiche-nombres-premiers-decomposition.pdf)
 - [fiche-pgcd-fractions-irreductibles-corrige.pdf](autres/fiche-pgcd-fractions-irreductibles-corrige.pdf)
 - [fiche-pgcd-fractions-irreductibles.pdf](autres/fiche-pgcd-fractions-irreductibles.pdf)
+- [ppcm-engrenages.html](autres/ppcm-engrenages.html)
 
 [← Toutes les séquences de 3ème](../README.md)
