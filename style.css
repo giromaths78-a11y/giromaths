@@ -914,3 +914,8 @@ body{background:linear-gradient(160deg,color-mix(in srgb,var(--accent,#6366f1) 1
 .seq-hero .objectives{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 rgba(21,24,49,.35)}
 .level-hero{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,#7c3aed));border-radius:0 0 34px 34px;box-shadow:0 18px 40px -22px var(--accent)}
 .cm-band,.co-home{background-image:none}
+/* En-têtes compacts : titre et sous-titre sur une seule ligne (sg, 2026-12-04) */
+.level-hero:not(.seq-hero){padding:20px 0 24px}
+.level-hero h1:has(+ .lead){display:inline-block;margin:4px 18px 4px 0;vertical-align:baseline}
+.level-hero h1 + .lead{display:inline-block;margin:0;vertical-align:baseline;position:relative;z-index:1}
+.level-hero:not(.seq-hero){padding:14px 0 16px}.level-hero:not(.seq-hero) .crumbs{margin:0 0 2px}.level-hero:not(.seq-hero) h1:has(+ .lead){margin-top:0;margin-bottom:0}
