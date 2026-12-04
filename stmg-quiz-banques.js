@@ -49,7 +49,7 @@ function(){var p=R(0,3),n=p+R(5,9);
 function(){var u0=P([1000,2000,5000]),t=P([3,5,10]),q=1+t/100,S=Math.round(u0*Math.pow(q,R(4,7))*0.98),n=0;while(u0*Math.pow(q,n)<=S)n++;
  for(var i=Math.max(0,n-2);i<=n+1;i++)if(Math.abs(u0*Math.pow(q,i)-S)<2)throw new Error('ambigu');
  var L=[];for(var i=Math.max(0,n-2);i<=n+1;i++)L.push('u'+sub(i)+' ≈ '+N(u0*Math.pow(q,i),0));
- return mk('Une suite croissante vérifie : '+L.join(' ; ')+'. Quel est le plus petit n tel que uₙ > '+S+' ?',n,[n-1,n+1,n-2],'On cherche le premier rang qui dépasse '+S+' : n = '+n+'.');},
+ throw new Error('retiré');return mk('Une suite croissante vérifie : '+L.join(' ; ')+'. Quel est le plus petit n tel que uₙ > '+S+' ?',n,[n-1,n+1,n-2],'On cherche le premier rang qui dépasse '+S+' : n = '+n+'.');},
 /* 14 tableur */
 function(){var t=P([2,4,5,8]),c=1+t/100;
  return mk('En B2 on a u₀. Pour une hausse de '+t+' % par terme, que écrit-on en B3 (à recopier vers le bas) ?','=B2*'+N(c),['=B2*'+t,'=B2+'+t,'=B2*'+N(t/100)],'Hausse de '+t+' % : on multiplie par '+N(c)+'.');},
@@ -121,7 +121,7 @@ add('Somme',function(){var n=R(5,9);return mk('Combien de termes dans u₀ + u�
 add('Seuil',function(){var u0=P([20000,50000,100000]),t=P([4,5,8]),q=1-t/100,S=Math.round(u0*Math.pow(q,R(4,7))*1.02),n=0;while(u0*Math.pow(q,n)>=S)n++;
  for(var i=Math.max(0,n-2);i<=n+1;i++)if(Math.abs(u0*Math.pow(q,i)-S)<2)throw new Error('ambigu');
  var L=[];for(var i=Math.max(0,n-2);i<=n+1;i++)L.push('u'+sub(i)+' ≈ '+N(u0*Math.pow(q,i),0));
- return mk('Une suite décroissante vérifie : '+L.join(' ; ')+'. Quel est le plus petit n tel que uₙ < '+S+' ?',n,[n-1,n+1,n-2],'On cherche le premier rang sous '+S+' : n = '+n+'.');});
+ throw new Error('retiré');return mk('Une suite décroissante vérifie : '+L.join(' ; ')+'. Quel est le plus petit n tel que uₙ < '+S+' ?',n,[n-1,n+1,n-2],'On cherche le premier rang sous '+S+' : n = '+n+'.');});
 add('Seuil',function(){return mk('La suite est croissante, u₉ ≈ 2 830 et u₁₀ ≈ 3 112. À partir de quel rang dépasse-t-on 3 000 ?','n = 10',['n = 9','n = 3 000','n = 11'],'u₉ < 3 000 < u₁₀ : le plus petit rang est 10.',true);});
 add('Seuil',function(){return mk('Pour trouver le premier rang n tel que uₙ dépasse un seuil, on utilise ...','le tableau de valeurs de la calculatrice ou le tableur',['la formule de la somme','le coefficient multiplicateur global','la raison seulement'],'On calcule les termes (Table ou tableur) et on encadre le seuil.');});
 add('Seuil',function(){var S=P([5000,8000,10000]);return mk('Suite géométrique croissante : uₙ > '+S+' pour n ≥ 12. Peut-on dire que u₁₅ > '+S+' ?','Oui',['Non','Seulement si q > 2','On ne peut pas savoir'],'Une suite croissante reste au-dessus du seuil une fois qu\'elle l\'a dépassé.',true);});
