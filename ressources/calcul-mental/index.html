@@ -229,7 +229,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
 <section id="correction" hidden>
   <div class="card">
     <h2>Correction</h2>
-    <div id="corrListe" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 18px;font-size:1.25rem"></div>
+    <div id="corrListe" style="display:grid;gap:8px 28px;font-size:1.25rem"></div>
   </div>
   <div class="btns"><button type="button" class="go" id="pRejouer">Nouvelle série</button><button type="button" class="go alt" id="pChanger">Changer les réglages</button></div>
 </section>
@@ -857,8 +857,11 @@ function pFin() {
 $("pCorr").onclick = () => {
   $("prof").hidden = true; $("correction").hidden = false;
   if (document.fullscreenElement) document.exitFullscreen();
-  $("corrListe").innerHTML = serie.map((q, k) => `<div><b>${k + 1}.</b> ${q.h}${q.blanc ? "" : " ="} <span style="font-weight:700;color:var(--ok)">${repAff(q)}</span>${q.m ? `<div class="sol">${q.m}</div>` : ""}</div>`).join("");
-  $("corrListe").style.gridTemplateColumns = QUIZ ? "1fr" : "repeat(auto-fill,minmax(230px,1fr))"; $("corrListe").style.fontSize = QUIZ ? "1.05rem" : "1.25rem";
+  $("corrListe").innerHTML = serie.map((q, k) => `<div><b>${k + 1}.</b> ${q.h}${q.blanc ? "" : " ="} <span style="font-weight:800;color:var(--ok)">${repAff(q)}</span>${q.m ? `<div class="sol">${q.m}</div>` : ""}</div>`).join("");
+  // 2 colonnes : 1 à n/2 puis la suite (10 q. : 5+5 ; 20 q. : 10+10) ; 1 colonne sur petit écran
+  const cl = $("corrListe"), nr = Math.ceil(serie.length / 2), etroit = window.matchMedia("(max-width:640px)").matches;
+  cl.style.gridAutoFlow = etroit ? "row" : "column"; cl.style.gridTemplateRows = etroit ? "none" : `repeat(${nr},auto)`; cl.style.gridTemplateColumns = etroit ? "1fr" : "1fr 1fr";
+  cl.style.fontSize = QUIZ ? "1.05rem" : "1.25rem";
   window.scrollTo(0, 0);
 }
 $("pSuiv").onclick = pSuiv;
