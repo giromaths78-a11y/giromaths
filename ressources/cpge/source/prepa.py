@@ -239,10 +239,10 @@ lie("fTh","th");lie("fAn","an");lie("fLv","lv");maj()}})();</script>'''
     cartes = "".join(f'<a class="seq ready" href="prepa-seq-{c.ID}.html"><span class="seq-n">{i:02d}</span><span class="seq-body"><span class="seq-title">{c.TITRE}</span><span class="tags"><span class="tag theme-tag">{"1re année" if c.AN == 1 else "2e année"}</span><span class="tag ok">Disponible</span></span></span>{ICO(GLY[c.ID])}</a>' for i, c in enumerate(CHAPS, 1))
     cours_section = f'<section class="theme"><h2>Chapitres</h2><div class="seq-grid">{cartes}</div></section>'
     # --- page de la rubrique
-    body = _hero("CPGE", "Réviser les grands thèmes et les principales méthodes des deux années de CPGE (MPSI / PCSI, MP / PC) : calcul mental, quiz d'automatismes et khôlles.", "CPGE") + f'''<div class="wrap seq-page pc-page">
+    body = _hero("CPGE", "Maths sup et maths spé · calcul mental, quiz, khôlles", "CPGE") + f'''<div class="wrap seq-page pc-page">
 <a class="cm-band" href="ressources/calcul-mental/index.html?niveau=prepa" target="_blank" rel="noopener" aria-label="Calcul mental : lancer mon entraînement CPGE">
 <span class="cm-eq" aria-hidden="true">C(6, 2) = <span class="cm-q">?</span></span>
-<span class="cm-txt"><b><span aria-hidden="true">⚡</span> Calcul mental</b><span>Dénombrement, sommes, dérivées, limites, DL, intégrales, trigonométrie, complexes, suites, probabilités, matrices. Réponses exactes (entier, décimal ou fraction). Correction et bilan immédiats.</span></span>
+<span class="cm-txt"><b><span aria-hidden="true">⚡</span> Calcul mental</b><span>Dérivées, limites, DL, intégrales, complexes, matrices… Correction immédiate.</span></span>
 <span class="cm-go"><span class="cm-go-t">C'est parti </span>→</span></a>
 {cours_section}
 <h2>Activités</h2>
