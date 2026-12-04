@@ -50,6 +50,5 @@ _Bientôt disponible._
 - [fiche-nombres-premiers-decomposition.pdf](autres/fiche-nombres-premiers-decomposition.pdf)
 - [fiche-pgcd-fractions-irreductibles-corrige.pdf](autres/fiche-pgcd-fractions-irreductibles-corrige.pdf)
 - [fiche-pgcd-fractions-irreductibles.pdf](autres/fiche-pgcd-fractions-irreductibles.pdf)
-- [ppcm-engrenages.html](autres/ppcm-engrenages.html)
 
 [← Toutes les séquences de 3ème](../README.md)
