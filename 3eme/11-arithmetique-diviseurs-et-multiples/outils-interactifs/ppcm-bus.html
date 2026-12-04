@@ -129,8 +129,14 @@ const el=(t,at,p)=>{const e=document.createElementNS(SVGNS,t);for(const x in at)
 const heure=m=>{const t=480+m;return Math.floor(t/60)+" h "+String(t%60).padStart(2,"0");};
 let bA,bB,pA,pB,LA,LB;
 const GX=330,GY=135;
-const CIRC={A:"M330 135 C 300 40 170 8 85 62 C 15 108 40 215 135 245 C 235 276 320 222 330 135 Z",
-            B:"M330 135 C 350 55 470 30 545 48 L 620 120 C 640 175 600 238 520 250 C 430 262 352 215 330 135 Z"};
+// polygones aux angles légèrement arrondis ; la gare (330 ; 135) est au milieu d'une route commune aux deux circuits
+function arrondi(V,r){const n=V.length;let d="M"+V[0][0]+" "+GY;
+  for(let i=0;i<n;i++){const P=V[(i+n-1)%n],C=V[i],N=V[(i+1)%n];
+    const u=(Q)=>{const dx=Q[0]-C[0],dy=Q[1]-C[1],l=Math.hypot(dx,dy);return [C[0]+dx*r/l,C[1]+dy*r/l];};
+    const p1=u(P),p2=u(N);d+=" L"+p1[0].toFixed(1)+" "+p1[1].toFixed(1)+" Q"+C[0]+" "+C[1]+" "+p2[0].toFixed(1)+" "+p2[1].toFixed(1);}
+  return d+" Z";}
+const CIRC={A:arrondi([[326,45],[170,22],[60,90],[68,205],[165,256],[326,230]],16),
+            B:arrondi([[334,45],[505,24],[625,78],[605,208],[505,254],[334,230]],16)};
 function construire(){
   const svg=$("svg");svg.innerHTML="";svg.setAttribute("viewBox","0 0 660 285");
   const mk=(d,col,cls,nom,tx,ty)=>{
