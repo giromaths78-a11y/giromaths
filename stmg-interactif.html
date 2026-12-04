@@ -97,7 +97,7 @@ function val(c,n){return c.u0*Math.pow(c.q,n-c.off);}
 function rd(x,d){var m=Math.pow(10,d);return Math.round(x*m)/m;}
 function pnum(s){s=String(s).replace(/[\s\u202f\u00a0\u20ac%]/g,'').replace(',','.').replace('\u2212','-');return s===''?NaN:+s;}
 function build(){var c=gen(),T=c.T,L=T.L,f=T.i1?'1':'0',ff=T.i1?'2':'1';
- var cm=Q(c.q),n1=T.i1?1:0,pop=T.id==='pop';
+ var cm=Q(c.q),n1=T.i1?1:0,pop=!(T.id==='ca'||T.id==='prod'),cum=T.id==='ca'?"le chiffre d'affaires cumulé":'la production totale';
  var items=[];
  items.push({t:'a) Donner '+L+'<sub>'+f+'</sub> et calculer '+L+'<sub>'+ff+'</sub>.',fields:[{l:L+sb(f)+' =',a:c.u0,tol:0.01},{l:L+sb(ff)+' =',a:rd(val(c,n1+1),T.dec),tol:T.dec?0.02:1}],
   sol:L+sb(f)+' = '+F(c.u0,0)+'. '+(c.T.up?'Hausse':'Baisse')+' de '+c.t+' % : CM = '+cm+'. '+L+sb(ff)+' = '+F(c.u0,0)+' × '+cm+' = '+F(val(c,n1+1),T.dec)+'.'});
@@ -111,10 +111,10 @@ function build(){var c=gen(),T=c.T,L=T.L,f=T.i1?'1':'0',ff=T.i1?'2':'1';
  items.push({t:'c) Calculer '+(T.nm)+' '+pk+(T.dec?' (arrondir au centime)':" (arrondir à l'unité)")+' : '+L+'<sub>'+c.k+'</sub>.',fields:[{l:L+sb(c.k)+' ≈',a:rd(val(c,c.k),T.dec),tol:T.dec?0.02:1}],
   sol:L+'<sub>'+c.k+'</sub> = '+F(c.u0,0)+' × '+cm+'<sup>'+(c.k-c.off)+'</sup> ≈ '+F(val(c,c.k),T.dec)+' '+T.u+'.'});
  if(!pop){var s=0;for(var i=0;i<c.N;i++)s+=c.u0*Math.pow(c.q,i);
-  items.push({t:'d) Calculer la somme '+L+'<sub>'+f+'</sub> + ... + '+L+'<sub>'+(c.N-1+n1)+'</sub> ('+c.N+' termes) '+(T.dec?'(arrondir au centime)':"(arrondir à l'unité)")+'.',fields:[{l:'S ≈',a:rd(s,T.dec),tol:T.dec?0.1:3}],
+  items.push({t:'d) Calculer '+cum+' : '+L+'<sub>'+f+'</sub> + ... + '+L+'<sub>'+(c.N-1+n1)+'</sub> ('+c.N+' termes) '+(T.dec?'(arrondir au centime)':"(arrondir à l'unité)")+'.',fields:[{l:'S ≈',a:rd(s,T.dec),tol:T.dec?0.1:3}],
    sol:'<span class="ia-hl">Premier terme : '+L+'<sub>'+f+'</sub> = '+F(c.u0,0)+'</span> ; <span class="ia-hl">Raison : q = '+cm+'</span> ; <span class="ia-hl">Nombre de termes : N = '+c.N+'</span> donc<br>S = '+F(c.u0,0)+' × (1 − '+cm+'<sup>'+c.N+'</sup>) / (1 − '+cm+') ≈ <b>'+F(s,T.dec)+' '+T.u+'</b>.'});}
  else{var g=(Math.pow(c.q,10)-1)*100;
-  items.push({t:'d) Calculer le taux d\'évolution global (en %, arrondi à 0,01) de 2025 à 2035.',fields:[{l:'taux ≈',a:rd(g,2),tol:0.02}],
+  items.push({t:'d) Calculer le taux d\'évolution global (en %, arrondi à 0,01) '+(T.id==='pop'?'de 2025 à 2035.':'au bout de 10 '+(T.pers||'ans')+'.'),fields:[{l:'taux ≈',a:rd(g,2),tol:0.02}],
    sol:'CM global = '+cm+'<sup>10</sup> ≈ '+Q(Math.pow(c.q,10))+', soit '+F(g,2)+' %.'});}
  items.push({t:'e) Déterminer '+(T.thrAns?'à partir de quand ':'')+T.thr.replace('{S}',F(c.S,0))+'. Donner le plus petit entier n.',fields:[{l:'n =',a:c.nstar,tol:0.01}],
   sol:'À la calculatrice : '+L+'<sub>'+(c.nstar-1)+'</sub> ≈ '+F(val(c,c.nstar-1),T.dec||0)+' et '+L+'<sub>'+c.nstar+'</sub> ≈ '+F(val(c,c.nstar),T.dec||0)+'. La suite est '+(T.up?'croissante':'décroissante')+', donc n = '+c.nstar+' ('+T.thrAns(T.i1?c.nstar:c.nstar)+').'});
@@ -153,11 +153,11 @@ function build(){var c=gen(),T=c.T,L=T.L,f=T.i1?'1':'0',ff=T.i1?'2':'1';
    B(u0*Math.pow(qq,Nn-1),'Tu as calculé le <b>dernier terme</b> seulement : pour une somme, on applique la formule S = premier terme × (1 − q<sup>N</sup>)/(1 − q).'),
    B(u0*Nn,'Tu as multiplié le premier terme par le nombre de termes : cela ne marche que si tous les termes sont égaux (q = 1).')]];}
  else{var gg=(Math.pow(qq,10)-1)*100;
-  items[3].form='Taux global = CM global − 1, avec CM global = q<sup>10</sup> (10 périodes de 2025 à 2035) ; on ne peut pas additionner les taux.';
+  items[3].form='Taux global = CM global − 1, avec CM global = q<sup>10</sup> (10 périodes) ; on ne peut pas additionner les taux.';
   items[3].bad=[[B(Math.pow(qq,10)*100,'Tu as donné le <b>CM global</b> en pourcentage : le taux est CM global <b>− 1</b>, donc '+F(gg,2)+' %.'),
    B(10*(qq-1)*100,'Tu as <b>additionné</b> les taux annuels (10 × '+F((qq-1)*100,0)+' %). Les évolutions successives se <b>multiplient</b> : CM global = '+cm+'<sup>10</sup>.'),
-   B((Math.pow(qq,9)-1)*100,'Il y a <b>10</b> périodes entre 2025 et 2035 (exposant 10), pas 9.'),
-   B((Math.pow(qq,11)-1)*100,'Il y a <b>10</b> périodes entre 2025 et 2035 (exposant 10), pas 11.')]];}
+   B((Math.pow(qq,9)-1)*100,'Il y a <b>10</b> périodes (exposant 10), pas 9.'),
+   B((Math.pow(qq,11)-1)*100,'Il y a <b>10</b> périodes (exposant 10), pas 11.')]];}
  var ei=items.length-1,nsx=c.nstar;
  items[ei].form='On cherche le plus petit n tel que '+L+'<sub>n</sub> '+(T.up?'>':'<')+' seuil : on calcule les termes successifs (table de la calculatrice) jusqu\'à franchir le seuil, la suite étant '+(T.up?'croissante':'décroissante')+'.';
  items[ei].bad=[[B(nsx-1,'Ce rang est celui du dernier terme qui <b>ne franchit pas encore</b> le seuil : '+L+'<sub>'+(nsx-1)+'</sub> ≈ '+F(val(c,nsx-1),T.dec||0)+'. On cherche le premier rang où le seuil est franchi.'),
