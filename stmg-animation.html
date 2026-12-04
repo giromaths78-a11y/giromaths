@@ -46,7 +46,7 @@
 .qz-sc{position:sticky;bottom:10px;padding:10px 16px;border-radius:12px;background:#0891b2;color:#fff;font-weight:700;text-align:center}
 </style>
 <section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="vers-lycee.html">Lycée</a> / <a href="lycee-stmg.html">Terminale STMG</a> / Animation</p>
-<h1>Animation : une suite géométrique</h1><p class="lead">Regarde une suite géométrique se construire terme après terme : on multiplie toujours par la même raison q.</p></div><span class="hero-sym" aria-hidden="true">🎯</span></section>
+<h1>Animation : une suite géométrique</h1><p class="lead">Choisis un cas concret : regarde la grandeur évoluer terme après terme, puis la somme des termes se construire.</p></div><span class="hero-sym" aria-hidden="true">🎯</span></section>
 <div class="wrap seq-page ly-page" style="--ly:#0891b2;--ly-l:#e0f4f9;max-width:980px"><style>
 .an-ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 14px;border:2px solid #cbd5e1;border-radius:14px;background:#fff;margin:6px 0 12px}
 .an-ctl label{font-weight:600;display:flex;align-items:center;gap:6px}
@@ -62,67 +62,88 @@
 .an-tab span{padding:4px 10px;border-radius:8px;background:#e0f4f9;border:1px solid #0891b2;font-size:.9rem}
 .an-tab span.dec{background:#fee2e2;border-color:#dc2626}
 svg text{font-family:inherit}
+.an-ctx{padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #cbd5e1;line-height:1.7;margin:6px 0 10px}
+.an-h{font-size:1.15rem;margin:18px 0 6px;color:#0e7490}
 </style>
 <div class="an-pre" id="pre"></div>
+<div class="an-ctx" id="ctx"></div>
 <div class="an-ctl">
- <label>u₀ = <input type="number" id="u0" value="10" min="1" max="1000" step="1" style="width:5.5em;padding:5px;border:2px solid #cbd5e1;border-radius:8px"></label>
- <label>raison q = <input type="range" id="q" min="0.5" max="2" step="0.05" value="1.5"><b id="qv">1,5</b></label>
  <label>nombre de termes <input type="range" id="nn" min="3" max="12" step="1" value="8"><b id="nv">8</b></label>
  <label>vitesse <input type="range" id="sp" min="1" max="4" step="1" value="2"></label>
  <button class="an-b" id="go">▶ Lecture</button><button class="an-b s" id="rs">⏮ Recommencer</button><button class="an-b p" id="st">Terme suivant ➜</button>
 </div>
-<div class="an-box"><svg id="svg" viewBox="0 0 900 430" width="100%" role="img" aria-label="Animation d'une suite géométrique"></svg></div>
+<h2 class="an-h">① Les termes : on multiplie par q à chaque étape</h2>
+<div class="an-box"><svg id="svg" viewBox="0 0 900 400" width="100%" role="img" aria-label="Évolution de la grandeur terme après terme"></svg></div>
 <div class="an-info" id="info"></div>
-<div class="an-tab" id="tab"></div>
+<h2 class="an-h">② La somme : on empile les termes les uns derrière les autres</h2>
+<div class="an-box"><svg id="svg2" viewBox="0 0 900 190" width="100%" role="img" aria-label="Somme des termes représentée par une barre qui s'allonge"></svg></div>
+<div class="an-info" id="info2"></div>
 <p><a href="lycee-stmg.html">← Retour à Terminale STMG</a></p></div>
 <script>
 var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
-function fr(x,d){var s=(+x).toFixed(d===undefined?2:d);if(d===undefined&&s.indexOf('.')>=0)s=s.replace(/0+$/,'').replace(/\.$/,'');return s.replace('.',',')}
+function fr(x,d){return (+x).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−')}
+function Qf(x){return String(+(+x).toFixed(4)).replace('.',',')}
 var SUB='₀₁₂₃₄₅₆₇₈₉';function sb(n){return String(n).replace(/\d/g,function(d){return SUB[d]})}
-var PRE=[['q = 1,5 : croissance exponentielle',10,1.5,8],['q = 0,8 : décroissance vers 0',100,0.8,10],['+ 5 % par an (q = 1,05)',1000,1.05,12],['− 12 % par an (q = 0,88)',1000,0.88,12],['q = 2 : le double à chaque fois',1,2,10],['q = 1 : suite constante',20,1,8]];
-PRE.forEach(function(p){var b=document.createElement('button');b.className='an-b p';b.textContent=p[0];b.onclick=function(){$('u0').value=p[1];$('q').value=p[2];$('nn').value=p[3];reset(true)};$('pre').appendChild(b)});
-var shown=0,timer=null,N=8,u0=10,q=1.5;
+var CASES=[
+ {n:'Placement',ic:'💶',L:'C',u0:2000,t:5,u:'€',d:2,per:'an',pers:'ans',txt:'Un épargnant place <b>2 000 €</b> à <b>5 % par an</b> (intérêts composés). C<sub>n</sub> est le capital après n années.'},
+ {n:"Chiffre d'affaires",ic:'📈',L:'u',u0:80000,t:6,u:'€',d:0,per:'an',pers:'ans',txt:"Une entreprise réalise <b>80 000 €</b> de chiffre d'affaires, en hausse de <b>6 % par an</b>. u<sub>n</sub> est le CA après n années."},
+ {n:'Production',ic:'🏭',L:'u',u0:2000,t:5,u:'articles',d:0,per:'mois',pers:'mois',txt:'Une usine produit <b>2 000 articles</b> le premier mois, puis <b>5 % de plus chaque mois</b>. u<sub>n</sub> est la production n mois plus tard.'},
+ {n:'Abonnés',ic:'📱',L:'u',u0:1500,t:4,u:'abonnés',d:0,per:'mois',pers:'mois',txt:'Une chaîne compte <b>1 500 abonnés</b>, et ce nombre augmente de <b>4 % par mois</b>. u<sub>n</sub> est le nombre d\'abonnés n mois plus tard.'},
+ {n:'Population',ic:'🏘️',L:'p',u0:25000,t:-2,u:'habitants',d:0,per:'an',pers:'ans',txt:'Une commune compte <b>25 000 habitants</b> et sa population <b>baisse de 2 % par an</b>. p<sub>n</sub> est la population après n années.'},
+ {n:'Voiture',ic:'🚗',L:'V',u0:18000,t:-12,u:'€',d:0,per:'an',pers:'ans',txt:'Une voiture neuve vaut <b>18 000 €</b> et <b>perd 12 % de sa valeur chaque année</b>. V<sub>n</sub> est sa valeur après n années.'}];
+var C=CASES[0],shown=0,timer=null,N=8,q=1.05,u0=2000;
+CASES.forEach(function(c,i){var b=document.createElement('button');b.className='an-b p';b.innerHTML=c.ic+' '+c.n;b.onclick=function(){C=c;reset(true)};b.id='cb'+i;$('pre').appendChild(b)});
 function U(n){return u0*Math.pow(q,n)}
-function read(){u0=Math.max(1,+$('u0').value||1);q=+$('q').value;N=+$('nn').value;$('qv').textContent=fr(q);$('nv').textContent=N}
+function F(v){return fr(v,C.d)+(C.u==='€'?' €':'')}
 function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||$('svg')).appendChild(e);return e}
-var W=900,H=430,L=70,R=30,T=40,B=60,PW=W-L-R,PH=H-T-B;
-function draw(){var sv=$('svg');sv.innerHTML='';
- var all=[];for(var n=0;n<=N;n++)all.push(U(n));var ymax=Math.max.apply(null,all)*1.18,col=q>1?'#0891b2':q<1?'#dc2626':'#64748b',dark=q>1?'#0e7490':q<1?'#b91c1c':'#475569';
+function read(){u0=C.u0;q=1+C.t/100;N=+$('nn').value;$('nv').textContent=N;
+ var up=C.t>0;CASES.forEach(function(c,i){$('cb'+i).style.outline=(c===C)?'3px solid #0891b2':'none'});
+ $('ctx').innerHTML='<b>'+C.ic+' '+C.n+'.</b> '+C.txt+' <br><span class="an-hl">Raison : q = '+(up?'1 + ':'1 − ')+Math.abs(C.t)+'/100 = '+Qf(q)+'</span>'}
+var W=900,H=400,L=80,R=24,T=44,B=52,PW=W-L-R,PH=H-T-B;
+function col(){return q>1?['#0891b2','#0e7490']:['#dc2626','#b91c1c']}
+function draw(){var sv=$('svg');sv.innerHTML='';var cl=col(),c=cl[0],dk=cl[1];
+ var defs=el('defs',{});var mk=el('marker',{id:'ar',markerWidth:8,markerHeight:8,refX:6,refY:4,orient:'auto'},defs);el('path',{d:'M0 0 L8 4 L0 8 z',fill:dk},mk);
+ var all=[];for(var n=0;n<=N;n++)all.push(U(n));var ymax=Math.max.apply(null,all)*1.22;
  var bw=PW/(N+1),X=function(n){return L+bw*(n+0.5)},Y=function(v){return T+PH-PH*v/ymax};
- // grille et axes
- for(var g=0;g<=4;g++){var yv=ymax*g/4/1.0;el('line',{x1:L,x2:W-R,y1:Y(yv),y2:Y(yv),stroke:'#e2e8f0'});var t=el('text',{x:L-8,y:Y(yv)+4,'text-anchor':'end','font-size':12,fill:'#475569'});t.textContent=yv>=100?fr(yv,0):fr(yv,1)}
+ for(var g=0;g<=4;g++){var yv=ymax*g/4;el('line',{x1:L,x2:W-R,y1:Y(yv),y2:Y(yv),stroke:'#e2e8f0'});var t=el('text',{x:L-8,y:Y(yv)+4,'text-anchor':'end','font-size':12,fill:'#475569'});t.textContent=fr(yv,0)}
  el('line',{x1:L,x2:L,y1:T,y2:T+PH,stroke:'#0f172a','stroke-width':2});el('line',{x1:L,x2:W-R,y1:T+PH,y2:T+PH,stroke:'#0f172a','stroke-width':2});
  for(var n2=0;n2<=N;n2++){var tt=el('text',{x:X(n2),y:T+PH+22,'text-anchor':'middle','font-size':14,fill:'#0f172a','font-weight':700});tt.textContent=n2}
- var xl=el('text',{x:W-R,y:H-8,'text-anchor':'end','font-size':13,fill:'#475569'});xl.textContent='rang n';
- // courbe exponentielle (pointillés) jusqu'au dernier terme montré
+ var xl=el('text',{x:W-R,y:H-6,'text-anchor':'end','font-size':13,fill:'#475569'});xl.textContent='n (en '+C.pers+')';
+ var yl=el('text',{x:L+6,y:T-14,'font-size':13,fill:'#475569'});yl.textContent=C.L+'ₙ ('+C.u+')';
  if(shown>=1){var d='';for(var s=0;s<=shown*20;s++){var x=s/20;d+=(s?'L':'M')+(L+bw*(x+0.5)).toFixed(1)+' '+Y(u0*Math.pow(q,x)).toFixed(1)}
-  el('path',{d:d,fill:'none',stroke:dark,'stroke-width':2,'stroke-dasharray':'6 5',opacity:.8})}
- // barres, valeurs, flèches ×q
- for(var n3=0;n3<=shown;n3++){var h=PH*U(n3)/ymax,last=(n3===shown);
-  var r=el('rect',{x:X(n3)-bw*0.32,y:T+PH-h,width:bw*0.64,height:h,fill:col,opacity:last?1:.55,rx:4});
-  if(last)r.setAttribute('stroke','#fff700'),r.setAttribute('stroke-width',4);
-  var v=el('text',{x:X(n3),y:Y(U(n3))-8,'text-anchor':'middle','font-size':13,fill:'#0f172a','font-weight':700});v.textContent=fr(U(n3),U(n3)>=100?0:2);
-  if(n3>0){var x1=X(n3-1),x2=X(n3),y1=Y(U(n3-1))-26,y2=Y(U(n3))-26,cy=Math.min(y1,y2)-24;
-   el('path',{d:'M'+x1+' '+y1+' Q '+((x1+x2)/2)+' '+cy+' '+(x2)+' '+y2,fill:'none',stroke:dark,'stroke-width':2,'marker-end':'url(#ar)'});
-   var lb=el('text',{x:(x1+x2)/2,y:cy+6,'text-anchor':'middle','font-size':13,fill:dark,'font-weight':700});lb.textContent='× '+fr(q)}}
- var defs=el('defs',{});var mk=el('marker',{id:'ar',markerWidth:8,markerHeight:8,refX:6,refY:4,orient:'auto'},defs);el('path',{d:'M0 0 L8 4 L0 8 z',fill:dark},mk);
- // (marker créé après les chemins : on force le rafraîchissement)
- sv.innerHTML=sv.innerHTML;
- info();}
-function info(){var n=shown,v=U(n),cl=q>1?'croissance « exponentielle » : les termes montent de plus en plus vite':q<1?'décroissance qui se rapproche de 0 : les termes diminuent de moins en moins vite, sans jamais atteindre 0':'suite constante : on multiplie par 1';
- var h='<b>Terme affiché :</b> u'+sb(n)+' = <span class="an-hl">'+fr(v,v>=100?0:3)+'</span><br>';
- h+=n===0?'Point de départ : <span class="an-hl">u₀ = '+fr(u0)+'</span>. À chaque étape, on multiplie par <span class="an-hl">q = '+fr(q)+'</span>.':
-  'u'+sb(n)+' = u'+sb(n-1)+' × q = '+fr(U(n-1),U(n-1)>=100?0:3)+' × '+fr(q)+'<br>Avec la formule : <span class="an-hl">u'+sb(n)+' = u₀ × q<sup>'+n+'</sup> = '+fr(u0)+' × '+fr(q)+'<sup>'+n+'</sup> = '+fr(v,v>=100?0:3)+'</span>';
- h+='<br><i>'+cl+'.</i>';var S=0;for(var k=0;k<=n;k++)S+=U(k);
- h+='<br>Somme des termes affichés : u₀ + … + u'+sb(n)+' ('+(n+1)+' termes) = '+(q===1?fr(u0)+' × '+(n+1):fr(u0)+' × (1 − '+fr(q)+'<sup>'+(n+1)+'</sup>) / (1 − '+fr(q)+')')+' = <span class="an-hl">'+fr(S,S>=100?0:2)+'</span>';
- $('info').innerHTML=h;$('info').className='an-info'+(q<1?' dec':'');
- var t='';for(var j=0;j<=n;j++)t+='<span class="'+(q<1?'dec':'')+'">u'+sb(j)+' = '+fr(U(j),U(j)>=100?0:2)+'</span>';$('tab').innerHTML=t}
+  el('path',{d:d,fill:'none',stroke:dk,'stroke-width':2,'stroke-dasharray':'6 5',opacity:.8})}
+ for(var k=0;k<=shown;k++){var h=PH*U(k)/ymax,last=(k===shown);
+  var r=el('rect',{x:X(k)-bw*0.32,y:T+PH-h,width:bw*0.64,height:h,fill:c,opacity:last?1:.55,rx:4});if(last){r.setAttribute('stroke','#fff700');r.setAttribute('stroke-width',4)}
+  var v=el('text',{x:X(k),y:Y(U(k))-8,'text-anchor':'middle','font-size':bw>70?13:11,fill:'#0f172a','font-weight':700});v.textContent=fr(U(k),C.d);
+  if(k>0){var x1=X(k-1),x2=X(k),y1=Y(U(k-1))-26,y2=Y(U(k))-26,cy=Math.min(y1,y2)-22;
+   el('path',{d:'M'+x1+' '+y1+' Q '+((x1+x2)/2)+' '+cy+' '+x2+' '+y2,fill:'none',stroke:dk,'stroke-width':2,'marker-end':'url(#ar)'});
+   var lb=el('text',{x:(x1+x2)/2,y:cy+4,'text-anchor':'middle','font-size':13,fill:dk,'font-weight':700});lb.textContent='× '+Qf(q)}}
+ info()}
+function info(){var n=shown,v=U(n),w=C.pers;
+ var h=n===0?'<b>Départ :</b> <span class="an-hl">'+C.L+'₀ = '+F(u0)+'</span>. À chaque '+C.per+', on multiplie par <span class="an-hl">q = '+Qf(q)+'</span>.':
+  '<b>Après '+n+' '+(n>1?w:C.per)+' :</b> '+C.L+sb(n)+' = '+C.L+sb(n-1)+' × q = '+fr(U(n-1),C.d)+' × '+Qf(q)+' = <b>'+F(v)+'</b><br>Avec la formule : <span class="an-hl">'+C.L+sb(n)+' = '+C.L+'₀ × q<sup>'+n+'</sup> = '+fr(u0,0)+' × '+Qf(q)+'<sup>'+n+'</sup> ≈ '+F(v)+'</span>';
+ h+='<br><i>'+(q>1?'Croissance « exponentielle » : chaque '+C.per+', le gain est plus grand que le précédent.':'Décroissance qui se rapproche de 0 : chaque '+C.per+', la baisse est plus petite que la précédente.')+'</i>';
+ $('info').innerHTML=h;$('info').className='an-info'+(q<1?' dec':'');draw2()}
+function draw2(){var sv=$('svg2');sv.innerHTML='';function el2(t,a){return el(t,a,sv)}var cl=col(),n=shown,S=0,i;var Stot=0;for(i=0;i<=N;i++)Stot+=U(i);
+ var x0=30,Wd=840,sc=Wd/Stot,x=x0,y=70,hh=46;
+ var tint=function(k){return q>1?'hsl(195,'+(70)+'%,'+(30+k*(40/Math.max(N,1)))+'%)':'hsl(0,75%,'+(38+k*(40/Math.max(N,1)))+'%)'};
+ el2('rect',{x:x0,y:y,width:Wd,height:hh,fill:'#f8fafc',stroke:'#cbd5e1','stroke-dasharray':'4 4',rx:6});
+ for(i=0;i<=n;i++){var w=U(i)*sc;el2('rect',{x:x,y:y,width:w,height:hh,fill:tint(i),stroke:'#fff','stroke-width':1.5,rx:3});
+  if(w>34){var t=el2('text',{x:x+w/2,y:y+hh/2+5,'text-anchor':'middle','font-size':w>60?13:11,fill:'#fff','font-weight':700});t.textContent=C.L+sb(i)}
+  x+=w;S+=U(i)}
+ // accolade au-dessus de la somme
+ if(n>=1){el2('path',{d:'M'+x0+' '+(y-8)+' v-8 H'+x+' v8',fill:'none',stroke:'#0f172a','stroke-width':2});
+  var st=el2('text',{x:(x0+x)/2,y:y-24,'text-anchor':'middle','font-size':15,fill:'#0f172a','font-weight':700});st.textContent='S = '+C.L+'₀ + … + '+C.L+sb(n)+' = '+F(S)}
+ var lg=el2('text',{x:x0,y:y+hh+26,'font-size':13,fill:'#475569'});lg.textContent='Chaque case est un terme : sa largeur est proportionnelle à sa valeur. Pointillés : somme des '+(N+1)+' termes.';
+ var nt=n+1,ii='<b>Somme des '+nt+' premiers termes :</b><br><span class="an-hl">Premier terme : '+C.L+'₀ = '+fr(u0,0)+'</span> ; <span class="an-hl">Raison : q = '+Qf(q)+'</span> ; <span class="an-hl">Nombre de termes : N = '+nt+'</span> donc<br>S = '+fr(u0,0)+' × (1 − '+Qf(q)+'<sup>'+nt+'</sup>) / (1 − '+Qf(q)+') ≈ <b class="an-hl">'+F(S)+'</b>';
+ ii+='<br><i>Vérification : on additionne les valeurs affichées : '+(function(){var a=[];for(var k=0;k<=n&&k<5;k++)a.push(fr(U(k),C.d));return a.join(' + ')+(n>=5?' + … + '+fr(U(n),C.d):'')})()+' ≈ '+F(S)+'.</i>';
+ $('info2').innerHTML=ii;$('info2').className='an-info'+(q<1?' dec':'')}
 function step(){if(shown<N){shown++;draw()}else stop()}
 function stop(){if(timer){clearInterval(timer);timer=null}$('go').textContent='▶ Lecture'}
-function play(){if(timer){stop();return}if(shown>=N)shown=0;draw();$('go').textContent='⏸ Pause';var d=[1800,1200,800,450][+$('sp').value-1];timer=setInterval(step,d)}
+function play(){if(timer){stop();return}if(shown>=N)shown=0;draw();$('go').textContent='⏸ Pause';timer=setInterval(step,[1800,1200,800,450][+$('sp').value-1])}
 function reset(auto){stop();read();shown=0;draw();if(auto)play()}
-$('go').onclick=play;$('rs').onclick=function(){reset(false)};$('st').onclick=function(){stop();read();if(shown<N){shown++;draw()}};
-['u0','q','nn'].forEach(function(i){$(i).addEventListener('input',function(){reset(false)})});
+$('go').onclick=play;$('rs').onclick=function(){reset(false)};$('st').onclick=function(){stop();if(shown<N){shown++;draw()}};
+$('nn').addEventListener('input',function(){reset(false)});
 reset(false);
 </script>
 </main>
