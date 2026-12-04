@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Les engrenages et le PPCM</title>
+<title>Les deux bus et le PPCM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
@@ -82,6 +82,14 @@ svg.gear .hub{fill:var(--card);stroke:var(--muted);stroke-width:1.5}
 .reste{border:2px dashed var(--ko);border-radius:12px;padding:6px;background:var(--kosoft);display:flex;flex-wrap:wrap;gap:3px;min-width:60px;align-items:center}
 .leg{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0;font-weight:600}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+svg.bus{width:100%;max-width:760px;height:auto;display:block;margin:6px auto}
+svg.bus .piste{fill:none;stroke:var(--line);stroke-width:14}
+svg.bus .trace{fill:none;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+svg.bus .gare{fill:var(--ink)}
+svg.bus text{font:700 15px "Space Grotesk",sans-serif;fill:var(--ink)}
+svg.bus text.petit{font:600 13px Inter,sans-serif;fill:var(--muted)}
+svg.bus .busA{fill:var(--acc2);stroke:#fff;stroke-width:2}
+svg.bus .busB{fill:var(--warn);stroke:#fff;stroke-width:2}
 </style>
 </head>
 <body>
@@ -89,20 +97,20 @@ svg.gear .hub{fill:var(--card);stroke:var(--muted);stroke-width:1.5}
 <header class="hero">
   <button class="fsbtn" id="fsbtn" type="button" title="Plein écran (touche F)">⛶ Plein écran</button>
   <div class="eyebrow">3<sup>e</sup> · Arithmétique · animation</div>
-  <h1>Les engrenages et le PPCM</h1>
-  <p>Deux roues dentées tournent ensemble. Quand se retrouvent-elles dans leur position de départ en même temps ? Le nombre de dents passées est alors le PPCM.</p>
+  <h1>Les deux bus et le PPCM</h1>
+  <p>Deux bus partent ensemble de la gare à 8 h. Chacun fait le tour de son circuit en un temps différent. Quand se retrouvent-ils à la gare en même temps ? Le nombre de minutes écoulées est alors le PPCM.</p>
 </header>
 <section class="card">
-  <h2>1. Choisis les deux roues</h2>
-  <div class="saisie"><label for="a">Roue A (dents)</label><input id="a" inputmode="numeric" value="12"><label for="b">Roue B (dents)</label><input id="b" inputmode="numeric" value="18"><button class="btn primary" id="ok" type="button">Valider</button></div>
+  <h2>1. Choisis la durée d'un tour</h2>
+  <div class="saisie"><label for="a">Bus A (minutes par tour)</label><input id="a" inputmode="numeric" value="12"><label for="b">Bus B (minutes par tour)</label><input id="b" inputmode="numeric" value="18"><button class="btn primary" id="ok" type="button">Valider</button></div>
   <div class="ctl" id="pre"></div>
   <div class="msg warn hide" id="err"></div>
 </section>
 <section class="card">
-  <h2>2. Fais tourner les roues</h2>
-  <p class="consigne">Les deux dents <span class="q">rouges</span> sont au départ face à face. À chaque dent qui passe, les deux roues avancent d'une dent.</p>
-  <svg class="gear" id="svg" role="img" aria-label="Deux engrenages"></svg>
-  <div class="ctl"><button class="btn primary" id="play" type="button">▶ Lancer</button><button class="btn" id="step" type="button">+ 1 dent</button><button class="btn" id="raz" type="button">↺ Recommencer</button><label for="vit">Vitesse</label><input id="vit" type="range" min="1" max="12" value="4"></div>
+  <h2>2. Regarde les bus tourner</h2>
+  <p class="consigne">Les deux bus partent de la <b>gare</b> (le carré noir) à 8 h. Le bus A fait son circuit en <span id="ta"></span> minutes et le bus B en <span id="tb"></span> minutes.</p>
+  <svg class="bus" id="svg" role="img" aria-label="Deux circuits de bus"></svg>
+  <div class="ctl"><button class="btn primary" id="play" type="button">▶ Lancer</button><button class="btn" id="step" type="button">+ 1 minute</button><button class="btn" id="raz" type="button">↺ Recommencer</button><label for="vit">Vitesse</label><input id="vit" type="range" min="1" max="12" value="4"></div>
   <div class="stat" id="stat"></div>
   <div id="verdict"></div>
 </section>
@@ -116,45 +124,42 @@ svg.gear .hub{fill:var(--card);stroke:var(--muted);stroke-width:1.5}
 const $=id=>document.getElementById(id);
 const gcd=(x,y)=>{while(y){[x,y]=[y,x%y];}return x;};
 const SVGNS="http://www.w3.org/2000/svg";
-let a=12,b=18,ppcm=36,k=0,target=0,run=false,last=0,vitesse=4,pg=0;
+let a=12,b=18,ppcm=36,k=0,target=0,run=false,last=0,vitesse=4;
 const el=(t,at,p)=>{const e=document.createElementNS(SVGNS,t);for(const x in at)e.setAttribute(x,at[x]);if(p)p.appendChild(e);return e;};
-function dents(n,r,s,fn){ // trace le contour d'une roue à n dents
-  const p=360/n,ri=r-0.34*s,ro=r+0.34*s,pt=(an,R)=>{const t=an*Math.PI/180;return (R*Math.cos(t)).toFixed(2)+" "+(R*Math.sin(t)).toFixed(2);};
-  let d="";for(let i=0;i<n;i++){const c=i*p;d+=(i?"L":"M")+pt(c-0.46*p,ri)+"L"+pt(c-0.2*p,ro)+"L"+pt(c+0.2*p,ro)+"L"+pt(c+0.46*p,ri);}
-  const tooth0="M"+pt(-0.46*p,ri)+"L"+pt(-0.2*p,ro)+"L"+pt(0.2*p,ro)+"L"+pt(0.46*p,ri)+"Z";
-  return {contour:d+"Z",tooth0};}
-let gA,gB,sA,sB;
+const heure=m=>{const t=480+m;return Math.floor(t/60)+" h "+String(t%60).padStart(2,"0");};
+let bA,bB,R=100,cxA=170,cxB=490,cy=140;
 function construire(){
-  const svg=$("svg");svg.innerHTML="";
-  const s=Math.min(16,2*Math.PI*115/Math.max(a,b));
-  const rA=a*s/(2*Math.PI),rB=b*s/(2*Math.PI),W=2*rA+2*rB+60,H=2*Math.max(rA,rB)+60;
-  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.style.maxWidth=Math.round(W*2)+"px";
-  const cxA=30+rA,cxB=cxA+rA+rB,cy=H/2;
-  const mk=(n,r,cx,cls)=>{const g=el("g",{transform:`translate(${cx} ${cy})`},svg);const inner=el("g",{},g);const d=dents(n,r,s);
-    el("path",{d:d.contour,class:cls},inner);el("path",{d:d.tooth0,class:"mark"},inner);
-    const t=el("text",{x:0,y:5,"text-anchor":"middle"},g);t.textContent=n;return inner;};
-  gA=mk(a,rA,cxA,"corps");gB=mk(b,rB,cxB,"corpsB");
-  const tA=el("text",{x:cxA,y:20,"text-anchor":"middle"},svg);tA.textContent="Roue A";
-  const tB=el("text",{x:cxB,y:20,"text-anchor":"middle"},svg);tB.textContent="Roue B";
-  sA=360/a;sB=360/b;pos();}
-function pos(){gA.setAttribute("transform",`rotate(${k*sA})`);gB.setAttribute("transform",`rotate(${180+180/b-k*sB})`);}
+  const svg=$("svg");svg.innerHTML="";svg.setAttribute("viewBox","0 0 660 270");
+  [[cxA,"Bus A","#86198f","busA"],[cxB,"Bus B","#b45309","busB"]].forEach(([cx,nom,col,cls])=>{
+    el("circle",{cx,cy,r:R,class:"piste"},svg);el("circle",{cx,cy,r:R,class:"trace",stroke:col},svg);
+    el("rect",{x:cx-9,y:cy-R-9,width:18,height:18,class:"gare"},svg);
+    const t=el("text",{x:cx,y:cy+5,"text-anchor":"middle"},svg);t.textContent=nom;
+    const g=el("text",{x:cx,y:cy-R-16,"text-anchor":"middle",class:"petit"},svg);g.textContent="gare";
+    const c=el("circle",{r:11,class:cls},svg);if(cls==="busA")bA=c;else bB=c;});
+  pos();}
+function xy(cx,m,n){const an=2*Math.PI*((m%n)/n);return [cx+R*Math.sin(an),cy-R*Math.cos(an)];}
+function pos(){
+  const kk=Math.round(k*1e6)/1e6;
+  const [xa,ya]=xy(cxA,kk,a),[xb,yb]=xy(cxB,kk,b);
+  bA.setAttribute("cx",xa);bA.setAttribute("cy",ya);bB.setAttribute("cx",xb);bB.setAttribute("cy",yb);}
 function infos(){
   const ki=Math.abs(k-Math.round(k))<1e-6?Math.round(k):Math.floor(k);
   const okA=ki>0&&ki%a===0,okB=ki>0&&ki%b===0;
-  $("stat").innerHTML=`<div class="b">Dents passées : <b>${ki}</b></div><div class="b ${okA?"ok":""}">Roue A : ${ki} ÷ ${a} = <b>${(ki/a).toFixed(2).replace(".",",").replace(/,?0+$/,"")||0}</b> tour${ki/a>=2?"s":""} ${okA?"✔ au départ":""}</div><div class="b ${okB?"ok":""}">Roue B : ${ki} ÷ ${b} = <b>${(ki/b).toFixed(2).replace(".",",").replace(/,?0+$/,"")||0}</b> tour${ki/b>=2?"s":""} ${okB?"✔ au départ":""}</div>`;
-  $("verdict").innerHTML=(ki>0&&okA&&okB)?`<div class="msg ok">${ki} est un multiple de ${a} (${ki/a} × ${a}) et de ${b} (${ki/b} × ${b}) : les deux roues sont revenues à leur position de départ en même temps.${ki===ppcm?` C'est la <b>première</b> fois : ${ppcm} est le plus petit multiple commun, <b>PPCM(${a} ; ${b}) = ${ppcm}</b>.`:` (C'est un multiple du PPCM, ${ppcm}.)`}</div>`:"";
+  const t=(n)=>{const x=Math.floor(k/n+1e-9);return x;};
+  $("stat").innerHTML=`<div class="b">Heure : <b>${heure(ki)}</b> (${ki} min)</div><div class="b ${okA?"ok":""}">Bus A : <b>${t(a)}</b> tour${t(a)>1?"s":""} complet${t(a)>1?"s":""} ${okA?"✔ à la gare":""}</div><div class="b ${okB?"ok":""}">Bus B : <b>${t(b)}</b> tour${t(b)>1?"s":""} complet${t(b)>1?"s":""} ${okB?"✔ à la gare":""}</div>`;
+  $("verdict").innerHTML=(ki>0&&okA&&okB)?`<div class="msg ok">${ki} est un multiple de ${a} (${ki/a} × ${a}) et de ${b} (${ki/b} × ${b}) : les deux bus sont à la gare en même temps, à ${heure(ki)}.${ki===ppcm?` C'est la <b>première</b> fois : ${ppcm} est le plus petit multiple commun, <b>PPCM(${a} ; ${b}) = ${ppcm}</b>. Ils repartent ensemble ${ppcm} minutes plus tard, à ${heure(ppcm)}.`:` (ce n'est pas la première fois : ${ppcm} était le plus petit).`}</div>`:"";
 }
 function multiples(n,lim){const r=[];for(let m=n;m<=lim;m+=n)r.push(m);return r;}
 function expliquer(){
   const g=gcd(a,b),A=multiples(a,ppcm),B=multiples(b,ppcm);const chips=(L,c)=>L.slice(0,40).map(m=>`<span class="chip ${m===ppcm?"y":c}">${m}</span>`).join("")+(L.length>40?"<span class=\"chip\">…</span>":"");
-  $("expl").innerHTML=`<p>Les dents ont toutes la même taille. Quand <b>k</b> dents sont passées, la roue A a fait <b>k ÷ ${a}</b> tours et la roue B <b>k ÷ ${b}</b> tours. Une roue retrouve sa position de départ quand k est un <b>multiple</b> de son nombre de dents.</p>
-  <div class="etape"><b class="t">Multiples de ${a} (roue A)</b><div class="chips">${chips(A,"c")}</div></div>
-  <div class="etape"><b class="t">Multiples de ${b} (roue B)</b><div class="chips">${chips(B,"c")}</div></div>
-  <p>Les deux roues sont au départ en même temps pour un multiple <b>commun</b>. Le premier est le <b>plus petit</b> multiple commun : <b>PPCM(${a} ; ${b}) = ${ppcm}</b>. Pendant ce temps, A fait ${ppcm/a} tour${ppcm/a>1?"s":""} et B fait ${ppcm/b} tour${ppcm/b>1?"s":""}.</p>
+  $("expl").innerHTML=`<p>Le bus A est à la gare après <b>${a}</b> min, <b>${2*a}</b> min, <b>${3*a}</b> min… c'est-à-dire à chaque <b>multiple de ${a}</b>. Le bus B y est à chaque <b>multiple de ${b}</b>.</p>
+  <div class="etape"><b class="t">Le bus A passe à la gare après (minutes)</b><div class="chips">${chips(A,"c")}</div></div>
+  <div class="etape"><b class="t">Le bus B passe à la gare après (minutes)</b><div class="chips">${chips(B,"c")}</div></div>
+  <p>Les deux bus sont à la gare en même temps pour un multiple <b>commun</b>. Le premier est le <b>plus petit</b> multiple commun : <b>PPCM(${a} ; ${b}) = ${ppcm}</b>. Pendant ce temps, le bus A fait ${ppcm/a} tour${ppcm/a>1?"s":""} et le bus B en fait ${ppcm/b}.</p>
   <p class="consigne">Vérification : PPCM × PGCD = ${ppcm} × ${g} = ${ppcm*g} = ${a} × ${b}.</p>`;}
 function nouveau(na,nb){
-  const e=$("err");if(!(Number.isInteger(na)&&Number.isInteger(nb)&&na>=3&&nb>=3&&na<=30&&nb<=30)){e.textContent="Choisis deux nombres entiers de dents entre 3 et 30.";e.classList.remove("hide");return;}
-  e.classList.add("hide");a=na;b=nb;ppcm=a/gcd(a,b)*b;k=0;target=0;run=false;$("play").textContent="▶ Lancer";construire();infos();expliquer();}
+  const e=$("err");if(!(Number.isInteger(na)&&Number.isInteger(nb)&&na>=2&&nb>=2&&na<=30&&nb<=30)){e.textContent="Choisis deux durées entières de tour entre 2 et 30 minutes.";e.classList.remove("hide");return;}
+  e.classList.add("hide");a=na;b=nb;ppcm=a/gcd(a,b)*b;k=0;target=0;run=false;$("play").textContent="▶ Lancer";$("ta").textContent=a;$("tb").textContent=b;construire();infos();expliquer();}
 function frame(t){
   const dt=Math.min(.05,(t-last)/1000);last=t;
   if(k<target){k=Math.min(target,k+vitesse*dt);pos();infos();if(k>=target){run=false;$("play").textContent=k>=ppcm&&Math.round(k)%ppcm===0?"▶ Continuer":"▶ Lancer";}}
@@ -165,9 +170,9 @@ $("play").onclick=()=>{if(run){target=k;run=false;$("play").textContent="▶ Lan
 $("step").onclick=()=>{run=false;$("play").textContent="▶ Lancer";target=Math.floor(k+1e-6)+1;};
 $("raz").onclick=()=>{k=0;target=0;run=false;$("play").textContent="▶ Lancer";pos();infos();};
 $("vit").oninput=e=>{vitesse=+e.target.value;};
-[[12,18],[8,12],[6,10],[4,9],[15,20]].forEach(([x,y])=>{const bt=document.createElement("button");bt.className="btn";bt.type="button";bt.textContent=`${x} et ${y}`;bt.onclick=()=>{$("a").value=x;$("b").value=y;nouveau(x,y);};$("pre").appendChild(bt);});
+[[12,18],[6,8],[10,15],[4,9],[15,20]].forEach(([x,y])=>{const bt=document.createElement("button");bt.className="btn";bt.type="button";bt.textContent=`${x} et ${y} min`;bt.onclick=()=>{$("a").value=x;$("b").value=y;nouveau(x,y);};$("pre").appendChild(bt);});
 ["a","b"].forEach(i=>$(i).onkeydown=e=>{if(e.key==="Enter")$("ok").click();});
-window.ENG={nouveau,get:()=>({a,b,ppcm,k}),setK:v=>{k=v;pos();infos();}};
+window.BUS={nouveau,get:()=>({a,b,ppcm,k}),setK:v=>{k=v;pos();infos();}};
 nouveau(12,18);requestAnimationFrame(t=>{last=t;frame(t);});
 (function(){const b=$("fsbtn");if(!b)return;const el=document.documentElement;if(!el.requestFullscreen){b.style.display="none";return;}
  const t=()=>document.fullscreenElement?document.exitFullscreen():el.requestFullscreen();b.onclick=t;
