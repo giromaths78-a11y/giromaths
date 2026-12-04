@@ -51,11 +51,12 @@
 .ia-in{width:9em;padding:7px 9px;border:2px solid #cbd5e1;border-radius:8px;font:inherit;margin:0 6px 0 4px}
 .ia-in.ok{border-color:#16a34a;background:#dcfce7}.ia-in.ko{border-color:#dc2626;background:#fee2e2}
 .ia-q select{padding:7px;border:2px solid #cbd5e1;border-radius:8px;font:inherit;margin:4px 0;max-width:100%}
+.ia-fm{margin:8px 0;padding:8px 10px;border-radius:8px;background:#fff;border:1px dashed #0891b2}
 .ia-b{padding:8px 16px;border-radius:10px;border:0;background:#0891b2;color:#fff;font:700 .95rem var(--font,sans-serif);cursor:pointer;margin:4px 6px 4px 0}
 .ia-b.s{background:#64748b}
 .ia-fb{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:#e0f4f9;line-height:1.5}
 .ia-txt{padding:14px 16px;border-radius:14px;background:#e0f4f9;border-left:6px solid #0891b2;line-height:1.5}
-.ia-row{margin:8px 0}
+.ia-row{margin:8px 0}.ia-hl{background:#fff700;padding:1px 5px;border-radius:4px;font-weight:700;white-space:nowrap}
 </style><div id="ia"></div><div class="qz-sc" id="sc" style="background:#0891b2"></div>
 <p style="text-align:center"><button class="qz-btn" id="nf" style="background:#0891b2">🔄 Nouvel énoncé</button></p>
 <p><a href="lycee-stmg.html">← Retour à Terminale STMG</a></p></div>
@@ -79,6 +80,10 @@ var TH=[
   txt:function(c){return 'En 2025, une commune compte '+F(c.u0,0)+' habitants. Sa population baisse de '+c.t+' % par an. On note p<sub>n</sub> la population en 2025 + n.';},
   nm:'la population',k:'en {y}',thr:'la population passe sous {S} habitants',thrAns:function(n){return 'en '+(2025+n);}}
 ];
+var SUBM={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','n':'ₙ','+':'₊'},
+SUPM={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','−':'⁻','-':'⁻','+':'⁺'};
+function U(h){var cv=function(m,M){return m.split('').map(function(c){return M[c];}).join('');},ok=function(m,M){return m.split('').every(function(c){return M[c]!==undefined;});};
+ return h.replace(/<sub>([^<]*)<\/sub>/g,function(a,m){return ok(m,SUBM)?cv(m,SUBM):a;}).replace(/<sup>([^<]*)<\/sup>/g,function(a,m){return ok(m,SUPM)?cv(m,SUPM):a;});}
 var ST,sc=0,nq=0,OK={};
 function gen(){var T=P(TH),c={T:T},t=P(T.rate);c.t=t;c.u0=P(T.u0);c.q=T.up?1+t/100:1-t/100;
  var off=T.i1?1:0;c.off=off;
@@ -107,31 +112,85 @@ function build(){var c=gen(),T=c.T,L=T.L,f=T.i1?'1':'0',ff=T.i1?'2':'1';
   sol:L+'<sub>'+c.k+'</sub> = '+F(c.u0,0)+' × '+cm+'<sup>'+(c.k-c.off)+'</sup> ≈ '+F(val(c,c.k),T.dec)+' '+T.u+'.'});
  if(!pop){var s=0;for(var i=0;i<c.N;i++)s+=c.u0*Math.pow(c.q,i);
   items.push({t:'d) Calculer la somme '+L+'<sub>'+f+'</sub> + ... + '+L+'<sub>'+(c.N-1+n1)+'</sub> ('+c.N+' termes) '+(T.dec?'(arrondir au centime)':"(arrondir à l'unité)")+'.',fields:[{l:'S ≈',a:rd(s,T.dec),tol:T.dec?0.1:3}],
-   sol:'Premier terme '+F(c.u0,0)+', raison '+cm+', '+c.N+' termes : S = '+F(c.u0,0)+' × (1 − '+cm+'<sup>'+c.N+'</sup>) / (1 − '+cm+') ≈ '+F(s,T.dec)+' '+T.u+'.'});}
+   sol:'<span class="ia-hl">Premier terme : '+L+'<sub>'+f+'</sub> = '+F(c.u0,0)+'</span> ; <span class="ia-hl">Raison : q = '+cm+'</span> ; <span class="ia-hl">Nombre de termes : N = '+c.N+'</span> donc<br>S = '+F(c.u0,0)+' × (1 − '+cm+'<sup>'+c.N+'</sup>) / (1 − '+cm+') ≈ <b>'+F(s,T.dec)+' '+T.u+'</b>.'});}
  else{var g=(Math.pow(c.q,10)-1)*100;
   items.push({t:'d) Calculer le taux d\'évolution global (en %, arrondi à 0,01) de 2025 à 2035.',fields:[{l:'taux ≈',a:rd(g,2),tol:0.02}],
    sol:'CM global = '+cm+'<sup>10</sup> ≈ '+Q(Math.pow(c.q,10))+', soit '+F(g,2)+' %.'});}
  items.push({t:'e) Déterminer '+(T.thrAns?'à partir de quand ':'')+T.thr.replace('{S}',F(c.S,0))+'. Donner le plus petit entier n.',fields:[{l:'n =',a:c.nstar,tol:0.01}],
   sol:'À la calculatrice : '+L+'<sub>'+(c.nstar-1)+'</sub> ≈ '+F(val(c,c.nstar-1),T.dec||0)+' et '+L+'<sub>'+c.nstar+'</sub> ≈ '+F(val(c,c.nstar),T.dec||0)+'. La suite est '+(T.up?'croissante':'décroissante')+', donc n = '+c.nstar+' ('+T.thrAns(T.i1?c.nstar:c.nstar)+').'});
+ var qq=c.q,tt=c.t,u0=c.u0,ex=function(n){return Math.pow(qq,n);},qa=T.up?1-tt/100:1+tt/100,ln=T.up?'hausse':'baisse';
+ var B=function(v,m){return {v:v,m:m};};
+ items[0].form='Hausse de t % : CM = 1 + t/100 ; baisse de t % : CM = 1 − t/100. Puis '+L+'<sub>'+ff+'</sub> = '+L+'<sub>'+f+'</sub> × CM.';
+ items[0].bad=[[],[B(u0*tt/100,'Tu as calculé seulement '+tt+' % de '+F(u0,0)+' (l\'augmentation ou la diminution), mais pas la nouvelle valeur : il faut multiplier par CM = '+cm+', pas par '+Q(tt/100)+'.'),
+  B(u0+tt,'Tu as <b>ajouté</b> '+tt+' au lieu de multiplier : '+tt+' % n\'est pas '+tt+' unités. On multiplie par le coefficient multiplicateur '+cm+'.'),
+  B(u0*qa,'Tu as confondu hausse et baisse : ici c\'est une <b>'+ln+'</b>, donc CM = '+cm+' et non '+Q(qa)+'.'),
+  B(u0*tt,'Tu as oublié de diviser par 100 : '+tt+' % = '+Q(tt/100)+', donc CM = '+cm+'.'),
+  B(u0*(T.up?1+tt:1-tt),'Tu as écrit CM avec '+tt+' au lieu de '+Q(tt/100)+' : CM = 1 '+(T.up?'+':'−')+' '+tt+'/100 = '+cm+'.')]];
+ items[1].form=L+'<sub>n+1</sub> = q × '+L+'<sub>n</sub> et '+(T.i1?L+'<sub>n</sub> = '+L+'<sub>1</sub> × q<sup>n−1</sup>':L+'<sub>n</sub> = '+L+'<sub>0</sub> × q<sup>n</sup>')+' (q = CM = '+cm+').';
+ items[1].badS=[{1:'Tu as <b>ajouté</b> '+cm+' : c\'est la forme d\'une suite arithmétique ('+L+'<sub>n+1</sub> = '+L+'<sub>n</sub> + r). Ici l\'évolution est en pourcentage, donc on <b>multiplie</b> par le coefficient multiplicateur.',
+   2:'Tu as pris '+Q(tt/100)+' (le taux) à la place du coefficient multiplicateur : '+tt+' % de '+L+'<sub>n</sub> n\'est que la variation. Le terme suivant vaut '+L+'<sub>n</sub> '+(T.up?'+':'−')+' '+Q(tt/100)+' × '+L+'<sub>n</sub> = '+cm+' × '+L+'<sub>n</sub>.',
+   3:'Tu as ajouté '+tt+' : on n\'ajoute pas le pourcentage, on multiplie par CM = '+cm+'.'},
+  T.i1?{1:'La suite commence au rang 1 : <b>'+L+'<sub>1</sub></b> est le premier terme, donc l\'exposant est <b>n − 1</b> (pour n = 1, il faut q<sup>0</sup> = 1).',
+   2:'Tu as écrit une forme arithmétique (somme avec un produit n × q). Pour une suite géométrique, n est en <b>exposant</b> de q.',
+   3:'La puissance n s\'applique à q seulement, pas à '+L+'<sub>1</sub> : '+L+'<sub>n</sub> = '+L+'<sub>1</sub> × q<sup>n−1</sup>.'}
+  :{1:'Le premier terme est '+L+'<sub>0</sub> (rang 0) : on multiplie '+L+'<sub>0</sub> par q <b>n</b> fois pour arriver au rang n, donc exposant n et non n − 1.',
+   2:'Tu as écrit une forme arithmétique (somme avec un produit n × q). Pour une suite géométrique, n est en <b>exposant</b> de q.',
+   3:'La puissance n s\'applique à q seulement, pas à '+L+'<sub>0</sub> : '+L+'<sub>n</sub> = '+L+'<sub>0</sub> × q<sup>n</sup>.'}];
+ items[2].form=(T.i1?L+'<sub>n</sub> = '+L+'<sub>1</sub> × q<sup>n−1</sup>':L+'<sub>n</sub> = '+L+'<sub>0</sub> × q<sup>n</sup>')+' avec q = '+cm+'. Ici n = '+c.k+' donc l\'exposant est '+(c.k-c.off)+'.';
+ items[2].bad=[[B(u0*ex(c.k-c.off+1),'Ton exposant est trop grand de 1 ('+(c.k-c.off+1)+' au lieu de '+(c.k-c.off)+')'+(T.i1?' : tu as utilisé n au lieu de n − 1, alors que la suite commence au rang 1.':' : compte bien le nombre de multiplications depuis le premier terme.')),
+  B(u0*ex(c.k-c.off-1),'Ton exposant est trop petit de 1 ('+(c.k-c.off-1)+' au lieu de '+(c.k-c.off)+')'+(T.i1?'.':' : pour la suite qui commence à '+L+'<sub>0</sub>, l\'exposant est n et non n − 1.')),
+  B(u0*qq*c.k,'Tu as <b>multiplié par n</b> : n est un <b>exposant</b> ('+cm+'<sup>'+(c.k-c.off)+'</sup>), pas un facteur.'),
+  B(u0*qa<0?0:u0*Math.pow(qa,c.k-c.off),'Tu as confondu hausse et baisse (CM = '+Q(qa)+' au lieu de '+cm+').'),
+  B(Math.pow(u0*qq,c.k-c.off),'La puissance ne s\'applique qu\'à q, pas à '+F(u0,0)+' : '+L+'<sub>n</sub> = '+F(u0,0)+' × '+cm+'<sup>'+(c.k-c.off)+'</sup>.'),
+  B(u0+(c.k-c.off)*tt/100*u0,'Tu as ajouté '+tt+' % de '+F(u0,0)+' à chaque période (évolution <b>constante</b>) : mais le pourcentage s\'applique à la valeur de l\'année précédente, donc on multiplie par '+cm+' à chaque fois.')]];
+ if(!pop){var Nn=c.N,sS=function(e){return u0*(1-Math.pow(qq,e))/(1-qq);};
+  items[3].form='S = (premier terme) × (1 − q<sup>nombre de termes</sup>) / (1 − q), avec q = '+cm+' et '+Nn+' termes.';
+  items[3].bad=[[B(sS(Nn+1),'Tu as pris '+(Nn+1)+' comme exposant : c\'est le <b>nombre de termes</b> qui est en exposant, ici '+Nn+' (de '+L+'<sub>'+f+'</sub> à '+L+'<sub>'+(Nn-1+n1)+'</sub>, il y a bien '+Nn+' termes).'),
+   B(sS(Nn-1),'Tu as pris '+(Nn-1)+' comme exposant : l\'exposant est le nombre de termes ('+Nn+'), pas le dernier indice moins 1.'),
+   B(u0*(1-Math.pow(qq,Nn)),'Tu as oublié le <b>dénominateur</b> (1 − q) = '+Q(1-qq)+'.'),
+   B((1-Math.pow(qq,Nn))/(1-qq),'Tu as oublié de multiplier par le <b>premier terme</b> '+F(u0,0)+'.'),
+   B(u0*(1-Math.pow(qq,Nn))/(qq-1),'Erreur de signe : le dénominateur est (1 − q) = '+Q(1-qq)+', pas (q − 1). (Les deux signes doivent être cohérents avec le numérateur.)'),
+   B(u0*Math.pow(qq,Nn-1),'Tu as calculé le <b>dernier terme</b> seulement : pour une somme, on applique la formule S = premier terme × (1 − q<sup>N</sup>)/(1 − q).'),
+   B(u0*Nn,'Tu as multiplié le premier terme par le nombre de termes : cela ne marche que si tous les termes sont égaux (q = 1).')]];}
+ else{var gg=(Math.pow(qq,10)-1)*100;
+  items[3].form='Taux global = CM global − 1, avec CM global = q<sup>10</sup> (10 périodes de 2025 à 2035) ; on ne peut pas additionner les taux.';
+  items[3].bad=[[B(Math.pow(qq,10)*100,'Tu as donné le <b>CM global</b> en pourcentage : le taux est CM global <b>− 1</b>, donc '+F(gg,2)+' %.'),
+   B(10*(qq-1)*100,'Tu as <b>additionné</b> les taux annuels (10 × '+F((qq-1)*100,0)+' %). Les évolutions successives se <b>multiplient</b> : CM global = '+cm+'<sup>10</sup>.'),
+   B((Math.pow(qq,9)-1)*100,'Il y a <b>10</b> périodes entre 2025 et 2035 (exposant 10), pas 9.'),
+   B((Math.pow(qq,11)-1)*100,'Il y a <b>10</b> périodes entre 2025 et 2035 (exposant 10), pas 11.')]];}
+ var ei=items.length-1,nsx=c.nstar;
+ items[ei].form='On cherche le plus petit n tel que '+L+'<sub>n</sub> '+(T.up?'>':'<')+' seuil : on calcule les termes successifs (table de la calculatrice) jusqu\'à franchir le seuil, la suite étant '+(T.up?'croissante':'décroissante')+'.';
+ items[ei].bad=[[B(nsx-1,'Ce rang est celui du dernier terme qui <b>ne franchit pas encore</b> le seuil : '+L+'<sub>'+(nsx-1)+'</sub> ≈ '+F(val(c,nsx-1),T.dec||0)+'. On cherche le premier rang où le seuil est franchi.'),
+   B(nsx+1,'Ce rang convient, mais ce n\'est pas le <b>plus petit</b> : '+L+'<sub>'+nsx+'</sub> ≈ '+F(val(c,nsx),T.dec||0)+' franchit déjà le seuil.')].concat(T.thrAns&&c.kyear?[B(2025+nsx,'Tu as donné l\'<b>année</b> ; la question demande l\'entier n (l\'année est 2025 + n).')]:[])];
  return {c:c,items:items};}
 function render(){ST=build();sc=0;nq=0;OK={};var h='<div class="ia-txt"><b>'+({placement:'Placement financier',ca:"Augmentation du chiffre d'affaires",prod:'Augmentation de la production',pop:'Baisse de population'})[ST.c.T.id]+'</b><br>'+ST.c.T.txt(ST.c)+'</div>';
  ST.items.forEach(function(it,i){nq++;h+='<div class="qz-q ia-q" id="q'+i+'"><h3 style="font-weight:600">'+it.t+'</h3>';
   (it.fields||[]).forEach(function(f,j){h+='<div class="ia-row">'+f.l+' <input class="ia-in" id="f'+i+'_'+j+'" inputmode="decimal" autocomplete="off"></div>';});
   (it.sel||[]).forEach(function(s,j){var idx=sh(s.o.map(function(_,k){return k;}));s.idx=idx;h+='<div class="ia-row">'+(j?'u<sub>n</sub> = ':'u<sub>n+1</sub> = ')+'<select id="s'+i+'_'+j+'"><option value="-1">— choisir —</option>'+idx.map(function(k,p){return '<option value="'+k+'">'+s.o[k].replace(/<[^>]+>/g,function(m){return m;})+'</option>';}).join('')+'</select></div>';});
   h+='<button class="ia-b" data-i="'+i+'">Vérifier</button><button class="ia-b s" data-v="'+i+'">Voir la solution</button><div class="ia-fb" id="fb'+i+'"></div></div>';});
- document.getElementById('ia').innerHTML=h;
+ document.getElementById('ia').innerHTML=U(h);
  document.querySelectorAll('.ia-b[data-i]').forEach(function(b){b.onclick=function(){check(+b.getAttribute('data-i'));};});
  document.querySelectorAll('.ia-b[data-v]').forEach(function(b){b.onclick=function(){show(+b.getAttribute('data-v'),'');};});
  document.querySelectorAll('.ia-in').forEach(function(x){x.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check(+x.id.slice(1).split('_')[0]);}});});
  upd();window.scrollTo(0,0);}
 function opts(h){return h;}
 function upd(){document.getElementById('sc').textContent='Questions réussies : '+sc+' / '+nq;}
-function show(i,pre){var f=document.getElementById('fb'+i);f.style.display='block';f.innerHTML=pre+ST.items[i].sol;}
+function show(i,pre){var f=document.getElementById('fb'+i),it=ST.items[i];f.style.display='block';f.innerHTML=U(pre+'<div class="ia-fm">📘 <b>Formule :</b> '+it.form+'</div>'+it.sol);}
+function diag(it,i){var m=[];
+ (it.fields||[]).forEach(function(f,j){var e=document.getElementById('f'+i+'_'+j),v=pnum(e.value);if(!isNaN(v)&&Math.abs(v-f.a)<=f.tol)return;
+  var b=it.bad&&it.bad[j]||[],h=null;
+  if(isNaN(v))h='Entre un nombre dans la case '+f.l+' (utilise la virgule ou le point).';
+  else{for(var k=0;k<b.length;k++){if(Math.abs(v-b[k].v)<=Math.max(f.tol,Math.abs(b[k].v)*0.0015)){h=b[k].m;break;}}}
+  if(!h)h=(j===0&&it.fields.length>1)?'Cette valeur est donnée dans l\'énoncé : relis-le.':'Je ne reconnais pas d\'erreur classique : vérifie ton calcul (exposant, coefficient multiplicateur) et l\'arrondi demandé.';
+  m.push('<li>'+(it.fields.length>1?'<b>'+f.l+'</b> ':'')+h+'</li>');});
+ (it.sel||[]).forEach(function(s,j){var e=document.getElementById('s'+i+'_'+j);if(+e.value===s.a)return;
+  m.push('<li><b>'+(j?'u<sub>n</sub>':'u<sub>n+1</sub>')+'</b> '+(+e.value<0?'Choisis une expression.':it.badS[j][+e.value]||'Relis la formule du cours.')+'</li>');});
+ return m.length?'<ul style="margin:6px 0 0;padding-left:20px">'+m.join('')+'</ul>':'';}
 function check(i){var it=ST.items[i],all=true;
  (it.fields||[]).forEach(function(f,j){var e=document.getElementById('f'+i+'_'+j),v=pnum(e.value),ok=!isNaN(v)&&Math.abs(v-f.a)<=f.tol;e.className='ia-in '+(ok?'ok':'ko');if(!ok)all=false;});
  (it.sel||[]).forEach(function(s,j){var e=document.getElementById('s'+i+'_'+j),ok=(+e.value===s.a);e.style.outline='2px solid '+(ok?'#16a34a':'#dc2626');if(!ok)all=false;});
  if(all){if(!OK[i]){OK[i]=1;sc++;upd();}show(i,'✅ Bravo ! ');}
- else{var f=document.getElementById('fb'+i);f.style.display='block';f.innerHTML='❌ Pas tout à fait : revérifie ton calcul (arrondis demandés) ou clique sur « Voir la solution ».';}}
+ else{var f=document.getElementById('fb'+i);f.style.display='block';f.innerHTML=U('❌ <b>Pas tout à fait.</b> Voici ce qui ne va pas :<br>'+diag(it,i)+'<div class="ia-fm">📘 <b>Formule à utiliser :</b> '+it.form+'</div>Corrige, puis revérifie, ou clique sur « Voir la solution ».');}}
 document.getElementById('nf').onclick=render;render();
 </script>
 </main>

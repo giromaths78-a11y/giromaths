@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation suite géométrique · GiroMaths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=cf299910">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="visibilite.js"></script>
+</head>
+<body class="lvl vl" style="--accent:#0891b2;--accent-light:#e0f4f9">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></a>
+    <nav class="main-nav"><a href="6eme.html" style="--c:#2563eb">6<sup>ème</sup></a><a href="5eme.html" style="--c:#0d9488">5<sup>ème</sup></a><a href="4eme.html" style="--c:#ea580c">4<sup>ème</sup></a><a href="3eme.html" style="--c:#c026d3">3<sup>ème</sup></a><a href="brevet.html" style="--c:#1e293b">Brevet</a><a href="vers-lycee.html" style="--c:#334155">Lycée</a><a href="prepa-cpge.html" style="--c:#991b1b">CPGE</a><span class="sep"></span><a href="concours.html" class="ic" title="Concours" aria-label="Concours" style="--c:#4f46e5"><em>🏆</em><span class="tip">Concours</span></a><a href="podcasts.html" class="ic" title="Podcasts/Vidéos" aria-label="Podcasts/Vidéos" style="--c:#e11d48"><em>🎧</em><span class="tip">Podcasts/Vidéos</span></a><a href="culture.html" class="ic" title="Culture" aria-label="Culture" style="--c:#0891b2"><em>🎬</em><span class="tip">Culture</span></a><a href="enigmes.html" class="ic" title="Énigmes" aria-label="Énigmes" style="--c:#7c3aed"><em>🧩</em><span class="tip">Énigmes</span></a><a href="tableur.html" class="ic" title="Tableur" aria-label="Tableur" style="--c:#0f766e"><em>📊</em><span class="tip">Tableur</span></a><a href="scratch.html" class="ic" title="Scratch" aria-label="Scratch" style="--c:#4d7c0f"><em>🐱</em><span class="tip">Scratch</span></a><span class="sep adm"></span><a href="admin.html" class="ic" title="Admin" aria-label="Admin" style="--c:#475569"><em>⚙️</em><span class="tip">Admin</span></a></nav>
+  </div>
+</header>
+<main>
+<style>
+.ly-page{max-width:900px}
+.ly-ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;margin:10px 0;border:2px solid #e2e8f0;border-radius:14px;background:#fff;border-left:6px solid var(--ly,#0891b2)}
+.ly-ch b{display:block;line-height:1.25}.ly-ch small{display:block;opacity:.75;line-height:1.3;margin-top:2px}
+.ly-ic{display:flex;gap:6px}
+.ly-ic a,.ly-ic span{width:46px;text-align:center;text-decoration:none;color:#0f172a;font-size:1.45rem;line-height:1;padding:6px 0 3px;border-radius:10px;background:var(--ly-l,#e0f4f9);border:2px solid var(--ly,#0891b2)}
+.ly-ic i{display:block;font:700 .62rem/1.2 var(--font,sans-serif);font-style:normal;margin-top:3px;color:#334155}
+.ly-ic a:hover{background:#fff}
+.ly-ic span{opacity:.35;filter:grayscale(1);border-color:#94a3b8;background:#f1f5f9;cursor:default}
+.ly-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.ly-card{display:block;padding:22px;border-radius:16px;border:3px solid var(--ly);background:var(--ly-l);text-decoration:none;color:#0f172a}
+.ly-card:hover{transform:translateY(-3px)}.ly-card h2{margin:0 0 6px;color:var(--ly)}.ly-card p{margin:0}
+.ly-soon{padding:16px;border:2px dashed #94a3b8;border-radius:14px;opacity:.8}
+.ly-leg{font-size:.85rem;opacity:.8;margin:6px 0 12px}
+</style><style>
+.qz-q{border:2px solid #e2e8f0;border-radius:14px;padding:14px 16px;margin:14px 0;background:#fff}
+.qz-q h3{margin:0 0 8px;font-size:1.05rem}
+.qz-q label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:6px 0;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;line-height:1.35}
+.qz-q label.ok{border-color:#16a34a;background:#dcfce7}.qz-q label.ko{border-color:#dc2626;background:#fee2e2}
+.qz-fb{margin-top:8px;padding:10px 12px;border-radius:10px;background:#e0f4f9;display:none;line-height:1.4}
+.qz-btn{padding:12px 22px;border-radius:12px;border:0;background:#0891b2;color:#fff;font:700 1rem var(--font,sans-serif);cursor:pointer;margin:12px 0}
+.qz-sc{position:sticky;bottom:10px;padding:10px 16px;border-radius:12px;background:#0891b2;color:#fff;font-weight:700;text-align:center}
+</style>
+<section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="vers-lycee.html">Lycée</a> / <a href="lycee-stmg.html">Terminale STMG</a> / Animation</p>
+<h1>Animation : une suite géométrique</h1><p class="lead">Regarde une suite géométrique se construire terme après terme : on multiplie toujours par la même raison q.</p></div><span class="hero-sym" aria-hidden="true">🎯</span></section>
+<div class="wrap seq-page ly-page" style="--ly:#0891b2;--ly-l:#e0f4f9;max-width:980px"><style>
+.an-ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 14px;border:2px solid #cbd5e1;border-radius:14px;background:#fff;margin:6px 0 12px}
+.an-ctl label{font-weight:600;display:flex;align-items:center;gap:6px}
+.an-ctl input[type=range]{width:150px}
+.an-b{padding:9px 16px;border-radius:10px;border:0;background:#0891b2;color:#fff;font:700 .95rem var(--font,sans-serif);cursor:pointer}
+.an-b.s{background:#64748b}.an-b.p{background:#e2e8f0;color:#0f172a}
+.an-pre{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.an-box{border:2px solid #cbd5e1;border-radius:14px;background:#fff;padding:8px}
+.an-info{padding:12px 14px;border-radius:14px;background:#e0f4f9;border-left:6px solid #0891b2;line-height:1.7;margin:10px 0;font-size:1.02rem}
+.an-info.dec{background:#fee2e2;border-left-color:#dc2626}
+.an-hl{background:#fff700;padding:1px 6px;border-radius:4px;font-weight:700}
+.an-tab{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.an-tab span{padding:4px 10px;border-radius:8px;background:#e0f4f9;border:1px solid #0891b2;font-size:.9rem}
+.an-tab span.dec{background:#fee2e2;border-color:#dc2626}
+svg text{font-family:inherit}
+</style>
+<div class="an-pre" id="pre"></div>
+<div class="an-ctl">
+ <label>u₀ = <input type="number" id="u0" value="10" min="1" max="1000" step="1" style="width:5.5em;padding:5px;border:2px solid #cbd5e1;border-radius:8px"></label>
+ <label>raison q = <input type="range" id="q" min="0.5" max="2" step="0.05" value="1.5"><b id="qv">1,5</b></label>
+ <label>nombre de termes <input type="range" id="nn" min="3" max="12" step="1" value="8"><b id="nv">8</b></label>
+ <label>vitesse <input type="range" id="sp" min="1" max="4" step="1" value="2"></label>
+ <button class="an-b" id="go">▶ Lecture</button><button class="an-b s" id="rs">⏮ Recommencer</button><button class="an-b p" id="st">Terme suivant ➜</button>
+</div>
+<div class="an-box"><svg id="svg" viewBox="0 0 900 430" width="100%" role="img" aria-label="Animation d'une suite géométrique"></svg></div>
+<div class="an-info" id="info"></div>
+<div class="an-tab" id="tab"></div>
+<p><a href="lycee-stmg.html">← Retour à Terminale STMG</a></p></div>
+<script>
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+function fr(x,d){var s=(+x).toFixed(d===undefined?2:d);if(d===undefined&&s.indexOf('.')>=0)s=s.replace(/0+$/,'').replace(/\.$/,'');return s.replace('.',',')}
+var SUB='₀₁₂₃₄₅₆₇₈₉';function sb(n){return String(n).replace(/\d/g,function(d){return SUB[d]})}
+var PRE=[['q = 1,5 : croissance exponentielle',10,1.5,8],['q = 0,8 : décroissance vers 0',100,0.8,10],['+ 5 % par an (q = 1,05)',1000,1.05,12],['− 12 % par an (q = 0,88)',1000,0.88,12],['q = 2 : le double à chaque fois',1,2,10],['q = 1 : suite constante',20,1,8]];
+PRE.forEach(function(p){var b=document.createElement('button');b.className='an-b p';b.textContent=p[0];b.onclick=function(){$('u0').value=p[1];$('q').value=p[2];$('nn').value=p[3];reset(true)};$('pre').appendChild(b)});
+var shown=0,timer=null,N=8,u0=10,q=1.5;
+function U(n){return u0*Math.pow(q,n)}
+function read(){u0=Math.max(1,+$('u0').value||1);q=+$('q').value;N=+$('nn').value;$('qv').textContent=fr(q);$('nv').textContent=N}
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||$('svg')).appendChild(e);return e}
+var W=900,H=430,L=70,R=30,T=40,B=60,PW=W-L-R,PH=H-T-B;
+function draw(){var sv=$('svg');sv.innerHTML='';
+ var all=[];for(var n=0;n<=N;n++)all.push(U(n));var ymax=Math.max.apply(null,all)*1.18,col=q>1?'#0891b2':q<1?'#dc2626':'#64748b',dark=q>1?'#0e7490':q<1?'#b91c1c':'#475569';
+ var bw=PW/(N+1),X=function(n){return L+bw*(n+0.5)},Y=function(v){return T+PH-PH*v/ymax};
+ // grille et axes
+ for(var g=0;g<=4;g++){var yv=ymax*g/4/1.0;el('line',{x1:L,x2:W-R,y1:Y(yv),y2:Y(yv),stroke:'#e2e8f0'});var t=el('text',{x:L-8,y:Y(yv)+4,'text-anchor':'end','font-size':12,fill:'#475569'});t.textContent=yv>=100?fr(yv,0):fr(yv,1)}
+ el('line',{x1:L,x2:L,y1:T,y2:T+PH,stroke:'#0f172a','stroke-width':2});el('line',{x1:L,x2:W-R,y1:T+PH,y2:T+PH,stroke:'#0f172a','stroke-width':2});
+ for(var n2=0;n2<=N;n2++){var tt=el('text',{x:X(n2),y:T+PH+22,'text-anchor':'middle','font-size':14,fill:'#0f172a','font-weight':700});tt.textContent=n2}
+ var xl=el('text',{x:W-R,y:H-8,'text-anchor':'end','font-size':13,fill:'#475569'});xl.textContent='rang n';
+ // courbe exponentielle (pointillés) jusqu'au dernier terme montré
+ if(shown>=1){var d='';for(var s=0;s<=shown*20;s++){var x=s/20;d+=(s?'L':'M')+(L+bw*(x+0.5)).toFixed(1)+' '+Y(u0*Math.pow(q,x)).toFixed(1)}
+  el('path',{d:d,fill:'none',stroke:dark,'stroke-width':2,'stroke-dasharray':'6 5',opacity:.8})}
+ // barres, valeurs, flèches ×q
+ for(var n3=0;n3<=shown;n3++){var h=PH*U(n3)/ymax,last=(n3===shown);
+  var r=el('rect',{x:X(n3)-bw*0.32,y:T+PH-h,width:bw*0.64,height:h,fill:col,opacity:last?1:.55,rx:4});
+  if(last)r.setAttribute('stroke','#fff700'),r.setAttribute('stroke-width',4);
+  var v=el('text',{x:X(n3),y:Y(U(n3))-8,'text-anchor':'middle','font-size':13,fill:'#0f172a','font-weight':700});v.textContent=fr(U(n3),U(n3)>=100?0:2);
+  if(n3>0){var x1=X(n3-1),x2=X(n3),y1=Y(U(n3-1))-26,y2=Y(U(n3))-26,cy=Math.min(y1,y2)-24;
+   el('path',{d:'M'+x1+' '+y1+' Q '+((x1+x2)/2)+' '+cy+' '+(x2)+' '+y2,fill:'none',stroke:dark,'stroke-width':2,'marker-end':'url(#ar)'});
+   var lb=el('text',{x:(x1+x2)/2,y:cy+6,'text-anchor':'middle','font-size':13,fill:dark,'font-weight':700});lb.textContent='× '+fr(q)}}
+ var defs=el('defs',{});var mk=el('marker',{id:'ar',markerWidth:8,markerHeight:8,refX:6,refY:4,orient:'auto'},defs);el('path',{d:'M0 0 L8 4 L0 8 z',fill:dark},mk);
+ // (marker créé après les chemins : on force le rafraîchissement)
+ sv.innerHTML=sv.innerHTML;
+ info();}
+function info(){var n=shown,v=U(n),cl=q>1?'croissance « exponentielle » : les termes montent de plus en plus vite':q<1?'décroissance qui se rapproche de 0 : les termes diminuent de moins en moins vite, sans jamais atteindre 0':'suite constante : on multiplie par 1';
+ var h='<b>Terme affiché :</b> u'+sb(n)+' = <span class="an-hl">'+fr(v,v>=100?0:3)+'</span><br>';
+ h+=n===0?'Point de départ : <span class="an-hl">u₀ = '+fr(u0)+'</span>. À chaque étape, on multiplie par <span class="an-hl">q = '+fr(q)+'</span>.':
+  'u'+sb(n)+' = u'+sb(n-1)+' × q = '+fr(U(n-1),U(n-1)>=100?0:3)+' × '+fr(q)+'<br>Avec la formule : <span class="an-hl">u'+sb(n)+' = u₀ × q<sup>'+n+'</sup> = '+fr(u0)+' × '+fr(q)+'<sup>'+n+'</sup> = '+fr(v,v>=100?0:3)+'</span>';
+ h+='<br><i>'+cl+'.</i>';var S=0;for(var k=0;k<=n;k++)S+=U(k);
+ h+='<br>Somme des termes affichés : u₀ + … + u'+sb(n)+' ('+(n+1)+' termes) = '+(q===1?fr(u0)+' × '+(n+1):fr(u0)+' × (1 − '+fr(q)+'<sup>'+(n+1)+'</sup>) / (1 − '+fr(q)+')')+' = <span class="an-hl">'+fr(S,S>=100?0:2)+'</span>';
+ $('info').innerHTML=h;$('info').className='an-info'+(q<1?' dec':'');
+ var t='';for(var j=0;j<=n;j++)t+='<span class="'+(q<1?'dec':'')+'">u'+sb(j)+' = '+fr(U(j),U(j)>=100?0:2)+'</span>';$('tab').innerHTML=t}
+function step(){if(shown<N){shown++;draw()}else stop()}
+function stop(){if(timer){clearInterval(timer);timer=null}$('go').textContent='▶ Lecture'}
+function play(){if(timer){stop();return}if(shown>=N)shown=0;draw();$('go').textContent='⏸ Pause';var d=[1800,1200,800,450][+$('sp').value-1];timer=setInterval(step,d)}
+function reset(auto){stop();read();shown=0;draw();if(auto)play()}
+$('go').onclick=play;$('rs').onclick=function(){reset(false)};$('st').onclick=function(){stop();read();if(shown<N){shown++;draw()}};
+['u0','q','nn'].forEach(function(i){$(i).addEventListener('input',function(){reset(false)})});
+reset(false);
+</script>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span class="logo small"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></span><span>Cours de mathématiques de la 6ème à la 3ème</span><p class="copyright">© 2026 Stéphane GIROLD - Professeur Certifié de Mathématiques - Collège Claude DEBUSSY - ST. GERMAIN-EN-LAYE. Tous droits réservés.</p></div></footer>
+</body>
+</html>
