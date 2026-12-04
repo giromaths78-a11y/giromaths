@@ -20,7 +20,8 @@ Page du site : [index.html](index.html)
 
 ## Cours élève
 
-- [Cours élève à compléter – Arithmétique : diviseurs et multiples](cours-eleve/cours-arithmetique-eleve.pdf) (PDF)
+- [Cours élève à compléter – Arithmétique : diviseurs et multiples (4 pages)](cours-eleve/cours-arithmetique-eleve.pdf) (PDF)
+- [Livret du cours élève (4 pages) : 1 feuille A3 à imprimer en recto-verso (retourner sur le bord court), puis plier en A4](cours-eleve/livret-arithmetique-3eme-A3.pdf) (PDF)
 
 ## Fiches d'exercices
 
