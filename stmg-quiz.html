@@ -42,6 +42,7 @@
 .qz-q label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:6px 0;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;line-height:1.35}
 .qz-q label.ok{border-color:#16a34a;background:#dcfce7}.qz-q label.ko{border-color:#dc2626;background:#fee2e2}
 .qz-fb{margin-top:8px;padding:10px 12px;border-radius:10px;background:#e0f4f9;display:none;line-height:1.4}
+.qz-fb.g{background:#dcfce7;border:2px solid #16a34a}.qz-fb.r{background:#fee2e2;border:2px solid #dc2626}.qz-fb ol{margin:6px 0 0;padding-left:22px}.qz-fb li{margin:4px 0}
 .qz-btn{padding:12px 22px;border-radius:12px;border:0;background:#0891b2;color:#fff;font:700 1rem var(--font,sans-serif);cursor:pointer;margin:12px 0}
 .qz-sc{position:sticky;bottom:10px;padding:10px 16px;border-radius:12px;background:#0891b2;color:#fff;font-weight:700;text-align:center}
 </style>
@@ -80,6 +81,7 @@ function fiche(){var L=[],T=sh(D.q);
     L.push({q:x.q,o:idx.map(function(m){return x.o[m];}),a:idx.indexOf(x.a),fb:x.fb});break;}catch(e){}}}
   return L;}
 function lab(q){var m=/^\[([^\]]+)\]\s*(.*)$/.exec(q);return m?[m[1],m[2]]:['',q];}
+function steps(t){var a=String(t).split(/(?<=[.!?])\s+|\s*;\s+/).filter(function(x){return x.trim();});return '<ol>'+a.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol>';}
 function show(){var q=FI[i],l=lab(q.q);document.getElementById('nx').style.display='none';
   document.getElementById('qn').textContent='Question '+(i+1)+' / '+FI.length;document.getElementById('qb').style.width=(i/FI.length*100)+'%';
   var h='<div class="qz-q"><span class="qz-tag">'+l[0]+'</span><h3>'+l[1]+'</h3>';
@@ -90,9 +92,9 @@ function show(){var q=FI[i],l=lab(q.q);document.getElementById('nx').style.displ
   d.onchange=function(e){var v=+e.target.value,L=d.querySelectorAll('label');
     L.forEach(function(x,j){x.querySelector('input').disabled=true;if(j==q.a)x.className='ok';else if(j==v)x.className='ko';});
     var f=d.querySelector('.qz-fb');f.style.display='block';
-    if(v==q.a){ok++;f.innerHTML='✅ Bravo ! '+q.fb;}
+    if(v==q.a){ok++;f.className='qz-fb g';f.innerHTML='✅ <b>Bonne réponse !</b><br><b>Pourquoi, étape par étape :</b>'+steps(q.fb);}
     else{ERR.push({q:l[1],lab:l[0],bad:q.o[v],good:q.o[q.a],fb:q.fb});
-      f.innerHTML='❌ <b>Ce n\'est pas la bonne réponse.</b><br>Tu as choisi : « '+q.o[v]+' ».<br>La bonne réponse est : « <b>'+q.o[q.a]+'</b> ».<br><b>Explication :</b> '+q.fb+(RAP[l[0]]?'<div class="qz-rap">📘 <b>À retenir :</b> '+RAP[l[0]]+'</div>':'');}
+      f.className='qz-fb r';f.innerHTML='❌ <b>Ce n\'est pas la bonne réponse.</b><br>Tu as choisi : « '+q.o[v]+' ».<br>La bonne réponse est : « <b>'+q.o[q.a]+'</b> ».<br><b>Correction détaillée, étape par étape :</b>'+steps(q.fb)+(RAP[l[0]]?'<div class="qz-rap">📘 <b>À retenir :</b> '+RAP[l[0]]+'</div>':'');}
     document.getElementById('sc').textContent='Score : '+ok+' / '+(i+1);
     var nx=document.getElementById('nx');nx.style.display='inline-block';nx.textContent=(i+1<FI.length)?'Question suivante ➜':'Voir le bilan 🎯';nx.focus();};
   window.scrollTo(0,0);}
