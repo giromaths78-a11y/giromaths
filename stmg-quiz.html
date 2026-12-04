@@ -46,29 +46,65 @@
 .qz-sc{position:sticky;bottom:10px;padding:10px 16px;border-radius:12px;background:#0891b2;color:#fff;font-weight:700;text-align:center}
 </style>
 <section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="vers-lycee.html">Lycée</a> / <a href="lycee-stmg.html">Terminale STMG</a> / Quiz</p>
-<h1 id="qt">Quiz</h1><p class="lead">Chaque fiche tire 10 questions parmi une grande banque, avec de nouvelles valeurs à chaque fois : clique sur « Nouvelle fiche » pour recommencer.</p></div><span class="hero-sym" aria-hidden="true">🎯</span></section>
-<div class="wrap seq-page ly-page" style="--ly:#0891b2;--ly-l:#e0f4f9"><div id="qz"></div><div class="qz-sc" id="sc"></div><p style="text-align:center"><button class="qz-btn" id="nf">🔄 Nouvelle fiche</button></p>
+<h1 id="qt">Quiz</h1><p class="lead">10 questions successives tirées d'une grande banque (nouvelles valeurs à chaque fois). En cas d'erreur, tu vois la bonne réponse, l'explication et un rappel de cours.</p></div><span class="hero-sym" aria-hidden="true">🎯</span></section>
+<div class="wrap seq-page ly-page" style="--ly:#0891b2;--ly-l:#e0f4f9"><style>
+.qz-bar{height:10px;border-radius:6px;background:#e2e8f0;overflow:hidden;margin:6px 0 14px}.qz-bar i{display:block;height:100%;background:#0891b2;transition:width .3s}
+.qz-tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#e0f4f9;color:#0e7490;font:700 .78rem var(--font,sans-serif);margin-bottom:6px}
+.qz-rap{margin-top:8px;padding:10px 12px;border-radius:10px;background:#fef9c3;border-left:5px solid #eab308;line-height:1.45}
+.qz-rec li{margin:4px 0}.qz-sc{position:static!important;margin-top:10px}
+</style><p id="qn" style="font-weight:700;margin:0"></p><div class="qz-bar"><i id="qb" style="width:0"></i></div>
+<div id="qz"></div><p style="text-align:center"><button class="qz-btn" id="nx" style="background:#0891b2;display:none">Question suivante ➜</button></p>
+<div class="qz-sc" id="sc" style="background:#0891b2"></div>
+<p style="text-align:center"><button class="qz-btn" id="nf" style="background:#64748b">🔄 Nouvelle fiche</button></p>
 <p><a href="lycee-stmg.html">← Retour à Terminale STMG</a></p></div>
 <script src="stmg-quiz-banques.js"></script>
 <script>
-var c=new URLSearchParams(location.search).get('c'); c='stmg';
-var D=window.QUIZ_BANQUES[c],NB=10,ok=0,done=0,n=0,FI=[];
-document.getElementById('qt').textContent=D.t; document.title=D.t+' · GiroMaths';
-function sh(t){t=t.slice();for(var i=t.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=t[i];t[i]=t[j];t[j]=x;}return t;}
+var D=window.QUIZ_BANQUES.stmg,NB=10,ok=0,i=0,FI=[],ERR=[];
+document.getElementById('qt').textContent=D.t;document.title=D.t+' · GiroMaths';
+var RAP={
+'Raison':'Raison : q = uₙ₊₁ / uₙ (quotient de deux termes consécutifs) ou q = 1 + t/100 (hausse de t %), q = 1 − t/100 (baisse de t %).',
+'Définition':'Une suite est géométrique si uₙ₊₁ = q × uₙ : on multiplie toujours par le même nombre q (la raison).',
+'uₙ₊₁ en fonction de uₙ':'On écrit uₙ₊₁ = q × uₙ. Hausse de t % : q = 1 + t/100 ; baisse de t % : q = 1 − t/100.',
+'uₙ en fonction de n':'uₙ = u₀ × qⁿ ; si la suite commence à u₁ : uₙ = u₁ × qⁿ⁻¹ ; plus généralement uₙ = uₚ × qⁿ⁻ᵖ.',
+'Calculer uₙ':'On remplace n par sa valeur dans uₙ = u₀ × qⁿ, puis on calcule (touche ^ de la calculatrice). Attention : qⁿ se calcule avant de multiplier par u₀.',
+'Somme':'S = (premier terme) × (1 − qᴺ) / (1 − q), avec N = nombre de termes = (dernier indice) − (premier indice) + 1. Si q = 1 : S = N × (premier terme).',
+'Seuil':'On cherche le plus petit n tel que uₙ dépasse (ou passe sous) le seuil : tableau de valeurs de la calculatrice ou tableur, puis on encadre le seuil.',
+'Tableur':'Pour passer d\'un terme au suivant, on multiplie par q : =B2*q (q = 1,05 pour + 5 %, 0,95 pour − 5 %). On recopie vers le bas.',
+'Variation':'q > 1 et u₀ > 0 : croissante ; 0 < q < 1 et u₀ > 0 : décroissante. Si u₀ < 0, c\'est l\'inverse. q = 1 : constante.',
+'Pourcentages':'Les coefficients multiplicateurs se multiplient : on ne peut pas additionner les taux. t = (CM − 1) × 100.',
+'Graphique':'Suite arithmétique : points alignés. Suite géométrique : q > 1 → croissance exponentielle (monte de plus en plus vite) ; 0 < q < 1 → décroît en se rapprochant de 0.',
+'Cas concrets':'Évolution de t % par période = suite géométrique de raison q = 1 + t/100 (hausse) ou 1 − t/100 (baisse) ; uₙ = u₀ × qⁿ.'};
+function sh(t){t=t.slice();for(var k=t.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),x=t[k];t[k]=t[j];t[j]=x;}return t;}
 function fiche(){var L=[],T=sh(D.q);
-  for(var i=0;i<T.length&&L.length<NB;i++){for(var t=0;t<15;t++){try{var x=T[i]();var idx=x.o.map(function(_,k){return k;});if(!x.fix)idx=sh(idx);
-    L.push({q:x.q,o:idx.map(function(k){return x.o[k];}),a:idx.indexOf(x.a),fb:x.fb});break;}catch(e){}}}
+  for(var k=0;k<T.length&&L.length<NB;k++){for(var t=0;t<15;t++){try{var x=T[k]();var idx=x.o.map(function(_,m){return m;});if(!x.fix)idx=sh(idx);
+    L.push({q:x.q,o:idx.map(function(m){return x.o[m];}),a:idx.indexOf(x.a),fb:x.fb});break;}catch(e){}}}
   return L;}
-function sc(){document.getElementById('sc').textContent='Score : '+ok+' / '+n+(done==n?' — fiche terminée !':'');}
-function nouvelle(){FI=fiche();n=FI.length;ok=0;done=0;var h='';
-  FI.forEach(function(q,i){h+='<div class="qz-q" id="q'+i+'"><h3>'+(i+1)+'. '+q.q+'</h3>';q.o.forEach(function(o,j){h+='<label><input type="radio" name="r'+i+'" value="'+j+'"><span>'+o+'</span></label>';});h+='<div class="qz-fb"></div></div>';});
-  document.getElementById('qz').innerHTML=h;sc();
-  FI.forEach(function(q,i){var d=document.getElementById('q'+i);d.addEventListener('change',function(e){var v=+e.target.value,L=d.querySelectorAll('label');
-    L.forEach(function(l,j){l.querySelector('input').disabled=true;if(j==q.a)l.className='ok';else if(j==v)l.className='ko';});
-    var f=d.querySelector('.qz-fb');f.style.display='block';f.innerHTML=(v==q.a?'✅ Bravo ! ':'❌ Pas tout à fait. ')+q.fb;done++;if(v==q.a)ok++;sc();});});
+function lab(q){var m=/^\[([^\]]+)\]\s*(.*)$/.exec(q);return m?[m[1],m[2]]:['',q];}
+function show(){var q=FI[i],l=lab(q.q);document.getElementById('nx').style.display='none';
+  document.getElementById('qn').textContent='Question '+(i+1)+' / '+FI.length;document.getElementById('qb').style.width=(i/FI.length*100)+'%';
+  var h='<div class="qz-q"><span class="qz-tag">'+l[0]+'</span><h3>'+l[1]+'</h3>';
+  q.o.forEach(function(o,j){h+='<label><input type="radio" name="r" value="'+j+'"><span>'+o+'</span></label>';});
+  h+='<div class="qz-fb"></div></div>';document.getElementById('qz').innerHTML=h;
+  document.getElementById('sc').textContent='Score : '+ok+' / '+i;
+  var d=document.getElementById('qz');
+  d.onchange=function(e){var v=+e.target.value,L=d.querySelectorAll('label');
+    L.forEach(function(x,j){x.querySelector('input').disabled=true;if(j==q.a)x.className='ok';else if(j==v)x.className='ko';});
+    var f=d.querySelector('.qz-fb');f.style.display='block';
+    if(v==q.a){ok++;f.innerHTML='✅ Bravo ! '+q.fb;}
+    else{ERR.push({q:l[1],lab:l[0],bad:q.o[v],good:q.o[q.a],fb:q.fb});
+      f.innerHTML='❌ <b>Ce n\'est pas la bonne réponse.</b><br>Tu as choisi : « '+q.o[v]+' ».<br>La bonne réponse est : « <b>'+q.o[q.a]+'</b> ».<br><b>Explication :</b> '+q.fb+(RAP[l[0]]?'<div class="qz-rap">📘 <b>À retenir :</b> '+RAP[l[0]]+'</div>':'');}
+    document.getElementById('sc').textContent='Score : '+ok+' / '+(i+1);
+    var nx=document.getElementById('nx');nx.style.display='inline-block';nx.textContent=(i+1<FI.length)?'Question suivante ➜':'Voir le bilan 🎯';nx.focus();};
   window.scrollTo(0,0);}
-document.getElementById('nf').addEventListener('click',nouvelle);
-nouvelle();
+function bilan(){document.getElementById('qb').style.width='100%';document.getElementById('nx').style.display='none';
+  var h='<div class="qz-q"><h3>🎉 Fiche terminée : '+ok+' / '+FI.length+'</h3>';
+  if(!ERR.length)h+='<p>Aucune erreur : excellent !</p>';
+  else{h+='<p>À revoir :</p><ul class="qz-rec">';ERR.forEach(function(e){h+='<li><b>['+e.lab+']</b> '+e.q+'<br>Ta réponse : '+e.bad+' · Bonne réponse : <b>'+e.good+'</b></li>';});h+='</ul>';}
+  h+='</div>';document.getElementById('qz').innerHTML=h;document.getElementById('qn').textContent='Bilan';
+  document.getElementById('sc').textContent='Score final : '+ok+' / '+FI.length;}
+document.getElementById('nx').onclick=function(){i++;if(i<FI.length)show();else bilan();};
+function nouvelle(){FI=fiche();ok=0;i=0;ERR=[];show();}
+document.getElementById('nf').onclick=nouvelle;nouvelle();
 </script>
 </main>
 <footer class="site-footer"><div class="wrap footer-inner"><span class="logo small"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
