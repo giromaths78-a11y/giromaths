@@ -55,7 +55,7 @@
 .ia-b.s{background:#64748b}
 .ia-fb{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:#e0f4f9;line-height:1.5}
 .ia-txt{padding:14px 16px;border-radius:14px;background:#e0f4f9;border-left:6px solid #0891b2;line-height:1.5}
-.ia-row{margin:8px 0}
+.ia-row{margin:8px 0}.ia-hl{background:#fff700;padding:1px 5px;border-radius:4px;font-weight:700;white-space:nowrap}
 </style><div id="ia"></div><div class="qz-sc" id="sc" style="background:#0891b2"></div>
 <p style="text-align:center"><button class="qz-btn" id="nf" style="background:#0891b2">🔄 Nouvel énoncé</button></p>
 <p><a href="lycee-stmg.html">← Retour à Terminale STMG</a></p></div>
@@ -111,7 +111,7 @@ function build(){var c=gen(),T=c.T,L=T.L,f=T.i1?'1':'0',ff=T.i1?'2':'1';
   sol:L+'<sub>'+c.k+'</sub> = '+F(c.u0,0)+' × '+cm+'<sup>'+(c.k-c.off)+'</sup> ≈ '+F(val(c,c.k),T.dec)+' '+T.u+'.'});
  if(!pop){var s=0;for(var i=0;i<c.N;i++)s+=c.u0*Math.pow(c.q,i);
   items.push({t:'d) Calculer la somme '+L+'<sub>'+f+'</sub> + ... + '+L+'<sub>'+(c.N-1+n1)+'</sub> ('+c.N+' termes) '+(T.dec?'(arrondir au centime)':"(arrondir à l'unité)")+'.',fields:[{l:'S ≈',a:rd(s,T.dec),tol:T.dec?0.1:3}],
-   sol:'Premier terme '+F(c.u0,0)+', raison '+cm+', '+c.N+' termes : S = '+F(c.u0,0)+' × (1 − '+cm+'<sup>'+c.N+'</sup>) / (1 − '+cm+') ≈ '+F(s,T.dec)+' '+T.u+'.'});}
+   sol:'<span class="ia-hl">Premier terme : '+L+'<sub>'+f+'</sub> = '+F(c.u0,0)+'</span> ; <span class="ia-hl">Raison : q = '+cm+'</span> ; <span class="ia-hl">Nombre de termes : N = '+c.N+'</span> donc<br>S = '+F(c.u0,0)+' × (1 − '+cm+'<sup>'+c.N+'</sup>) / (1 − '+cm+') ≈ <b>'+F(s,T.dec)+' '+T.u+'</b>.'});}
  else{var g=(Math.pow(c.q,10)-1)*100;
   items.push({t:'d) Calculer le taux d\'évolution global (en %, arrondi à 0,01) de 2025 à 2035.',fields:[{l:'taux ≈',a:rd(g,2),tol:0.02}],
    sol:'CM global = '+cm+'<sup>10</sup> ≈ '+Q(Math.pow(c.q,10))+', soit '+F(g,2)+' %.'});}
