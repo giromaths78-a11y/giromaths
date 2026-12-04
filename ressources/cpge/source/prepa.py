@@ -250,11 +250,6 @@ lie("fTh","th");lie("fAn","an");lie("fLv","lv");maj()}})();</script>'''
 <tr><td class="vl-logo"><img src="ressources/cpge/logo-quiz.svg" alt="Quiz d'automatismes" height="100"><div><b>📝 Quiz d'automatismes</b><br><small>{len(B.Q)} questions en {len(B.THEMES)} thèmes (numériques et QCM), solution détaillée après chaque réponse, bilan par thème.</small></div></td><td><a class="vl-btn" href="ressources/calcul-mental/index.html?niveau=prepa&amp;quiz=1" target="_blank" rel="noopener">Lancer</a></td></tr>
 <tr><td class="vl-logo"><img src="ressources/cpge/logo-kholles.svg" alt="Khôlles" height="100"><div><b>🎓 Khôlles</b><br><small>{len(KH.K)} exercices avec indication et solution, filtrables par année (MPSI / PCSI, MP / PC), chapitre et niveau (colles classiques, Centrale, Mines, X).</small></div></td><td><a class="vl-btn" href="prepa-kholles.html">Ouvrir</a></td></tr>
 </tbody></table>
-<h2>Corrigé</h2>
-<table class="vl-tab"><thead><tr><th>Titre</th><th>Accès</th></tr></thead><tbody>
-<tr><td class="vl-logo"><img src="ressources/cpge/logo-corrige.svg" alt="Corrigé du quiz" height="100"><div><b>Corrigé complet du quiz</b><br><small>Toutes les questions avec réponse, méthode et calcul. Imprimable.</small></div></td><td><a class="vl-btn" href="prepa-quiz-corrige.html">Ouvrir</a></td></tr>
-</tbody></table>
-<div class="pc-card"><b>Programme visé.</b> Les deux années de CPGE (MPSI / PCSI, puis MP / PC) : calculs algébriques, trigonométrie, nombres complexes, fonctions usuelles, dérivation, intégration, développements limités, suites, dénombrement, probabilités, matrices et espaces vectoriels, puis réduction, espaces euclidiens, séries, intégrales à paramètre et probabilités discrètes. Tous les calculs de cette rubrique sont recalculés par ordinateur avant publication.</div>
 </div>'''
     open(OUT + "prepa-cpge.html", "w").write(page("CPGE · GiroMaths", body, accent=COULEUR, light=CLAIR, cls="lvl pc"))
     return len(B.Q), nk
