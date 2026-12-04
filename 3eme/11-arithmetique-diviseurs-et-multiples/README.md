@@ -16,7 +16,8 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-- [Cours complet – Arithmétique : multiples et diviseurs, nombres premiers, décomposition, fractions irréductibles, PGCD, PPCM (avec objectifs, déroulé et pièges)](cours-prof/cours-arithmetique-prof.pdf) (PDF)
+- [Cours complet – Arithmétique : multiples et diviseurs, nombres premiers, décomposition, fractions irréductibles, PGCD, PPCM (4 pages)](cours-prof/cours-arithmetique-prof.pdf) (PDF)
+- [Notes pour le professeur : objectifs, déroulé en 4 séances, pièges fréquents](cours-prof/notes-prof-arithmetique.pdf) (PDF)
 
 ## Cours élève
 
