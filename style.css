@@ -897,3 +897,18 @@ body:has(.seq-grid) .meth-band-btn,body:has(.seq-grid) .cm-go{border-radius:14px
 
 .main-nav a.ic em svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
 .toc a .tc-ic{width:17px;height:17px;vertical-align:-3px;margin-right:5px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* === Style dégradé + verre dépoli sur tout le site (sg, 2026-12-04) === */
+body{background:linear-gradient(160deg,color-mix(in srgb,var(--accent,#6366f1) 18%,#fff) 0%,color-mix(in srgb,var(--accent,#6366f1) 8%,#efeaff) 45%,#fde9f3 78%,#fff3dc 100%);background-attachment:scroll}
+.res,.level-card,.hero-art,.meth-bandeau,.cm-band,.concours-band{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:0 10px 28px -16px rgba(40,40,110,.35),0 1px 0 rgba(255,255,255,.9) inset}
+.level-card,.res{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background .18s,border-color .18s}
+.level-card:hover{background:#fff;transform:translateY(-5px) scale(1.02);border:2px solid var(--c,var(--accent));box-shadow:0 0 0 4px color-mix(in srgb,var(--c,var(--accent,#6366f1)) 22%,transparent),0 22px 40px -16px rgba(40,40,110,.45)}
+.res-list a{background:rgba(255,255,255,.6)}
+.res-list a:hover{background:#fff}
+.grid-niveaux .level-card,.grid-autres .level-card,.grid-autres .brevet-card,.brevet-card{box-shadow:0 10px 28px -16px rgba(40,40,110,.35),0 1px 0 rgba(255,255,255,.9) inset;border:1px solid rgba(255,255,255,.85)}
+.grid-niveaux .level-card:hover,.grid-autres .level-card:hover,.brevet-card:hover{background:#fff;transform:translateY(-5px) scale(1.02);border:2px solid var(--c,var(--accent,#6366f1));box-shadow:0 0 0 4px color-mix(in srgb,var(--c,var(--accent,#6366f1)) 22%,transparent),0 22px 40px -16px rgba(40,40,110,.45)}
+.brevet-card{background:rgba(30,41,59,.88)}
+.brevet-card:hover{background:#1e293b}
+.soon,.enigme,.cj-mini,.meth-pdf,.meth-card,.meth-pieges,.meth-nivcard,.co-sec,.co-ticket,.co-tk,.sc-mission,.sc-assembler,.calc-card,.cul,.pod{box-shadow:0 10px 28px -16px rgba(40,40,110,.35),0 1px 0 rgba(255,255,255,.9) inset;border:1px solid rgba(255,255,255,.85);border-radius:20px}
+.enigme:hover,.pod:hover,.cul:hover,.co-tk:hover,.sc-mission:hover,.sc-assembler:hover{box-shadow:0 0 0 4px color-mix(in srgb,var(--c,var(--accent,#6366f1)) 22%,transparent),0 22px 40px -16px rgba(40,40,110,.45);border-color:var(--c,var(--accent,#6366f1));transform:translateY(-4px)}
+.objectives,.co-home,.vis-login{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:0 10px 28px -16px rgba(40,40,110,.35),0 1px 0 rgba(255,255,255,.9) inset}
+.seq-hero .objectives{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 rgba(21,24,49,.35)}
