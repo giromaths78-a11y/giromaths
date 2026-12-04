@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercices interactifs STMG · GiroMaths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=cf299910">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="visibilite.js"></script>
+</head>
+<body class="lvl vl" style="--accent:#0891b2;--accent-light:#e0f4f9">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></a>
+    <nav class="main-nav"><a href="6eme.html" style="--c:#2563eb">6<sup>ème</sup></a><a href="5eme.html" style="--c:#0d9488">5<sup>ème</sup></a><a href="4eme.html" style="--c:#ea580c">4<sup>ème</sup></a><a href="3eme.html" style="--c:#c026d3">3<sup>ème</sup></a><a href="brevet.html" style="--c:#1e293b">Brevet</a><a href="vers-lycee.html" style="--c:#334155">Lycée</a><a href="prepa-cpge.html" style="--c:#991b1b">CPGE</a><span class="sep"></span><a href="concours.html" class="ic" title="Concours" aria-label="Concours" style="--c:#4f46e5"><em>🏆</em><span class="tip">Concours</span></a><a href="podcasts.html" class="ic" title="Podcasts/Vidéos" aria-label="Podcasts/Vidéos" style="--c:#e11d48"><em>🎧</em><span class="tip">Podcasts/Vidéos</span></a><a href="culture.html" class="ic" title="Culture" aria-label="Culture" style="--c:#0891b2"><em>🎬</em><span class="tip">Culture</span></a><a href="enigmes.html" class="ic" title="Énigmes" aria-label="Énigmes" style="--c:#7c3aed"><em>🧩</em><span class="tip">Énigmes</span></a><a href="tableur.html" class="ic" title="Tableur" aria-label="Tableur" style="--c:#0f766e"><em>📊</em><span class="tip">Tableur</span></a><a href="scratch.html" class="ic" title="Scratch" aria-label="Scratch" style="--c:#4d7c0f"><em>🐱</em><span class="tip">Scratch</span></a><span class="sep adm"></span><a href="admin.html" class="ic" title="Admin" aria-label="Admin" style="--c:#475569"><em>⚙️</em><span class="tip">Admin</span></a></nav>
+  </div>
+</header>
+<main>
+<style>
+.ly-page{max-width:900px}
+.ly-ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;margin:10px 0;border:2px solid #e2e8f0;border-radius:14px;background:#fff;border-left:6px solid var(--ly,#0891b2)}
+.ly-ch b{display:block;line-height:1.25}.ly-ch small{display:block;opacity:.75;line-height:1.3;margin-top:2px}
+.ly-ic{display:flex;gap:6px}
+.ly-ic a,.ly-ic span{width:46px;text-align:center;text-decoration:none;color:#0f172a;font-size:1.45rem;line-height:1;padding:6px 0 3px;border-radius:10px;background:var(--ly-l,#e0f4f9);border:2px solid var(--ly,#0891b2)}
+.ly-ic i{display:block;font:700 .62rem/1.2 var(--font,sans-serif);font-style:normal;margin-top:3px;color:#334155}
+.ly-ic a:hover{background:#fff}
+.ly-ic span{opacity:.35;filter:grayscale(1);border-color:#94a3b8;background:#f1f5f9;cursor:default}
+.ly-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.ly-card{display:block;padding:22px;border-radius:16px;border:3px solid var(--ly);background:var(--ly-l);text-decoration:none;color:#0f172a}
+.ly-card:hover{transform:translateY(-3px)}.ly-card h2{margin:0 0 6px;color:var(--ly)}.ly-card p{margin:0}
+.ly-soon{padding:16px;border:2px dashed #94a3b8;border-radius:14px;opacity:.8}
+.ly-leg{font-size:.85rem;opacity:.8;margin:6px 0 12px}
+</style><style>
+.qz-q{border:2px solid #e2e8f0;border-radius:14px;padding:14px 16px;margin:14px 0;background:#fff}
+.qz-q h3{margin:0 0 8px;font-size:1.05rem}
+.qz-q label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:6px 0;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;line-height:1.35}
+.qz-q label.ok{border-color:#16a34a;background:#dcfce7}.qz-q label.ko{border-color:#dc2626;background:#fee2e2}
+.qz-fb{margin-top:8px;padding:10px 12px;border-radius:10px;background:#e0f4f9;display:none;line-height:1.4}
+.qz-btn{padding:12px 22px;border-radius:12px;border:0;background:#0891b2;color:#fff;font:700 1rem var(--font,sans-serif);cursor:pointer;margin:12px 0}
+.qz-sc{position:sticky;bottom:10px;padding:10px 16px;border-radius:12px;background:#0891b2;color:#fff;font-weight:700;text-align:center}
+</style>
+<section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="vers-lycee.html">Lycée</a> / <a href="lycee-stmg.html">Terminale STMG</a> / Exercices interactifs</p>
+<h1>Exercices interactifs</h1><p class="lead">Un cas concret tiré au hasard (placement, chiffre d'affaires, production, population) : réponds aux questions a) à e), vérifie, puis demande un nouvel énoncé.</p></div><span class="hero-sym" aria-hidden="true">🎯</span></section>
+<div class="wrap seq-page ly-page" style="--ly:#0891b2;--ly-l:#e0f4f9"><style>
+.ia-in{width:9em;padding:7px 9px;border:2px solid #cbd5e1;border-radius:8px;font:inherit;margin:0 6px 0 4px}
+.ia-in.ok{border-color:#16a34a;background:#dcfce7}.ia-in.ko{border-color:#dc2626;background:#fee2e2}
+.ia-q select{padding:7px;border:2px solid #cbd5e1;border-radius:8px;font:inherit;margin:4px 0;max-width:100%}
+.ia-b{padding:8px 16px;border-radius:10px;border:0;background:#0891b2;color:#fff;font:700 .95rem var(--font,sans-serif);cursor:pointer;margin:4px 6px 4px 0}
+.ia-b.s{background:#64748b}
+.ia-fb{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:#e0f4f9;line-height:1.5}
+.ia-txt{padding:14px 16px;border-radius:14px;background:#e0f4f9;border-left:6px solid #0891b2;line-height:1.5}
+.ia-row{margin:8px 0}
+</style><div id="ia"></div><div class="qz-sc" id="sc" style="background:#0891b2"></div>
+<p style="text-align:center"><button class="qz-btn" id="nf" style="background:#0891b2">🔄 Nouvel énoncé</button></p>
+<p><a href="lycee-stmg.html">← Retour à Terminale STMG</a></p></div>
+<script>
+var R=function(a,b){return a+Math.floor(Math.random()*(b-a+1));},P=function(t){return t[R(0,t.length-1)];};
+function sh(t){t=t.slice();for(var i=t.length-1;i>0;i--){var j=R(0,i),x=t[i];t[i]=t[j];t[j]=x;}return t;}
+function F(x,d){var s=(+x).toFixed(d);var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f').replace('-','\u2212');return p.join(',');}
+function Q(x){return String(+x.toFixed(4)).replace('.',',');}
+function sb(n){return String(n).replace(/\d/g,function(d){return '\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089'.charAt(d);});}
+var TH=[
+ {id:'placement',up:true,i1:false,dec:2,u:'\u20ac',L:'C',rate:[2,3,4,5],u0:[2000,2500,4000,5000,8000],
+  txt:function(c){return 'Un épargnant place '+F(c.u0,0)+' \u20ac à '+c.t+' % par an, à intérêts composés. On note C<sub>n</sub> le capital (en \u20ac) après n années.';},
+  nm:'le capital',k:'au bout de {n} ans',thr:'le capital dépasse {S} \u20ac',thrAns:function(n){return 'à partir de '+n+' ans';}},
+ {id:'ca',up:true,i1:false,dec:0,u:'\u20ac',L:'u',rate:[3,4,5,6,8],u0:[60000,80000,120000,150000],
+  txt:function(c){return 'En 2025, une entreprise réalise '+F(c.u0,0)+' \u20ac de chiffre d\'affaires. Il augmente de '+c.t+' % par an. On note u<sub>n</sub> le chiffre d\'affaires (en \u20ac) en 2025 + n.';},
+  nm:"le chiffre d'affaires",k:'en {y}',thr:"le chiffre d'affaires dépasse {S} \u20ac",thrAns:function(n){return 'en '+(2025+n);}},
+ {id:'prod',up:true,i1:true,dec:0,u:'articles',L:'u',rate:[2,3,4,5],u0:[1000,1500,2000,3000],
+  txt:function(c){return 'Une usine produit '+F(c.u0,0)+' articles en janvier (mois 1). Sa production augmente de '+c.t+' % chaque mois. On note u<sub>n</sub> la production du mois n (la suite commence à u<sub>1</sub>).';},
+  nm:'la production',k:'au mois {n}',thr:'la production dépasse {S} articles',thrAns:function(n){return 'à partir du mois '+n;}},
+ {id:'pop',up:false,i1:false,dec:0,u:'habitants',L:'p',rate:[1,2,3,4],u0:[20000,25000,40000,60000],
+  txt:function(c){return 'En 2025, une commune compte '+F(c.u0,0)+' habitants. Sa population baisse de '+c.t+' % par an. On note p<sub>n</sub> la population en 2025 + n.';},
+  nm:'la population',k:'en {y}',thr:'la population passe sous {S} habitants',thrAns:function(n){return 'en '+(2025+n);}}
+];
+var ST,sc=0,nq=0,OK={};
+function gen(){var T=P(TH),c={T:T},t=P(T.rate);c.t=t;c.u0=P(T.u0);c.q=T.up?1+t/100:1-t/100;
+ var off=T.i1?1:0;c.off=off;
+ for(var g=0;g<60;g++){c.ns=R(7,14);var u=function(n){return c.u0*Math.pow(c.q,n-off);};
+  var a=u(c.ns-1+off),b=u(c.ns+off);// rang cherché n* = c.ns+off
+  c.nstar=c.ns+off;var lo=Math.min(a,b),hi=Math.max(a,b),mag=Math.pow(10,Math.floor(Math.log(lo)/Math.LN10)-1);
+  var S=Math.round((lo+hi)/2/mag)*mag;if(S>lo*1.004&&S<hi*0.996){c.S=S;break;}}
+ if(!c.S)return gen();
+ c.k=R(4,8)+off;c.N=R(4,6);c.kyear=2025+c.k;return c;}
+function val(c,n){return c.u0*Math.pow(c.q,n-c.off);}
+function rd(x,d){var m=Math.pow(10,d);return Math.round(x*m)/m;}
+function pnum(s){s=String(s).replace(/[\s\u202f\u00a0\u20ac%]/g,'').replace(',','.').replace('\u2212','-');return s===''?NaN:+s;}
+function build(){var c=gen(),T=c.T,L=T.L,f=T.i1?'1':'0',ff=T.i1?'2':'1';
+ var cm=Q(c.q),n1=T.i1?1:0,pop=T.id==='pop';
+ var items=[];
+ items.push({t:'a) Donner '+L+'<sub>'+f+'</sub> et calculer '+L+'<sub>'+ff+'</sub>.',fields:[{l:L+sb(f)+' =',a:c.u0,tol:0.01},{l:L+sb(ff)+' =',a:rd(val(c,n1+1),T.dec),tol:T.dec?0.02:1}],
+  sol:L+sb(f)+' = '+F(c.u0,0)+'. '+(c.T.up?'Hausse':'Baisse')+' de '+c.t+' % : CM = '+cm+'. '+L+sb(ff)+' = '+F(c.u0,0)+' × '+cm+' = '+F(val(c,n1+1),T.dec)+'.'});
+ var rec=cm+' × '+L+'<sub>n</sub>';
+ var o1=[rec,L+'<sub>n</sub> + '+cm,Q(c.t/100)+' × '+L+'<sub>n</sub>',L+'<sub>n</sub> + '+c.t];
+ var e1=T.i1?L+'<sub>1</sub> × '+cm+'<sup>n−1</sup>':L+'<sub>0</sub> × '+cm+'<sup>n</sup>';
+ var o2=T.i1?[e1,L+'<sub>1</sub> × '+cm+'<sup>n</sup>',L+'<sub>1</sub> + '+cm+' × n',cm+' × '+L+'<sub>1</sub><sup>n</sup>']:[e1,L+'<sub>0</sub> × '+cm+'<sup>n−1</sup>',L+'<sub>0</sub> + '+cm+' × n',cm+' × '+L+'<sub>0</sub><sup>n</sup>'];
+ items.push({t:'b) Exprimer '+L+'<sub>n+1</sub> en fonction de '+L+'<sub>n</sub>, puis '+L+'<sub>n</sub> en fonction de n.',sel:[{o:o1,a:0},{o:o2,a:0}],
+  sol:'Chaque période on multiplie par '+cm+' : '+L+'<sub>n+1</sub> = '+cm+' × '+L+'<sub>n</sub>. La suite est géométrique de raison q = '+cm+' et de premier terme '+L+'<sub>'+f+'</sub> = '+F(c.u0,0)+', donc '+L+'<sub>n</sub> = '+F(c.u0,0)+' × '+cm+'<sup>'+(T.i1?'n−1':'n')+'</sup>.'});
+ var pk=T.k.replace('{n}',c.k).replace('{y}',c.kyear);
+ items.push({t:'c) Calculer '+(T.nm)+' '+pk+(T.dec?' (arrondir au centime)':" (arrondir à l'unité)")+' : '+L+'<sub>'+c.k+'</sub>.',fields:[{l:L+sb(c.k)+' ≈',a:rd(val(c,c.k),T.dec),tol:T.dec?0.02:1}],
+  sol:L+'<sub>'+c.k+'</sub> = '+F(c.u0,0)+' × '+cm+'<sup>'+(c.k-c.off)+'</sup> ≈ '+F(val(c,c.k),T.dec)+' '+T.u+'.'});
+ if(!pop){var s=0;for(var i=0;i<c.N;i++)s+=c.u0*Math.pow(c.q,i);
+  items.push({t:'d) Calculer la somme '+L+'<sub>'+f+'</sub> + ... + '+L+'<sub>'+(c.N-1+n1)+'</sub> ('+c.N+' termes) '+(T.dec?'(arrondir au centime)':"(arrondir à l'unité)")+'.',fields:[{l:'S ≈',a:rd(s,T.dec),tol:T.dec?0.1:3}],
+   sol:'Premier terme '+F(c.u0,0)+', raison '+cm+', '+c.N+' termes : S = '+F(c.u0,0)+' × (1 − '+cm+'<sup>'+c.N+'</sup>) / (1 − '+cm+') ≈ '+F(s,T.dec)+' '+T.u+'.'});}
+ else{var g=(Math.pow(c.q,10)-1)*100;
+  items.push({t:'d) Calculer le taux d\'évolution global (en %, arrondi à 0,01) de 2025 à 2035.',fields:[{l:'taux ≈',a:rd(g,2),tol:0.02}],
+   sol:'CM global = '+cm+'<sup>10</sup> ≈ '+Q(Math.pow(c.q,10))+', soit '+F(g,2)+' %.'});}
+ items.push({t:'e) Déterminer '+(T.thrAns?'à partir de quand ':'')+T.thr.replace('{S}',F(c.S,0))+'. Donner le plus petit entier n.',fields:[{l:'n =',a:c.nstar,tol:0.01}],
+  sol:'À la calculatrice : '+L+'<sub>'+(c.nstar-1)+'</sub> ≈ '+F(val(c,c.nstar-1),T.dec||0)+' et '+L+'<sub>'+c.nstar+'</sub> ≈ '+F(val(c,c.nstar),T.dec||0)+'. La suite est '+(T.up?'croissante':'décroissante')+', donc n = '+c.nstar+' ('+T.thrAns(T.i1?c.nstar:c.nstar)+').'});
+ return {c:c,items:items};}
+function render(){ST=build();sc=0;nq=0;OK={};var h='<div class="ia-txt"><b>'+({placement:'Placement financier',ca:"Augmentation du chiffre d'affaires",prod:'Augmentation de la production',pop:'Baisse de population'})[ST.c.T.id]+'</b><br>'+ST.c.T.txt(ST.c)+'</div>';
+ ST.items.forEach(function(it,i){nq++;h+='<div class="qz-q ia-q" id="q'+i+'"><h3 style="font-weight:600">'+it.t+'</h3>';
+  (it.fields||[]).forEach(function(f,j){h+='<div class="ia-row">'+f.l+' <input class="ia-in" id="f'+i+'_'+j+'" inputmode="decimal" autocomplete="off"></div>';});
+  (it.sel||[]).forEach(function(s,j){var idx=sh(s.o.map(function(_,k){return k;}));s.idx=idx;h+='<div class="ia-row">'+(j?'u<sub>n</sub> = ':'u<sub>n+1</sub> = ')+'<select id="s'+i+'_'+j+'"><option value="-1">— choisir —</option>'+idx.map(function(k,p){return '<option value="'+k+'">'+s.o[k].replace(/<[^>]+>/g,function(m){return m;})+'</option>';}).join('')+'</select></div>';});
+  h+='<button class="ia-b" data-i="'+i+'">Vérifier</button><button class="ia-b s" data-v="'+i+'">Voir la solution</button><div class="ia-fb" id="fb'+i+'"></div></div>';});
+ document.getElementById('ia').innerHTML=h;
+ document.querySelectorAll('.ia-b[data-i]').forEach(function(b){b.onclick=function(){check(+b.getAttribute('data-i'));};});
+ document.querySelectorAll('.ia-b[data-v]').forEach(function(b){b.onclick=function(){show(+b.getAttribute('data-v'),'');};});
+ document.querySelectorAll('.ia-in').forEach(function(x){x.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check(+x.id.slice(1).split('_')[0]);}});});
+ upd();window.scrollTo(0,0);}
+function opts(h){return h;}
+function upd(){document.getElementById('sc').textContent='Questions réussies : '+sc+' / '+nq;}
+function show(i,pre){var f=document.getElementById('fb'+i);f.style.display='block';f.innerHTML=pre+ST.items[i].sol;}
+function check(i){var it=ST.items[i],all=true;
+ (it.fields||[]).forEach(function(f,j){var e=document.getElementById('f'+i+'_'+j),v=pnum(e.value),ok=!isNaN(v)&&Math.abs(v-f.a)<=f.tol;e.className='ia-in '+(ok?'ok':'ko');if(!ok)all=false;});
+ (it.sel||[]).forEach(function(s,j){var e=document.getElementById('s'+i+'_'+j),ok=(+e.value===s.a);e.style.outline='2px solid '+(ok?'#16a34a':'#dc2626');if(!ok)all=false;});
+ if(all){if(!OK[i]){OK[i]=1;sc++;upd();}show(i,'✅ Bravo ! ');}
+ else{var f=document.getElementById('fb'+i);f.style.display='block';f.innerHTML='❌ Pas tout à fait : revérifie ton calcul (arrondis demandés) ou clique sur « Voir la solution ».';}}
+document.getElementById('nf').onclick=render;render();
+</script>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span class="logo small"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></span><span>Cours de mathématiques de la 6ème à la 3ème</span><p class="copyright">© 2026 Stéphane GIROLD - Professeur Certifié de Mathématiques - Collège Claude DEBUSSY - ST. GERMAIN-EN-LAYE. Tous droits réservés.</p></div></footer>
+</body>
+</html>

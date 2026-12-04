@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Terminale STMG · GiroMaths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=cf299910">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="visibilite.js"></script>
+</head>
+<body class="lvl vl" style="--accent:#0891b2;--accent-light:#e0f4f9">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></a>
+    <nav class="main-nav"><a href="6eme.html" style="--c:#2563eb">6<sup>ème</sup></a><a href="5eme.html" style="--c:#0d9488">5<sup>ème</sup></a><a href="4eme.html" style="--c:#ea580c">4<sup>ème</sup></a><a href="3eme.html" style="--c:#c026d3">3<sup>ème</sup></a><a href="brevet.html" style="--c:#1e293b">Brevet</a><a href="vers-lycee.html" style="--c:#334155">Lycée</a><a href="prepa-cpge.html" style="--c:#991b1b">CPGE</a><span class="sep"></span><a href="concours.html" class="ic" title="Concours" aria-label="Concours" style="--c:#4f46e5"><em>🏆</em><span class="tip">Concours</span></a><a href="podcasts.html" class="ic" title="Podcasts/Vidéos" aria-label="Podcasts/Vidéos" style="--c:#e11d48"><em>🎧</em><span class="tip">Podcasts/Vidéos</span></a><a href="culture.html" class="ic" title="Culture" aria-label="Culture" style="--c:#0891b2"><em>🎬</em><span class="tip">Culture</span></a><a href="enigmes.html" class="ic" title="Énigmes" aria-label="Énigmes" style="--c:#7c3aed"><em>🧩</em><span class="tip">Énigmes</span></a><a href="tableur.html" class="ic" title="Tableur" aria-label="Tableur" style="--c:#0f766e"><em>📊</em><span class="tip">Tableur</span></a><a href="scratch.html" class="ic" title="Scratch" aria-label="Scratch" style="--c:#4d7c0f"><em>🐱</em><span class="tip">Scratch</span></a><span class="sep adm"></span><a href="admin.html" class="ic" title="Admin" aria-label="Admin" style="--c:#475569"><em>⚙️</em><span class="tip">Admin</span></a></nav>
+  </div>
+</header>
+<main>
+<style>
+.ly-page{max-width:900px}
+.ly-ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;margin:10px 0;border:2px solid #e2e8f0;border-radius:14px;background:#fff;border-left:6px solid var(--ly,#0891b2)}
+.ly-ch b{display:block;line-height:1.25}.ly-ch small{display:block;opacity:.75;line-height:1.3;margin-top:2px}
+.ly-ic{display:flex;gap:6px}
+.ly-ic a,.ly-ic span{width:46px;text-align:center;text-decoration:none;color:#0f172a;font-size:1.45rem;line-height:1;padding:6px 0 3px;border-radius:10px;background:var(--ly-l,#e0f4f9);border:2px solid var(--ly,#0891b2)}
+.ly-ic i{display:block;font:700 .62rem/1.2 var(--font,sans-serif);font-style:normal;margin-top:3px;color:#334155}
+.ly-ic a:hover{background:#fff}
+.ly-ic span{opacity:.35;filter:grayscale(1);border-color:#94a3b8;background:#f1f5f9;cursor:default}
+.ly-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.ly-card{display:block;padding:22px;border-radius:16px;border:3px solid var(--ly);background:var(--ly-l);text-decoration:none;color:#0f172a}
+.ly-card:hover{transform:translateY(-3px)}.ly-card h2{margin:0 0 6px;color:var(--ly)}.ly-card p{margin:0}
+.ly-soon{padding:16px;border:2px dashed #94a3b8;border-radius:14px;opacity:.8}
+.ly-leg{font-size:.85rem;opacity:.8;margin:6px 0 12px}
+</style><style>
+.qz-q{border:2px solid #e2e8f0;border-radius:14px;padding:14px 16px;margin:14px 0;background:#fff}
+.qz-q h3{margin:0 0 8px;font-size:1.05rem}
+.qz-q label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:6px 0;border:2px solid #e2e8f0;border-radius:10px;cursor:pointer;line-height:1.35}
+.qz-q label.ok{border-color:#16a34a;background:#dcfce7}.qz-q label.ko{border-color:#dc2626;background:#fee2e2}
+.qz-fb{margin-top:8px;padding:10px 12px;border-radius:10px;background:#e0f4f9;display:none;line-height:1.4}
+.qz-btn{padding:12px 22px;border-radius:12px;border:0;background:#0891b2;color:#fff;font:700 1rem var(--font,sans-serif);cursor:pointer;margin:12px 0}
+.qz-sc{position:sticky;bottom:10px;padding:10px 16px;border-radius:12px;background:#0891b2;color:#fff;font-weight:700;text-align:center}
+</style>
+<section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="vers-lycee.html">Lycée</a> / <a href="lycee-stmg.html">Terminale STMG</a> / Quiz</p>
+<h1 id="qt">Quiz</h1><p class="lead">Chaque fiche tire 10 questions parmi une grande banque, avec de nouvelles valeurs à chaque fois : clique sur « Nouvelle fiche » pour recommencer.</p></div><span class="hero-sym" aria-hidden="true">🎯</span></section>
+<div class="wrap seq-page ly-page" style="--ly:#0891b2;--ly-l:#e0f4f9"><div id="qz"></div><div class="qz-sc" id="sc"></div><p style="text-align:center"><button class="qz-btn" id="nf">🔄 Nouvelle fiche</button></p>
+<p><a href="lycee-stmg.html">← Retour à Terminale STMG</a></p></div>
+<script src="stmg-quiz-banques.js"></script>
+<script>
+var c=new URLSearchParams(location.search).get('c'); c='stmg';
+var D=window.QUIZ_BANQUES[c],NB=10,ok=0,done=0,n=0,FI=[];
+document.getElementById('qt').textContent=D.t; document.title=D.t+' · GiroMaths';
+function sh(t){t=t.slice();for(var i=t.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=t[i];t[i]=t[j];t[j]=x;}return t;}
+function fiche(){var L=[],T=sh(D.q);
+  for(var i=0;i<T.length&&L.length<NB;i++){for(var t=0;t<15;t++){try{var x=T[i]();var idx=x.o.map(function(_,k){return k;});if(!x.fix)idx=sh(idx);
+    L.push({q:x.q,o:idx.map(function(k){return x.o[k];}),a:idx.indexOf(x.a),fb:x.fb});break;}catch(e){}}}
+  return L;}
+function sc(){document.getElementById('sc').textContent='Score : '+ok+' / '+n+(done==n?' — fiche terminée !':'');}
+function nouvelle(){FI=fiche();n=FI.length;ok=0;done=0;var h='';
+  FI.forEach(function(q,i){h+='<div class="qz-q" id="q'+i+'"><h3>'+(i+1)+'. '+q.q+'</h3>';q.o.forEach(function(o,j){h+='<label><input type="radio" name="r'+i+'" value="'+j+'"><span>'+o+'</span></label>';});h+='<div class="qz-fb"></div></div>';});
+  document.getElementById('qz').innerHTML=h;sc();
+  FI.forEach(function(q,i){var d=document.getElementById('q'+i);d.addEventListener('change',function(e){var v=+e.target.value,L=d.querySelectorAll('label');
+    L.forEach(function(l,j){l.querySelector('input').disabled=true;if(j==q.a)l.className='ok';else if(j==v)l.className='ko';});
+    var f=d.querySelector('.qz-fb');f.style.display='block';f.innerHTML=(v==q.a?'✅ Bravo ! ':'❌ Pas tout à fait. ')+q.fb;done++;if(v==q.a)ok++;sc();});});
+  window.scrollTo(0,0);}
+document.getElementById('nf').addEventListener('click',nouvelle);
+nouvelle();
+</script>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span class="logo small"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></span><span>Cours de mathématiques de la 6ème à la 3ème</span><p class="copyright">© 2026 Stéphane GIROLD - Professeur Certifié de Mathématiques - Collège Claude DEBUSSY - ST. GERMAIN-EN-LAYE. Tous droits réservés.</p></div></footer>
+</body>
+</html>
