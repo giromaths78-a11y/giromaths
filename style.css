@@ -923,5 +923,5 @@ body{background:linear-gradient(160deg,color-mix(in srgb,var(--accent,#6366f1) 1
 /* Cours CPGE : feuille blanche encadrée à gauche et à droite (lisibilité, sg 2026-12-04) */
 .pc-page:has(.pc-th){background:#fff;color:#111827;border-left:4px solid var(--accent);border-right:4px solid var(--accent);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 10px 30px -14px rgba(40,40,110,.35);padding:22px 28px 36px;margin-top:18px;margin-bottom:24px;border-radius:0 0 8px 8px}
 @media(max-width:760px){.pc-page:has(.pc-th){padding:16px 14px 28px}}
-/* 6ème : léger quadrillage de cahier sous le contenu (sg, 2026-12-05) */
-body[style*="--accent:#2563eb"]{background-image:linear-gradient(rgba(37,99,235,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.09) 1px,transparent 1px),linear-gradient(160deg,color-mix(in srgb,var(--accent) 18%,#fff) 0%,color-mix(in srgb,var(--accent) 8%,#efeaff) 45%,#fde9f3 78%,#fff3dc 100%);background-size:24px 24px,24px 24px,auto}
+/* Léger quadrillage de cahier sur toutes les pages, dans la couleur du niveau (sg, 2026-12-05) */
+body{background-image:linear-gradient(color-mix(in srgb,var(--accent,#6366f1) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent,#6366f1) 9%,transparent) 1px,transparent 1px),linear-gradient(160deg,color-mix(in srgb,var(--accent,#6366f1) 18%,#fff) 0%,color-mix(in srgb,var(--accent,#6366f1) 8%,#efeaff) 45%,#fde9f3 78%,#fff3dc 100%);background-size:24px 24px,24px 24px,auto}
