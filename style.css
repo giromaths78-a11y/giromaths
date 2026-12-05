@@ -920,3 +920,6 @@ body{background:linear-gradient(160deg,color-mix(in srgb,var(--accent,#6366f1) 1
 .level-hero h1 + .lead{display:inline-block;margin:0;vertical-align:baseline;position:relative;z-index:1}
 .level-hero:not(.seq-hero){padding:14px 0 16px}.level-hero:not(.seq-hero) .crumbs{margin:0 0 2px}.level-hero:not(.seq-hero) h1:has(+ .lead){margin-top:0;margin-bottom:0}
 .level-hero:not(.seq-hero) .hero-sym{font-size:clamp(3.5rem,9vw,5.5rem);right:5%;top:50%;transform:translateY(-50%) rotate(-8deg)}
+/* Cours CPGE : feuille blanche encadrée à gauche et à droite (lisibilité, sg 2026-12-04) */
+.pc-page:has(.pc-th){background:#fff;color:#111827;border-left:4px solid var(--accent);border-right:4px solid var(--accent);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 10px 30px -14px rgba(40,40,110,.35);padding:22px 28px 36px;margin-top:18px;margin-bottom:24px;border-radius:0 0 8px 8px}
+@media(max-width:760px){.pc-page:has(.pc-th){padding:16px 14px 28px}}
