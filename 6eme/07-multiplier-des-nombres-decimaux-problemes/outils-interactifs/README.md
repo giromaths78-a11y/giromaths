@@ -2,4 +2,5 @@
 
 [← Retour à la séquence](../README.md)
 
-_Bientôt disponible._
+- [Multiplier des décimaux : exercices interactifs (9 séries toujours renouvelées : par 10, 100…, par 0,1…, facteur manquant, calcul mental, produits astucieux, ordre de grandeur, virgule, calcul posé, problèmes)](multiplication-decimaux-exercices.html) (Interactif)
+- [Yvan Monka – maths-et-tiques.fr : cours et vidéos de 6e](https://www.maths-et-tiques.fr/index.php/cours-maths/cours-de-maths-niveau-sixieme) (Lien)
