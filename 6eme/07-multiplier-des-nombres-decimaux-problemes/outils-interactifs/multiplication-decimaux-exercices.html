@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiplier des nombres décimaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#2563eb;--acc2:#1e40af;--soft:#e6eeff;--bg:#f7f9ff;--card:#fff;--ink:#15203a;--muted:#5b6782;--line:#d6e0f5;
+  --ok:#15803d;--oksoft:#dcfce7;--bad:#b91c1c;--badsoft:#fee2e2;--hint:#7c3aed;--pad:#94a3b8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#7aa5ff;--acc2:#a9c4ff;--soft:#1b2a47;--bg:#0f1522;--card:#172033;--ink:#e8eefb;--muted:#a3b0c8;--line:#2c3a55;
+  --ok:#4ade80;--oksoft:#0f2e1b;--bad:#f87171;--badsoft:#3a1414;--hint:#c4b5fd;--pad:#64748b;color-scheme:dark}}
+:root[data-theme="dark"]{--acc:#7aa5ff;--acc2:#a9c4ff;--soft:#1b2a47;--bg:#0f1522;--card:#172033;--ink:#e8eefb;--muted:#a3b0c8;--line:#2c3a55;
+  --ok:#4ade80;--oksoft:#0f2e1b;--bad:#f87171;--badsoft:#3a1414;--hint:#c4b5fd;--pad:#64748b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header.hero{background:linear-gradient(135deg,#2563eb,#1e3a8a);color:#fff;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
+header.hero::after{content:"3,2 × 4,5";position:absolute;right:14px;bottom:-12px;font:700 54px/1 "Space Grotesk",sans-serif;opacity:.15;white-space:nowrap}
+.eyebrow{font:600 .8rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.6rem,4.5vw,2.3rem)/1.1 "Space Grotesk",sans-serif;margin:4px 0 6px}
+header.hero p{margin:0;max-width:60ch;opacity:.95;position:relative;z-index:1}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.tab .n{font-variant-numeric:tabular-nums;opacity:.8;font-weight:500;margin-left:4px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+.score{font:700 1rem "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.progress{flex:1 1 160px;height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:120px}
+.progress span{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.btn{border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:5px 12px;font:600 .88rem Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--acc);color:var(--bg)}
+.btn:focus-visible,input:focus-visible,.tab:focus-visible,.choice:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rappel{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.95rem}
+.rappel b{color:var(--acc2)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.q.ok{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.q.bad{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.num{font:700 .85rem "Space Grotesk",sans-serif;background:var(--soft);color:var(--acc2);border-radius:6px;padding:1px 8px}
+.consigne{color:var(--muted);font-size:.9rem}
+.expr{font-size:1.15rem;margin:6px 0 8px}
+.expr.txt{font-size:1rem}
+.m{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;white-space:nowrap}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ans input{font:1.1rem "Cambria Math","Times New Roman",serif;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:8.5em;max-width:100%;text-align:center}
+.ans .lbl{font-size:1.15rem}
+.ans input.sm{width:5.2em}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choice{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 14px;cursor:pointer;font:600 1rem Inter,sans-serif;color:var(--ink);min-width:44px}
+.choice.big{font:700 1.25rem "Cambria Math","Times New Roman",serif;min-width:52px}
+.choice.sel{border-color:var(--acc);background:var(--soft)}
+.choice .rk{display:inline-block;min-width:1.4em;margin-right:4px;border-radius:50%;background:var(--acc);color:var(--bg);font:700 .8rem/1.4em Inter,sans-serif;text-align:center}
+.seq{font-size:1.15rem;min-height:1.6em;margin:2px 0}
+.fb{margin-top:6px;font-size:.92rem}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}.fb.hint{color:var(--hint)}
+.corr{margin-top:8px;background:var(--soft);border-radius:8px;padding:8px 12px;font-size:1rem}
+.corr .line{display:block;margin:2px 0}
+.corr .why{display:block;font:italic .88rem Inter,sans-serif;color:var(--muted);margin-top:4px}
+table.posee{border-collapse:collapse;margin:6px 0 6px 6px;font:1.2rem/1.35 "Cambria Math","Times New Roman",serif;font-variant-numeric:tabular-nums}
+table.posee td{width:.8em;text-align:center;padding:0 1px}
+table.posee td.v{width:.35em}
+table.posee td.pad{color:var(--pad);font-style:italic}
+table.posee tr.res td{border-top:2px solid var(--ink);font-weight:700}
+table.posee tr.res td:first-child{border-top:0}
+.ai{display:contents}
+.ans input.ok{border-color:var(--ok);background:var(--oksoft)}
+.ans input.bad{border-color:var(--bad);background:var(--badsoft)}
+.rg{flex:1 1 100%;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;width:100%;padding:8px;border:1.5px dashed var(--line);border-radius:10px;align-items:center}
+.pool .hint{color:var(--muted);font-size:.85rem}
+.slots{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:5.6em;min-height:46px;padding:3px;border:2px dashed var(--acc);border-radius:10px;background:var(--bg)}
+.slot.full{border-style:solid;border-color:var(--line)}
+.slot:hover{background:var(--soft)}
+.sym{font:700 1.5rem "Cambria Math","Times New Roman",serif;color:var(--acc2)}
+.tile{display:inline-block;padding:6px 12px;border:1.5px solid var(--acc);border-radius:8px;background:var(--card);color:var(--ink);font:1.15rem "Cambria Math","Times New Roman",serif;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;white-space:nowrap}
+.tile.pick{outline:3px solid var(--acc);outline-offset:2px;background:var(--soft)}
+.tile.dragging{opacity:.35}
+.tile.ghost{position:fixed;z-index:50;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.25);cursor:grabbing}
+.ast{flex:1 1 100%;display:flex;flex-direction:column;gap:10px}
+.terms{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.terms .choice{font:1.15rem "Cambria Math","Times New Roman",serif}
+.terms .choice.sel{outline:3px dashed var(--acc);outline-offset:2px;background:var(--card)}
+.cl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:1.15rem}
+.cl .eq{font:700 1.25rem "Cambria Math","Times New Roman",serif;width:1em}
+.grp{display:inline-flex;align-items:center;border-radius:8px;padding:2px 6px;border:1.5px solid}
+.grp.ca{border-color:#2563eb;background:#dbe7ff;color:#1e3a8a}.grp.cb{border-color:#ea580c;background:#ffedd5;color:#9a3412}
+.grp input.sm{width:4.6em}
+.plus{font:1.2rem "Cambria Math","Times New Roman",serif}
+.choice.ca,.line2.ca{border-color:#2563eb;background:#dbe7ff;color:#1e3a8a}
+.choice.cb,.line2.cb{border-color:#ea580c;background:#ffedd5;color:#9a3412}
+.line2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;width:fit-content;max-width:100%}
+.line2 .m{font-size:1.15rem}
+.ast .hint{color:var(--hint);font-size:.9rem}
+.split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0}
+.split .sl{padding-right:14px;display:flex;flex-direction:column;gap:4px}
+.split .sr{border-left:2px solid var(--ink);padding-left:14px;display:flex;flex-direction:column;gap:18px}
+.split .sr table.posee{margin:0}
+.split .m{white-space:normal}
+.etoiles{color:#f59e0b;letter-spacing:2px;font-size:1rem;margin-left:4px}
+.aide{font-size:.85rem;color:var(--muted);margin:0 0 10px}
+footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
+.vg{position:absolute;right:-.2em;bottom:-.1em;color:var(--bad);font-weight:700}
+table.mult td{position:relative}
+table.mult tr.top td{border-top:2px solid var(--ink)}
+table.mult tr.top td:first-child{border-top:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">6ème · S7 · Nombres décimaux</div>
+  <h1>Multiplier des nombres décimaux</h1>
+  <p>Des séries d'exercices qui changent à chaque fois. Réponds, vérifie, puis regarde la correction détaillée si besoin.</p>
+</header>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<div class="bar">
+  <span class="score" id="score">0 / 0</span>
+  <div class="progress"><span id="prog"></span></div>
+  <button class="btn" id="newSerie">Nouvelle série</button>
+  <button class="btn primary" id="checkAll">Tout vérifier</button>
+</div>
+<div class="rappel" id="rappel"></div>
+<p class="aide">Écris les nombres avec une virgule, par exemple <b>3,75</b>. Pas besoin d'écrire l'unité (€, m, km…).</p>
+<div id="list"></div>
+<footer>GiroMaths · 6ème S7 · Multiplier des nombres décimaux · © 2026</footer>
+</div>
+<script>
+(function(){
+"use strict";
+/* ---------- outils ---------- */
+// Tous les nombres sont stockés en entiers de millionièmes : calculs exacts, sans erreur d'arrondi.
+const U=1000000;
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const MINUS="−",NB=" ";
+const RANGS=["unités","dixièmes","centièmes","millièmes","dix-millièmes","cent-millièmes","millionièmes"];
+const RANG1=["à l'unité","au dixième","au centième","au millième"];
+const STEP=[U,U/10,U/100,U/1000];
+// nombre à partir de sa partie entière et de ses chiffres décimaux (chaîne)
+function N(ip,dec){dec=(dec||"").padEnd(6,"0");return ip*U+parseInt(dec,10);}
+// nombre aléatoire avec exactement d décimales (dernier chiffre non nul)
+function rdec(a,b,d){const ip=R(a,b);if(!d)return ip*U;const p=10**d;let f;do f=R(1,p-1);while(f%10===0);return ip*U+f*(U/p);}
+function ndec(n){let d=0;n=Math.abs(n);while(d<6&&n%(U/10**d)!==0)d++;return d;}
+function ent(n){return Math.floor(n/U);}
+function chiffre(n,k){return Math.floor(n/(U/10**k))%10;} // k=0 : unités, 1 : dixièmes...
+function fmt(n,minDec){const neg=n<0;n=Math.abs(n);const ip=Math.floor(n/U);let dp=String(n%U).padStart(6,"0").replace(/0+$/,"");
+  while(dp.length<(minDec||0))dp+="0";
+  return (neg?MINUS:"")+String(ip).replace(/\B(?=(\d{3})+(?!\d))/g,NB)+(dp?","+dp:"");}
+const M=s=>'<span class="m">'+s+'</span>';
+const F=(n,d)=>M(fmt(n,d));
+const eur=n=>fmt(n,2)+" €";
+const LT=" &lt; ",GT=" &gt; ";
+// lecture d'une réponse : renvoie un entier de millionièmes, ou null si illisible
+function lire(s){s=s.replace(/[\s  ]/g,"").replace(/[^\d,.]+$/,"");
+  if(!/^\d+([.,]\d+)?$/.test(s))return null;const [i,d=""]=s.split(/[.,]/);
+  if(d.length>6&&/[^0]/.test(d.slice(6)))return -1;return N(+i,d.slice(0,6));}
+function posee(nums,op,res){
+  const D=Math.max(...nums.map(ndec),ndec(res));const I=Math.max(...nums.concat([res]).map(v=>String(ent(v)).length));
+  const row=(v,sign,cls)=>{const ip=String(ent(v)).padStart(I," ");const own=ndec(v);const dp=String(v%U).padStart(6,"0").slice(0,D);
+    let h=`<tr${cls?' class="'+cls+'"':""}><td>${sign}</td>`;
+    for(const c of ip)h+=`<td>${c===" "?"":c}</td>`;
+    if(D){h+=`<td class="v">,</td>`;for(let i=0;i<D;i++)h+=`<td${i>=own?' class="pad"':""}>${dp[i]}</td>`;}
+    return h+"</tr>";};
+  let h='<table class="posee">';nums.forEach((v,i)=>{h+=row(v,i===0?"":op);});h+=row(res,"","res")+"</table>";
+  return h;
+}
+/* ---------- calculs exacts : tous les nombres sont des entiers de millionièmes ---------- */
+const mulN=(a,b)=>Number(BigInt(a)*BigInt(b)/BigInt(U));   // produit exact (au plus 6 décimales)
+const PUIS=[[10,"10","10"],[100,"100","100"],[1000,"1 000","1000"]];
+function mulSteps(n,f,nom){return nom;}
+function digs(n){const d=ndec(n);return {s:String(Math.round(n/(U/10**d))),d};}
+/* ---------- 1. Multiplier par 10, 100, 1 000 ---------- */
+function gX10(){
+  const [f,lab]=pick(PUIS),k=String(f).length-1;
+  const n=pick([rdec(0,99,1),rdec(0,99,2),rdec(0,9,3),R(2,99)*U,rdec(10,99,2),rdec(0,1,3)]);
+  const r=mulN(n,f*U);
+  return {txt:M(`${fmt(n)} × ${lab}`),kind:"num",sol:r,cons:"Calculer",
+    steps:[`Chaque chiffre de ${F(n)} devient ${f} fois plus grand : il se décale de <b>${k} rang${k>1?"s":""}</b> vers la gauche.`,M(`${fmt(n)} × ${lab} = <b>${fmt(r)}</b>`)],
+    why:"On complète avec des zéros si besoin."};
+}
+/* ---------- 2. Multiplier par 0,1 ; 0,01 ; 0,001 ---------- */
+const PETITS=[[U/10,"0,1","dixième",1],[U/100,"0,01","centième",2],[U/1000,"0,001","millième",3]];
+function gX01(){
+  const [f,lab,nom,k]=pick(PETITS);
+  const n=pick([R(2,99)*U,rdec(1,99,1),rdec(1,99,2),R(2,9)*100*U,rdec(10,99,1),R(1,9)*U]);
+  const r=mulN(n,f);
+  return {txt:M(`${fmt(n)} × ${lab}`),kind:"num",sol:r,cons:"Calculer",
+    steps:[`Multiplier par ${lab}, c'est prendre le ${nom} : chaque chiffre de ${F(n)} devient ${10**k} fois plus petit, il se décale de <b>${k} rang${k>1?"s":""}</b> vers la droite.`,M(`${fmt(n)} × ${lab} = <b>${fmt(r)}</b>`)],
+    why:"Multiplier par un nombre plus petit que 1 rend le nombre plus petit."};
+}
+/* ---------- 3. Facteur manquant ---------- */
+const FACT=[[10*U,"10"],[100*U,"100"],[1000*U,"1 000"],[U/10,"0,1"],[U/100,"0,01"],[U/1000,"0,001"]];
+function gManquant(){
+  const i=R(0,5),[f,lab]=FACT[i];
+  const n=pick([R(2,99)*U,rdec(1,99,1),rdec(0,9,2),R(2,9)*10*U]);
+  const r=mulN(n,f);
+  if(ndec(r)>6||r>=1e12)return gManquant();
+  const bonnes=[FACT[i]];const autres=shuffle(FACT.filter((x,j)=>j!==i)).slice(0,3);
+  // on garde toujours l'inverse (confusion classique) parmi les propositions
+  const inv=FACT[(i+3)%6];const opts=shuffle([FACT[i],inv].concat(shuffle(FACT.filter((x,j)=>j!==i&&j!==(i+3)%6)).slice(0,2))).map(x=>[x[1],x[1]]);
+  const k=Math.abs(Math.round(Math.log10(f/U)));
+  return {txt:M(`${fmt(n)} × … = ${fmt(r)}`),kind:"qcm",big:true,opts,sol:lab,cons:"Quel est le facteur manquant ?",
+    steps:[`On passe de ${F(n)} à ${F(r)} : chaque chiffre se décale de ${k} rang${k>1?"s":""} vers la ${f>U?"gauche":"droite"}.`,
+      `Le nombre devient ${f>U?"plus grand":"plus petit"} : on a multiplié par <b>${lab}</b>.`,M(`${fmt(n)} × ${lab} = ${fmt(r)}`)]};
+}
+/* ---------- 4. Calcul mental ---------- */
+function gMentalMul(){
+  const t=R(1,6);let a,b,steps;
+  if(t===1){const x=R(2,9),k=R(2,9);a=N(0,""+x);b=k*U;
+    steps=[`${x} dixièmes × ${k} = ${x*k} dixièmes`,M(`${fmt(a)} × ${k} = <b>${fmt(mulN(a,b))}</b>`)];}
+  else if(t===2){const x=R(1,9),k=R(3,9);a=N(1,""+x);b=k*U;const p=mulN(N(0,""+x),b);
+    steps=[M(`${fmt(a)} × ${k} = ${k} + ${fmt(p)}`),M(`= <b>${fmt(mulN(a,b))}</b>`)];}
+  else if(t===3){const m=R(3,40);a=U/2;b=2*m*U;
+    steps=[`Multiplier par 0,5, c'est prendre la <b>moitié</b> : la moitié de ${2*m} est ${m}.`,M(`0,5 × ${2*m} = <b>${m}</b>`)];}
+  else if(t===4){const m=R(2,12);a=U/4;b=4*m*U;
+    steps=[`Multiplier par 0,25, c'est prendre le <b>quart</b> : le quart de ${4*m} est ${m}.`,M(`0,25 × ${4*m} = <b>${m}</b>`)];}
+  else if(t===5){const x=R(2,9),y=R(2,9);a=N(0,""+x);b=N(0,""+y);
+    steps=[`${x} dixièmes × ${y} dixièmes = ${x*y} centièmes`,M(`${fmt(a)} × ${fmt(b)} = <b>${fmt(mulN(a,b))}</b>`)];}
+  else{const k=2*R(2,10),y=pick([1,2,3]);a=N(y===3?2:1,"5");b=k*U;const p=mulN(U/2,b);
+    steps=[M(`${fmt(a)} × ${k} = ${(y===3?2:1)*k} + ${fmt(p)}`),M(`= <b>${fmt(mulN(a,b))}</b>`)];}
+  if(Math.random()<.5)[a,b]=[b,a];
+  return {txt:M(`${fmt(a)} × ${fmt(b)}`),kind:"num",sol:mulN(a,b),cons:"Calculer mentalement",steps};
+}
+/* ---------- 5. Produits astucieux ---------- */
+const AMIS=[[2,5],[4,25],[4,2.5],[8,1.25],[2,.5],[4,.25],[5,.2],[8,.125],[20,.5],[40,.25]].map(([p,q])=>[Math.round(p*U),Math.round(q*U)]);
+const RONDS=[U,10*U,100*U];
+const rond=(a,b)=>RONDS.includes(mulN(a,b));
+const CONS_AST="Calculer astucieusement : clique sur deux facteurs dont le produit est simple (1, 10 ou 100) pour former un couple, calcule le produit de chaque couple, puis le résultat final";
+function gAstuce(){
+  if(Math.random()<.25)return gVocabMul();
+  const nc=Math.random()<.65?1:2;
+  for(let essai=0;essai<200;essai++){
+    let terms,ord;
+    if(nc===1){const [p,q]=pick(AMIS);const x=pick([rdec(2,30,1),rdec(2,15,2),R(3,19)*U+U/10*R(1,9)]);terms=[p,q,x];}
+    else{const A=pick(AMIS);let B=pick(AMIS);if(A[0]===B[0])continue;terms=[A[0],A[1],B[0],B[1]];}
+    ord=shuffle(terms);
+    // exactement nc couples « ronds » dans la liste, et pas de pièges
+    let cnt=0;for(let i=0;i<ord.length;i++)for(let j=i+1;j<ord.length;j++)if(rond(ord[i],ord[j]))cnt++;
+    if(cnt!==nc)continue;
+    if(nc===1&&(ord[0]===ord[1]||ord[1]===ord[2]||ord[0]===ord[2]))continue;
+    // couples dans l'ordre d'apparition
+    const used=new Set(),cp=[];ord.forEach((a,i)=>{if(used.has(i))return;const k=ord.findIndex((b,j)=>j>i&&!used.has(j)&&rond(a,b));if(k<0)return;used.add(i);used.add(k);cp.push([ord[i],ord[k]]);});
+    if(cp.length!==nc)continue;
+    const reste=ord.filter((v,i)=>!used.has(i));
+    let sol=U;ord.forEach(v=>{sol=mulN(sol,v);});
+    if(sol>1e12||ndec(sol)>6)continue;
+    const l1=ord.map(v=>fmt(v)).join(" × ");
+    const l2="= "+cp.map(c=>`(${fmt(c[0])} × ${fmt(c[1])})`).concat(reste.map(v=>fmt(v))).join(" × ");
+    const l3="= "+cp.map(c=>fmt(mulN(c[0],c[1]))).concat(reste.map(v=>fmt(v))).join(" × ");
+    return {txt:M(l1),kind:"astuce",terms:ord,nc,sol,cons:CONS_AST,
+      steps:[M(l1),M(l2),M(l3),M(`= <b>${fmt(sol)}</b>`)],
+      why:"Dans un produit, on peut changer l'ordre des facteurs et les regrouper."};
+  }
+  return gVocabMul();
+}
+function gVocabMul(){
+  const a=rdec(2,9,1),b=R(3,9)*U;const t=R(1,4);
+  const voc=[["facteur","un facteur"],["produit","le produit"],["somme","la somme"]];
+  if(t===1)return {txt:M(`${fmt(a)} × ${fmt(b)} = <b>${fmt(mulN(a,b))}</b>`),kind:"qcm",opts:voc.map(v=>[v[0],v[1]]),sol:"produit",cons:`Comment s'appelle le nombre ${fmt(mulN(a,b))} ?`,steps:[`${F(mulN(a,b))} est le résultat d'une multiplication : c'est <b>le produit</b> de ${F(a)} et ${F(b)}.`]};
+  if(t===2)return {txt:M(`<b>${fmt(a)}</b> × ${fmt(b)} = ${fmt(mulN(a,b))}`),kind:"qcm",opts:voc.map(v=>[v[0],v[1]]),sol:"facteur",cons:`Comment s'appelle le nombre ${fmt(a)} dans cette multiplication ?`,steps:[`Les nombres que l'on multiplie s'appellent les <b>facteurs</b>.`]};
+  const yn=[["oui","Oui, c'est égal"],["non","Non"]];
+  if(t===3){const c=rdec(2,9,1);return {txt:M(`${fmt(a)} × ${fmt(b)} × ${fmt(c)} &nbsp;et&nbsp; ${fmt(c)} × ${fmt(a)} × ${fmt(b)}`),kind:"qcm",opts:yn,sol:"oui",cons:"Ces deux calculs donnent-ils le même résultat ?",
+    steps:[`Oui : les deux valent ${F(mulN(mulN(a,b),c))}.`],why:"Dans un produit, on peut changer l'ordre des facteurs sans changer le résultat."};}
+  const x=R(2,9),y=R(2,9);
+  return {txt:M(`${x} × 0,5 &nbsp;et&nbsp; ${x}`),kind:"qcm",opts:[["plus","Plus grand que "+x],["moins","Plus petit que "+x]],sol:"moins",cons:`Le résultat de ${x} × 0,5 est-il plus grand ou plus petit que ${x} ?`,
+    steps:[M(`${x} × 0,5 = ${fmt(x*U/2)}`),`C'est la moitié de ${x} : <b>plus petit</b>.`],why:"Multiplier par un nombre plus petit que 1 rend le nombre plus petit."};
+}
+/* ---------- 6. Ordre de grandeur ---------- */
+function proche(A){ // nombre proche de A (entier ou 0,5), à quelques centièmes près
+  if(A<U){let a;do{a=A+R(-4,4)*U/100;}while(a===A||a<=0);return a;}
+  const big=A>=20*U;let d;do{d=big?R(-100,100)*U/100:R(-45,45)*U/100;}while(d===0||A+d<=0||d%(U/10)===0&&!big);return A+d;}
+function gGrandeur(){
+  const lvl=R(1,3);let A,B;
+  if(lvl===1){A=R(2,9)*U;B=R(2,9)*U;}
+  else if(lvl===2){A=R(2,9)*U;B=R(10,40)*U;}
+  else{A=pick([U/2,U/5,U/4]);B=R(10,40)*U;}
+  if(Math.random()<.5)[A,B]=[B,A];
+  const a=proche(A),b=proche(B);const r=mulN(a,b),E=mulN(A,B);
+  if(r/E<.75||r/E>1.3||ndec(r)>6)return gGrandeur();
+  const opts=shuffle([r,r*10,r/10]).map(v=>[String(v),fmt(v)]);
+  return {txt:M(`${fmt(a)} × ${fmt(b)}`),kind:"qcm",opts,sol:String(r),cons:"Sans poser l'opération, choisir le bon résultat",
+    steps:[M(`${fmt(a)} ≈ ${fmt(A)} &nbsp; et &nbsp; ${fmt(b)} ≈ ${fmt(B)}`),M(`${fmt(A)} × ${fmt(B)} = ${fmt(E)}`),
+      `Le seul résultat proche de ${F(E)} est <b>${F(r)}</b>.`]};
+}
+/* ---------- 7. Placer la virgule ---------- */
+function gPlacer(){
+  const da=R(0,2),db=R(0,2);if(da+db===0)return gPlacer();
+  const ia=da?R(11,99)*(da===2?1:1):R(2,99),ib=db?R(11,99):R(2,9);
+  const a=ia*U/10**da,b=ib*U/10**db;
+  if(ia%10===0||ib%10===0)return gPlacer();
+  const p=ia*ib,r=mulN(a,b);
+  return {txt:`Sachant que ${M(`${ia} × ${ib} = ${fmt(p*U)}`)}, calculer ${M(`${fmt(a)} × ${fmt(b)}`)}`,txtp:true,kind:"num",sol:r,cons:"Placer la virgule",
+    steps:[`${F(a)} a ${da} chiffre${da>1?"s":""} après la virgule et ${F(b)} en a ${db}.`,`Le produit a ${da}+${db} = <b>${da+db}</b> chiffre${da+db>1?"s":""} après la virgule : on part de ${F(p*U)} et on place la virgule.`,
+      M(`${fmt(a)} × ${fmt(b)} = <b>${fmt(r)}</b>`),`Ordre de grandeur : ${M(`${Math.round(a/U)||fmt(a)} × ${Math.round(b/U)||fmt(b)}`)}, c'est cohérent.`]};
+}
+/* ---------- 8. Poser une multiplication ---------- */
+function multab(a,b,res){
+  if(digs(a).s.length<digs(b).s.length)[a,b]=[b,a]; // le facteur le plus long en haut
+  const A=digs(a),B=digs(b),Rr=digs(res);let Rs=String(Math.round(res/(U/10**A.d/10**B.d)));
+  const d=A.d+B.d;Rs=Rs.padStart(d+1,"0");
+  const Bsig=B.s.replace(/^0+(?=\d)/,"");
+  const parts=[...Bsig].reverse().map((c,i)=>({p:String(+A.s*+c),s:i}));
+  const W=Math.max(Rs.length,A.s.length,B.s.length,...parts.map(x=>x.p.length+x.s))+1;
+  const cell=(s,k,nd,cls)=>{ // chiffre k de s (aligné à droite)
+    const j=k-(W-s.length);if(j<0)return `<td></td>`;return `<td${cls?` class="${cls}"`:""}>${s[j]}${nd&&j===s.length-nd-1?'<span class="vg">,</span>':""}</td>`;};
+  const row=(s,nd,cls,sign)=>{let h=`<tr${cls?` class="${cls}"`:""}><td>${sign||""}</td>`;for(let k=0;k<W;k++)h+=cell(s,k,nd);return h+"</tr>";};
+  let h='<table class="posee mult">'+row(A.s,A.d,"","")+row(B.s,B.d,"","×");
+  if(parts.length>1){parts.forEach((x,i)=>{const full=x.p+"0".repeat(x.s);h+=`<tr${i===0?' class="top"':""}><td></td>`;for(let k=0;k<W;k++){const j=k-(W-full.length);h+=j<0?"<td></td>":`<td${j>=x.p.length?' class="pad"':""}>${full[j]}</td>`;}h+="</tr>";});}
+  h+=row(Rs,d,"res","");
+  return h+"</table>";
+}
+function gPoser(){
+  const t=R(1,6);let a,b;
+  if(t===1){a=rdec(1,30,1);b=R(2,9)*U;}
+  else if(t===2){a=rdec(1,15,2);b=rdec(1,9,1);}
+  else if(t===3){a=rdec(10,50,1);b=rdec(1,9,1);}
+  else if(t===4){a=rdec(0,0,2);b=rdec(0,0,1);}
+  else if(t===5){a=rdec(10,30,2);b=rdec(1,5,1);}
+  else{a=rdec(1,9,1);b=R(2,9)*U+R(1,9)*U/100;}
+  if(Math.random()<.5&&t!==1&&t!==6)[a,b]=[b,a];
+  const r=mulN(a,b);
+  const rnd=v=>{const x=v<U?Math.round(v/(U/10))*(U/10):Math.round(v/U)*U;return x||v;};
+  const oa=rnd(a),ob=rnd(b),fa=fmt(oa),fb=fmt(ob);
+  const da=digs(a).d,db=digs(b).d;
+  const steps=[`Ordre de grandeur : ${M(fa+" × "+fb+" ≈ "+fmt(mulN(oa,ob)))}.`,`On pose la multiplication sans tenir compte des virgules (${M(digs(a).s+" × "+digs(b).s)}), puis on place la virgule : ${da} + ${db} = <b>${da+db}</b> chiffre${da+db>1?"s":""} après la virgule.`,
+    multab(a,b,r),`Résultat : <b>${F(r)}</b> (on supprime les zéros inutiles à la fin de la partie décimale).`];
+  return {txt:M(`${fmt(a)} × ${fmt(b)}`),kind:"num",sol:r,cons:"Poser l'opération sur ton cahier, puis écrire le résultat",steps};
+}
+/* ---------- 9. Problèmes ---------- */
+function cents(a,b){return R(a,b)*U/100;}
+// un problème = suite d'étapes [libellé, a, op, b, formats] ; calcul en ligne à gauche, calcul posé à droite
+function probleme(txt,etapes,u,phrase){
+  const left=[],right=[];let r=0;
+  const ff=(v,fl)=>fl==="q"?fmt(v):fl==="m"?fmt(v,2):(u==="€"?fmt(v,2):fmt(v));
+  etapes.forEach(([lab,a,op,b,fl])=>{fl=fl||"  ";
+    r=op==="×"?mulN(a,b):op==="+"?a+b:a-b;
+    const rf=u==="€"?fmt(r,2):fmt(r);
+    left.push(`${lab} : ${M(ff(a,fl[0])+" "+(op==="-"?MINUS:op)+" "+ff(b,fl[1])+" = "+rf+" "+u)}`);
+    right.push(op==="×"?multab(a,b,r):posee([a,b],op==="+"?"+":MINUS,r));});
+  left.push(`<b>${phrase((u==="€"?fmt(r,2):fmt(r))+" "+u)}</b>`);
+  return {txt,txtp:true,kind:"num",sol:r,cons:"Problème",left,right};
+}
+const PLAN_PB=[1,1,1,2,2,2,2,3,3,3];let pbUsed=new Set();
+const PB={
+ 1:[
+  nom=>{const f=pick(["cerises","pommes","raisins","poires","fraises"]),p=cents(150,900),m=pick([2,3,4,5,2.5,1.5])*U;return probleme(`Un kilogramme de ${f} coûte ${eur(p)}. Combien coûtent ${fmt(m)} kg de ${f} ?`,
+    [["Prix",m,"×",p,"qm"]],"€",x=>`${fmt(m)} kg de ${f} coûtent ${x}.`);},
+  nom=>{const s=rdec(2,9,1),n=R(6,15);return probleme(`Un pot de peinture permet de peindre ${fmt(s)} m². Combien de mètres carrés peut-on peindre avec ${n} pots ?`,
+    [["Surface",n*U,"×",s,"qq"]],"m²",x=>`Avec ${n} pots, on peut peindre ${x}.`);},
+  nom=>{const c=pick([N(0,"75"),N(1,"5"),N(0,"25"),N(0,"33")]),n=pick([6,8,12,24]);return probleme(`Une bouteille contient ${fmt(c)} L d'eau. Combien de litres contiennent ${n} bouteilles ?`,
+    [["Volume",n*U,"×",c,"qq"]],"L",x=>`${n} bouteilles contiennent ${x}.`);},
+  nom=>{const p=pick([N(0,"05"),N(0,"08"),N(0,"15"),N(0,"12")]),n=pick([150,200,250,400,500]);return probleme(`Une photocopie coûte ${eur(p)}. Combien coûtent ${n} photocopies ?`,
+    [["Prix",n*U,"×",p,"qm"]],"€",x=>`${n} photocopies coûtent ${x}.`);},
+ ],
+ 2:[
+  nom=>{let n,p,B;do{n=R(3,6);p=cents(100,350);B=pick([10,20,20,50])*U;}while(n*p>=B||n*p<B/3);return probleme(`${nom} achète ${n} cahiers à ${eur(p)} l'un. ${nom} paie avec un billet de ${fmt(B)} €. Combien lui rend-on (en €) ?`,
+    [["Prix des cahiers",n*U,"×",p,"qm"],["Monnaie rendue",B,"-",n*p]],"€",x=>`On rend ${x} à ${nom}.`);},
+  nom=>{const n=R(2,4),pa=cents(700,1200),pe=cents(450,700);return probleme(`Au cinéma, ${n} places adultes coûtent ${eur(pa)} l'une et une place enfant coûte ${eur(pe)}. Quel est le prix total (en €) ?`,
+    [["Places adultes",n*U,"×",pa,"qm"],["Prix total",n*pa,"+",pe]],"€",x=>`Le prix total est de ${x}.`);},
+  nom=>{const L=R(10,15),m=N(1,""+R(1,9)),n=R(3,5);return probleme(`Un rouleau contient ${L} m de ruban. On y coupe ${n} morceaux de ${fmt(m)} m chacun. Quelle longueur de ruban reste-t-il (en m) ?`,
+    [["Longueur coupée",n*U,"×",m,"qq"],["Longueur restante",L*U,"-",n*m]],"m",x=>`Il reste ${x} de ruban.`);},
+  nom=>{let n,x,r;do{n=R(3,8);x=pick([9.5,12.5,14.5,8.5,11.5])*U;r=R(5,20)*U;}while(mulN(n*U,x)<=r);return probleme(`${nom} prend un abonnement à ${eur(x)} par mois pendant ${n} mois. Une réduction de ${fmt(r)} € est déduite du total. Combien ${nom} a-t-il payé en tout (en €) ?`,
+    [["Prix des "+n+" mois",n*U,"×",x,"qm"],["Somme payée",mulN(n*U,x),"-",r]],"€",y=>`${nom} a payé ${y} en tout.`);},
+ ],
+ 3:[
+  nom=>{let n,p,q,B;do{n=R(3,5);p=cents(100,300);q=cents(900,1500);B=pick([20,25,30])*U;}while(n*p+q>=B||n*p+q<B-8*U);return probleme(`${nom} achète ${n} cahiers à ${eur(p)} l'un et un sac à ${eur(q)}. ${nom} avait ${fmt(B)} €. Combien d'argent lui reste-t-il (en €) ?`,
+    [["Prix des cahiers",n*U,"×",p,"qm"],["Dépense totale",n*p,"+",q],["Argent restant",B,"-",n*p+q]],"€",x=>`Il reste ${x} à ${nom}.`);},
+  nom=>{const n1=R(2,4)*U,n2=pick([0.5,1.5,2.5])*U,p1=cents(150,350),p2=cents(500,1000);return probleme(`${nom} achète ${fmt(n1)} kg de pommes à ${eur(p1)} le kilo et ${fmt(n2)} kg de cerises à ${eur(p2)} le kilo. Quel est le prix total (en €) ?`,
+    [["Prix des pommes",n1,"×",p1,"qm"],["Prix des cerises",n2,"×",p2,"qm"],["Prix total",mulN(n1,p1),"+",mulN(n2,p2)]],"€",x=>`Le prix total est de ${x}.`);},
+  nom=>{const n1=pick([100,200,250]),p1=pick([N(0,"15"),N(0,"20"),N(0,"12")]),n2=pick([300,400,500]),p2=pick([N(0,"05"),N(0,"04"),N(0,"06")]);return probleme(`Pour le CDI, on fait ${n1} photocopies en couleur à ${eur(p1)} l'une et ${n2} photocopies en noir et blanc à ${eur(p2)} l'une. Quelle est la dépense totale (en €) ?`,
+    [["Photocopies en couleur",n1*U,"×",p1,"qm"],["Photocopies en noir et blanc",n2*U,"×",p2,"qm"],["Dépense totale",mulN(n1*U,p1),"+",mulN(n2*U,p2)]],"€",x=>`La dépense totale est de ${x}.`);},
+ ]};
+function gProbleme(i){
+  if(i==null)i=R(0,9);if(i===0)pbUsed=new Set();
+  const k=PLAN_PB[i%10];const libres=PB[k].map((f,n)=>n).filter(n=>!pbUsed.has(k+"-"+n));
+  const n=libres.length?pick(libres):R(0,PB[k].length-1);pbUsed.add(k+"-"+n);
+  const q=PB[k][n](pick(["Léa","Nour","Tom","Inès","Hugo","Maël","Sami","Jade"]));
+  q.cons=`Problème <span class="etoiles" title="Difficulté ${k} sur 3">${"★".repeat(k)}${"☆".repeat(3-k)}</span>`;return q;
+}
+const TABS=[
+ {name:"Par 10, 100, 1 000",gen:gX10,n:8,rappel:"Multiplier par 10 (100, 1 000), c'est rendre chaque chiffre <b>10 fois</b> (100 fois, 1 000 fois) plus grand : il se décale de <b>1 rang</b> (2 rangs, 3 rangs) vers la gauche. Ex. : 4,57 × 100 = 457."},
+ {name:"Par 0,1 ; 0,01…",gen:gX01,n:8,rappel:"Multiplier par 0,1 (0,01 ; 0,001), c'est prendre le <b>dixième</b> (le centième, le millième) : chaque chiffre se décale de <b>1 rang</b> (2 rangs, 3 rangs) vers la droite. Ex. : 45,7 × 0,01 = 0,457."},
+ {name:"Facteur manquant",gen:gManquant,n:6,rappel:"Pour trouver le facteur, regarde de combien de rangs les chiffres se sont décalés, et dans quel sens : vers la gauche, on a multiplié par 10, 100, 1 000 ; vers la droite, par 0,1 ; 0,01 ; 0,001."},
+ {name:"Calcul mental",gen:gMentalMul,n:8,rappel:"On compte en <b>dixièmes</b> ou en <b>centièmes</b> : 0,3 × 7 = 21 dixièmes = 2,1 ; 0,2 × 0,3 = 6 centièmes = 0,06. Multiplier par 0,5, c'est prendre la moitié ; par 0,25, le quart."},
+ {name:"Produits astucieux",gen:gAstuce,n:6,rappel:"Dans un produit, on peut changer l'<b>ordre</b> des facteurs et les <b>regrouper</b>. On cherche deux facteurs dont le produit est simple : 2 × 5 = 10 ; 4 × 25 = 100 ; 4 × 2,5 = 10 ; 8 × 1,25 = 10 ; 4 × 0,25 = 1 ; 5 × 0,2 = 1 ; 8 × 0,125 = 1…"},
+ {name:"Ordre de grandeur",gen:gGrandeur,n:6,rappel:"On remplace chaque facteur par un nombre proche facile à multiplier : 4,87 × 6,1 ≈ 5 × 6 = 30. Cela permet de vérifier la place de la virgule."},
+ {name:"Placer la virgule",gen:gPlacer,n:6,rappel:"Le produit a autant de chiffres après la virgule que les deux facteurs <b>ensemble</b> : 3,47 (2 chiffres) × 2,6 (1 chiffre) donne 3 chiffres après la virgule."},
+ {name:"Poser",gen:gPoser,n:6,rappel:"On calcule un ordre de grandeur, on pose la multiplication <b>sans tenir compte des virgules</b> (chiffres alignés à droite), puis on place la virgule : autant de chiffres après la virgule que les deux facteurs ensemble."},
+ {name:"Problèmes",gen:gProbleme,n:10,rappel:"Lis bien l'énoncé et cherche les étapes : un calcul par étape. Pose chaque opération, puis écris une phrase réponse."}
+];
+
+/* ---------- interface ---------- */
+let cur=0;const state=TABS.map(()=>null);
+const list=document.getElementById("list"),tabs=document.getElementById("tabs");
+const esc=s=>String(s).replace(/"/g,"&quot;");
+function serie(i){const t=TABS[i];const qs=[];const seen=new Set();let guard=0;
+  while(qs.length<t.n&&guard++<300){const q=t.gen(qs.length);if(seen.has(q.txt))continue;seen.add(q.txt);q.st=null;q.val=q.kind==="order"?q.items.map(()=>null):q.kind==="pair"?["",""]:q.kind==="astuce"?{sel:null,couples:[],sums:[],fin:""}:"";q.pick=null;qs.push(q);}return qs;}
+function renderTabs(){tabs.innerHTML=TABS.map((t,i)=>{const s=state[i];const ok=s?s.filter(q=>q.st==="ok").length:0;
+  return `<button class="tab" role="tab" aria-selected="${i===cur}" data-tab="${i}">${t.name}<span class="n">${s?ok+"/"+s.length:""}</span></button>`;}).join("");}
+function ansHTML(q,j){
+  if(q.kind==="qcm")return `<div class="choices">${q.opts.map(([v,l])=>`<button class="choice${q.big?" big":""}${q.val===v?" sel":""}" data-ch="${j}" data-o="${esc(v)}">${q.big?l:M(l)}</button>`).join("")}</div>`;
+  if(q.kind==="order"){const sym=`<span class="sym">${q.cr?"&lt;":"&gt;"}</span>`;
+    const tile=i=>`<span class="tile${q.pick===i?" pick":""}" data-tile="${i}" data-q="${j}">${fmt(q.items[i])}</span>`;
+    const pool=q.items.map((v,i)=>i).filter(i=>!q.val.includes(i)).map(tile).join("");
+    const slots=q.val.map((i,k)=>`<span class="slot${i==null?"":" full"}" data-slot="${k}" data-q="${j}">${i==null?"":tile(i)}</span>`).join(sym);
+    return `<div class="rg"><div class="pool" data-pool="${j}">${pool||'<span class="hint">Tous les nombres sont placés. Tu peux encore les déplacer.</span>'}</div>
+      <div class="slots">${slots}</div><button class="btn" data-clear="${j}">Effacer</button></div>`;}
+  if(q.kind==="astuce"){const v=q.val,cls=["ca","cb"];const cof=i=>v.couples.findIndex(c=>c.includes(i));
+    const inp=(f,val,lab)=>`<input class="sm" id="in${j}f${f}" data-j="${j}" data-f="${f}" autocomplete="off" inputmode="decimal" value="${esc(val)}" aria-label="${lab}">`;
+    let h=`<div class="ast"><div class="terms">${q.terms.map((t,i)=>{const c=cof(i);
+      return `<button class="choice${c>=0?" "+cls[c]:""}${v.sel===i?" sel":""}" data-term="${i}" data-q="${j}">${fmt(t)}</button>`;}).join('<span class="plus">×</span>')}</div>`;
+    const done=v.couples.length===q.nc;const used=new Set(v.couples.flat());
+    const rest=q.terms.map((t,i)=>i).filter(i=>!used.has(i));
+    const grp=v.couples.map((c,k)=>`<span class="grp ${cls[k]}">(${fmt(q.terms[c[0]])} × ${fmt(q.terms[c[1]])})</span>`);
+    if(v.couples.length){
+      const l2=grp.concat(done?rest.map(i=>fmt(q.terms[i])):["…"]).join(" × ");
+      h+=`<div class="cl"><span class="eq">=</span><span class="m">${l2}</span></div>`;}
+    if(done){
+      const l3=v.couples.map((c,k)=>`<span class="grp ${cls[k]}">${inp(k,v.sums[k]||"","Produit du couple "+(k+1))}</span>`).concat(rest.map(i=>`<span class="m">${fmt(q.terms[i])}</span>`)).join('<span class="m"> × </span>');
+      h+=`<div class="cl"><span class="eq">=</span>${l3}</div>`;
+      h+=`<div class="cl"><span class="eq">=</span>${inp("fin",v.fin,"Résultat final")}</div>`;}
+    else h+=`<div class="hint">${v.sel!==null?"Clique sur le nombre qui va avec "+fmt(q.terms[v.sel])+".":v.couples.length?"Trouve l'autre couple.":"Clique sur deux facteurs dont le produit est 1, 10 ou 100."}</div>`;
+    return h+"</div>";}
+  if(q.kind==="pair")return `<input class="sm" id="in${j}a" data-j="${j}" data-p="0" autocomplete="off" inputmode="decimal" value="${esc(q.val[0])}" aria-label="Nombre inférieur"><span class="lbl m">&lt; ${fmt(q.n)} &lt;</span><input class="sm" id="in${j}b" data-j="${j}" data-p="1" autocomplete="off" inputmode="decimal" value="${esc(q.val[1])}" aria-label="Nombre supérieur">`;
+  if(q.kind==="between")return `<span class="lbl m">${fmt(q.lo)} &lt;</span><input class="sm" id="in${j}" data-j="${j}" autocomplete="off" inputmode="decimal" value="${esc(q.val)}" aria-label="Réponse ${j+1}"><span class="lbl m">&lt; ${fmt(q.hi)}</span>`;
+  return `<input id="in${j}" data-j="${j}" autocomplete="off" inputmode="decimal" value="${esc(q.val)}" aria-label="Réponse ${j+1}">`;
+}
+function render(){
+  if(!state[cur])state[cur]=serie(cur);
+  document.getElementById("rappel").innerHTML=TABS[cur].rappel;
+  const qs=state[cur];
+  list.innerHTML=qs.map((q,j)=>{
+    const auto=q.kind==="qcm";
+    return `<div class="q ${q.st==="ok"?"ok":q.st==="bad"?"bad":""}" id="q${j}">
+      <div class="qhead"><span class="num">${j+1}</span><span class="consigne">${q.cons}</span></div>
+      ${q.kind==="astuce"?"":`<div class="expr${q.txtp?" txt":""}">${q.txt}</div>`}
+      <div class="ans"><div class="ai" id="ai${j}">${ansHTML(q,j)}</div>${auto?"":`<button class="btn" data-check="${j}">Vérifier</button>`}<button class="btn" data-corr="${j}">Correction</button></div>
+      <div class="fb" id="fb${j}"></div><div class="corr" id="co${j}" hidden></div></div>`;}).join("");
+  qs.forEach((q,j)=>{if(q.fb)setFb(j,q.fb[0],q.fb[1]);});
+  renderTabs();tally();
+}
+function setFb(j,cls,msg){const f=document.getElementById("fb"+j);f.className="fb "+cls;f.innerHTML=msg;}
+const ILLISIBLE=["hint","Écris seulement un nombre, avec une virgule si besoin (exemple : 12,75)."];
+function check(j,silent){
+  const q=state[cur][j];let st="bad",fb;
+  if(q.kind==="qcm"){if(!q.val){if(!silent)setFb(j,"hint","Choisis une réponse.");return;}
+    st=q.val===q.sol?"ok":"bad";fb=st==="ok"?["ok","Bravo !"]:["bad","Ce n'est pas la bonne réponse (regarde la correction)."];}
+  else if(q.kind==="order"){if(q.val.includes(null)){if(!silent)setFb(j,"hint","Place tous les nombres dans les cases.");return;}
+    const ok=q.val.every((i,k)=>q.items[i]===q.sol[k]);st=ok?"ok":"bad";
+    fb=ok?["ok","Bravo !"]:["bad","Ce n'est pas le bon ordre : déplace les nombres pour corriger."];}
+  else if(q.kind==="astuce"){const v=q.val;
+    if(v.couples.length<q.nc){if(!silent)setFb(j,"hint","Commence par former les couples : clique sur deux nombres qui vont bien ensemble.");return;}
+    const cases=v.couples.map((c,k)=>[k,v.sums[k]||"",mulN(q.terms[c[0]],q.terms[c[1]])]).concat([["fin",v.fin,q.sol]]);
+    if(cases.every(c=>!c[1].trim())){if(!silent)setFb(j,"hint","Calcule le produit de chaque couple, puis le résultat final.");return;}
+    let empty=false,unread=false,allOk=true;
+    cases.forEach(([f,raw,good])=>{const el=document.getElementById(`in${j}f${f}`);el.classList.remove("ok","bad");
+      if(!raw.trim()){empty=true;return;}const n=lire(raw);if(n===null){unread=true;return;}
+      const g=n===good;el.classList.add(g?"ok":"bad");if(!g)allOk=false;});
+    if(unread){fb=ILLISIBLE;st=null;}
+    else if(!allOk)fb=["bad","Une réponse est fausse (case en rouge)."];
+    else if(empty){fb=["hint","C'est juste pour l'instant : complète les cases vides."];st=null;}
+    else{st="ok";fb=["ok","Bravo !"];}}
+  else if(q.kind==="pair"){
+    if(!q.val[0].trim()||!q.val[1].trim()){if(!silent)setFb(j,"hint","Complète les deux cases.");return;}
+    const a=lire(q.val[0]),b=lire(q.val[1]);
+    if(a===null||b===null){fb=ILLISIBLE;st=null;}
+    else if(a===q.lo&&b===q.hi){st="ok";fb=["ok","Bravo !"];}
+    else if(a<q.n&&b>q.n){fb=["bad",`C'est un encadrement juste, mais pas ${q.k===0?"par deux entiers consécutifs":"au "+["","dixième","centième"][q.k]}.`];}
+    else fb=["bad","Ce n'est pas le bon encadrement."];}
+  else{
+    const raw=q.val.trim();if(!raw){if(!silent)setFb(j,"hint","Écris ta réponse.");return;}
+    const n=lire(raw);
+    if(n===null){fb=ILLISIBLE;st=null;}
+    else if(q.kind==="between"){
+      if(n>q.lo&&n<q.hi){st="ok";fb=["ok","Bravo ! Ce nombre est bien compris entre les deux."];}
+      else fb=["bad",n===q.lo||n===q.hi?"Le nombre doit être strictement entre les deux (pas égal à l'un d'eux).":"Ce nombre n'est pas compris entre les deux."];}
+    else if(n===q.sol){st="ok";fb=["ok","Bravo !"];}
+    else fb=["bad","Ce n'est pas le bon résultat."];
+  }
+  q.st=st;q.fb=fb;const box=document.getElementById("q"+j);box.classList.toggle("ok",st==="ok");box.classList.toggle("bad",st==="bad");setFb(j,fb[0],fb[1]);renderTabs();tally();
+}
+function corr(j){const q=state[cur][j];const c=document.getElementById("co"+j);
+  if(!c.hidden){c.hidden=true;return;}
+  if(q.left)c.innerHTML=`<div class="split"><div class="sl">${q.left.map(s=>`<span class="line">${s}</span>`).join("")}</div><div class="sr">${q.right.join("")}</div></div>`;
+  else c.innerHTML=q.steps.map(s=>s.startsWith("<table")?s:`<span class="line">${s}</span>`).join("")+(q.why?`<span class="why">${q.why}</span>`:"");c.hidden=false;}
+function tally(){let tot=0,ok=0;state.forEach(s=>{if(s)s.forEach(q=>{tot++;if(q.st==="ok")ok++;});});
+  document.getElementById("score").textContent=`${ok} / ${tot} réussies`;document.getElementById("prog").style.width=(tot?100*ok/tot:0)+"%";}
+function reset(j){const q=state[cur][j];q.st=null;q.fb=null;const box=document.getElementById("q"+j);box.classList.remove("ok","bad");setFb(j,"","");}
+tabs.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;cur=+b.dataset.tab;render();});
+list.addEventListener("click",e=>{
+  const c=e.target.closest("[data-check]");if(c){check(+c.dataset.check);return;}
+  const r=e.target.closest("[data-corr]");if(r){corr(+r.dataset.corr);return;}
+  const ch=e.target.closest("[data-ch]");if(ch){const j=+ch.dataset.ch;state[cur][j].val=ch.dataset.o;
+    ch.parentNode.querySelectorAll(".choice").forEach(x=>x.classList.toggle("sel",x===ch));check(j);return;}
+  const tm=e.target.closest("[data-term]");if(tm){const j=+tm.dataset.q,i=+tm.dataset.term,q=state[cur][j],v=q.val;
+    const c=v.couples.findIndex(c=>c.includes(i));
+    if(c>=0){v.couples.splice(c,1);v.sums.splice(c,1);v.sel=null;}
+    else if(v.sel===null)v.sel=i;
+    else if(v.sel===i)v.sel=null;
+    else{const a=v.sel;v.sel=null;
+      if(rond(q.terms[a],q.terms[i])){const z=v.couples.map((c,k)=>[c,v.sums[k]]).concat([[[Math.min(a,i),Math.max(a,i)],""]]).sort((x,y)=>x[0][0]-y[0][0]);v.couples=z.map(x=>x[0]);v.sums=z.map(x=>x[1]);}
+      else{reset(j);rerenderAns(j);setFb(j,"hint",`${fmt(q.terms[a])} × ${fmt(q.terms[i])} ne donne pas 1, 10 ou 100 : ce couple n'aide pas. Cherche un autre partenaire.`);return;}}
+    reset(j);rerenderAns(j);renderTabs();tally();return;}
+  if(e.target.closest(".tile"))return;
+  const sl=e.target.closest("[data-slot]");if(sl){const j=+sl.dataset.q,q=state[cur][j];if(q.pick!=null){place(q,q.pick,+sl.dataset.slot);q.pick=null;reset(j);rerenderAns(j);renderTabs();tally();}return;}
+  const pl=e.target.closest("[data-pool]");if(pl){const j=+pl.dataset.pool,q=state[cur][j];if(q.pick!=null){unplace(q,q.pick);q.pick=null;reset(j);rerenderAns(j);renderTabs();tally();}return;}
+  const cl=e.target.closest("[data-clear]");if(cl){const j=+cl.dataset.clear,q=state[cur][j];q.val=q.items.map(()=>null);q.pick=null;reset(j);rerenderAns(j);renderTabs();tally();}
+});
+function rerenderAns(j){document.getElementById("ai"+j).innerHTML=ansHTML(state[cur][j],j);}
+function place(q,i,k){const from=q.val.indexOf(i);const occ=q.val[k];q.val[k]=i;if(from>=0&&from!==k)q.val[from]=occ;}
+function unplace(q,i){const f=q.val.indexOf(i);if(f>=0)q.val[f]=null;}
+/* glisser-déposer (souris et tactile) ; un simple appui sélectionne le nombre, un appui sur une case l'y place */
+let drag=null;
+list.addEventListener("pointerdown",e=>{const t=e.target.closest(".tile");if(!t||e.button>0)return;e.preventDefault();
+  drag={j:+t.dataset.q,i:+t.dataset.tile,x:e.clientX,y:e.clientY,el:t,ghost:null};});
+window.addEventListener("pointermove",e=>{if(!drag)return;
+  if(!drag.ghost){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+    const r=drag.el.getBoundingClientRect();drag.dx=drag.x-r.left;drag.dy=drag.y-r.top;
+    const g=drag.el.cloneNode(true);g.classList.remove("pick");g.classList.add("ghost");document.body.appendChild(g);drag.ghost=g;drag.el.classList.add("dragging");}
+  drag.ghost.style.left=(e.clientX-drag.dx)+"px";drag.ghost.style.top=(e.clientY-drag.dy)+"px";});
+window.addEventListener("pointerup",e=>{if(!drag)return;const d=drag;drag=null;const q=state[cur][d.j];
+  if(d.ghost){d.ghost.remove();const under=document.elementFromPoint(e.clientX,e.clientY);
+    const sl=under&&under.closest(`[data-slot][data-q="${d.j}"]`),pl=under&&under.closest(`[data-pool="${d.j}"]`);
+    if(sl)place(q,d.i,+sl.dataset.slot);else if(pl)unplace(q,d.i);q.pick=null;}
+  else{const k=q.val.indexOf(d.i);
+    if(q.pick!=null&&q.pick!==d.i&&k>=0){place(q,q.pick,k);q.pick=null;}else q.pick=q.pick===d.i?null:d.i;}
+  reset(d.j);rerenderAns(d.j);renderTabs();tally();});
+window.addEventListener("pointercancel",()=>{if(!drag)return;if(drag.ghost)drag.ghost.remove();drag.el.classList.remove("dragging");drag=null;});
+list.addEventListener("input",e=>{const j=e.target.dataset.j;if(j==null)return;const q=state[cur][+j];
+  if(q.kind==="pair")q.val[+e.target.dataset.p]=e.target.value;
+  else if(q.kind==="astuce"){const f=e.target.dataset.f;if(f==="fin")q.val.fin=e.target.value;else q.val.sums[+f]=e.target.value;e.target.classList.remove("ok","bad");}
+  else q.val=e.target.value;reset(+j);renderTabs();tally();});
+list.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.j!=null)check(+e.target.dataset.j);});
+document.getElementById("newSerie").addEventListener("click",()=>{state[cur]=serie(cur);render();});
+document.getElementById("checkAll").addEventListener("click",()=>{state[cur].forEach((q,j)=>check(j,true));});
+render();
+// accès pour les tests automatiques
+window.__dec={TABS,fmt,lire,U,N,chiffre};
+})();
+</script>
+</body>
+</html>

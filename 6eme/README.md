@@ -10,7 +10,7 @@ Page du site : [6eme.html](../6eme.html)
 | 04 | [Angles](04-angles/README.md) | Géométrie | 9 ressources |
 | 05 | [Comparer, additionner et soustraire des nombres décimaux](05-comparer-additionner-et-soustraire-des-nombres-decimaux/README.md) | Nombres et calculs | 22 ressources |
 | 06 | [Construction de triangles et propriétés](06-construction-de-triangles-et-proprietes/README.md) | Géométrie | 18 ressources |
-| 07 | [Multiplier des nombres décimaux · Problèmes](07-multiplier-des-nombres-decimaux-problemes/README.md) | Nombres et calculs | en préparation |
+| 07 | [Multiplier des nombres décimaux · Problèmes](07-multiplier-des-nombres-decimaux-problemes/README.md) | Nombres et calculs | 6 ressources |
 | 08 | [Raisonner avec des droites et des médiatrices](08-raisonner-avec-des-droites-et-des-mediatrices/README.md) | Géométrie | en préparation |
 | 09 | [Division euclidienne](09-division-euclidienne/README.md) | Nombres et calculs | 9 ressources |
 | 10 | [Propriétés des angles](10-proprietes-des-angles/README.md) | Géométrie | en préparation |
