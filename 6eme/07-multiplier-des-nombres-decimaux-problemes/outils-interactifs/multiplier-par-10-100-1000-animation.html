@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiplier par 10, 100, 1 000 et par 0,1 ; 0,01 ; 0,001 : animation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--acc:#2563eb;--acc2:#1e40af;--soft:#e6eeff;--bg:#f7f9ff;--card:#fff;--ink:#15203a;--muted:#5b6782;--line:#d6e0f5;
+  --ok:#15803d;--oksoft:#dcfce7;--bad:#b91c1c;--badsoft:#fee2e2;--hint:#7c3aed;--pad:#94a3b8;--dec:#ea580c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#7aa5ff;--acc2:#a9c4ff;--soft:#1b2a47;--bg:#0f1522;--card:#172033;--ink:#e8eefb;--muted:#a3b0c8;--line:#2c3a55;
+  --ok:#4ade80;--oksoft:#0f2e1b;--bad:#f87171;--badsoft:#3a1414;--hint:#c4b5fd;--pad:#64748b;--dec:#fb923c;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header.hero{background:linear-gradient(135deg,#2563eb,#1e3a8a);color:#fff;border-radius:18px;padding:20px 22px;position:relative;overflow:hidden}
+header.hero::after{content:"× 10";position:absolute;right:14px;bottom:-12px;font:700 54px/1 "Space Grotesk",sans-serif;opacity:.15;white-space:nowrap}
+.eyebrow{font:600 .8rem "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font:700 clamp(1.5rem,4.5vw,2.2rem)/1.1 "Space Grotesk",sans-serif;margin:4px 0 6px}
+header.hero p{margin:0;max-width:62ch;opacity:.95;position:relative;z-index:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row label{font-weight:600}
+input[type=text]{font:1.2rem "Cambria Math","Times New Roman",serif;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:9em;text-align:center}
+.btn{border:1.5px solid var(--acc);background:var(--card);color:var(--acc);border-radius:8px;padding:6px 14px;font:600 .92rem Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--acc);color:var(--bg)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,input:focus-visible,.mult:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mults{display:flex;flex-wrap:wrap;gap:8px}
+.mult{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 16px;cursor:pointer;font:700 1.05rem "Cambria Math","Times New Roman",serif;color:var(--ink)}
+.mult[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.mult.petit[aria-pressed="false"]{border-style:dashed}
+.err{color:var(--bad);font-size:.9rem;min-height:1.3em;margin-top:4px}
+/* tableau de numération */
+.board{position:relative;margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:0}
+.cols .h{font:600 clamp(.58rem,1.9vw,.8rem)/1.15 Inter,sans-serif;text-align:center;padding:5px 1px;background:var(--soft);color:var(--acc2);border:1px solid var(--line);border-left-width:0;overflow-wrap:anywhere}
+.cols .h:first-child{border-left-width:1px}
+.cols .h.dec{background:#ffedd5;color:#9a3412}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cols .h.dec{background:#3b2410;color:#fdba74}}
+.lane{position:relative;height:60px;border:1px solid var(--line);border-top:0;background:var(--card);
+  background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/var(--n) - 1px),var(--line) calc(100%/var(--n) - 1px),var(--line) calc(100%/var(--n)))}
+.lane .tag{position:absolute;left:6px;top:2px;font:600 .68rem Inter,sans-serif;color:var(--muted);z-index:2}
+.tok{position:absolute;top:0;height:100%;width:calc(100%/var(--n));display:flex;align-items:center;justify-content:center;font:700 clamp(1.1rem,4vw,1.8rem) "Space Grotesk",sans-serif;transition:left .7s ease,opacity .5s ease,background .4s}
+.tok.zero{color:var(--pad);opacity:0}
+.tok.zero.show{opacity:1}
+.tok.gone{opacity:0}
+.tok.on{color:var(--acc2)}
+.tok.fresh{background:var(--oksoft);border-radius:6px}
+.vline{position:absolute;top:0;bottom:0;width:0;border-left:3px solid var(--dec);z-index:3;pointer-events:none}
+.vline::after{content:",";position:absolute;top:-4px;left:-9px;font:700 1.5rem "Space Grotesk",sans-serif;color:var(--dec);background:transparent;display:none}
+.arrow{margin:6px 0;text-align:center;font:700 1.05rem "Space Grotesk",sans-serif;color:var(--acc2)}
+.arrow .big{font-size:1.5rem}
+.res{margin-top:14px;font-size:1.3rem;text-align:center;font-family:"Cambria Math","Times New Roman",serif;min-height:1.7em}
+.res b{color:var(--ok)}
+.explain{margin-top:8px;padding:10px 14px;background:var(--soft);border-radius:10px;border-left:5px solid var(--acc);min-height:3.2em}
+.explain b{color:var(--acc2)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.defi .q{font-size:1.2rem;margin:6px 0}
+.fb{margin-top:6px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+footer{margin-top:28px;color:var(--muted);font-size:.82rem;text-align:center}
+@media (prefers-reduced-motion:reduce){.tok{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">6ème · S7 · Nombres décimaux</div>
+  <h1>Multiplier par 10, 100, 1 000 et par 0,1 ; 0,01 ; 0,001</h1>
+  <p>Choisis un nombre et un multiplicateur, puis regarde les chiffres glisser dans le tableau de numération. <b>La virgule ne bouge pas</b> : ce sont les chiffres qui changent de colonne.</p>
+</header>
+
+<section class="card" aria-label="Réglages">
+  <div class="row">
+    <label for="nb">Nombre :</label>
+    <input id="nb" type="text" inputmode="decimal" value="21,783" autocomplete="off" aria-describedby="err">
+    <button class="btn" id="alea" type="button">Nombre au hasard</button>
+  </div>
+  <div class="err" id="err" role="alert"></div>
+  <div class="row" style="margin-top:6px"><label id="lm">Multiplier par :</label>
+    <div class="mults" role="group" aria-labelledby="lm" id="mults"></div></div>
+</section>
+
+<section class="card" aria-label="Tableau de numération">
+  <div class="board" id="board" style="--n:8">
+    <div class="cols" id="heads"></div>
+    <div class="lane" id="laneA"><span class="tag">départ</span></div>
+    <div class="arrow" id="arrow" aria-live="polite"></div>
+    <div class="lane" id="laneB"><span class="tag">résultat</span></div>
+  </div>
+  <div class="ctrl">
+    <button class="btn primary" id="play" type="button">▶ Animer</button>
+    <button class="btn" id="step" type="button">Décaler d'un rang</button>
+    <button class="btn" id="reset" type="button">↺ Remettre</button>
+  </div>
+  <div class="res" id="res" aria-live="polite"></div>
+  <div class="explain" id="explain"></div>
+</section>
+
+<section class="card defi" aria-label="Défi">
+  <b>À toi de jouer</b>
+  <div class="q" id="dq"></div>
+  <div class="row"><input id="da" type="text" inputmode="decimal" autocomplete="off" aria-label="Ta réponse">
+    <button class="btn primary" id="dcheck" type="button">Vérifier</button>
+    <button class="btn" id="dnew" type="button">Autre défi</button></div>
+  <div class="fb" id="dfb" aria-live="polite"></div>
+</section>
+<footer>GiroMaths · 6ème S7 · Multiplier des nombres décimaux · © 2026</footer>
+</div>
+<script>
+/* ---- nombres : chaîne de chiffres + exposant du dernier chiffre (valeur = ent × 10^e) ---- */
+const NOMS={6:"millions",5:"centaines de milliers",4:"dizaines de milliers",3:"milliers",2:"centaines",1:"dizaines",0:"unités",
+  "-1":"dixièmes","-2":"centièmes","-3":"millièmes","-4":"dix-millièmes","-5":"cent-millièmes","-6":"millionièmes"};
+const MULTS=[[1,"× 10"],[2,"× 100"],[3,"× 1 000"],[-1,"× 0,1"],[-2,"× 0,01"],[-3,"× 0,001"]];
+function parse(s){
+  s=String(s).trim().replace(/\s/g,"").replace(".",",");
+  if(!/^\d*,?\d*$/.test(s)||!/\d/.test(s))return {err:"Écris un nombre décimal, par exemple 21,783."};
+  let [i,d=""]=s.split(",");i=i.replace(/^0+/,"");d=d.replace(/0+$/,"");
+  if(i.length>4)return {err:"Utilise au plus 4 chiffres avant la virgule."};
+  if(d.length>3)return {err:"Utilise au plus 3 chiffres après la virgule."};
+  if(!i&&!d)return {err:"Choisis un nombre différent de 0."};
+  return {i,d};
+}
+/* chiffres significatifs : {exp: chiffre} */
+function digitsOf(n){const m={};for(let k=0;k<n.i.length;k++)m[n.i.length-1-k]=n.i[k];for(let k=0;k<n.d.length;k++)m[-(k+1)]=n.d[k];return m;}
+function fmtN(m,keepZeros){ // texte français d'une table de chiffres (zéros utiles remplis)
+  const ex=Object.keys(m).map(Number);const hi=Math.max(0,...ex),lo=Math.min(0,...ex);
+  let I="",D="";for(let e=hi;e>=0;e--)I+=m[e]??"0";for(let e=-1;e>=lo;e--)D+=m[e]??"0";
+  D=D.replace(/0+$/,"");I=I.replace(/^0+(?=\d)/,"");const g=I.replace(/\B(?=(\d{3})+(?!\d))/g," ");
+  return D?g+","+D:g;
+}
+function shifted(m,k){const r={};for(const e in m)r[+e+k]=m[e];return r;}
+/* ---- état ---- */
+let N=null,K=1,S=0,timer=null,RES={};
+const $=id=>document.getElementById(id);
+function build(){
+  const n=parse($("nb").value);
+  if(n.err){$("err").textContent=n.err;return false;}
+  $("err").textContent="";N=n;S=0;stop();
+  const A=digitsOf(N);RES=shifted(A,K);
+  const ex=[...Object.keys(A),...Object.keys(RES)].map(Number);
+  const hi=Math.max(2,...ex,Object.keys(RES).length?0:0),lo=Math.min(-3,...ex);
+  const cols=[];for(let e=hi;e>=lo;e--)cols.push(e);
+  const B=$("board");B.style.setProperty("--n",cols.length);
+  $("heads").style.setProperty("--n",cols.length);
+  $("heads").innerHTML=cols.map(e=>`<div class="h${e<0?" dec":""}">${NOMS[e]}</div>`).join("");
+  const idx=e=>hi-e;const pos=e=>`calc(${idx(e)} * 100% / ${cols.length})`;
+  const laneA=$("laneA"),laneB=$("laneB");
+  [laneA,laneB].forEach(l=>{l.querySelectorAll(".tok,.vline").forEach(x=>x.remove());});
+  const vl=`calc(${idx(0)+1} * 100% / ${cols.length})`;
+  [laneA,laneB].forEach(l=>{const v=document.createElement("div");v.className="vline";v.style.left=vl;l.appendChild(v);});
+  window.G={hi,lo,cols,pos};
+  for(const e in A){const t=document.createElement("div");t.className="tok on";t.textContent=A[e];t.style.left=pos(+e);laneA.appendChild(t);}
+  window.TOK=[];
+  for(const e in A){const t=document.createElement("div");t.className="tok on";t.textContent=A[e];t.dataset.e=e;t.style.left=pos(+e);laneB.appendChild(t);TOK.push(t);}
+  const nz=Object.keys(RES).filter(e=>RES[e]!=='0').map(Number),low=Math.min(...nz);
+  TOK.forEach(t=>{t.dataset.tr=(+t.dataset.e+K<0&&+t.dataset.e+K<low)?'1':'';});
+  // zéros ajoutés dans le résultat (apparaissent à la fin)
+  window.ZER=[];
+  const rex=Object.keys(RES).map(Number),rhi=Math.max(0,...rex),rlo=Math.min(0,...rex);
+  for(let e=rhi;e>=rlo;e--)if(RES[e]===undefined){const t=document.createElement("div");t.className="tok zero";t.textContent="0";t.style.left=pos(e);laneB.appendChild(t);ZER.push(t);}
+  render();return true;
+}
+function arrowText(){
+  const a=Math.abs(K),dir=K>0?"gauche":"droite";
+  return (K>0?"←":"→")+" chaque chiffre se décale de "+a+" colonne"+(a>1?"s":"")+" vers la "+dir;
+}
+function render(){
+  const k1=K>0?1:-1;
+  TOK.forEach(t=>{const e=+t.dataset.e;t.style.left=G.pos(e+k1*S);t.classList.toggle("fresh",S>0);});
+  const done=S===Math.abs(K);
+  ZER.forEach(t=>t.classList.toggle("show",done));
+  TOK.forEach(t=>t.classList.toggle("gone",done&&t.dataset.tr==="1"));
+  $("arrow").innerHTML=`<span class="big">${MULTS.find(m=>m[0]===K)[1]}</span> &nbsp; ${S>0?arrowText():"Les chiffres vont changer de colonne"}${S>0&&!done?` (${S}/${Math.abs(K)})`:""}`;
+  const txt=MULTS.find(m=>m[0]===K)[1];
+  const dep=fmtN(digitsOf(N)),res=fmtN(RES);
+  $("res").innerHTML=done?`${dep} ${txt} = <b>${res}</b>`:`${dep} ${txt} = ?`;
+  const u=digitsOf(N)[0];
+  let ex;
+  const nm=K>0?(K===1?"dizaines":K===2?"centaines":"milliers"):(K===-1?"dixièmes":K===-2?"centièmes":"millièmes");
+  if(K>0)ex=`Quand on multiplie par <b>${[10,100,1000][K-1].toLocaleString("fr-FR")}</b>, le chiffre des unités devient le chiffre des <b>${nm}</b>.`;
+  else ex=`Multiplier par <b>${["0,1","0,01","0,001"][-K-1]}</b> revient à diviser par ${[10,100,1000][-K-1].toLocaleString("fr-FR")} : le chiffre des unités devient le chiffre des <b>${nm}</b>.`;
+  ex+=` La virgule reste entre les unités et les dixièmes.`;
+  if(done&&ZER.length)ex+=` Les colonnes vides se remplissent avec des <b>zéros</b>.`;
+  $("explain").innerHTML=ex;
+  $("play").disabled=!!timer;$("step").disabled=done||!!timer;
+}
+function stop(){if(timer){clearInterval(timer);timer=null;}}
+function play(){
+  if(timer)return;
+  if(S===Math.abs(K)){S=0;render();}
+  timer=setInterval(()=>{S++;render();if(S>=Math.abs(K)){stop();render();}},900);
+  setTimeout(()=>{if(timer){S=Math.max(S,0);}},0);
+  S=S===0?0:S;render();
+}
+function step(){if(S<Math.abs(K)){S++;render();}}
+function reset(){stop();S=0;render();}
+/* ---- multiplicateurs ---- */
+function drawMults(){
+  $("mults").innerHTML=MULTS.map(([k,l])=>`<button type="button" class="mult${k<0?" petit":""}" data-k="${k}" aria-pressed="${k===K}">${l}</button>`).join("");
+  $("mults").querySelectorAll(".mult").forEach(b=>b.onclick=()=>{K=+b.dataset.k;drawMults();build();});
+}
+/* ---- défi ---- */
+let D=null;
+function newDefi(){
+  const n={i:String(Math.floor(Math.random()*90)+1),d:""};
+  const nd=[0,1,2,2,3][Math.floor(Math.random()*5)];
+  let d="";for(let k=0;k<nd;k++)d+=String(Math.floor(Math.random()*9)+1);
+  n.d=d;if(Math.random()<.2&&nd){n.i="";}
+  if(!n.i&&!n.d)n.i="7";
+  const k=MULTS[Math.floor(Math.random()*6)][0];
+  D={n,k,txt:MULTS.find(m=>m[0]===k)[1]};
+  $("dq").innerHTML=`${fmtN(digitsOf(n))} ${D.txt} = ?`;
+  $("da").value="";$("dfb").textContent="";$("dfb").className="fb";
+}
+function check(){
+  const v=parse($("da").value);const exp=fmtN(shifted(digitsOf(D.n),D.k));
+  if(v.err){$("dfb").className="fb bad";$("dfb").textContent=v.err;return;}
+  const got=fmtN(digitsOf(v));
+  if(got===exp){$("dfb").className="fb ok";$("dfb").textContent="Bravo ! "+fmtN(digitsOf(D.n))+" "+D.txt+" = "+exp;
+    $("nb").value=fmtN(digitsOf(D.n)).replace(/ /g,"");K=D.k;drawMults();if(build())play();}
+  else{$("dfb").className="fb bad";$("dfb").textContent="Pas tout à fait. Imagine les chiffres qui glissent dans le tableau : de combien de colonnes, et dans quel sens ?";}
+}
+$("nb").addEventListener("input",build);
+$("alea").onclick=()=>{const i=String(Math.floor(Math.random()*900)+10),d=["","5","25","783","04"][Math.floor(Math.random()*5)];$("nb").value=d?i+","+d:i;build();};
+$("play").onclick=play;$("step").onclick=step;$("reset").onclick=reset;
+$("dcheck").onclick=check;$("dnew").onclick=newDefi;$("da").addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+window.__anim={parse,digitsOf,fmtN,shifted,build,get state(){return {N,K,S,RES}},setK:k=>{K=k;drawMults();build();},step};
+drawMults();build();newDefi();
+</script>
+</body>
+</html>
