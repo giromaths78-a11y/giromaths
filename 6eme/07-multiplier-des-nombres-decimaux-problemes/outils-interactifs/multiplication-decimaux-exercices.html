@@ -419,6 +419,28 @@ function gDeduire(){
   return {txt:`On donne ${M(`${fmt(A)} × ${fmt(B)} = ${fmt(P)}`)}. En déduire ${M(`${fmt(A2)} × ${fmt(B2)}`)}.`,txtp:true,kind:"num",sol:r,cons:"Sans poser d'opération",
     steps:st.concat([`Le produit est multiplié par ${F(Math.round(r/P*1e6)/1e6*U)} : les chiffres de ${F(P)} ne changent pas, seule la virgule se décale.`,M(`${fmt(A2)} × ${fmt(B2)} = <b>${fmt(r)}</b>`)])};
 }
+/* ---------- 12. Vocabulaire : facteur, produit ---------- */
+function gVocabulaire(){
+  const a=rdec(2,9,1),b=pick([R(3,9)*U,rdec(1,9,1),rdec(1,9,2)]),p=mulN(a,b);
+  if(ndec(p)>4||a===b)return gVocabulaire();
+  const eq=M(`${fmt(a)} × ${fmt(b)} = ${fmt(p)}`);
+  const t=R(1,6);
+  if(t===1)return {txt:eq,txtp:true,kind:"qcm",big:true,opts:shuffle([[String(a),fmt(a)],[String(b),fmt(b)],[String(p),fmt(p)]]),sol:String(p),cons:"Dans cette égalité, quel nombre est le produit ?",
+    steps:[`Le produit est le résultat d'une multiplication : c'est <b>${F(p)}</b>.`,`${F(a)} et ${F(b)} sont les <b>facteurs</b>.`]};
+  if(t===2)return {txt:eq,txtp:true,kind:"qcm",big:true,opts:shuffle([[String(a),fmt(a)],[String(b),fmt(b)],[String(p),fmt(p)]]),sol:String(p),cons:"Dans cette égalité, quel nombre n'est pas un facteur ?",
+    steps:[`Les facteurs sont les nombres que l'on multiplie : ${F(a)} et ${F(b)}.`,`${F(p)} est le résultat : c'est le <b>produit</b>, pas un facteur.`]};
+  if(t===3){const k=pick([a,b]);return {txt:eq,txtp:true,kind:"qcm",opts:[["facteur","un facteur"],["produit","le produit"],["somme","la somme"],["difference","la différence"]],sol:"facteur",cons:`Comment s'appelle le nombre ${fmt(k)} dans cette égalité ?`,
+    steps:[`${F(k)} est l'un des nombres que l'on multiplie : c'est <b>un facteur</b>.`]};}
+  if(t===4)return {txt:M(`${fmt(a)} × ${fmt(b)}`),kind:"num",sol:p,cons:`Écrire le produit de ${fmt(a)} par ${fmt(b)}`,
+    steps:[`Le produit de ${F(a)} par ${F(b)} est le résultat de la multiplication ${M(`${fmt(a)} × ${fmt(b)}`)}.`,M(`${fmt(a)} × ${fmt(b)} = <b>${fmt(p)}</b>`)]};
+  if(t===5){const c=R(2,9)*U,d=rdec(1,9,1);const bonne=M(`${fmt(c)} × ${fmt(d)}`);
+    const opts=shuffle([["x",bonne],["p",M(`${fmt(c)} + ${fmt(d)}`)],["m",M(`${fmt(c)} − ${fmt(d)}`)]]).filter(Boolean);
+    return {txt:`Le produit de ${F(c)} par ${F(d)}`,txtp:true,kind:"qcm",big:true,opts:opts,sol:"x",cons:"Quel calcul représente ce produit ?",
+      steps:[`Un produit est le résultat d'une multiplication : ${bonne}.`],why:"Somme = addition, différence = soustraction, produit = multiplication."};}
+  const c=R(2,9)*U,d=rdec(2,9,1);
+  return {txt:M(`${fmt(c)} × ${fmt(d)} × ${R(2,5)}`),txtp:true,kind:"qcm",opts:[["3","3 facteurs"],["2","2 facteurs"],["1","1 facteur"],["4","4 facteurs"]],sol:"3",cons:"Combien ce produit contient-il de facteurs ?",
+    steps:[`Les facteurs sont les nombres séparés par le signe ×. Ici, il y en a <b>3</b>.`]};
+}
 const TABS=[
  {name:"Par 10, 100, 1 000",gen:gX10,n:8,rappel:"Multiplier par 10 (100, 1 000), c'est rendre chaque chiffre <b>10 fois</b> (100 fois, 1 000 fois) plus grand : il se décale de <b>1 rang</b> (2 rangs, 3 rangs) vers la gauche. Ex. : 4,57 × 100 = 457."},
  {name:"Par 0,1 ; 0,01…",gen:gX01,n:8,rappel:"Multiplier par 0,1 (0,01 ; 0,001), c'est prendre le <b>dixième</b> (le centième, le millième) : chaque chiffre se décale de <b>1 rang</b> (2 rangs, 3 rangs) vers la droite. Ex. : 45,7 × 0,01 = 0,457."},
@@ -430,6 +452,7 @@ const TABS=[
  {name:"Poser",gen:gPoser,n:6,rappel:"On calcule un ordre de grandeur, on pose la multiplication <b>sans tenir compte des virgules</b> (chiffres alignés à droite), puis on place la virgule : autant de chiffres après la virgule que les deux facteurs ensemble."},
  {name:"Virgule oubliée",gen:gOubliee,n:6,rappel:"Le produit a autant de chiffres après la virgule que les deux facteurs <b>ensemble</b>. L'ordre de grandeur permet de contrôler : 5,3 × 1,8 ≈ 5 × 2 = 10, donc 954 devient 9,54."},
  {name:"Déduire un produit",gen:gDeduire,n:6,rappel:"Quand un facteur est multiplié par 10, 100… (ou par 0,1 ; 0,01…) et que l'autre ne change pas, le produit est multiplié par le même nombre : les chiffres ne changent pas, seule la virgule se décale."},
+ {name:"Vocabulaire",gen:gVocabulaire,n:8,rappel:"Dans une multiplication, les nombres que l'on multiplie sont les <b>facteurs</b>, et le résultat est le <b>produit</b>. Ex. : dans 3 × 4,2 = 12,6, les facteurs sont 3 et 4,2 et le produit est 12,6."},
  {name:"Problèmes",gen:gProbleme,n:10,rappel:"Lis bien l'énoncé et cherche les étapes : un calcul par étape. Pose chaque opération, puis écris une phrase réponse."}
 ];
 
