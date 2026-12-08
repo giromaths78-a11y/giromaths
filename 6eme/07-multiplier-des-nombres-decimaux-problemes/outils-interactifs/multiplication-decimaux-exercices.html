@@ -225,6 +225,10 @@ function gMentalMul(){
   else{const k=2*R(2,10),y=pick([1,2,3]);a=N(y===3?2:1,"5");b=k*U;const p=mulN(U/2,b);
     steps=[M(`${fmt(a)} × ${k} = ${(y===3?2:1)*k} + ${fmt(p)}`),M(`= <b>${fmt(mulN(a,b))}</b>`)];}
   if(Math.random()<.5)[a,b]=[b,a];
+  if(Math.random()<.25){ // double, triple, quadruple
+    const k=pick([[2,"double"],[3,"triple"],[4,"quadruple"]]),x=pick([rdec(1,9,1),rdec(1,9,2),rdec(10,40,1),N(0,"25")+R(0,3)*U]);
+    return {txt:`Le ${k[1]} de ${M(fmt(x))}`,txtp:true,kind:"num",sol:x*k[0],cons:"Calculer mentalement",steps:[`Le ${k[1]} d'un nombre, c'est ce nombre multiplié par ${k[0]}.`,M(`${fmt(x)} × ${k[0]} = <b>${fmt(x*k[0])}</b>`)]};
+  }
   return {txt:M(`${fmt(a)} × ${fmt(b)}`),kind:"num",sol:mulN(a,b),cons:"Calculer mentalement",steps};
 }
 /* ---------- 5. Produits astucieux ---------- */
@@ -355,12 +359,18 @@ const PB={
     [["Surface",n*U,"×",s,"qq"]],"m²",x=>`Avec ${n} pots, on peut peindre ${x}.`);},
   nom=>{const c=pick([N(0,"75"),N(1,"5"),N(0,"25"),N(0,"33")]),n=pick([6,8,12,24]);return probleme(`Une bouteille contient ${fmt(c)} L d'eau. Combien de litres contiennent ${n} bouteilles ?`,
     [["Volume",n*U,"×",c,"qq"]],"L",x=>`${n} bouteilles contiennent ${x}.`);},
+  nom=>{const t=R(6,15),d=rdec(1,3,2);return probleme(`${nom} court ${t} tours d'un parcours de ${fmt(d)} km. Quelle est la distance totale parcourue (en km) ?`,
+    [["Distance",t*U,"×",d,"qq"]],"km",x=>`${nom} a parcouru ${x}.`);},
   nom=>{const p=pick([N(0,"05"),N(0,"08"),N(0,"15"),N(0,"12")]),n=pick([150,200,250,400,500]);return probleme(`Une photocopie coûte ${eur(p)}. Combien coûtent ${n} photocopies ?`,
     [["Prix",n*U,"×",p,"qm"]],"€",x=>`${n} photocopies coûtent ${x}.`);},
  ],
  2:[
   nom=>{let n,p,B;do{n=R(3,6);p=cents(100,350);B=pick([10,20,20,50])*U;}while(n*p>=B||n*p<B/3);return probleme(`${nom} achète ${n} cahiers à ${eur(p)} l'un. ${nom} paie avec un billet de ${fmt(B)} €. Combien lui rend-on (en €) ?`,
     [["Prix des cahiers",n*U,"×",p,"qm"],["Monnaie rendue",B,"-",n*p]],"€",x=>`On rend ${x} à ${nom}.`);},
+  nom=>{const a=rdec(2,4,1),v=rdec(3,6,1),t=pick([2,3,2.5,1.5])*U;return probleme(`${nom} va ${fmt(a)} fois plus vite en trottinette que son voisin qui marche à ${fmt(v)} km/h. Quelle est la vitesse de ${nom} (en km/h) ? Quelle distance est parcourue en ${fmt(t)} h à cette vitesse (en km) ?`,
+    [["Vitesse",a,"×",v,"qq"],["Distance",mulN(a,v),"×",t,"qq"]],"",x=>`${nom} roule à ${fmt(mulN(a,v))} km/h et parcourt ${x.trim()} km.`);},
+  nom=>{const k=R(2,6)*U/2,n=cents(150,300),r=R(5,40)*U/100;if(n-r<=U/10)return PB[2][0](nom);return probleme(`Des pommes coûtent habituellement ${eur(n)} le kilo. Aujourd'hui, elles sont en promotion à ${eur(n-r)} le kilo. ${nom} achète ${fmt(k)} kg de pommes aujourd'hui. Quelle est l'économie réalisée par rapport au prix habituel (en €) ?`,
+    [["Prix habituel",k,"×",n,"qm"],["Prix en promotion",k,"×",n-r,"qm"],["Économie",mulN(k,n),"-",mulN(k,n-r)]],"€",x=>`${nom} économise ${x}.`);},
   nom=>{const n=R(2,4),pa=cents(700,1200),pe=cents(450,700);return probleme(`Au cinéma, ${n} places adultes coûtent ${eur(pa)} l'une et une place enfant coûte ${eur(pe)}. Quel est le prix total (en €) ?`,
     [["Places adultes",n*U,"×",pa,"qm"],["Prix total",n*pa,"+",pe]],"€",x=>`Le prix total est de ${x}.`);},
   nom=>{const L=R(10,15),m=N(1,""+R(1,9)),n=R(3,5);return probleme(`Un rouleau contient ${L} m de ruban. On y coupe ${n} morceaux de ${fmt(m)} m chacun. Quelle longueur de ruban reste-t-il (en m) ?`,
@@ -383,6 +393,32 @@ function gProbleme(i){
   const q=PB[k][n](pick(["Léa","Nour","Tom","Inès","Hugo","Maël","Sami","Jade"]));
   q.cons=`Problème <span class="etoiles" title="Difficulté ${k} sur 3">${"★".repeat(k)}${"☆".repeat(3-k)}</span>`;return q;
 }
+/* ---------- 10. Virgule oubliée ---------- */
+function gOubliee(){
+  const da=R(0,2),db=R(0,2);if(da+db===0)return gOubliee();
+  const ia=da?R(11,99):R(2,99),ib=db?R(11,99):R(2,9);
+  if(ia%10===0||ib%10===0||(ia*ib)%10===0)return gOubliee();
+  const a=ia*U/10**da,b=ib*U/10**db,p=ia*ib,r=mulN(a,b);
+  const rnd=v=>{const x=v<U?Math.round(v/(U/10))*(U/10):Math.round(v/U)*U;return x||v;};
+  const oa=rnd(a),ob=rnd(b);
+  return {txt:`La virgule a été oubliée dans le résultat : ${M(`${fmt(a)} × ${fmt(b)} = ${p}`)}. Écrire le résultat correct.`,txtp:true,kind:"num",sol:r,cons:"Placer la virgule dans le résultat",
+    steps:[`Ordre de grandeur : ${M(`${fmt(oa)} × ${fmt(ob)} ≈ ${fmt(mulN(oa,ob))}`)}.`,`${F(a)} a ${da} chiffre${da>1?"s":""} après la virgule et ${F(b)} en a ${db} : le résultat en a <b>${da+db}</b>.`,M(`${fmt(a)} × ${fmt(b)} = <b>${fmt(r)}</b>`)]};
+}
+/* ---------- 11. Déduire un produit d'un résultat donné ---------- */
+const MUL10=[[10,"10"],[100,"100"],[1000,"1 000"],[U/10,"0,1"],[U/100,"0,01"],[U/1000,"0,001"]];
+function gDeduire(){
+  const da=R(0,2),db=R(1,2),ia=da?R(11,99):R(11,99),ib=R(11,99);
+  if(ia%10===0||ib%10===0)return gDeduire();
+  const A=ia*U/10**da,B=ib*U/10**db,P=mulN(A,B);
+  const SH=[MUL10[0],MUL10[1],MUL10[3],MUL10[4]],fa=pick(SH),fb=pick(SH.concat([[1,""]]));
+  const A2=mulN(A,fa[0]),B2=fb[0]===1?B:mulN(B,fb[0]);
+  if(fa[0]===fb[0]&&fa[0]===1)return gDeduire();
+  const r=mulN(A2,B2);if(ndec(P)>4||ndec(r)>6||ndec(A2)>3||ndec(B2)>3||r>=1e12)return gDeduire();
+  const way=(o,n)=>{const q=n/o;const lab=Math.abs(q-1)<1e-9?null:MUL10.find(x=>Math.abs(x[0]/U-q)<1e-9);return lab?`${F(o)} devient ${F(n)} : on a multiplié par ${lab[1]}.`:null;};
+  const st=[way(A,A2),fb[0]===1?null:way(B,B2)].filter(Boolean);
+  return {txt:`On donne ${M(`${fmt(A)} × ${fmt(B)} = ${fmt(P)}`)}. En déduire ${M(`${fmt(A2)} × ${fmt(B2)}`)}.`,txtp:true,kind:"num",sol:r,cons:"Sans poser d'opération",
+    steps:st.concat([`Le produit est multiplié par ${F(Math.round(r/P*1e6)/1e6*U)} : les chiffres de ${F(P)} ne changent pas, seule la virgule se décale.`,M(`${fmt(A2)} × ${fmt(B2)} = <b>${fmt(r)}</b>`)])};
+}
 const TABS=[
  {name:"Par 10, 100, 1 000",gen:gX10,n:8,rappel:"Multiplier par 10 (100, 1 000), c'est rendre chaque chiffre <b>10 fois</b> (100 fois, 1 000 fois) plus grand : il se décale de <b>1 rang</b> (2 rangs, 3 rangs) vers la gauche. Ex. : 4,57 × 100 = 457."},
  {name:"Par 0,1 ; 0,01…",gen:gX01,n:8,rappel:"Multiplier par 0,1 (0,01 ; 0,001), c'est prendre le <b>dixième</b> (le centième, le millième) : chaque chiffre se décale de <b>1 rang</b> (2 rangs, 3 rangs) vers la droite. Ex. : 45,7 × 0,01 = 0,457."},
@@ -392,6 +428,8 @@ const TABS=[
  {name:"Ordre de grandeur",gen:gGrandeur,n:6,rappel:"On remplace chaque facteur par un nombre proche facile à multiplier : 4,87 × 6,1 ≈ 5 × 6 = 30. Cela permet de vérifier la place de la virgule."},
  {name:"Placer la virgule",gen:gPlacer,n:6,rappel:"Le produit a autant de chiffres après la virgule que les deux facteurs <b>ensemble</b> : 3,47 (2 chiffres) × 2,6 (1 chiffre) donne 3 chiffres après la virgule."},
  {name:"Poser",gen:gPoser,n:6,rappel:"On calcule un ordre de grandeur, on pose la multiplication <b>sans tenir compte des virgules</b> (chiffres alignés à droite), puis on place la virgule : autant de chiffres après la virgule que les deux facteurs ensemble."},
+ {name:"Virgule oubliée",gen:gOubliee,n:6,rappel:"Le produit a autant de chiffres après la virgule que les deux facteurs <b>ensemble</b>. L'ordre de grandeur permet de contrôler : 5,3 × 1,8 ≈ 5 × 2 = 10, donc 954 devient 9,54."},
+ {name:"Déduire un produit",gen:gDeduire,n:6,rappel:"Quand un facteur est multiplié par 10, 100… (ou par 0,1 ; 0,01…) et que l'autre ne change pas, le produit est multiplié par le même nombre : les chiffres ne changent pas, seule la virgule se décale."},
  {name:"Problèmes",gen:gProbleme,n:10,rappel:"Lis bien l'énoncé et cherche les étapes : un calcul par étape. Pose chaque opération, puis écris une phrase réponse."}
 ];
 

@@ -11,7 +11,7 @@ Page du site : [index.html](index.html)
 
 ## Cours professeur
 
-- [Cours complet – Multiplier des nombres décimaux (par 10, 100… et 0,1 ; 0,01…, calcul mental, produits astucieux, ordre de grandeur, calcul posé, problèmes)](cours-prof/cours-multiplication-decimaux-prof.pdf) (PDF)
+- [Cours complet – Multiplier des nombres décimaux (ordre des facteurs, par 10, 100… et 0,1 ; 0,01…, calcul posé, produits astucieux, problèmes)](cours-prof/cours-multiplication-decimaux-prof.pdf) (PDF)
 
 ## Cours élève
 
@@ -19,7 +19,7 @@ Page du site : [index.html](index.html)
 
 ## Fiches d'exercices
 
-- [Fiche d'exercices (difficulté ★ à ★★★) : multiplier par 10, 100, 1 000 et par 0,1 ; 0,01 ; 0,001, calcul mental, produits astucieux, ordre de grandeur, calcul posé](exercices/fiche-exercices-multiplication-decimaux.pdf) (PDF) · [corrigé](exercices/fiche-exercices-multiplication-decimaux-corrige.pdf)
+- [Fiche d'exercices (difficulté ★ à ★★★) : vocabulaire et calcul mental, par 10, 100, 1 000 et par 0,1 ; 0,01 ; 0,001, calcul posé, virgule et ordre de grandeur, produits astucieux](exercices/fiche-exercices-multiplication-decimaux.pdf) (PDF) · [corrigé](exercices/fiche-exercices-multiplication-decimaux-corrige.pdf)
 - [Fiche de problèmes (6 problèmes ★ à ★★★ avec +, − et × ; corrigé : calcul en ligne, calcul posé, phrase réponse)](exercices/fiche-problemes-multiplication-decimaux.pdf) (PDF) · [corrigé](exercices/fiche-problemes-multiplication-decimaux-corrige.pdf)
 
 ## Vidéos
@@ -28,7 +28,7 @@ _Bientôt disponible._
 
 ## Outils interactifs
 
-- [Multiplier des décimaux : exercices interactifs (9 séries toujours renouvelées : par 10, 100…, par 0,1…, facteur manquant, calcul mental, produits astucieux, ordre de grandeur, virgule, calcul posé, problèmes)](outils-interactifs/multiplication-decimaux-exercices.html) (Interactif)
+- [Multiplier des décimaux : exercices interactifs (11 séries toujours renouvelées : par 10, 100…, par 0,1…, facteur manquant, calcul mental, produits astucieux, ordre de grandeur, virgule, calcul posé, virgule oubliée, déduire un produit, problèmes)](outils-interactifs/multiplication-decimaux-exercices.html) (Interactif)
 - [Yvan Monka – maths-et-tiques.fr : cours et vidéos de 6e](https://www.maths-et-tiques.fr/index.php/cours-maths/cours-de-maths-niveau-sixieme) (Lien)
 
 [← Toutes les séquences de 6ème](../README.md)
