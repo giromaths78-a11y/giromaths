@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programmes Python des suites · GiroMaths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Caveat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=e62d4ba1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="visibilite.js"></script>
+<script src="lycee-gate.js"></script>
+</head>
+<body class="lvl vl" style="--accent:#4F46E5;--accent-light:#eef2ff">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+<rect x="2" y="2" width="17" height="17" rx="5" fill="#c026d3"/><rect x="21" y="2" width="17" height="17" rx="5" fill="#2563eb"/>
+<rect x="2" y="21" width="17" height="17" rx="5" fill="#ea580c"/><rect x="21" y="21" width="17" height="17" rx="5" fill="#0d9488"/>
+<path d="M6 32 Q 14 8 20 20 T 34 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Giro<b>Maths</b></span></a>
+    <nav class="main-nav"><a href="6eme.html" style="--c:#2563eb">6<sup>ème</sup></a><a href="5eme.html" style="--c:#0d9488">5<sup>ème</sup></a><a href="4eme.html" style="--c:#ea580c">4<sup>ème</sup></a><a href="3eme.html" style="--c:#c026d3">3<sup>ème</sup></a><a href="brevet.html" style="--c:#1e293b">Brevet</a><a href="vers-lycee.html" style="--c:#334155">Lycée</a><a href="prepa-cpge.html" style="--c:#991b1b">CPGE</a><span class="sep"></span><a href="concours.html" class="ic" title="Concours" aria-label="Concours" style="--c:#4f46e5"><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.5 4.5 3.5 4.5M16 6h3.5c0 3-1.5 4.5-3.5 4.5M12 13v4M8.5 20h7M10 17h4"/></svg></em><span class="tip">Concours</span></a><a href="podcasts.html" class="ic" title="Podcasts/Vidéos" aria-label="Podcasts/Vidéos" style="--c:#e11d48"><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/></svg></em><span class="tip">Podcasts/Vidéos</span></a><a href="culture.html" class="ic" title="Culture" aria-label="Culture" style="--c:#0891b2"><em><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M6 3l3 4M12 3l3 4M18 3l-1 4"/></svg></em><span class="tip">Culture</span></a><a href="enigmes.html" class="ic" title="Énigmes" aria-label="Énigmes" style="--c:#7c3aed"><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 7.85c-.05.32.06.65.29.88l1.57 1.57c.47.47.7 1.09.7 1.7s-.23 1.23-.7 1.7l-1.61 1.61a.98.98 0 0 1-.84.28c-.47-.07-.8-.48-.97-.93a2.5 2.5 0 1 0-3.21 3.21c.45.17.86.5.93.97a.98.98 0 0 1-.28.84l-1.61 1.61a2.4 2.4 0 0 1-1.7.7 2.4 2.4 0 0 1-1.7-.7l-1.57-1.57a1.03 1.03 0 0 0-.88-.29c-.49.07-.84.5-1.02.97a2.5 2.5 0 1 1-3.24-3.24c.46-.18.89-.53.97-1.02a1.03 1.03 0 0 0-.29-.88l-1.57-1.57A2.4 2.4 0 0 1 2 12c0-.62.24-1.23.7-1.7l1.53-1.53c.24-.24.58-.35.92-.3.51.08.88.53 1.07 1.01a2.5 2.5 0 1 0 3.26-3.26c-.48-.2-.93-.56-1.01-1.07-.05-.34.06-.68.3-.92l1.53-1.53A2.4 2.4 0 0 1 12 2c.62 0 1.23.24 1.7.7l1.57 1.57c.23.23.56.34.88.29.49-.07.84-.5 1.02-.97a2.5 2.5 0 1 1 3.24 3.24c-.46.18-.89.53-.97 1.02Z"/></svg></em><span class="tip">Énigmes</span></a><a href="tableur.html" class="ic" title="Tableur" aria-label="Tableur" style="--c:#0f766e"><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20v-7M12 20V6M17 20v-10"/></svg></em><span class="tip">Tableur</span></a><a href="scratch.html" class="ic" title="Scratch" aria-label="Scratch" style="--c:#4d7c0f"><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9V4l4 3h6l4-3v5c1 1 2 3 2 5 0 4-4 6-9 6s-9-2-9-6c0-2 1-4 2-5z"/><circle cx="9" cy="13" r=".6"/><circle cx="15" cy="13" r=".6"/><path d="M11 16l1 1 1-1M3 15l3 .5M21 15l-3 .5"/></svg></em><span class="tip">Scratch</span></a><span class="sep adm"></span><a href="admin.html" class="ic" title="Admin" aria-label="Admin" style="--c:#475569"><em><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></em><span class="tip">Admin</span></a></nav>
+  </div>
+</header>
+<main>
+<style>
+.ly-page{max-width:900px}
+.ly-ch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;margin:10px 0;border:2px solid #e2e8f0;border-radius:14px;background:#fff;border-left:6px solid var(--ly,#4F46E5)}
+.ly-ch b{display:block;line-height:1.25}.ly-ch small{display:block;opacity:.75;line-height:1.3;margin-top:2px}
+.ly-ic{display:flex;gap:14px;flex-wrap:wrap}
+.ly-ic a,.ly-ic span{display:flex;flex-direction:column;align-items:center;gap:7px;width:62px;text-decoration:none;color:#3a3a3c;font:500 .7rem/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",var(--font,sans-serif);letter-spacing:.01em}
+.ly-ic b{display:grid;place-items:center;width:54px;height:54px;margin:0;border-radius:50%;border:1.5px solid var(--c);background:#fff;transition:background .2s,transform .2s,box-shadow .2s}
+.ly-ic svg{width:27px;height:27px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.ly-ic a:hover b,.ly-ic a:focus-visible b{background:var(--c);transform:translateY(-2px);box-shadow:0 8px 16px -8px var(--c)}
+.ly-ic a:hover svg,.ly-ic a:focus-visible svg{stroke:#fff}
+.ly-ic a:active b{transform:scale(.95)}
+.ly-ic i{font-style:normal}
+.ly-ic span{opacity:.4;filter:grayscale(1);cursor:default}
+.ly-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.ly-card{display:block;padding:22px;border-radius:16px;border:3px solid var(--ly);background:var(--ly-l);text-decoration:none;color:#0f172a}
+.ly-card:hover{transform:translateY(-3px)}.ly-card h2{margin:0 0 6px;color:var(--ly)}.ly-card p{margin:0}
+.ly-soon{padding:16px;border:2px dashed #94a3b8;border-radius:14px;opacity:.8}
+@media(max-width:560px){.ly-ch{grid-template-columns:1fr}.ly-ic{justify-content:flex-start}}
+.ly-leg{font-size:.85rem;opacity:.8;margin:6px 0 12px}
+</style>
+<section class="level-hero"><div class="wrap"><p class="crumbs"><a href="index.html">Accueil</a> / <a href="vers-lycee.html">Lycée</a> / <a href="lycee-terminale.html">Terminale Spé</a> / Programmes Python des suites</p>
+<h1>Programmes Python des suites</h1><p class="lead">Le programme <code>seuil()</code> avec une boucle <code>while</code>, exécuté pas à pas : ligne par ligne, valeurs de n et de u, condition testée, valeur renvoyée.</p></div><span class="hero-sym" aria-hidden="true">🐍</span></section>
+<div class="wrap seq-page ly-page" style="--ly:#4F46E5;--ly-l:#eef2ff">
+<style>
+.py-box{padding:14px 16px;border-radius:14px;background:#eef2ff;border-left:6px solid #4F46E5;line-height:1.5;margin:12px 0}
+.py-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.py-cfg label{display:block;font-weight:600;font-size:.88rem}
+.py-cfg select,.py-cfg input{width:100%;padding:7px;border:2px solid #cbd5e1;border-radius:8px;font:inherit;margin-top:3px;box-sizing:border-box}
+.py-pre{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.py-b{padding:8px 14px;border-radius:10px;border:0;background:#4F46E5;color:#fff;font:700 .92rem var(--font,sans-serif);cursor:pointer}
+.py-b.s{background:#64748b}.py-b.p{background:#0f766e}.py-b:disabled{opacity:.4;cursor:default}
+.py-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.py-main{grid-template-columns:1fr}}
+.py-code{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:10px 0;font:600 .98rem/1.9 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+.py-code div{padding:0 14px;white-space:pre;border-left:5px solid transparent}
+.py-code div.on{background:#4338ca;border-left-color:#fde047;color:#fff}
+.py-code .k{color:#93c5fd}.py-code .c{color:#fca5a5}
+.py-st{display:flex;gap:10px;margin:0 0 10px}
+.py-v{flex:1;padding:10px;border-radius:12px;background:#fff;border:2px solid #4F46E5;text-align:center}
+.py-v small{display:block;opacity:.7}.py-v b{font:700 1.25rem ui-monospace,Menlo,monospace}
+.py-msg{padding:10px 12px;border-radius:10px;background:#fefce8;border:2px solid #fde047;line-height:1.45;min-height:3.2em}
+.py-t{border-collapse:collapse;width:100%;margin-top:10px;background:#fff}
+.py-t th,.py-t td{border:1px solid #cbd5e1;padding:5px 8px;text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:.9rem}
+.py-t th{background:#eef2ff}.py-t td.t{background:#dcfce7}.py-t td.f{background:#fee2e2}
+.py-res{margin-top:10px;padding:12px;border-radius:12px;font-weight:700;display:none;line-height:1.45}
+.py-res.ok{display:block;background:#dcfce7;border:2px solid #16a34a}.py-res.ko{display:block;background:#fee2e2;border:2px solid #dc2626}
+.py-gal{width:100%;border-collapse:collapse;background:#fff}.py-gal td,.py-gal th{border:1px solid #cbd5e1;padding:6px 9px;text-align:left}
+.py-gal td.g{background:#dcfce7}.py-gal td.b{background:#fee2e2}
+h2.py-h{margin-top:26px}
+code{background:#eef2ff;padding:1px 5px;border-radius:5px}
+</style>
+<div class="py-box"><b>Comment remplir les trous d'un programme de seuil.</b> On cherche le plus petit entier <i>n</i> tel que <i>u<sub>n</sub></i> vérifie une condition (par exemple <i>u<sub>n</sub></i> &lt; 0,1).<br>
+① <b>Initialisation</b> : <code>u</code> prend la valeur de <i>u</i><sub>0</sub> et <code>n</code> vaut 0.<br>
+② <b>Condition du while</b> : on continue <u>tant que le but n'est pas atteint</u>, donc c'est le <b>contraire</b> du but (but « <i>u</i> &lt; 0,1 » → <code>while u &gt;= 0.1</code>).<br>
+③ <b>Mise à jour</b> : <code>u = f(u)</code> (on passe de <i>u<sub>n</sub></i> à <i>u<sub>n+1</sub></i>) puis <code>n = n + 1</code>.<br>
+④ Quand la condition devient fausse, la boucle s'arrête et on renvoie <code>n</code>.</div>
+
+<h2 class="py-h">1. Choisis une suite</h2>
+<div class="py-pre"><button class="py-b p" data-p="0">Automatismes n°13 : u<sub>n+1</sub> = u<sub>n</sub>e<sup>−u<sub>n</sub></sup></button><button class="py-b p" data-p="1">Automatismes n°12 : u<sub>n+1</sub> = u<sub>n</sub>/3 + 4</button><button class="py-b p" data-p="2">Cas d'égalité : u<sub>n+1</sub> = u<sub>n</sub>/2</button></div>
+<div class="py-cfg">
+<label>Suite u<sub>n+1</sub> = f(u<sub>n</sub>)<select id="f"></select></label>
+<label>Premier terme u<sub>0</sub><input id="u0" type="number" step="any"></label>
+<label>But (le plus petit n tel que…)<select id="op"><option value="<">u_n &lt; seuil</option><option value="<=">u_n ≤ seuil</option><option value=">">u_n &gt; seuil</option><option value=">=">u_n ≥ seuil</option></select></label>
+<label>Seuil<input id="S" type="number" step="any"></label>
+<label>Version du programme<select id="v"></select></label>
+</div>
+
+<h2 class="py-h">2. Exécute le programme pas à pas</h2>
+<div class="py-pre"><button class="py-b s" id="bP">◀ Précédent</button><button class="py-b" id="bN">Pas suivant ▶</button><button class="py-b p" id="bA">▶▶ Lecture auto</button><button class="py-b s" id="bE">Aller à la fin</button><button class="py-b s" id="bR">↺ Recommencer</button></div>
+<div class="py-main"><div><div class="py-code" id="code"></div></div>
+<div><div class="py-st"><div class="py-v"><small>u</small><b id="vu">—</b></div><div class="py-v"><small>n</small><b id="vn">—</b></div></div>
+<div class="py-msg" id="msg"></div>
+<table class="py-t"><thead><tr><th>n</th><th>u<sub>n</sub></th><th id="thc">condition du while</th></tr></thead><tbody id="tb"></tbody></table>
+<div class="py-res" id="res"></div></div></div>
+
+<h2 class="py-h">3. Les erreurs classiques sur ta suite</h2>
+<p>Pour la suite choisie ci-dessus, voici ce que renvoie chaque version du programme. La première est la bonne ; compare avec les autres. (Le piège « &gt; au lieu de &gt;= » ne se voit que si le seuil est atteint exactement : essaie le « cas d'égalité ».)</p>
+<table class="py-gal"><thead><tr><th>Version</th><th>Ce qui change</th><th>Résultat</th></tr></thead><tbody id="gal"></tbody></table>
+</div>
+<script>
+/*CORE*/
+var FS=[
+ {s:"u*exp(-u)",imp:"from math import exp",f:function(u){return u*Math.exp(-u)},t:"uₙ₊₁ = uₙe^(−uₙ)"},
+ {s:"u/3+4",f:function(u){return u/3+4},t:"uₙ₊₁ = uₙ/3 + 4"},
+ {s:"5*u/(u+2)",f:function(u){return 5*u/(u+2)},t:"uₙ₊₁ = 5uₙ/(uₙ+2)"},
+ {s:"u/(1+2*u)",f:function(u){return u/(1+2*u)},t:"uₙ₊₁ = uₙ/(1+2uₙ)"},
+ {s:"0.85*u+180",f:function(u){return 0.85*u+180},t:"uₙ₊₁ = 0,85uₙ + 180"},
+ {s:"u/2",f:function(u){return u/2},t:"uₙ₊₁ = uₙ/2"}];
+var VS=[
+ {t:"Programme correct",d:"—"},
+ {t:"n initialisé à 1",d:"n = 1 au lieu de n = 0 : l'indice est décalé d'un cran"},
+ {t:"Inégalité stricte/large échangée",d:"> au lieu de >= (ou < au lieu de <=…) : faux dès que le seuil est atteint exactement"},
+ {t:"Condition inversée",d:"on met le but dans le while au lieu de son contraire"},
+ {t:"Oubli d'initialiser u",d:"la ligne u = u₀ est absente"},
+ {t:"Oubli de mettre à jour u",d:"la ligne u = f(u) est absente"}];
+var NEG={"<":">=","<=":">",">":"<=",">=":"<"};
+function cmp(a,o,b){return o=="<"?a<b:o=="<="?a<=b:o==">"?a>b:a>=b}
+function sw(o){return {"<":"<=","<=":"<",">":">=",">=":">"}[o]}
+function num(x){return String(Number(x.toPrecision(10)))}
+/* cfg={fi,u0,op,S,v} -> {lines:[{t,k}], steps:[...], ret, err} ; k = numéro de ligne affichée */
+function build(c){
+ var F=FS[c.fi],v=c.v,L=[],w=NEG[c.op];
+ if(v==2)w=sw(w); if(v==3)w=c.op;
+ var S=num(c.S),U=num(c.u0),ln={};
+ function add(key,txt){ln[key]=L.length;L.push(txt)}
+ if(F.imp)add("imp",F.imp);
+ add("def","def seuil() :");
+ if(v!=4)add("init","    u = "+U);
+ add("n0","    n = "+(v==1?1:0));
+ add("wh","    while u "+w+" "+S+" :");
+ if(v!=5)add("up","        u = "+F.s.replace("u",'u'));
+ add("n1","        n = n + 1");
+ add("ret","    return n");
+ add("blank","");add("pr","print(seuil())");
+ var st=[],rows=[],u=c.u0,n=v==1?1:0,def=v!=4,ret=null,err=null,i=0;
+ function snap(line,msg,extra){st.push({line:line,u:def?u:null,n:n,msg:msg,rows:rows.map(function(r){return r.slice()}),ret:ret,err:err,ex:extra})}
+ if(F.imp)snap(ln.imp,"On importe la fonction exponentielle.");
+ snap(ln.def,"On définit la fonction <code>seuil()</code> (rien n'est calculé pour l'instant).");
+ if(v!=4){snap(ln.init,"<code>u</code> reçoit u₀ = "+U+".");rows.push([v==1?1:0,u,null])}
+ snap(ln.n0,"<code>n</code> reçoit "+(v==1?1:0)+(v==1?" : or u contient u₀ , donc l'indice est déjà décalé d'un cran !":" : c'est l'indice de u₀."));
+ while(true){
+  if(!def){err="UnboundLocalError : u n'a pas été initialisé";snap(ln.wh,"Python veut tester <code>u "+w+" "+S+"</code> mais <code>u</code> n'existe pas encore.");break}
+  var t=cmp(u,w,c.S);
+  if(rows.length)rows[rows.length-1][2]=t;
+  snap(ln.wh,"On teste <code>"+num(u)+" "+w+" "+S+"</code> : <b>"+(t?"vrai":"faux")+"</b>"+(t?" → on entre dans la boucle.":" → on sort de la boucle."));
+  if(!t)break;
+  if(i++>=300){err="Boucle infinie : la condition reste vraie (arrêt après 300 tours)";snap(ln.wh,"La condition reste vraie à chaque tour : le programme ne s'arrêterait jamais.");break}
+  if(v!=5){u=F.f(u);snap(ln.up,"<code>u</code> prend la valeur suivante : u = "+num(u)+" (mais <code>n</code> vaut encore "+n+").")}
+  n=n+1;if(v!=5||true){if(v!=5)rows.push([n,u,null]);else rows.push([n,u,null])}
+  snap(ln.n1,"<code>n</code> passe à "+n+". On retourne tester la condition.");
+ }
+ if(!err){ret=n;snap(ln.ret,"La boucle est finie : on renvoie <b>n = "+n+"</b>.")}
+ return {lines:L,steps:st,ret:ret,err:err};
+}
+function truth(c){var u=c.u0,n=0;while(!cmp(u,c.op,c.S)&&n<10000){u=FS[c.fi].f(u);n++}return n}
+function out(c){var b=build(c);return b.err?b.err.split(" :")[0]:b.ret}
+/*END*/
+var $=function(i){return document.getElementById(i)},cur=0,B,tm=null;
+var PRE=[{fi:0,u0:1,op:"<",S:0.1},{fi:1,u0:1,op:">",S:5.99},{fi:5,u0:1.6,op:"<",S:0.1}];
+FS.forEach(function(f,i){$("f").innerHTML+='<option value="'+i+'">'+f.t+'</option>'});
+VS.forEach(function(v,i){$("v").innerHTML+='<option value="'+i+'">'+v.t+'</option>'});
+function cfg(){return {fi:+$("f").value,u0:parseFloat($("u0").value),op:$("op").value,S:parseFloat($("S").value),v:+$("v").value}}
+function setCfg(p){$("f").value=p.fi;$("u0").value=p.u0;$("op").value=p.op;$("S").value=p.S;$("v").value=0;load()}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function hl(s){return esc(s).replace(/\b(def|while|return|from|import|print)\b/g,'<span class="k">$1</span>')}
+function load(){stop();var c=cfg();if(isNaN(c.u0)||isNaN(c.S))return;B=build(c);cur=-1;
+ $("code").innerHTML=B.lines.map(function(t,i){return '<div id="L'+i+'">'+(hl(t)||" ")+'</div>'}).join("");
+ $("thc").textContent="u "+(B.lines.join("\n").match(/while u (\S+)/)||["",""])[1]+" "+num(c.S)+" ?";
+ gal(c);show()}
+function show(){var s=B.steps[cur],n=B.steps.length;
+ B.lines.forEach(function(_,i){$("L"+i).className=s&&i==s.line?"on":""});
+ $("vu").textContent=s&&s.u!==null?num(s.u):(s?"non définie":"—");$("vn").textContent=s?s.n:"—";
+ $("msg").innerHTML=s?s.msg:"Appuie sur « Pas suivant » pour exécuter la première ligne.";
+ $("tb").innerHTML=s?s.rows.map(function(r){return "<tr><td>"+r[0]+"</td><td>"+num(r[1])+"</td><td class='"+(r[2]===null?"":r[2]?"t":"f")+"'>"+(r[2]===null?"":r[2]?"vrai":"faux")+"</td></tr>"}).join(""):"";
+ var R=$("res"),c=cfg(),T=truth(c);R.className="py-res";
+ if(s&&cur==n-1){if(s.err){R.className="py-res ko";R.innerHTML="⚠ "+s.err+".<br>Résultat attendu : n = "+T+"."}
+  else if(s.ret===T){R.className="py-res ok";R.innerHTML="✔ Le programme renvoie "+s.ret+" : c'est bien le plus petit n tel que u<sub>n</sub> "+esc(c.op)+" "+num(c.S)+"."}
+  else{R.className="py-res ko";R.innerHTML="✘ Le programme renvoie "+s.ret+" mais le bon résultat est n = "+T+"."}}
+ $("bP").disabled=cur<0;$("bN").disabled=cur>=n-1}
+function go(d){if(cur+d<-1||cur+d>=B.steps.length){stop();return}cur+=d;show()}
+function stop(){if(tm){clearInterval(tm);tm=null;$("bA").textContent="▶▶ Lecture auto"}}
+function gal(c){$("gal").innerHTML=VS.map(function(v,i){var k=JSON.parse(JSON.stringify(c));k.v=i;var r=out(k),T=truth(c),ok=r===T;
+ return "<tr><td>"+v.t+"</td><td>"+v.d+"</td><td class='"+(ok?"g":"b")+"'>"+(typeof r=="number"?"renvoie "+r:r)+(ok?" ✔":" ✘")+" <small>(attendu "+T+")</small></td></tr>"}).join("")}
+$("bN").onclick=function(){stop();go(1)};$("bP").onclick=function(){stop();go(-1)};
+$("bE").onclick=function(){stop();cur=B.steps.length-1;show()};$("bR").onclick=function(){stop();cur=-1;show()};
+$("bA").onclick=function(){if(tm){stop();return}$("bA").textContent="⏸ Pause";if(cur>=B.steps.length-1)cur=-1;tm=setInterval(function(){go(1)},900)};
+["f","u0","op","S","v"].forEach(function(i){$(i).onchange=load});
+document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){setCfg(PRE[+b.dataset.p])}});
+setCfg(PRE[0]);
+</script>
