@@ -335,22 +335,28 @@ const TYPES = [
       let A; do A = ri(11, 99); while (A % 10 === 0); return {h: `Le double de ${fmt(dec(A,1))}`, a: dec(2 * A, 1), k: "dbd" + A, blanc: true}; }
     const A = Math.random() < .7 ? 2 * ri(10, 99) : 2 * ri(5, 49) + 1;
     return {h: `La moitié de ${A}`, a: A / 2, k: "mo" + A, blanc: true}; }},
- {id: "p10", nom: "× et ÷ par 10, 100, 1 000", ex: "4,7 × 100 ; 35 ÷ 1 000", niv: [6,5,4,3,2],
-  g(n) { let N, k, m, div;
-    do { k = ri(0, 2); N = k ? ri(11, 999) : ri(1, 999); m = ri(1, 3); div = Math.random() < .5; }
-    while ((k && N % 10 === 0) || (div && m + k > 4));
+ {id: "p10", nom: "× et ÷ par 10, 100, 1 000 ; × par 0,1, 0,01, 0,001", ex: "4,7 × 100 ; 35 ÷ 1 000 ; 45 × 0,01", niv: [6,5,4,3,2],
+  g(n) { let N, k, m, f;
+    do { k = ri(0, 2); N = k ? ri(11, 999) : ri(1, 999); m = ri(1, 3); f = ri(1, 3); }   // 1 : × 10^m, 2 : ÷ 10^m, 3 : × 0,1 / 0,01 / 0,001
+    while ((k && N % 10 === 0) || (f > 1 && m + k > 4));
     const x = dec(N, k), p = Math.pow(10, m);
-    return div ? {h: `${fmt(x)} ÷ ${fmt(p)}`, a: dec(N, k + m), k: "p" + N + "/" + k + "d" + m}
-               : {h: `${fmt(x)} × ${fmt(p)}`, a: dec(N, k - m), k: "p" + N + "/" + k + "x" + m}; }},
- {id: "decimaux", nom: "Calculs avec des décimaux", ex: "2,7 + 1,5 ; 0,6 × 4", niv: [6,5,4,3,2],
-  g(n) { const f = ri(1, 3), k = (n < 6 && Math.random() < .4) ? 2 : 1;
+    return f === 2 ? {h: `${fmt(x)} ÷ ${fmt(p)}`, a: dec(N, k + m), k: "p" + N + "/" + k + "d" + m}
+         : f === 3 ? {h: `${fmt(x)} × ${fmt(dec(1, m))}`, a: dec(N, k + m), k: "p" + N + "/" + k + "z" + m}
+                   : {h: `${fmt(x)} × ${fmt(p)}`, a: dec(N, k - m), k: "p" + N + "/" + k + "x" + m}; }},
+ {id: "decimaux", nom: "Additions et soustractions de décimaux", ex: "2,7 + 1,5 ; 6,3 − 2,8", niv: [6,5,4,3,2],
+  g(n) { const k = (n < 6 && Math.random() < .4) ? 2 : 1;
     const nd = () => { let A; do A = ri(k === 1 ? 11 : 101, k === 1 ? 99 : 999); while (A % 10 === 0); return A; };
-    if (f === 1) { const A = nd(), B = nd(); return {h: `${fmt(dec(A,k))} + ${fmt(dec(B,k))}`, a: dec(A + B, k), k: "e" + A + "+" + B + "/" + k}; }
-    if (f === 2) { let A = nd(), B = nd(); if (A < B) [A, B] = [B, A]; if (A === B) A += 1;
-      return {h: `${fmt(dec(A,k))} ${MOINS} ${fmt(dec(B,k))}`, a: dec(A - B, k), k: "e" + A + "-" + B + "/" + k}; }
-    let A; do A = (n < 6 && Math.random() < .5) ? ri(11, 49) : ri(1, 9); while (A % 10 === 0);  // 0,7 × 6 ; en 5e et + aussi 1,2 × 4
-    const b = ri(2, 9);
-    return {h: `${fmt(dec(A,1))} × ${b}`, a: dec(A * b, 1), k: "e" + A + "x" + b}; }},
+    if (Math.random() < .5) { const A = nd(), B = nd(); return {h: `${fmt(dec(A,k))} + ${fmt(dec(B,k))}`, a: dec(A + B, k), k: "e" + A + "+" + B + "/" + k}; }
+    let A = nd(), B = nd(); if (A < B) [A, B] = [B, A]; if (A === B) A += 1;
+    return {h: `${fmt(dec(A,k))} ${MOINS} ${fmt(dec(B,k))}`, a: dec(A - B, k), k: "e" + A + "-" + B + "/" + k}; }},
+ {id: "decmult", nom: "Multiplications de décimaux", ex: "0,7 × 6 ; 1,2 × 0,4", niv: [6,5,4,3,2],
+  g(n) { // chaque facteur a au plus 1 chiffre après la virgule ; 6e : décimal × entier seulement
+    let A, B, ka, kb;
+    do { ka = 1; A = (n < 6 && Math.random() < .5) ? ri(11, 49) : ri(1, 9);
+         kb = (n < 6 && Math.random() < .5) ? 1 : 0; B = kb ? ri(11, 49) : ri(2, 9); }
+    while (A % 10 === 0 || (kb && B % 10 === 0));
+    const swap = Math.random() < .5, fa = fmt(dec(A, ka)), fb = fmt(dec(B, kb));
+    return {h: swap ? `${fb} × ${fa}` : `${fa} × ${fb}`, a: dec(A * B, ka + kb), k: "m" + A + "x" + B + "/" + kb}; }},
  {id: "fractionq", nom: "Fraction d'une quantité", ex: "¾ de 20", niv: [6,5],
   g(n) { let a, b; do { b = ri(2, 10); a = ri(1, b - 1); } while (pgcd(a, b) !== 1);
     const q = b * ri(2, 10);
