@@ -672,7 +672,13 @@ function dessiner() {
   const nq = $("nbq"); nq.innerHTML = ""; for (const n of (QUIZ ? [10, 20, 30, 999] : NBQ)) nq.appendChild(chip(n === 999 ? "Toutes" : String(n), R.nbq === n, () => { R.nbq = n; dessiner(); }));
   $("blocEt").hidden = !QUIZ; const et = $("etoiles"); et.innerHTML = "";
   if (QUIZ) { if (!R.etoiles) R.etoiles = [1, 2, 3]; for (const n of [1, 2, 3]) et.appendChild(chip("★".repeat(n), R.etoiles.includes(n), () => { R.etoiles = R.etoiles.includes(n) ? R.etoiles.filter(x => x !== n) : R.etoiles.concat(n); dessiner(); })); }
-  const ch = $("chrono"); ch.innerHTML = ""; for (const [s, l] of CHRONO) ch.appendChild(chip(l, R.chrono === s, () => { R.chrono = s; dessiner(); }));
+  const ch = $("chrono"); ch.innerHTML = ""; for (const [s, l] of CHRONO) ch.appendChild(chip(l, !R.autre && R.chrono === s, () => { R.autre = false; R.chrono = s; dessiner(); }));
+  const prees = CHRONO.some(([s]) => s === R.chrono), au = R.autre || !prees;   // temps au choix : saisie en secondes
+  ch.appendChild(chip("Autre…", au, () => { R.autre = true; if (!R.chrono) R.chrono = 15; dessiner(); }));
+  if (au) { const inp = document.createElement("input"); inp.type = "number"; inp.min = 1; inp.max = 300; inp.value = R.chrono || 15; inp.setAttribute("aria-label", "Temps par question en secondes");
+    inp.style.cssText = "width:5em;font:600 .95rem var(--ft);padding:6px 8px;border-radius:10px;border:2px solid var(--ink)";
+    inp.oninput = () => { const v = Math.round(+inp.value); if (v >= 1 && v <= 300) { R.chrono = v; R.autre = true; sauver(); } };
+    ch.appendChild(inp); ch.appendChild(document.createTextNode(" s")); }
   $("warn").textContent = ""; sauver();
 }
 $("toutes").onclick = () => { R.tables = TABLES.slice(); dessiner(); };
