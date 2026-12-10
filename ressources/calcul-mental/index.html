@@ -350,13 +350,13 @@ const TYPES = [
     let A = nd(), B = nd(); if (A < B) [A, B] = [B, A]; if (A === B) A += 1;
     return {h: `${fmt(dec(A,k))} ${MOINS} ${fmt(dec(B,k))}`, a: dec(A - B, k), k: "e" + A + "-" + B + "/" + k}; }},
  {id: "decmult", nom: "Multiplications de décimaux", ex: "0,7 × 6 ; 1,2 × 0,4", niv: [6,5,4,3,2],
-  g(n) { // chaque facteur a au plus 1 chiffre après la virgule ; 6e : décimal × entier seulement
-    let A, B, ka, kb;
-    do { ka = 1; A = (n < 6 && Math.random() < .5) ? ri(11, 49) : ri(1, 9);
-         kb = (n < 6 && Math.random() < .5) ? 1 : 0; B = kb ? ri(11, 49) : ri(2, 9); }
-    while (A % 10 === 0 || (kb && B % 10 === 0));
-    const swap = Math.random() < .5, fa = fmt(dec(A, ka)), fb = fmt(dec(B, kb));
-    return {h: swap ? `${fb} × ${fa}` : `${fa} × ${fb}`, a: dec(A * B, ka + kb), k: "m" + A + "x" + B + "/" + kb}; }},
+  g(n) { // chaque facteur a au plus 1 chiffre après la virgule ; en 6e, au moins un facteur est un entier ou 0,x
+    let A, B, kb;
+    do { A = Math.random() < .5 ? ri(1, 9) : ri(11, 49);
+         kb = Math.random() < .5 ? 1 : 0; B = kb ? (Math.random() < .5 ? ri(1, 9) : ri(11, 49)) : ri(2, 9); }
+    while (A % 10 === 0 || (kb && B % 10 === 0) || (n === 6 && A > 10 && B > 10 && kb));
+    const swap = Math.random() < .5, fa = fmt(dec(A, 1)), fb = fmt(dec(B, kb));
+    return {h: swap ? `${fb} × ${fa}` : `${fa} × ${fb}`, a: dec(A * B, 1 + kb), k: "m" + A + "x" + B + "/" + kb}; }},
  {id: "fractionq", nom: "Fraction d'une quantité", ex: "¾ de 20", niv: [6,5],
   g(n) { let a, b; do { b = ri(2, 10); a = ri(1, b - 1); } while (pgcd(a, b) !== 1);
     const q = b * ri(2, 10);
