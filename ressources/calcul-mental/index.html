@@ -305,6 +305,9 @@ const TYPES = [
  {id: "tables", nom: "Tables de multiplication", ex: "7 × 8", niv: [6,5,4,3], tables: true,
   g(n, tb) { const a = pick(tb), b = ri(2, 10); const h = Math.random() < .5 ? `${a} × ${b}` : `${b} × ${a}`;
     return {h, a: a * b, k: "x" + Math.min(a,b) + "-" + Math.max(a,b), tab: a}; }},
+ {id: "tables15", nom: "Multiplications 1 à 9 × 1 à 15", ex: "7 × 13", niv: [6,5,4,3],
+  g() { const a = ri(1, 9), b = ri(1, 15), h = Math.random() < .5 ? `${a} × ${b}` : `${b} × ${a}`;
+    return {h, a: a * b, k: "m" + (b <= 9 ? Math.min(a, b) + "-" + Math.max(a, b) : a + "-" + b), tab: a}; }},
  {id: "trous", nom: "Multiplications à trous", ex: "7 × … = 56", niv: [6,5,4,3], tables: true,
   g(n, tb) { const a = pick(tb), b = ri(2, 10), p = a * b;
     const h = Math.random() < .5 ? `${a} × … = ${p}` : `… × ${a} = ${p}`;
