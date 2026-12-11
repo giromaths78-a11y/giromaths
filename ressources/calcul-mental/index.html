@@ -160,6 +160,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 0 30px
     <div class="row">
       <div><p style="margin:0 0 6px;font-weight:600">Nombre de questions</p><div class="chips" id="nbq" role="group" aria-label="Nombre de questions"></div></div>
       <div id="blocEt" hidden><p style="margin:0 0 6px;font-weight:600">Niveau (★ facile, ★★★ difficile)</p><div class="chips" id="etoiles" role="group" aria-label="Niveau de difficulté"></div></div>
+      <div id="blocDif"><p style="margin:0 0 6px;font-weight:600">Difficulté</p><div class="chips" id="diff" role="group" aria-label="Difficulté"></div></div>
       <div><p style="margin:0 0 6px;font-weight:600">Temps par question</p><div class="chips" id="chrono" role="group" aria-label="Temps par question"></div></div>
     </div>
     <p style="margin:14px 0 6px;font-weight:600">Mode</p>
@@ -301,26 +302,28 @@ const egal = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b));
 
 /* ---------- Types de calcul ----------
    g(niv, tables) renvoie {h: énoncé HTML, a: réponse, k: clé anti-doublon, tab: n° de table éventuel, blanc: true si l'énoncé contient déjà le trou} */
+let D = 2;   // difficulté de la série : 1 facile, 2 moyen (comportement d'origine), 3 difficile
+const dif = (f, m, d) => D === 1 ? f : D === 3 ? d : m;
 const TYPES = [
  {id: "tables", nom: "Tables de multiplication", ex: "7 × 8", niv: [6,5,4,3], tables: true,
-  g(n, tb) { const a = pick(tb), b = ri(2, 10); const h = Math.random() < .5 ? `${a} × ${b}` : `${b} × ${a}`;
+  g(n, tb) { const a = pick(tb), b = dif(ri(2, 6), ri(2, 10), ri(2, 12)); const h = Math.random() < .5 ? `${a} × ${b}` : `${b} × ${a}`;
     return {h, a: a * b, k: "x" + Math.min(a,b) + "-" + Math.max(a,b), tab: a}; }},
  {id: "tables15", nom: "Multiplications 1 à 9 × 1 à 15", ex: "7 × 13", niv: [6,5,4,3],
-  g() { const a = ri(1, 9), b = ri(1, 15), h = Math.random() < .5 ? `${a} × ${b}` : `${b} × ${a}`;
+  g() { const a = dif(ri(1, 9), ri(1, 9), ri(3, 9)), b = dif(ri(1, 10), ri(1, 15), ri(6, 15)), h = Math.random() < .5 ? `${a} × ${b}` : `${b} × ${a}`;
     return {h, a: a * b, k: "m" + (b <= 9 ? Math.min(a, b) + "-" + Math.max(a, b) : a + "-" + b), tab: a}; }},
  {id: "trous", nom: "Multiplications à trous", ex: "7 × … = 56", niv: [6,5,4,3], tables: true,
-  g(n, tb) { const a = pick(tb), b = ri(2, 10), p = a * b;
+  g(n, tb) { const a = pick(tb), b = dif(ri(2, 6), ri(2, 10), ri(2, 12)), p = a * b;
     const h = Math.random() < .5 ? `${a} × … = ${p}` : `… × ${a} = ${p}`;
     return {h, a: b, k: "t" + a + "-" + b, tab: a, blanc: true}; }},
  {id: "divisions", nom: "Divisions", ex: "56 ÷ 7", niv: [6,5,4,3], tables: true,
-  g(n, tb) { const a = pick(tb), b = ri(2, 10);
+  g(n, tb) { const a = pick(tb), b = dif(ri(2, 6), ri(2, 10), ri(2, 12));
     return {h: `${fmt(a * b)} ÷ ${a}`, a: b, k: "d" + a + "-" + b, tab: a}; }},
  {id: "addsous", nom: "Additions et soustractions", ex: "47 + 38 ; 125 − 48", niv: [6,5,4,3,2],
   g(n) { let a, b;
     if (Math.random() < .5) {                     // addition
-      if (n === 6) { a = ri(12, 89); b = ri(12, 89); } else { a = ri(101, 899); b = ri(12, 99); }
+      if (dif(1, n === 6 ? 1 : 2, 3) === 1) { a = ri(12, 89); b = ri(12, 89); } else if (D === 3) { a = ri(101, 899); b = ri(101, 899); } else { a = ri(101, 899); b = ri(12, 99); }
       return {h: `${fmt(a)} + ${fmt(b)}`, a: a + b, k: "a" + a + "+" + b}; }
-    if (n === 6) { a = ri(40, 199); b = ri(12, Math.min(99, a - 11)); } else { a = ri(110, 999); b = ri(12, 99); }
+    if (dif(1, n === 6 ? 1 : 2, 3) === 1) { a = ri(40, 199); b = ri(12, Math.min(99, a - 11)); } else if (D === 3) { a = ri(210, 999); b = ri(101, a - 11); } else { a = ri(110, 999); b = ri(12, 99); }
     return {h: `${fmt(a)} ${MOINS} ${fmt(b)}`, a: a - b, k: "a" + a + "-" + b}; }},
  {id: "complements", nom: "Compléments", ex: "63 + … = 100", niv: [6,5],
   g(n) { const f = ri(1, 4);
@@ -337,14 +340,14 @@ const TYPES = [
     return {h: `La moitié de ${A}`, a: A / 2, k: "mo" + A, blanc: true}; }},
  {id: "p10", nom: "× et ÷ par 10, 100, 1 000 ; × par 0,1, 0,01, 0,001", ex: "4,7 × 100 ; 35 ÷ 1 000 ; 45 × 0,01", niv: [6,5,4,3,2],
   g(n) { let N, k, m, f;
-    do { k = ri(0, 2); N = k ? ri(11, 999) : ri(1, 999); m = ri(1, 3); f = ri(1, 3); }   // 1 : × 10^m, 2 : ÷ 10^m, 3 : × 0,1 / 0,01 / 0,001
+    do { k = dif(ri(0, 1), ri(0, 2), ri(1, 3)); N = k ? ri(11, 999) : ri(1, 999); m = dif(ri(1, 2), ri(1, 3), ri(2, 3)); f = ri(1, 3); }   // 1 : × 10^m, 2 : ÷ 10^m, 3 : × 0,1 / 0,01 / 0,001
     while ((k && N % 10 === 0) || (f > 1 && m + k > 4));
     const x = dec(N, k), p = Math.pow(10, m);
     return f === 2 ? {h: `${fmt(x)} ÷ ${fmt(p)}`, a: dec(N, k + m), k: "p" + N + "/" + k + "d" + m}
          : f === 3 ? {h: `${fmt(x)} × ${fmt(dec(1, m))}`, a: dec(N, k + m), k: "p" + N + "/" + k + "z" + m}
                    : {h: `${fmt(x)} × ${fmt(p)}`, a: dec(N, k - m), k: "p" + N + "/" + k + "x" + m}; }},
  {id: "decimaux", nom: "Additions et soustractions de décimaux", ex: "2,7 + 1,5 ; 6,3 − 2,8", niv: [6,5,4,3,2],
-  g(n) { const k = (n < 6 && Math.random() < .4) ? 2 : 1;
+  g(n) { const k = D === 3 ? 2 : D === 1 ? 1 : (n < 6 && Math.random() < .4) ? 2 : 1;
     const nd = () => { let A; do A = ri(k === 1 ? 11 : 101, k === 1 ? 99 : 999); while (A % 10 === 0); return A; };
     if (Math.random() < .5) { const A = nd(), B = nd(); return {h: `${fmt(dec(A,k))} + ${fmt(dec(B,k))}`, a: dec(A + B, k), k: "e" + A + "+" + B + "/" + k}; }
     let A = nd(), B = nd(); if (A < B) [A, B] = [B, A]; if (A === B) A += 1;
@@ -352,22 +355,22 @@ const TYPES = [
  {id: "decmult", nom: "Multiplications de décimaux", ex: "0,7 × 6 ; 1,2 × 0,4", niv: [6,5,4,3,2],
   g(n) { // chaque facteur a au plus 1 chiffre après la virgule ; en 6e : décimal × entier seulement (résultat à 1 chiffre)
     let A, B, kb;
-    do { A = Math.random() < .5 ? ri(1, 9) : ri(11, 49);
-         kb = n > 5 ? 0 : Math.random() < .5 ? 1 : 0; B = kb ? (Math.random() < .5 ? ri(1, 9) : ri(11, 49)) : ri(2, 9); }
+    do { A = D === 1 ? ri(1, 9) : D === 3 ? ri(11, 49) : Math.random() < .5 ? ri(1, 9) : ri(11, 49);
+         kb = n > 5 || D === 1 ? 0 : Math.random() < .5 ? 1 : 0; B = kb ? (D === 3 || Math.random() < .5 ? ri(11, 49) : ri(1, 9)) : D === 3 ? ri(6, 9) : ri(2, 9); }
     while (A % 10 === 0 || (kb && B % 10 === 0));
     const swap = Math.random() < .5, fa = fmt(dec(A, 1)), fb = fmt(dec(B, kb));
     return {h: swap ? `${fb} × ${fa}` : `${fa} × ${fb}`, a: dec(A * B, 1 + kb), k: "m" + A + "x" + B + "/" + kb}; }},
  {id: "fractionq", nom: "Fraction d'une quantité", ex: "¾ de 20", niv: [6,5],
-  g(n) { let a, b; do { b = ri(2, 10); a = ri(1, b - 1); } while (pgcd(a, b) !== 1);
-    const q = b * ri(2, 10);
+  g(n) { let a, b; do { b = dif(ri(2, 5), ri(2, 10), ri(2, 12)); a = ri(1, b - 1); } while (pgcd(a, b) !== 1);
+    const q = b * dif(ri(2, 6), ri(2, 10), ri(2, 12));
     return {h: `${frac(a, b)} de ${q}`, a: a * q / b, k: "f" + a + "/" + b + "-" + q}; }},
  {id: "pourcent", nom: "Pourcentages", ex: "25 % de 80", niv: [6,5,4,3,2],
-  g(n) { const P = n === 6 ? [10, 25, 50, 75] : [1, 5, 10, 20, 25, 50, 75, 200];
-    const MAX = {1: 900, 5: 200, 10: 500, 20: 300, 25: 200, 50: 300, 75: 120, 200: 150};  // reste faisable de tête
+  g(n) { const P = D === 1 ? [10, 50, 25] : D === 3 ? [5, 10, 15, 20, 25, 30, 40, 50, 60, 75] : n === 6 ? [10, 25, 50, 75] : [1, 5, 10, 20, 25, 50, 75, 200];
+    const MAX = {15: 200, 30: 200, 40: 200, 60: 150, 1: 900, 5: 200, 10: 500, 20: 300, 25: 200, 50: 300, 75: 120, 200: 150};  // reste faisable de tête
     const p = pick(P), pas = 100 / pgcd(p, 100), q = pas * ri(1, Math.floor(MAX[p] / pas));
     return {h: `${p} ${"%"} de ${fmt(q)}`, a: p * q / 100, k: "%" + p + "-" + q}; }},
  {id: "priorites", nom: "Priorités opératoires", ex: "3 + 4 × 5", niv: [5,4,3,2],
-  g(n) { const f = ri(1, 5), b = ri(2, 9), c = ri(2, 9); let a, h, r;
+  g(n) { const f = D === 1 ? pick([1, 2, 4]) : ri(1, 5), b = dif(ri(2, 5), ri(2, 9), ri(2, 12)), c = dif(ri(2, 5), ri(2, 9), ri(2, 12)); let a, h, r;
     if (f === 1) { a = ri(1, 20); h = `${a} + ${b} × ${c}`; r = a + b * c; }
     else if (f === 2) { a = ri(2, 9); const d = ri(1, 20); h = `${a} × ${b} + ${d}`; r = a * b + d; a = a * 100 + d; }
     else if (f === 3) { a = b * c + ri(1, 20); h = `${a} ${MOINS} ${b} × ${c}`; r = a - b * c; }
@@ -375,17 +378,17 @@ const TYPES = [
     else { a = ri(1, 20); const p = b * c; h = `${a} + ${p} ÷ ${b}`; r = a + c; }
     return {h, a: r, k: "o" + f + "-" + a + "-" + b + "-" + c}; }},
  {id: "relatifsAdd", nom: "Nombres relatifs : + et −", ex: "(−7) + 4 ; 3 − (−5)", niv: [5,4,3,2],
-  g(n) { const M = n === 5 ? 15 : 25; const nz = () => { let v; do v = ri(-M, M); while (v === 0); return v; };
+  g(n) { const M = dif(9, n === 5 ? 15 : 25, 50); const nz = () => { let v; do v = ri(-M, M); while (v === 0); return v; };
     let a, b; do { a = nz(); b = nz(); } while (a > 0 && b > 0);
     return Math.random() < .5 ? {h: `${rel(a)} + ${rel(b)}`, a: a + b, k: "r" + a + "+" + b}
                               : {h: `${rel(a)} ${MOINS} ${rel(b)}`, a: a - b, k: "r" + a + "-" + b}; }},
  {id: "relatifsMul", nom: "Nombres relatifs : × et ÷", ex: "(−6) × 7 ; (−42) ÷ (−6)", niv: [4,3,2],
-  g(n) { const nz = () => ri(2, 10) * (Math.random() < .5 ? -1 : 1);
+  g(n) { const nz = () => dif(ri(2, 6), ri(2, 10), ri(2, 12)) * (Math.random() < .5 ? -1 : 1);
     let a, b; do { a = nz(); b = nz(); } while (a > 0 && b > 0);
     return Math.random() < .5 ? {h: `${rel(a)} × ${rel(b)}`, a: a * b, k: "m" + a + "x" + b}
                               : {h: `${rel(a * b)} ÷ ${rel(b)}`, a: a, k: "m" + a * b + "/" + b}; }},
  {id: "carres", nom: "Carrés et racines carrées", ex: "9² ; √64", niv: [4,3,2,1],
-  g(n) { const v = ri(1, n === 4 ? 12 : n === 3 ? 15 : 20), f = ri(1, 5);
+  g(n) { const v = ri(1, dif(10, n === 4 ? 12 : n === 3 ? 15 : 20, n === 4 ? 15 : 20)), f = ri(1, 5);
     if (f <= 2) return {h: `${v}${sup(2)}`, a: v * v, k: "s" + v};
     if (f === 3) return {h: `(${MOINS}${v})${sup(2)}`, a: v * v, k: "sn" + v};
     return {h: `√<span style="text-decoration:overline">${v * v}</span>`, a: v, k: "rc" + v}; }},
@@ -672,6 +675,8 @@ function dessiner() {
   const nq = $("nbq"); nq.innerHTML = ""; for (const n of (QUIZ ? [10, 20, 30, 999] : NBQ)) nq.appendChild(chip(n === 999 ? "Toutes" : String(n), R.nbq === n, () => { R.nbq = n; dessiner(); }));
   $("blocEt").hidden = !QUIZ; const et = $("etoiles"); et.innerHTML = "";
   if (QUIZ) { if (!R.etoiles) R.etoiles = [1, 2, 3]; for (const n of [1, 2, 3]) et.appendChild(chip("★".repeat(n), R.etoiles.includes(n), () => { R.etoiles = R.etoiles.includes(n) ? R.etoiles.filter(x => x !== n) : R.etoiles.concat(n); dessiner(); })); }
+  $("blocDif").hidden = QUIZ; const df = $("diff"); df.innerHTML = "";
+  for (const [v, l] of [[1, "Facile"], [2, "Moyen"], [3, "Difficile"]]) df.appendChild(chip(l, (R.diff || 2) === v, () => { R.diff = v; dessiner(); }));
   const ch = $("chrono"); ch.innerHTML = ""; for (const [s, l] of CHRONO) ch.appendChild(chip(l, !R.autre && R.chrono === s, () => { R.autre = false; R.chrono = s; dessiner(); }));
   const prees = CHRONO.some(([s]) => s === R.chrono), au = R.autre || !prees;   // temps au choix : saisie en secondes
   ch.appendChild(chip("Autre…", au, () => { R.autre = true; if (!R.chrono) R.chrono = 15; dessiner(); }));
@@ -695,6 +700,7 @@ function fabriquer() {
     L.forEach(q => { q.type = q.tabNom; });
     return L.slice(0, Math.min(R.nbq, L.length));
   }
+  D = R.diff || 2;
   for (let j = 0; j < R.nbq; j++) {
     let q, essai = 0;
     const t = types[j % types.length];          // types mélangés à parts égales
