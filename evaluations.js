@@ -20,7 +20,7 @@
   }
   async function dechiffrer(url, mdp) {
     var priv = await clePrivee(mdp);
-    var r = await fetch(url);
+    var r = await fetch(url, { cache: 'no-cache' });
     if (!r.ok) throw new Error('reseau');
     var b = new Uint8Array(await r.arrayBuffer()), C = crypto.subtle;
     if (String.fromCharCode.apply(null, b.subarray(0, 5)) !== 'GIRO2') throw new Error('format');
